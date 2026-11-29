@@ -47,22 +47,6 @@
       "links": []
     },
     {
-      "label": "Oorluidspreker vervangen",
-      "price": "€75,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "links": []
-    },
-    {
-      "label": "Luidspreker vervangen",
-      "price": "€75,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "links": []
-    },
-    {
       "label": "Camera main achterzijde vervangen",
       "price": "€125,-",
       "repairId": "camera-repareren",
@@ -82,6 +66,22 @@
       "label": "Camera voorzijde vervangen",
       "price": "€70,-",
       "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "links": []
+    },
+    {
+      "label": "Oorluidspreker vervangen",
+      "price": "€75,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "links": []
+    },
+    {
+      "label": "Luidspreker vervangen",
+      "price": "€75,-",
+      "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
       "links": []
