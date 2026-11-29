@@ -27,12 +27,17 @@
       ]
     },
     {
-      "label": "MacBook Pro 2025 16″ M5 Pro A3428 batterij vervangen",
+      "label": "Batterij vervangen",
       "price": "Prijs op aanvraag",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
-      "links": []
+      "links": [
+        {
+          "text": " origineel Apple service pack",
+          "href": "https://www.phonerepairs.nl/iphone-onderdelen-kalibreren"
+        }
+      ]
     }
   ],
   "seo": {
