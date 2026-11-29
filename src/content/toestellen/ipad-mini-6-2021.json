@@ -29,7 +29,7 @@
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
       "price": "€395,-",
-      "repairId": "auto",
+      "repairId": "scherm-vervangen",
       "popular": true,
       "original": true,
       "links": [
@@ -46,6 +46,19 @@
       "popular": false,
       "original": true,
       "links": []
+    },
+    {
+      "label": "Batterij origineel vervangen",
+      "price": "€150,-",
+      "repairId": "batterij-vervangen",
+      "popular": true,
+      "original": true,
+      "links": [
+        {
+          "text": "Batterij origineel pulled vervangen",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
