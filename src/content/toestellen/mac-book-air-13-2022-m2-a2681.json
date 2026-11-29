@@ -12,7 +12,7 @@
   ],
   "prices": [
     {
-      "label": "MacBook Air 13\" 2022 M2 A2681 scherm unit (complete bovenkant) vervangen origineel pulled",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
       "price": "€500,-",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "label": "MacBook Air 13\" 2022 M2 A2681 scherm unit (complete bovenkant) vervangen origineel Apple service pack",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
       "price": "€725,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "label": "MacBook Air 13\" 2022 M2 A2681 batterij vervangen",
+      "label": "Batterij vervangen",
       "price": "€275,-",
       "repairId": "batterij-vervangen",
       "popular": false,
