@@ -15,8 +15,8 @@
   ],
   "prices": [
     {
-      "label": "Scherm (OLED) origineel Apple service pack vervangen.",
-      "price": "Prijs op aanvraag",
+      "label": "Scherm vervangen origineel Apple service pack",
+      "price": "€550,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -31,6 +31,14 @@
       "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "links": []
+    },
+    {
+      "label": "Batterij origineel Apple Service pack vervangen",
+      "price": "€300,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "links": []
