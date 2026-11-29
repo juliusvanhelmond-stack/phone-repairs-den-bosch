@@ -27,6 +27,14 @@
       "popular": false,
       "original": true,
       "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€80,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": true,
+      "links": []
     }
   ],
   "seo": {
