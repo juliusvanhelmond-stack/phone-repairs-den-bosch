@@ -1,18 +1,21 @@
 {
-  "name": "iPad mini 7 2025",
+  "name": "iPad mini 7 2024",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad mini",
   "order": 51100,
-  "releaseYear": "2025",
+  "releaseYear": "2024",
   "art": "tablet",
-  "photo": "/images/toestellen/ipad-mini-7-2025/photo.jpeg",
+  "photo": "/images/toestellen/i-pad-mini-7-2024/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "iPad mini 7 2024",
+    "iPad mini 7 "
+  ],
   "prices": [
     {
       "label": "Scherm origineel Apple service pack vervangen.",
-      "price": "€495,-",
+      "price": "€475,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -25,8 +28,8 @@
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "scherm-vervangen",
+      "price": "€285,-",
+      "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
       "links": []
@@ -49,8 +52,8 @@
     }
   ],
   "seo": {
-    "title": "iPad Mini 7 2025 reparatie Den Bosch",
-    "description": "iPad Mini 7 2025 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
+    "title": "iPad Mini 7 2024 reparatie Den Bosch",
+    "description": "iPad Mini 7 2024 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"
