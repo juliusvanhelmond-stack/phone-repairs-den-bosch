@@ -14,16 +14,18 @@
   "sections": [
     {
       "heading": "Wij gebruiken originele service pack onderdelen",
-      "intro": [],
-      "bullets": [],
+      "intro": [
+        "Ja, wij gebruiken originele servicepack-onderdelen, voor alle merken. Direct aan ons geleverd vanuit de fabrikant. Nieuw uit de fabrieksverpakking, met de top kwaliteit die je van het betreffende merk mag verwachten.",
+        "Voor iPhone-schermreparaties bieden we drie kwaliteitsopties aan in diverse prijsklassen aan:"
+      ],
+      "bullets": [
+        "Apple Service Pack scherm: gloednieuwe, originele Apple-onderdelen die wij rechtstreeks bij Apple inkopen Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten.",
+        "Origineel pulled scherm: originele Apple-onderdelen die wij zorgvuldig uit nieuwe iPhone's demonteren of inkopen bij gespecialiseerde demontagebedrijven. Zo krijg je een origineel Apple-onderdeel voor een scherpere prijs.",
+        "Phone Repairs Soft OLED scherm: een hoogwaardig alternatief scherm met een aantrekkelijkere prijs."
+      ],
       "steps": [],
       "prices": [],
       "body": [
-        "Ja, wij gebruiken originele servicepack-onderdelen, voor alle merken. Direct aan ons geleverd vanuit de fabrikant. Nieuw uit de fabrieksverpakking, met de top kwaliteit die je van het betreffende merk mag verwachten.",
-        "Voor iPhone-schermreparaties bieden we drie kwaliteitsopties aan in diverse prijsklassen aan:",
-        "- Apple Service Pack scherm: gloednieuwe, originele Apple-onderdelen die wij rechtstreeks bij Apple inkopen Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten.",
-        "- Origineel pulled scherm: originele Apple-onderdelen die wij zorgvuldig uit nieuwe iPhone's demonteren of inkopen bij gespecialiseerde demontagebedrijven. Zo krijg je een origineel Apple-onderdeel voor een scherpere prijs.",
-        "- Phone Repairs Soft OLED scherm: een hoogwaardig alternatief scherm met een aantrekkelijkere prijs.",
         "Voor het vervangen van iPhone batterijen bieden we twee verschillende originele kwaliteitsopties aan in diverse prijsklassen aan:\n",
         "- Origineel Apple Service Pack batterijen, worden direct vanuit Apple aan ons geleverd. De Apple Service Pack batterijen hebben een batterijcapaciteit van 100%.",
         "- Origineel pulled batterijen worden uit een andere iPhone gehaald. Deze pulled batterijen hebben een batterijcapaciteit van 94% tot 100%",
