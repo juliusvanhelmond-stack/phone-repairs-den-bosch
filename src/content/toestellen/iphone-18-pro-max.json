@@ -27,19 +27,6 @@
       ]
     },
     {
-      "label": "Achterkant glas vervangen (incl.draadloos laden coil) origineel Apple Service pack",
-      "price": "€310,-",
-      "repairId": "achterkant-vervangen",
-      "popular": false,
-      "original": true,
-      "links": [
-        {
-          "text": "origineel Apple Service pack",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
-    },
-    {
       "label": "Batterij origineel Apple Service pack vervangen",
       "price": "€160,-",
       "repairId": "batterij-vervangen",
@@ -56,6 +43,19 @@
       "label": "Oplaadpoort vervangen origineel Apple Service pack",
       "price": "€185,-",
       "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "links": [
+        {
+          "text": "origineel Apple Service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
+      "label": "Achterkant glas vervangen (incl.draadloos laden coil) origineel Apple Service pack",
+      "price": "€235,-",
+      "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
       "links": [
