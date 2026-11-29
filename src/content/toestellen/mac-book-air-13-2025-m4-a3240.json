@@ -10,7 +10,7 @@
   "aliases": [],
   "prices": [
     {
-      "label": "MacBook Air 13\" 2025 M4 A3240 scherm unit (complete bovenkant) vervangen origineel pulled",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
       "price": "Prijs op aanvraag",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "label": "MacBook Air 13\" 2025 M4 A3240 scherm unit (complete bovenkant) vervangen origineel Apple service pack",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
       "price": "€745,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "label": "MacBook Air 13\" 2025 M4 A3240 batterij vervangen",
+      "label": "Batterij vervangen",
       "price": "Prijs op aanvraag",
       "repairId": "batterij-vervangen",
       "popular": false,
