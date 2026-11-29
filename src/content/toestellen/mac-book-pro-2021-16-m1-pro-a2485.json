@@ -14,7 +14,7 @@
   ],
   "prices": [
     {
-      "label": "MacBook Pro 2021 16″ M1 Pro A2485 scherm unit (complete bovenkant) vervangen origineel pulled",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
       "price": "€875,-",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "label": "MacBook Pro 2021 16″ M1 Pro A2485 scherm unit (complete bovenkant) vervangen origineel Apple service pack",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
       "price": "€1200,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "label": "MacBook Pro 2021 16″ M1 Pro A2485 batterij vervangen",
+      "label": "Bbatterij vervangen",
       "price": "€250,-",
       "repairId": "batterij-vervangen",
       "popular": false,
