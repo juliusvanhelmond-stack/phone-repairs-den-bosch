@@ -12,7 +12,7 @@
   ],
   "prices": [
     {
-      "label": "MacBook Air 13\" 2026 M5 A3449 scherm unit (complete bovenkant) vervangen origineel pulled",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
       "price": "Prijs op aanvraag",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "label": "MacBook Air 13\" 2026 M5 A3449 scherm unit (complete bovenkant) vervangen origineel Apple service pack",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
       "price": "Prijs op aanvraag",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "label": "MacBook Air 13\" 2026 M5 A3449 batterij vervangen",
+      "label": "Batterij vervangen",
       "price": "Prijs op aanvraag",
       "repairId": "batterij-vervangen",
       "popular": false,
