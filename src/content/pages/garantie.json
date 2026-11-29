@@ -60,19 +60,6 @@
       "image": {}
     },
     {
-      "heading": "Waterschade - geen garantie",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Op onderzoek, reiniging of reparaties van toestellen met vocht-, water- of andere vloeistofschade geven wij geen garantie. Vocht kan op verschillende plaatsen in een toestel corrosie en andere schade veroorzaken. Ook nadat een toestel succesvol is gereinigd of gerepareerd, kunnen daardoor op een later moment nieuwe storingen ontstaan.",
-        "Het openen of repareren van een toestel kan invloed hebben op de\noorspronkelijke water- en stofbestendigheid. Phone Repairs herstelt afdichtingen voor zover dit bij de overeengekomen reparatie hoort en technisch mogelijk is.",
-        "Phone Repairs garandeert na de reparatie geen oorspronkelijke IP-classificatie of\nwaterbestendigheid, tenzij dit uitdrukkelijk schriftelijk is overeengekomen. De klant\nwordt geadviseerd blootstelling aan water, stoom enz. en andere vloeistoﬀen te vermijden."
-      ],
-      "image": {}
-    },
-    {
       "heading": "Waarop geldt de garantie?",
       "intro": [],
       "bullets": [],
@@ -80,6 +67,22 @@
       "prices": [],
       "body": [
         "De garantie geldt uitsluitend voor de werking van het onderdeel dat tijdens de betreffende reparatie door Phone Repairs is vervangen of gerepareerd. Hebben we bijvoorbeeld een scherm vervangen, dan heeft de garantie betrekking op de werking van dat scherm. Andere onderdelen en functies van het toestel die tijdens de reparatie niet zijn vervangen of gerepareerd, vallen niet onder deze garantie. Dit geldt ook voor zogenoemde randcomponenten. Bij een schermreparatie vallen bijvoorbeeld de nabijheidssensor, Face ID, Touch ID, luidsprekers en andere niet-vervangen onderdelen niet onder de garantie van het nieuwe scherm."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Wanneer gaat de garantie in?",
+      "intro": [
+        "De garantietermijn gaat in op de datum waarop het gerepareerde product:"
+      ],
+      "bullets": [
+        "Aan de klant wordt overhandigd; of",
+        "Door Phone Repairs naar de klant wordt verzonden."
+      ],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "De reparatiefactuur vormt daarbij het uitgangspunt voor de uitgevoerde reparatie en de toepasselijke garantie."
       ],
       "image": {}
     },
@@ -114,18 +117,15 @@
       "image": {}
     },
     {
-      "heading": "Wanneer gaat de garantie in?",
-      "intro": [
-        "De garantietermijn gaat in op de datum waarop het gerepareerde product:"
-      ],
-      "bullets": [
-        "Aan de klant wordt overhandigd; of",
-        "Door Phone Repairs naar de klant wordt verzonden."
-      ],
+      "heading": "Waterschade - geen garantie",
+      "intro": [],
+      "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "De reparatiefactuur vormt daarbij het uitgangspunt voor de uitgevoerde reparatie en de toepasselijke garantie."
+        "Op onderzoek, reiniging of reparaties van toestellen met vocht-, water- of andere vloeistofschade geven wij geen garantie. Vocht kan op verschillende plaatsen in een toestel corrosie en andere schade veroorzaken. Ook nadat een toestel succesvol is gereinigd of gerepareerd, kunnen daardoor op een later moment nieuwe storingen ontstaan.",
+        "Het openen of repareren van een toestel kan invloed hebben op de\noorspronkelijke water- en stofbestendigheid. Phone Repairs herstelt afdichtingen voor zover dit bij de overeengekomen reparatie hoort en technisch mogelijk is.",
+        "Phone Repairs garandeert na de reparatie geen oorspronkelijke IP-classificatie of\nwaterbestendigheid, tenzij dit uitdrukkelijk schriftelijk is overeengekomen. De klant\nwordt geadviseerd blootstelling aan water, stoom enz. en andere vloeistoﬀen te vermijden."
       ],
       "image": {}
     },
