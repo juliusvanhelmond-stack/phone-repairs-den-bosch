@@ -13,7 +13,7 @@
   ],
   "prices": [
     {
-      "label": "MacBook Pro 14\" 2022 M2 Pro A2779 scherm unit (complete bovenkant) vervangen origineel pulled.",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel pulled.",
       "price": "€750,-",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "label": "MacBook Pro 14\" 2022 M2 Pro A2779 scherm unit (complete bovenkant) vervangen origineel Apple service pack",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
       "price": "€950,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "label": "MacBook Pro 14\" 2022 M2 Pro A2779 batterij vervangen",
+      "label": "Batterij vervangen",
       "price": "€275,-",
       "repairId": "batterij-vervangen",
       "popular": false,
