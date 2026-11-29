@@ -12,7 +12,7 @@
   ],
   "prices": [
     {
-      "label": "MacBook Air 15\" 2023 M2 A2941 scherm unit (complete bovenkant) vervangen origineel pulled",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
       "price": "€750,-",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "label": "MacBook Air 15\" 2023 M2 A2941 scherm unit (complete bovenkant) vervangen origineel Apple service pack",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
       "price": "€800,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "label": "MacBook Air 15\" 2023 M2 A2941 batterij vervangen",
+      "label": "Batterij vervangen",
       "price": "€275,-",
       "repairId": "batterij-vervangen",
       "popular": false,
