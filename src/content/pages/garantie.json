@@ -13,7 +13,7 @@
   "focus": "",
   "sections": [
     {
-      "heading": "Garantie op reparatie",
+      "heading": "Garantie op jouw reparatie",
       "intro": [],
       "bullets": [],
       "steps": [],
@@ -53,17 +53,6 @@
       "image": {}
     },
     {
-      "heading": "Overige reparaties – 12 maanden garantie",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Op overige reguliere reparaties krijg je 12 maanden garantie op de werking van het door ons vervangen onderdeel. Denk bijvoorbeeld aan een vervangen laadpoort, camera, speaker, microfoon of ander onderdeel."
-      ],
-      "image": {}
-    },
-    {
       "heading": "Batterijgarantie",
       "intro": [],
       "bullets": [],
@@ -72,51 +61,6 @@
       "body": [
         "Een batterij slijt na verloop van tijd, dat is normaal.",
         "Daarom krijg je op batterijen 12 maanden garantie. Binnen deze periode geldt garantie als de maximumcapaciteit onder 80% zakt."
-      ],
-      "image": {}
-    },
-    {
-      "heading": "Garantie op screenprotectors",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Je krijgt 14 dagen plakgarantie.",
-        "Laat je screenprotector door ons plaatsen? Blijkt binnen 14 dagen dat hij niet goed zit? Kom terug met de originele screenprotector op je toestel - wij plaatsen kosteloos een nieuwe. Verwijder de screen protector niet zelf!"
-      ],
-      "image": {}
-    },
-    {
-      "heading": "Moederbordreparatie en microsolderen – 60 dagen garantie",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Op een uitgevoerde moederbordreparatie of microsoldeerreparatie krijg je 60 dagen garantie. Hieronder vallen bijvoorbeeld reparaties aan IC's, BGA-chips, filters, FPC-connectoren en andere componenten op het moederbord. De garantie heeft uitsluitend betrekking op het onderdeel dat door Phone Repairs gerepareerd of vervangen is."
-      ],
-      "image": {}
-    },
-    {
-      "heading": "Pre-owned toestellen – 12 maanden garantie",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Op onze pre-owned toestellen krijg je 12 maanden garantie. Onze pre-owned apparaten worden volledig getest en gecontroleerd voordat ze worden verkocht."
-      ],
-      "image": {}
-    },
-    {
-      "heading": "Data recovery – No cure, No pay",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Voor data recovery geldt geen reguliere reparatiegarantie. Data recovery wordt uitgevoerd volgens het principe No cure, No pay. Kan de data niet worden hersteld of teruggehaald, dan betaal je niks voor het dataherstel."
       ],
       "image": {}
     },
@@ -187,17 +131,6 @@
       "image": {}
     },
     {
-      "heading": "Schoonmaak en onderhoud",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Op schoonmaak- en onderhoudswerkzaamheden wordt geen garantie gegeven, tenzij op de reparatiefactuur uitdrukkelijk anders staat vermeld."
-      ],
-      "image": {}
-    },
-    {
       "heading": "Wanneer gaat de garantie in?",
       "intro": [
         "De garantietermijn gaat in op de datum waarop het gerepareerde product:"
@@ -210,17 +143,6 @@
       "prices": [],
       "body": [
         "De reparatiefactuur vormt daarbij het uitgangspunt voor de uitgevoerde reparatie en de toepasselijke garantie."
-      ],
-      "image": {}
-    },
-    {
-      "heading": "Probleem na een reparatie?",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Werkt het door ons vervangen onderdeel binnen de garantietermijn niet zoals het hoort? Neem dan contact op met Phone Repairs Den Bosch. We onderzoeken het toestel en beoordelen of het probleem betrekking heeft op de oorspronkelijke reparatie en binnen de garantievoorwaarden valt. Wanneer het defect onder onze garantie valt, zorgen we voor een passende oplossing."
       ],
       "image": {}
     },
