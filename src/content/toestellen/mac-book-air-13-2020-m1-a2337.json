@@ -12,7 +12,7 @@
   ],
   "prices": [
     {
-      "label": "MacBook Air 13\" 2020 M1 A2337 scherm unit (complete bovenkant) vervangen origineel pulled",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
       "price": "€600,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -25,12 +25,17 @@
       ]
     },
     {
-      "label": "MacBook Air 13\" 2020 M1 A2337 batterij vervangen",
+      "label": "Batterij vervangen origineel Apple service pack",
       "price": "€250,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
-      "links": []
+      "links": [
+        {
+          "text": "origineel Apple service pack",
+          "href": "https://www.phonerepairs.nl/iphone-onderdelen-kalibreren"
+        }
+      ]
     }
   ],
   "seo": {
