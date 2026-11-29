@@ -8,7 +8,10 @@
   "art": "tablet",
   "photo": "/images/toestellen/ipad-mini-6-2021/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "iPad mini 6 2021",
+    "iPad mini 6"
+  ],
   "prices": [
     {
       "label": "Scherm origineel Apple service pack vervangen.",
@@ -24,9 +27,22 @@
       ]
     },
     {
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "price": "€395,-",
+      "repairId": "auto",
+      "popular": true,
+      "original": true,
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
       "label": "Batterij origineel vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "scherm-vervangen",
+      "price": "€200,-",
+      "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
       "links": []
