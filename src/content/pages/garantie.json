@@ -97,7 +97,7 @@
         "✕ Vochtschade, val- of stootschade",
         "✕ Normale slijtage zoals krassen of OLED burn-in",
         "✕ Fysieke schade, schade aan behuizing, frame, barsten in het glas, strepen / vlekken / verkleuringen / zwart beeld bij LCD, OLED, AMOLED schermen enz.",
-        "✕ Schade veroorzaakt door anderen"
+        "✕ Schade veroorzaakt door jezelf of anderen"
       ],
       "steps": [],
       "prices": [],
@@ -108,9 +108,9 @@
       "heading": "Ook gelden deze uitzonderingen",
       "intro": [],
       "bullets": [
-        "✕ Waterschade reparaties (ook latere moederbordreparaties)",
+        "✕ Waterschade reparaties (ook latere moederbord reparaties)",
         "✕ Gedeeltelijke reparaties",
-        "✕ Kabelproblemen bij vouwbare apparaten (zoals Samsung Z-serie of MacBooks — door slijtage bij veelvuldig open- en dichtvouwen"
+        "✕ Flex kabel breuk bij vouwbare apparaten (zoals Samsung Z-serie, iPhone Duo, MacBooks, enz. - door slijtage bij veelvuldig open- en dichtvouwen"
       ],
       "steps": [],
       "prices": [],
