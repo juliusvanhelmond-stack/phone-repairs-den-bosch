@@ -35,26 +35,24 @@
       "prices": [
         {
           "label": "Telefoon chemische reiniging",
-          "price": "€60",
-          "note": "Je toestel wordt chemische gereinigd. De doorlooptijd bedraagt gemiddeld 2 tot 4 werkdagen (weekenden uitgesloten). "
+          "price": "€60"
         },
         {
           "label": "Telefoon foldable chemische reiniging ",
-          "price": "€150",
-          "note": "Je toestel wordt chemische gereinigd. De doorlooptijd bedraagt gemiddeld 2 tot 4 werkdagen (weekenden uitgesloten). "
+          "price": "€150"
         },
         {
           "label": "Tablet chemische reiniging",
-          "price": "€80",
-          "note": "Je toestel wordt chemische gereinigd. De doorlooptijd bedraagt gemiddeld 2 tot 4 werkdagen (weekenden uitgesloten). "
+          "price": "€80"
         },
         {
           "label": "MacBook chemische reiniging",
-          "price": "€150",
-          "note": "Je toestel wordt chemische gereinigd. De doorlooptijd bedraagt gemiddeld 2 tot 4 werkdagen (weekenden uitgesloten). "
+          "price": "€150"
         }
       ],
-      "body": [],
+      "body": [
+        "Je toestel wordt chemische gereinigd. De doorlooptijd bedraagt gemiddeld 2 tot 4 werkdagen (weekenden uitgesloten). "
+      ],
       "image": {}
     },
     {
