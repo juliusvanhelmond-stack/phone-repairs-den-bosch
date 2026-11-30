@@ -29,13 +29,21 @@
     },
     {
       "heading": "Vragen over jouw reparatie",
-      "intro": [],
-      "bullets": [],
+      "intro": [
+        "Heb je vragen over een defect, de mogelijkheden voor een reparatie of de verwachte reparatieduur? Onze klantenservice helpt je graag verder. Ook wanneer je niet precies weet wat er met jouw toestel aan de hand is, kun je bij ons terecht voor advies."
+      ],
+      "bullets": [
+        "Informatie over reparaties en reparatiemogelijkheden",
+        "Vragen over reparatiekosten en prijsopgaven",
+        "Advies over technische problemen en defecten",
+        "Informatie over de status van jouw reparatie;",
+        "Vragen over garantie en garantievoorwaarden",
+        "Ondersteuning na een uitgevoerde reparatie",
+        "Algemene vragen over onze producten en diensten"
+      ],
       "steps": [],
       "prices": [],
-      "body": [
-        "Heb je vragen over een defect, de mogelijkheden voor een reparatie of de verwachte reparatieduur? Onze klantenservice helpt je graag verder. Ook wanneer je niet precies weet wat er met jouw toestel aan de hand is, kun je bij ons terecht voor advies.\n\nJe kunt onder andere bij onze klantenservice terecht voor:\n\n* Informatie over reparaties en reparatiemogelijkheden;\n\n* Vragen over reparatiekosten en prijsopgaven;\n\n* Advies over technische problemen en defecten;\n\n* Informatie over de status van jouw reparatie;\n\n* Vragen over garantie en garantievoorwaarden;\n\n* Ondersteuning na een uitgevoerde reparatie;\n\n* Algemene vragen over onze producten en diensten."
-      ],
+      "body": [],
       "image": {}
     },
     {
