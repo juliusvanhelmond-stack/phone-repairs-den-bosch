@@ -13,25 +13,25 @@
   "focus": "",
   "sections": [
     {
-      "heading": "Tarieven moederbord onderzoek",
+      "heading": "Tarieven moederbord diagnose",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [
         {
-          "label": "Telefoon – moederbord diagnose",
+          "label": "Telefoon",
           "price": "€49"
         },
         {
-          "label": "Tablet – moederbord diagnose",
+          "label": "Tablet",
           "price": "€59"
         },
         {
-          "label": "MacBook – moederbord diagnose",
+          "label": "MacBook",
           "price": "€69"
         },
         {
-          "label": "Nintendo Switch – moederbord diagnose",
+          "label": "Nintendo Switch",
           "price": "€49"
         }
       ],
