@@ -6,22 +6,22 @@
   },
   "dinsdag": {
     "gesloten": false,
-    "open": "10:00",
+    "open": "09:00",
     "dicht": "20:00"
   },
   "woensdag": {
     "gesloten": false,
-    "open": "10:00",
+    "open": "09:00",
     "dicht": "20:00"
   },
   "donderdag": {
     "gesloten": false,
-    "open": "10:00",
+    "open": "09:00",
     "dicht": "20:00"
   },
   "vrijdag": {
     "gesloten": false,
-    "open": "10:00",
+    "open": "09:00",
     "dicht": "17:00"
   },
   "zaterdag": {
