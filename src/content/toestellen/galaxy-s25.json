@@ -145,6 +145,14 @@
       "popular": false,
       "original": true,
       "links": []
+    },
+    {
+      "label": "Scherm vervangen, frame mag geen schade hebben",
+      "price": "€199,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "links": []
     }
   ],
   "seo": {
