@@ -78,7 +78,9 @@
         "De toestellen zijn A-grade",
         "Geleverd met originele kabel"
       ],
-      "steps": [],
+      "steps": [
+        "Toestellen worden geleverd op marge factuur. "
+      ],
       "prices": [],
       "body": [
         "Elk toestel wordt op tientallen punten getest, waaronder de batterij, oplaadpoort, knoppen, het scherm en de camera's."
