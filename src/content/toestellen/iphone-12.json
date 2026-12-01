@@ -15,7 +15,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€110,-",
+      "price": "€90,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -28,7 +28,7 @@
     },
     {
       "label": "Scherm vervangen vervangen origineel pulled (origineel scherm afkomstig uit een andertoestel) origineel pulled",
-      "price": "€135,-",
+      "price": "€110,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
