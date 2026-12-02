@@ -44,7 +44,10 @@ export async function SiteFooter() {
       const page = landingPages.find((p) => p.id === id);
       return page ? [{ label: localizeLanding(page, locale).title, href: page.path }] : [];
     });
-  const moreLinks = pageLinks(moreIds);
+  // "Telefoon kopen?" for the pre-owned page, as in the header menu (client request 2026-12-02).
+  const moreLinks = pageLinks(moreIds).map((l) =>
+    l.href === "/pre-owned-toestellen" ? { ...l, label: t("Telefoon kopen?", "Buy a phone?") } : l,
+  );
   // The hydrogel screen protector page (a blog post on the current site), asked for in the menu (2026-10-14).
   if (getBlogPost("flexible-hydrogel-screen-protectors")) {
     moreLinks.push({ label: t("Hydrogel screenprotector", "Hydrogel screen protector"), href: blogPath("flexible-hydrogel-screen-protectors") });

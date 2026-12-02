@@ -24,7 +24,8 @@ const moreLinks: { label: string; labelEn?: string; page?: string; blog?: string
   { label: "Waterschade reparatie", page: "waterschade-reparatie-phone-repairs" },
   { label: "Telefoon- en tablethulp", page: "telefoon-en-tablet-hulp" },
   { label: "Moederbord reparatie", page: "moederbord-reparatie-den-bosch" },
-  { label: "Pre-owned toestellen", page: "pre-owned-toestellen" },
+  // Renamed on client request 2026-12-02; the page keeps its URL and its own title.
+  { label: "Telefoon kopen?", labelEn: "Buy a phone?", page: "pre-owned-toestellen" },
   { label: "Originele onderdelen", page: "originele-onderdelen-phone-repairs" },
   { label: "Reparatie opsturen", page: "reparatie-opsturen" },
   { label: "Verzekering", page: "verzekering" },
@@ -78,7 +79,7 @@ export function getNavData(locale: Locale) {
         if (l.href) return [{ label: locale === "en" && l.labelEn ? l.labelEn : l.label, href: l.href, ...(l.external ? { external: true } : {}) }];
         if (l.blog) return getBlogPost(l.blog) ? [{ label: locale === "en" ? "Hydrogel screen protector" : l.label, href: blogPath(l.blog) }] : [];
         const page = landingPages.find((p) => p.id === l.page);
-        return page ? [{ label: locale === "en" ? localizeLanding(page, locale).title : l.label, href: page.path }] : [];
+        return page ? [{ label: locale === "en" ? (l.labelEn ?? localizeLanding(page, locale).title) : l.label, href: page.path }] : [];
       })
       .sort((a, b) => b.label.length - a.label.length),
   };
