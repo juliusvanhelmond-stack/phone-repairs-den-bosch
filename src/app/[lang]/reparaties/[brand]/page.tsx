@@ -123,7 +123,7 @@ export default async function BrandPage({
               <h2 className="text-title font-semibold text-ink">
                 {brand.id === "apple"
                   ? s.label
-                  : `${brand.name} ${s.category.plural}`}
+                  : `${brand.name} ${s.category.plural.toLowerCase()}` /* lowercase after the brand (client request 2026-12-02) */}
               </h2>
               {s.series.map((series) => (
                 <div key={series.name} data-model-group className="mt-7">
