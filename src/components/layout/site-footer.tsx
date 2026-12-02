@@ -1,5 +1,6 @@
 import { Link } from "@/components/i18n/link";
 import { Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { PaymentLogos } from "@/components/ui/payment-methods";
 import { Logo } from "@/components/layout/logo";
 import { blogPath, brandEntries, devices, getBlogPost, landingPages, localizeLanding, localizeRepair, repairPath, repairs } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
@@ -133,6 +134,8 @@ export async function SiteFooter() {
               </li>
             )}
           </ul>
+          {/* Payment methods (client request 2026-12-02). */}
+          <PaymentLogos />
         </div>
         <FooterColumn
           title={t("Reparaties", "Repairs")}

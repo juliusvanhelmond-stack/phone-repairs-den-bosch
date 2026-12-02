@@ -6,6 +6,7 @@ import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { AppointmentForm } from "@/components/forms/appointment-form";
 import { PageIntro } from "@/components/layout/page-intro";
 import { brands, getBrand, localizeRepair, repairs, sortDevices, devices } from "@/lib/catalog";
+import { PaymentFact } from "@/components/ui/payment-methods";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
@@ -78,6 +79,7 @@ export default async function AppointmentPage() {
                 <li>{t("Je kunt meekijken terwijl je toestel wordt gerepareerd.", "You can watch while your device is repaired.")}</li>
                 <li>{t("Je gegevens blijven op je toestel staan.", "Your data stays on your device.")}</li>
                 <li>{t("Gratis parkeren voor de deur.", "Free parking right outside.")}</li>
+                <PaymentFact compact />
               </ul>
             </div>
             {/* WhatsApp/Bel below "Goed om te weten" (client request 2026-11-03). */}

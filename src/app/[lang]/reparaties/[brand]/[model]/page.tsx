@@ -28,6 +28,7 @@ import {
   relatedDevices,
   repairsForDevice,
 } from "@/lib/catalog";
+import { PaymentFact } from "@/components/ui/payment-methods";
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath, type Translate } from "@/lib/i18n";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -186,6 +187,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
                     </span>
                   </li>
                 ))}
+                <PaymentFact />
               </ul>
               <ReviewsLink className="mt-6 flex w-fit text-sm" />
             </div>
