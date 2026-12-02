@@ -26,6 +26,7 @@ import klantenservicePhoneRepairsIcon from "@/assets/page-icons/klantenservice-p
 import verzekeringIcon from "@/assets/page-icons/verzekering.png";
 import origineleOnderdelenIcon from "@/assets/page-icons/originele-onderdelen-phone-repairs.png";
 import preOwnedIcon from "@/assets/page-icons/pre-owned-toestellen.png";
+import reparatieOpsturenIcon from "@/assets/page-icons/reparatie-opsturen.png";
 
 /**
  * Small illustration next to the title of some info pages (client mail 2026-11-05), keyed by page id.
@@ -40,6 +41,8 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
   "verzekering": verzekeringIcon,
   "originele-onderdelen-phone-repairs": origineleOnderdelenIcon,
   "pre-owned-toestellen": preOwnedIcon,
+  // Sent by Martijn, e-mail 2 December 2026.
+  "reparatie-opsturen": reparatieOpsturenIcon,
 };
 
 /** Crumbs per page kind (page already localized); area pages hang under /werkgebied, FAQ topics under the FAQ. */

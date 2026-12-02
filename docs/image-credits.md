@@ -77,3 +77,5 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
 - `public/wp-content/uploads/2026/12/iphone-scherm-vergelijking-soft-oled.webp`: Martijn's comparison table
   (Soft OLED / pulled origineel / Apple service pack), only converted to WebP; on /iphone-premium-oled-scherm
   as the block image (editable in the CMS).
+- `src/assets/page-icons/reparatie-opsturen.png`: illustration sent by Martijn (send-in box), only scaled; next to
+  the title of /veelgestelde-vragen/reparatie-opsturen.
