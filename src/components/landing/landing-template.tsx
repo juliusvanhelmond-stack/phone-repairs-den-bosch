@@ -1,5 +1,5 @@
 import { Link } from "@/components/i18n/link";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image from "next/image";
 import { DemoNote } from "@/components/devices/demo-note";
 import { DeviceCard } from "@/components/devices/device-card";
@@ -15,6 +15,7 @@ import type { Crumb } from "@/components/ui/breadcrumbs";
 import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath } from "@/lib/catalog";
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
+import { site } from "@/lib/site";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
@@ -136,7 +137,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
                 delay={i * 0.04}
                 className={page.sections.length === 1 || s.image ? "md:col-span-2" : undefined}
               >
-                <SectionCard section={s} />
+                <SectionCard section={s} t={t} />
               </Reveal>
             ))}
           </div>
@@ -226,13 +227,29 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
   );
 }
 
-function SectionCard({ section }: { section: LandingSection }) {
+/** "algemene voorwaarden" in CMS text links to the terms PDF (client request 2026-12-02). */
+const TERMS = /(algemene voorwaarden|terms and conditions)/i;
+const linkTerms = (text: string) =>
+  TERMS.test(text)
+    ? text.split(TERMS).map((part, i) =>
+        i % 2 ? (
+          <a key={i} href={site.legal.terms} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong">
+            {part}
+          </a>
+        ) : (
+          part
+        ),
+      )
+    : text;
+
+function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
+  const mentionsTerms = [...section.intro, ...section.body, ...section.bullets, ...section.steps].some((x) => TERMS.test(x));
   return (
     <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9">
       <h2 className="text-title font-semibold text-ink">{section.heading}</h2>
       {section.intro.map((p) => (
         <p key={p} className="mt-4 leading-relaxed text-muted">
-          {p}
+          {linkTerms(p)}
         </p>
       ))}
       {section.steps.length > 0 && (
@@ -242,7 +259,7 @@ function SectionCard({ section }: { section: LandingSection }) {
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent-strong">
                 {i + 1}
               </span>
-              <span className="pt-1 leading-relaxed text-muted">{step}</span>
+              <span className="pt-1 leading-relaxed text-muted">{linkTerms(step)}</span>
             </li>
           ))}
         </ol>
@@ -259,7 +276,7 @@ function SectionCard({ section }: { section: LandingSection }) {
                 ) : (
                   <Check className="mt-1 size-4 shrink-0 text-accent-strong" aria-hidden />
                 )}
-                {excluded ? b.replace(/^[✕✗✘×❌]\s*/, "") : b}
+                {linkTerms(excluded ? b.replace(/^[✕✗✘×❌]\s*/, "") : b)}
               </li>
             );
           })}
@@ -281,9 +298,20 @@ function SectionCard({ section }: { section: LandingSection }) {
       )}
       {section.body.map((p) => (
         <p key={p} className="mt-4 leading-relaxed text-muted">
-          {p}
+          {linkTerms(p)}
         </p>
       ))}
+      {mentionsTerms && (
+        <a
+          href={site.legal.terms}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-1 font-medium text-accent-strong hover:underline"
+        >
+          {t("Bekijk de algemene voorwaarden (PDF)", "View the terms and conditions (PDF, Dutch)")}
+          <ArrowUpRight className="size-4" aria-hidden />
+        </a>
+      )}
       {section.image && (
         <a href={section.image.src} target="_blank" rel="noopener" className={`mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
           <Image
