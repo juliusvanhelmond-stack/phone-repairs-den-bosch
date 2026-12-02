@@ -18,8 +18,8 @@ export async function DataRecoveryForm() {
           </h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-muted">
             {t(
-              `Als je bij het aanmelden hieronder de code: ${dataRecoveryCode} invoert krijg je nog eens 3% korting op je data recovery`,
-              `Enter the code ${dataRecoveryCode} when you register below and you get an extra 3% discount on your data recovery.`,
+              `Als je bij het aanmelden hieronder de code: ${dataRecoveryCode} invoert krijg je 3% korting op de data recovery.`,
+              `Enter the code ${dataRecoveryCode} when you register below and you get 3% discount on the data recovery.`,
             )}
           </p>
           <a
