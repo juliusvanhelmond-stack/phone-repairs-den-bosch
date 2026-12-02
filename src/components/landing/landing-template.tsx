@@ -274,7 +274,7 @@ function SectionCard({ section }: { section: LandingSection }) {
                 {r.label}
                 {r.note && <span className="mt-0.5 block text-sm text-muted">{r.note}</span>}
               </dt>
-              <dd className="shrink-0 font-semibold text-ink tabular-nums">{r.price}</dd>
+              <dd className="shrink-0 font-semibold text-ink tabular-nums">{/^(prijs )?op aanvraag$/i.test(r.price.trim()) ? "Prijs op aanvraag" : r.price}</dd>
             </div>
           ))}
         </dl>

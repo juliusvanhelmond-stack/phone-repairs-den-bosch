@@ -10,7 +10,7 @@ import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
   if (row.amount !== null) return formatEuro(row.amount, locale);
-  return row.status === "expected" ? t("Binnenkort", "Coming soon") : t("Op aanvraag", "On request");
+  return row.status === "expected" ? t("Binnenkort", "Coming soon") : t("Prijs op aanvraag", "Price on request");
 }
 
 /**

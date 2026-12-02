@@ -278,7 +278,7 @@ async function main() {
     const last = options.last();
     await last.check();
     const label = (await last.locator("xpath=..").locator("span").first().textContent())?.replace(/Batterijcapaciteit \d+% tot 100%$/, "").replace(/Meest gekozen$/, "").replace(/Origineel$/, "").trim() ?? "";
-    assert(/€\s?\d+|Op aanvraag/.test((await finder.locator("p.text-4xl").textContent()) ?? ""), "no price for the chosen option");
+    assert(/€\s?\d+|op aanvraag/i.test((await finder.locator("p.text-4xl").textContent()) ?? ""), "no price for the chosen option");
     assert(page.url().includes("model=apple-iphone-15-pro-max"), `url not synced: ${page.url()}`);
     const href = await finder.getByRole("link", { name: /Afspraak aanvragen via WhatsApp/ }).getAttribute("href");
     const text = waText(href);

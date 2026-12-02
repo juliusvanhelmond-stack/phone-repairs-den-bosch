@@ -663,7 +663,7 @@ function FinderResult({
       ? formatEuro(r.amount, locale)
       : r.status === "expected"
         ? t("Binnenkort", "Coming soon")
-        : t("Op aanvraag", "On request");
+        : t("Prijs op aanvraag", "Price on request");
   const name = fullName(device, brandName);
   const appointmentHref = `/afspraak?toestel=${encodeURIComponent(device.id)}&reparatie=${encodeURIComponent(repair.id)}`;
   const devicePageHref = `/reparaties/${device.brandId}/${device.slug}`;
@@ -790,7 +790,7 @@ function FinderResult({
                 {formatEuro(fromPrice, locale)}
               </p>
             ) : (
-              <p className="text-3xl font-semibold tracking-tight text-ink">{t("Op aanvraag", "On request")}</p>
+              <p className="text-3xl font-semibold tracking-tight text-ink">{t("Prijs op aanvraag", "Price on request")}</p>
             )}
             <p className="mt-1 text-sm text-muted">
               {t("Inclusief montage en btw · klaar binnen 30 minuten", "Including fitting and VAT · ready within 30 minutes")}

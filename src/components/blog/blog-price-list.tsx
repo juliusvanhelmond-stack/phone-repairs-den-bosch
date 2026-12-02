@@ -25,7 +25,7 @@ export async function BlogPriceList({ list, className }: { list: NonNullable<Blo
                 {text && <span className="mt-1 block text-sm leading-relaxed text-muted">{text}</span>}
               </span>
               <span className="shrink-0 text-right font-semibold text-ink tabular-nums">
-                {/^prijs op aanvraag$/i.test(item.price) ? t("Prijs op aanvraag", "Price on request") : item.price}
+                {/^(prijs )?op aanvraag$/i.test(item.price.trim()) ? t("Prijs op aanvraag", "Price on request") : item.price}
               </span>
             </li>
           );
