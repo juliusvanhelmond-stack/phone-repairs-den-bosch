@@ -285,13 +285,13 @@ function SectionCard({ section }: { section: LandingSection }) {
         </p>
       ))}
       {section.image && (
-        <a href={section.image.src} target="_blank" rel="noopener" className="mt-6 block max-w-xl overflow-hidden rounded-2xl ring-1 ring-line">
+        <a href={section.image.src} target="_blank" rel="noopener" className={`mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
           <Image
             src={section.image.src}
             alt={section.image.alt}
             width={section.image.width}
             height={section.image.height}
-            sizes="(min-width: 768px) 42rem, 100vw"
+            sizes={section.image.width >= 1000 ? "(min-width: 768px) 48rem, 100vw" : "(min-width: 768px) 42rem, 100vw"}
             className="h-auto w-full"
           />
         </a>
