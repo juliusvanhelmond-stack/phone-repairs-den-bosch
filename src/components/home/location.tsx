@@ -49,7 +49,7 @@ export async function ContactDetails({ className }: { className?: string }) {
           <Clock className="size-[1.125rem]" aria-hidden />
         </span>
         <span className="min-w-0">
-          <span className="block text-sm text-muted">{t("Openingstijden (altijd op afspraak)", "Opening hours (always by appointment)")}</span>
+          <span className="block text-base font-semibold text-ink">{t("Openingstijden (altijd op afspraak)", "Opening hours (always by appointment)")}</span>
           <OpeningHoursList className="mt-1.5 text-[0.9375rem]" />
         </span>
       </li>
