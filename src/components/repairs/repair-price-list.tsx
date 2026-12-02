@@ -1,11 +1,11 @@
 import { Link } from "@/components/i18n/link";
-import { MessageCircle, Package, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Package, Phone } from "lucide-react";
 import { ContentIcon } from "@/components/repairs/icon";
 import { fromPrice, getBrand, getPriceList, repairPath } from "@/lib/catalog";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
-import { formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
+import { QUALITY_LINK, SOFT_OLED_PAGE, formatEuro, isSoftOled, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
@@ -113,7 +113,8 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang="nl">
               <RowLabel row={{ ...row, label: shown.label }} />
-              {shown.original && <OriginalBadge label={t("Origineel", "Original")} />}
+              {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i)} />}
+              {isSoftOled(row.label) && <OriginalBadge label="Soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
               {row.popular && (
                 <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                   {t("Meest gekozen", "Most chosen")}
@@ -131,21 +132,35 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
   );
 }
 
-/** "Origineel" next to rows with original parts (client request 2026-11-03), like "Meest gekozen". */
-export function OriginalBadge({ label }: { label: string }) {
+/** Explanation page of the row's part quality (the link the old label carried), if any. */
+function qualityHref(row: PriceRow, which: RegExp) {
+  return row.links?.find((l) => QUALITY_LINK.test(l.text) && which.test(l.text))?.href.replace(/^https:\/\/www\.phonerepairs\.nl/, "");
+}
+
+/**
+ * "Origineel" next to rows with original parts (client request 2026-11-03), like "Meest gekozen"; also
+ * "Soft OLED". With a link to the explanation page when the row has one (client request 2026-12-02).
+ */
+export function OriginalBadge({ label, href }: { label: string; href?: string }) {
+  const className =
+    "ml-2 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white";
+  if (!href) return <span className={className}>{label}</span>;
   return (
-    <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
+    <Link href={href} className={`${className} transition-colors hover:bg-accent`}>
       {label}
-    </span>
+      <ArrowUpRight className="size-3" aria-hidden />
+    </Link>
   );
 }
 
-/** The label with its original links (part qualities to their explanation page). */
+/** The label with its original links (other than the part qualities, see OriginalBadge). */
 function RowLabel({ row }: { row: PriceRow }) {
-  if (!row.links?.length) return <>{row.label}</>;
+  // Part-quality links are carried by the badges instead (client request 2026-12-02).
+  const links = row.links?.filter((l) => !QUALITY_LINK.test(l.text)) ?? [];
+  if (!links.length) return <>{row.label}</>;
   const parts: React.ReactNode[] = [];
   let rest = row.label;
-  row.links.forEach((link, i) => {
+  links.forEach((link, i) => {
     const at = rest.indexOf(link.text);
     if (at < 0) return;
     parts.push(rest.slice(0, at));

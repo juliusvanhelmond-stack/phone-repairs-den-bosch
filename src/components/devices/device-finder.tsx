@@ -25,7 +25,7 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
-import { cn, formatEuro, normalizeSearch, priceRowNote } from "@/lib/utils";
+import { cn, formatEuro, isSoftOled, normalizeSearch, priceRowNote } from "@/lib/utils";
 
 export type FinderCategory = { id: string; name: string; plural: string; description: string };
 export type FinderBrand = {
@@ -738,6 +738,11 @@ function FinderResult({
                     {r.original && (
                       <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
                         {t("Origineel", "Original")}
+                      </span>
+                    )}
+                    {isSoftOled(r.label) && (
+                      <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                        Soft OLED
                       </span>
                     )}
                     {r.popular && (
