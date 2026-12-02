@@ -10,7 +10,7 @@ import { getI18n } from "@/lib/i18n-server";
 export async function PopularBrands() {
   const { t } = await getI18n();
   return (
-    <section className="tone-grey py-10 lg:py-14">
+    <section className="tone-grey py-10 lg:py-6">
       <div className="container-page flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <p className="max-w-xs text-sm leading-relaxed text-muted">
           {t(
@@ -23,7 +23,7 @@ export async function PopularBrands() {
             <li key={b.key}>
               <Link
                 href={b.href}
-                className="group flex h-12 items-center justify-center gap-2.5 rounded-full bg-surface px-5 text-[1.0625rem] font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                className="group flex h-12 items-center justify-center gap-2.5 rounded-full bg-surface px-5 text-[1.0625rem] lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
               >
                 <BrandMark brandId={b.brandId} className="size-[1.125rem]" />
                 {b.label}
@@ -34,7 +34,7 @@ export async function PopularBrands() {
           <li>
             <Link
               href="/bijzondere-merken-reparatie"
-              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
             >
               {t("Overige merken", "Other brands")}
             </Link>
