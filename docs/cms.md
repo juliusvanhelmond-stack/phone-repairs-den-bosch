@@ -98,7 +98,7 @@ production (or work on a separate branch and merge after review, if you want a c
 
 ## Wanneer staan wijzigingen live? (sinds 7 november 2026)
 
-Wijzigingen in het beheer gaan één keer per dag live, om 13:00. Alles wat vóór 13:00 is opgeslagen, staat
-daarna binnen een paar minuten op de site; wat na 13:00 wordt opgeslagen, gaat de volgende dag om 13:00 live.
+Wijzigingen in het beheer gaan één keer per dag live, om 10:00. Alles wat vóór 10:00 is opgeslagen, staat
+daarna binnen een paar minuten op de site; wat na 10:00 wordt opgeslagen, gaat de volgende dag om 10:00 live.
 Dit scheelt veel bouwkosten bij Vercel (elke opslag bouwde eerst de hele site opnieuw). Moet iets eerder live,
 dan zetten wij het handmatig door.

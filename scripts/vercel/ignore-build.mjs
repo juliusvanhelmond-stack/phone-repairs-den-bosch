@@ -3,14 +3,14 @@
  *
  * Every save in the CMS (Keystatic) is a commit, and each production build costs build minutes and
  * storage. Since 2026-11-07 the shop's CMS edits go live once a day: production commits that only
- * change CMS content are skipped, and the daily cron (/api/cron/publish, 13:00 Amsterdam time) calls
+ * change CMS content are skipped, and the daily cron (/api/cron/publish, 10:00 Amsterdam time; 13:00 until 2026-12-02) calls
  * the deploy hook, whose build runs inside the publish window below and so picks them all up.
  * Code changes still build right away; "[publiceer]" in the commit message forces a build.
  */
 import { execFileSync } from "node:child_process";
 
 const CONTENT = [/^src\/content\//, /^public\/images\/toestellen\//, /^public\/images\/blog\//];
-const PUBLISH_HOUR = 13;
+const PUBLISH_HOUR = 10;
 const WINDOW_MINUTES = 20;
 
 const build = (why) => {
