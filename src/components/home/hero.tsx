@@ -28,18 +28,16 @@ export async function Hero() {
           </div>
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           <p className="text-display font-semibold text-balance text-ink max-sm:text-[1.75rem] max-sm:leading-[1.12] lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
-            {/* Martijn Derks, e-mails 20 and 29 October 2026: a personal introduction, his wording. */}
+            {/* Martijn Derks, e-mail 2 December 2026: his wording. */}
             {t(
-              "Kijk live mee hoe reparatiespecialist Martijn je toestel repareert:",
-              "Watch live as repair specialist Martijn repairs your device:",
-            )}{" "}
-            {/* One colour for the whole heading (client request 2026-10-30). */}
-            {t("Snel, eerlijk en vakkundig.", "fast, honest and skilled.")}
+              "Jouw toestel vakkundig gerepareerd terwijl je meekijkt bij Phone Repairs.",
+              "Your device expertly repaired while you watch at Phone Repairs.",
+            )}
           </p>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
             {t(
-              "Van een gebroken scherm tot een versleten batterij. Bij Phone Repairs Den Bosch repareer ik je toestel professioneel, binnen 30 minuten terwijl je meekijkt.",
-              "From a broken screen to a worn-out battery. At Phone Repairs Den Bosch I repair your device professionally, within 30 minutes while you watch.",
+              "Van een gebroken scherm of versleten batterij tot schade aan de achterkant of een oplaadpoort die weigert: snel en professioneel gefixt door specialist Martijn, meestal binnen 30 min.",
+              "From a broken screen or worn-out battery to a damaged back or a charging port that won't work: fixed quickly and professionally by specialist Martijn, usually within 30 minutes.",
             )}
           </p>
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
