@@ -1,3 +1,5 @@
+import { ACCESSORIES_PATH, hasAccessories } from "./accessories";
+
 /** Static (non-catalog) routes. Shared by the sitemap, the 404 proxy and the data validator. */
 export const staticPaths = [
   "/",
@@ -9,4 +11,6 @@ export const staticPaths = [
   "/afspraak",
   "/werkgebied",
   "/blog-post",
-] as const;
+  // Only once the shop has added an article in the CMS (client request 2026-12-02).
+  ...(hasAccessories ? [ACCESSORIES_PATH] : []),
+];

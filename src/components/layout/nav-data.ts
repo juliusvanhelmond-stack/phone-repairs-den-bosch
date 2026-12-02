@@ -12,6 +12,7 @@ import {
   repairPath,
   repairs,
 } from "@/lib/catalog";
+import { ACCESSORIES_PATH, hasAccessories } from "@/lib/accessories";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -33,6 +34,8 @@ const moreLinks: { label: string; labelEn?: string; page?: string; blog?: string
   { label: "Data recovery", page: "data-recovery" },
   { label: "Klantenservice", page: "klantenservice-phone-repairs" },
   { label: "Blog", href: "/blog-post" },
+  // Shown once the shop has added an article in the CMS (client request 2026-12-02).
+  ...(hasAccessories ? [{ label: "Accessoires", labelEn: "Accessories", href: ACCESSORIES_PATH }] : []),
   // The shop's Trade-in partner link with its referral code (client request 2026-11-03), kept exactly.
   { label: "Toestel verkopen?", labelEn: "Sell your device?", href: site.partners.tradeIn, external: true },
 ];

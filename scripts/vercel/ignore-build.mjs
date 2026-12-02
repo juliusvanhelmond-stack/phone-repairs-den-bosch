@@ -9,7 +9,7 @@
  */
 import { execFileSync } from "node:child_process";
 
-const CONTENT = [/^src\/content\//, /^public\/images\/toestellen\//, /^public\/images\/blog\//];
+const CONTENT = [/^src\/content\//, /^public\/images\/toestellen\//, /^public\/images\/blog\//, /^public\/images\/accessoires\//];
 const PUBLISH_HOUR = 10;
 const WINDOW_MINUTES = 20;
 

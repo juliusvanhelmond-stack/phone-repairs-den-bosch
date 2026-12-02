@@ -4,6 +4,7 @@ import { PaymentLogos } from "@/components/ui/payment-methods";
 import { SOCIAL_MARKS } from "@/components/layout/social-marks";
 import { Logo } from "@/components/layout/logo";
 import { blogPath, brandEntries, devices, getBlogPost, landingPages, localizeLanding, localizeRepair, repairPath, repairs } from "@/lib/catalog";
+import { ACCESSORIES_PATH, hasAccessories } from "@/lib/accessories";
 import { getI18n } from "@/lib/i18n-server";
 import { fullAddress, mapsUrl, site, whatsappHref, whatsappMessage } from "@/lib/site";
 
@@ -54,6 +55,7 @@ export async function SiteFooter() {
   if (getBlogPost("flexible-hydrogel-screen-protectors")) {
     moreLinks.push({ label: t("Hydrogel screenprotector", "Hydrogel screen protector"), href: blogPath("flexible-hydrogel-screen-protectors") });
   }
+  if (hasAccessories) moreLinks.push({ label: t("Accessoires", "Accessories"), href: ACCESSORIES_PATH });
   companyLinks.push(
     ...pageLinks(infoIds).map((l) =>
       l.href === "/iphone-onderdelen-kalibreren" ? { ...l, label: t("iPhone onderdelen kalibreren", "Calibrating iPhone parts") } : l,
