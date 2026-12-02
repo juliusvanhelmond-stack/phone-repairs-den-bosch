@@ -28,11 +28,11 @@ export default async function FaqPage() {
     <>
       <PageIntro
         crumbs={[{ name: t("Veelgestelde vragen", "FAQ"), href: "/veelgestelde-vragen" }]}
-        eyebrow={t("Veelgestelde vragen", "Frequently asked questions")}
-        title={t("Antwoord op je vragen.", "Answers to your questions.")}
+        title={t("Veelgestelde vragen", "Frequently asked questions")}
+        // Martijn Derks, e-mail 2 December 2026: his wording.
         intro={t(
-          "Alles over afspraken, reparatietijd, onderdelen en wat je doet bij waterschade. Staat je vraag er niet bij? Stuur een WhatsApp.",
-          "Everything about appointments, repair times, parts and what to do after water damage. Question not listed? Send us a WhatsApp.",
+          "Wil je weten hoe je een afspraak maakt, hoelang een reparatie duurt of welke onderdelen we gebruiken? Hier vind je antwoorden op veelgestelde vragen, zodat je weet wat je kunt verwachten. Staat je vraag er niet bij of twijfel je welke reparatie nodig is? Stuur ons een WhatsApp bericht of bel ons. We denken met je mee en helpen je verder.",
+          "Want to know how to make an appointment, how long a repair takes or which parts we use? Here you will find answers to frequently asked questions, so you know what to expect. Is your question not listed, or are you not sure which repair you need? Send us a WhatsApp message or give us a call. We will think along with you and help you further.",
         )}
       />
       <section className="py-10 lg:py-14">
