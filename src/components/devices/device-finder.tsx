@@ -830,8 +830,8 @@ function FinderResult({
         <p className="mt-5 flex gap-2 text-sm leading-relaxed text-ink-soft">
           <Timer className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           {t(
-            "Dit is een aanvraag: je bericht staat klaar met je keuze. We spreken samen een tijdstip af; je afspraak staat pas vast als wij die bevestigen.",
-            "This is a request: your message is ready with your choice. We agree on a time together; your appointment is only fixed once we confirm it.",
+            "We spreken samen een tijdstip af, maar je afspraak staat pas vast als wij die bevestigen.",
+            "We agree on a time together, but your appointment is only fixed once we confirm it.",
           )}
         </p>
 
