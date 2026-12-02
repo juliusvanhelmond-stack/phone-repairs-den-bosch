@@ -172,7 +172,8 @@ export async function SiteFooter() {
         <FooterColumn title="Phone Repairs" links={byLength(companyLinks)} />
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page space-y-3 py-6 text-sm leading-relaxed text-neutral-400 md:pb-24">
+        <div className="container-page py-6 text-sm leading-relaxed text-neutral-400 md:pb-24">
+          {/* One running paragraph and no blank lines, all the same size (client request 2026-12-02). */}
           {/* Disclaimer as in the footer of the current site (client request). */}
           <p>
             © {process.env.BUILD_YEAR} {site.name} | All rights reserved | All product names, logo&apos;s, photo&apos;s, and brands,
@@ -188,10 +189,10 @@ export async function SiteFooter() {
               {t("privacy policy", "privacy policy")}
             </a>
             {t(" accepteert.", ".")}
-          </p>
           {/* Open Icecat licence (Open Content License): copyright notice, warranty disclaimer and a copy of the licence. */}
           {devices.some((d) => d.photoCredit === "icecat") && (
-            <p className="text-xs">
+            <>
+              {" "}
               {t("Officiële productfoto's", "Official product photos")}: Database Right data-sheet {process.env.BUILD_YEAR} Icecat. All
               rights reserved.{" "}
               {t(
@@ -206,8 +207,9 @@ export async function SiteFooter() {
               >
                 {t("Open Icecat-licentie", "Open Icecat licence")}
               </a>
-            </p>
+            </>
           )}
+          </p>
           {/* Maker credit, as on the studio's other client sites (request 2026-11-04). */}
           <p>
             {t("Website door", "Website by")}{" "}
