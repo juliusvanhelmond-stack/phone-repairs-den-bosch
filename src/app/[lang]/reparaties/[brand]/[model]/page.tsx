@@ -91,11 +91,13 @@ const factsFor = (t: Translate) => [
 
 export default async function DevicePage({ params }: PageProps<"/[lang]/reparaties/[brand]/[model]">) {
   const { locale, t } = await getI18n();
-  const facts = factsFor(t);
   const { brand: brandId, model } = await params;
   const device = getDevice(brandId, model);
   const brand = getBrand(brandId);
   if (!device || !brand) notFound();
+  // MacBooks, tablets and the Nintendo Switch take longer: no "within 30 minutes" (client request 2026-12-02).
+  const quick = device.categoryId === "smartphone";
+  const facts = factsFor(t).filter((f) => quick || f.icon !== Timer);
 
   const repairs = repairsForDevice(device).map((r) => localizeRepair(r, locale));
   const related = relatedDevices(device);
@@ -125,8 +127,8 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
         eyebrow={brand.id === "apple" ? device.series : `${brand.name} · ${device.series}`}
         title={t(`${fullName} reparatie`, `${fullName} repair`)}
         intro={t(
-          `Is je ${device.name} kapot? Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd. De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt. Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met ons op, dan kijken we graag met je mee.`,
-          `Is your ${device.name} broken? At Phone Repairs in Den Bosch it is repaired by appointment. Most repairs are done within 30 minutes while you watch. Device or problem not listed? Not sure what's wrong? Get in touch and we'll gladly help you figure it out.`,
+          `Is je ${device.name} kapot? Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd. ${quick ? "De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt. " : ""}Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met ons op, dan kijken we graag met je mee.`,
+          `Is your ${device.name} broken? At Phone Repairs in Den Bosch it is repaired by appointment. ${quick ? "Most repairs are done within 30 minutes while you watch. " : ""}Device or problem not listed? Not sure what's wrong? Get in touch and we'll gladly help you figure it out.`,
         )}
         aside={
           <figure className="relative flex h-44 flex-col sm:h-auto sm:aspect-[4/3.4] tone-light overflow-hidden rounded-[var(--radius-panel)] bg-white ring-1 ring-line">
