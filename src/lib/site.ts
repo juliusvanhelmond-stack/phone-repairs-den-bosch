@@ -127,6 +127,13 @@ export const site = {
     /** Trade-in (buyback.nl) affiliate link from the current homepage. */
     tradeIn: "https://buyback.nl/?utm_source=phonerepairs&utm_medium=affiliate&utm_campaign=tradein",
   },
+  /** The shop's social media accounts (Martijn Derks, e-mail 2 December 2026). */
+  socials: [
+    { id: "facebook", label: "Facebook", url: "https://www.facebook.com/PhoneRepairsDenBosch" },
+    { id: "instagram", label: "Instagram", url: "https://www.instagram.com/phonerepairs.nl/" },
+    { id: "threads", label: "Threads", url: "https://www.threads.com/@phonerepairs.nl" },
+    { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@phone_repairs_den_bosch" },
+  ] as const,
   sources: [SOURCE_URLS.home, SOURCE_URLS.denBosch, SOURCE_URLS.appointment],
 } as const;
 

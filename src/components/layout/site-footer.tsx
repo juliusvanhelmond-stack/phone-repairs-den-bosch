@@ -1,6 +1,7 @@
 import { Link } from "@/components/i18n/link";
 import { Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { PaymentLogos } from "@/components/ui/payment-methods";
+import { SOCIAL_MARKS } from "@/components/layout/social-marks";
 import { Logo } from "@/components/layout/logo";
 import { blogPath, brandEntries, devices, getBlogPost, landingPages, localizeLanding, localizeRepair, repairPath, repairs } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
@@ -136,6 +137,26 @@ export async function SiteFooter() {
           </ul>
           {/* Payment methods (client request 2026-12-02). */}
           <PaymentLogos />
+          {/* Social media (client request 2026-12-02). */}
+          <p className="mt-6 text-sm font-medium text-white">{t("Volg ons", "Follow us")}</p>
+          <ul className="mt-3 flex gap-2.5">
+            {site.socials.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+                >
+                  <svg viewBox="0 0 24 24" className="size-[1.125rem]" fill="currentColor" aria-hidden>
+                    <path d={SOCIAL_MARKS[s.id]} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <FooterColumn
           title={t("Reparaties", "Repairs")}
