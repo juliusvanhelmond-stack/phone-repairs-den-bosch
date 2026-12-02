@@ -49,7 +49,7 @@ export default config({
     brand: { name: "Phone Repairs" },
     navigation: {
       Winkel: ["toestellen", "accessoires", "accessoiresPagina", "openingstijden", "mededeling"],
-      Inhoud: ["overOns", "faq", "blog", "pages", "seo"],
+      Inhoud: ["homepage", "overOns", "faq", "blog", "pages", "seo"],
     },
   },
   singletons: {
@@ -71,6 +71,40 @@ export default config({
           description: "Bijv. 'Op feestdagen gelden de openingstijden van zondag.' Laat leeg voor geen opmerking. Tijdelijke wijzigingen (vakantie) kun je beter in de mededeling bovenaan zetten.",
           multiline: true,
         }),
+      },
+    }),
+    // The text at the top of the homepage (client request 2026-12-02). The small H1 label, the buttons and
+    // the photo stay in code.
+    homepage: singleton({
+      label: "Homepage: tekst bovenaan",
+      path: "src/content/homepage",
+      format: { data: "json" },
+      schema: {
+        heading: fields.text({ label: "Grote kop", validation: { isRequired: true } }),
+        intro: fields.text({ label: "Tekst onder de kop", multiline: true, validation: { isRequired: true } }),
+        point1: fields.text({ label: "Punt 1 (klokje)", description: "De vier korte punten onder de knoppen." }),
+        point2: fields.text({ label: "Punt 2 (oog)" }),
+        point3: fields.text({ label: "Punt 3 (schild)" }),
+        point4: fields.text({ label: "Punt 4 (vinkje)" }),
+        card1Title: fields.text({ label: "Kaartje 1 op de foto: kopje", description: "Het kaartje met het klokje." }),
+        card1Text: fields.text({ label: "Kaartje 1: regel eronder" }),
+        card2Title: fields.text({ label: "Kaartje 2 op de foto: kopje", description: "Het kaartje met het oog." }),
+        card2Text: fields.text({ label: "Kaartje 2: regel eronder" }),
+        en: fields.object(
+          {
+            heading: fields.text({ label: "Grote kop" }),
+            intro: fields.text({ label: "Tekst onder de kop", multiline: true }),
+            point1: fields.text({ label: "Punt 1" }),
+            point2: fields.text({ label: "Punt 2" }),
+            point3: fields.text({ label: "Punt 3" }),
+            point4: fields.text({ label: "Punt 4" }),
+            card1Title: fields.text({ label: "Kaartje 1: kopje" }),
+            card1Text: fields.text({ label: "Kaartje 1: regel" }),
+            card2Title: fields.text({ label: "Kaartje 2: kopje" }),
+            card2Text: fields.text({ label: "Kaartje 2: regel" }),
+          },
+          { label: "Engelse versie (optioneel)", description: "Voor de Engelse homepage. Een leeg veld toont de Nederlandse tekst." },
+        ),
       },
     }),
     // The text of /over-ons (client request 2026-10-29). Paragraphs are separated by a blank line.

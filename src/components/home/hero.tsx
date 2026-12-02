@@ -6,10 +6,21 @@ import { Button } from "@/components/ui/button";
 import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
+import heroJson from "@/content/homepage.json";
+import type { Locale } from "@/lib/i18n";
+
+// The texts are edited by the shop in the CMS ("Homepage: tekst bovenaan", client request 2026-12-02).
+const KEYS = ["heading", "intro", "point1", "point2", "point3", "point4", "card1Title", "card1Text", "card2Title", "card2Text"] as const;
+type HeroText = Record<(typeof KEYS)[number], string>;
+function heroText(locale: Locale): HeroText {
+  const nl = heroJson as Partial<HeroText> & { en?: Partial<HeroText> };
+  return Object.fromEntries(KEYS.map((k) => [k, ((locale === "en" && nl.en?.[k]?.trim()) || nl[k] || "").trim()])) as HeroText;
+}
 
 export async function Hero() {
   const { locale, t } = await getI18n();
   const wa = whatsappHref(whatsappMessage({ locale }));
+  const text = heroText(locale);
   return (
     <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:pt-[4.5rem]">
       <Aura variant="hero" />
@@ -28,17 +39,10 @@ export async function Hero() {
           </div>
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           <p className="text-display font-semibold text-balance text-ink max-sm:text-[1.75rem] max-sm:leading-[1.12] lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
-            {/* Martijn Derks, e-mail 2 December 2026: his wording. */}
-            {t(
-              "Jouw toestel vakkundig gerepareerd terwijl je meekijkt bij Phone Repairs.",
-              "Your device expertly repaired while you watch at Phone Repairs.",
-            )}
+            {text.heading}
           </p>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
-            {t(
-              "Van een gebroken scherm of versleten batterij tot schade aan de achterkant of een oplaadpoort die weigert: snel en professioneel gefixt door specialist Martijn, meestal binnen 30 min.",
-              "From a broken screen or worn-out battery to a damaged back or a charging port that won't work: fixed quickly and professionally by specialist Martijn, usually within 30 minutes.",
-            )}
+            {text.intro}
           </p>
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
           <div className="mt-4 flex flex-wrap gap-3 sm:mt-9 lg:mt-6">
@@ -59,22 +63,14 @@ export async function Hero() {
             )}
           </div>
           <ul className="mt-10 lg:mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft">
-            <li className="flex items-center gap-2">
-              <Timer className="size-4 text-accent" aria-hidden />
-              {t("Klaar binnen 30 minuten", "Ready within 30 minutes")}
-            </li>
-            <li className="flex items-center gap-2">
-              <Eye className="size-4 text-accent" aria-hidden />
-              {t("Kijk gerust mee", "Feel free to watch")}
-            </li>
-            <li className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-accent" aria-hidden />
-              {t("Je gegevens blijven op je toestel", "Your data stays on your device")}
-            </li>
-            <li className="flex items-center gap-2">
-              <BadgeCheck className="size-4 text-accent" aria-hidden />
-              {t("Originele servicepack-onderdelen", "Original service pack parts")}
-            </li>
+            {([[Timer, text.point1], [Eye, text.point2], [ShieldCheck, text.point3], [BadgeCheck, text.point4]] as const)
+              .filter(([, label]) => label)
+              .map(([Icon, label]) => (
+                <li key={label} className="flex items-center gap-2">
+                  <Icon className="size-4 text-accent" aria-hidden />
+                  {label}
+                </li>
+              ))}
           </ul>
         </div>
 
@@ -94,26 +90,30 @@ export async function Hero() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(34_34_34/0.35),transparent_45%)]" aria-hidden />
           </div>
+          {text.card1Title && (
           <FloatingCard className="bottom-4 left-4 sm:top-8 sm:right-8 sm:bottom-auto sm:left-auto lg:-right-4" delay="0.5s">
             {/* In the dark theme like the "Kijk gerust mee" icon: white on dark (client request 2026-10-29). */}
             <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent dark:bg-night dark:text-white">
               <Timer className="size-[1.125rem]" aria-hidden />
             </span>
             <span>
-              <span className="block text-sm font-medium text-ink">{t("Schermreparatie", "Screen repair")}</span>
-              <span className="block text-xs text-muted">{t("Binnen 30 minuten", "Within 30 minutes")}</span>
+              <span className="block text-sm font-medium text-ink">{text.card1Title}</span>
+              <span className="block text-xs text-muted">{text.card1Text}</span>
             </span>
           </FloatingCard>
+          )}
+          {text.card2Title && (
           <FloatingCard className="bottom-5 left-4 max-sm:hidden sm:bottom-8 sm:left-8 lg:left-0" delay="0.7s">
             {/* Same as the clock icon (client request 2026-10-29). */}
             <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent dark:bg-night dark:text-white">
               <Eye className="size-[1.125rem]" aria-hidden />
             </span>
             <span>
-              <span className="block text-sm font-medium text-ink">{t("Kijk gerust mee", "Feel free to watch")}</span>
-              <span className="block text-xs text-muted">{t("Martijn legt graag uit wat hij doet.", "Martijn is happy to explain what he does.")}</span>
+              <span className="block text-sm font-medium text-ink">{text.card2Title}</span>
+              <span className="block text-xs text-muted">{text.card2Text}</span>
             </span>
           </FloatingCard>
+          )}
         </div>
       </div>
     </section>
