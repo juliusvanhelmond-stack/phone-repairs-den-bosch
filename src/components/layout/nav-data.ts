@@ -12,6 +12,7 @@ import {
   repairPath,
   repairs,
 } from "@/lib/catalog";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { ACCESSORIES_PATH, hasAccessories } from "@/lib/accessories";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -67,6 +68,8 @@ export function getNavData(locale: Locale) {
       brands: brandEntries(c.id).map((b) => ({
           name: b.label,
           href: b.href,
+          // Logo as on the homepage brand strip (client request 2026-12-02); null for wordmark-only brands.
+          mark: BRAND_MARKS[b.brandId] ?? null,
           models: devicesForBrand(b.brandId, c.id)
             .slice(0, 4)
             .map((d) => ({ name: d.name, href: devicePath(d) })),
