@@ -285,7 +285,7 @@ async function main() {
     assert(href?.startsWith(`${WA}?text=`), `cta ${href}`);
     assert(text.includes("Toestel: iPhone 15 Pro Max") && text.includes("Reparatie: Batterij vervangen"), `message: ${text}`);
     assert(text.includes(`Uitvoering: ${label}`) && text.includes("Prijs: "), `option missing in message: ${text}`);
-    await finder.getByText(/Dit is een aanvraag/).waitFor();
+    await finder.getByText(/je afspraak staat pas vast/).waitFor();
   });
 
   await check("device finder: back navigation and breadcrumbs", async () => {
