@@ -10,6 +10,13 @@ import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 import { embedVideos } from "@/lib/video-embed";
 import { BlogPriceList } from "@/components/blog/blog-price-list";
+import Image, { type StaticImageData } from "next/image";
+import hydrogelIcon from "@/assets/page-icons/blog-hydrogel.png";
+
+/** Illustration next to the title of some posts, as on the info pages (sent by Martijn, e-mail 2026-12-02). */
+const POST_ICONS: Record<string, StaticImageData> = {
+  "flexible-hydrogel-screen-protectors": hydrogelIcon,
+};
 
 // Blog posts keep their original URL (/blog-post/<slug>). Unknown slugs get a real 404 from src/proxy.ts.
 export const instant = false;
@@ -47,6 +54,13 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
         eyebrow="Blog"
         title={post.title}
         intro={post.excerpt}
+        aside={
+          POST_ICONS[post.slug] && (
+            <div className="tone-light mx-auto grid size-40 place-items-center rounded-[var(--radius-panel)] bg-white p-4 shadow-[var(--shadow-lift)] sm:size-48 lg:size-56">
+              <Image src={POST_ICONS[post.slug]} alt="" sizes="(min-width: 1024px) 14rem, 12rem" className="h-full w-full object-contain" />
+            </div>
+          )
+        }
       />
       <article className="py-10 lg:py-14">
         <div className="container-page max-w-3xl">
