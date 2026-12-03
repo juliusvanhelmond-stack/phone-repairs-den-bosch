@@ -79,6 +79,9 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
   as the block image (editable in the CMS).
 - `src/assets/page-icons/reparatie-opsturen.png`: illustration sent by Martijn (send-in box), only scaled; next to
   the title of /veelgestelde-vragen/reparatie-opsturen.
-- `src/assets/page-icons/blog-hydrogel.png`: illustration sent by Martijn (book with phone); the checkerboard
+- `src/assets/page-icons/blog-overzicht.png`: illustration sent by Martijn (book with phone); the checkerboard
   painted into the background of the file was made transparent (illustration itself unchanged), then scaled.
-  Next to the title of /blog-post/flexible-hydrogel-screen-protectors.
+  Next to the title of the blog overview /blog-post (placement corrected by Martijn, e-mail 2026-12-03).
+- `src/assets/page-icons/blog-hydrogel.png`: hydrogel illustration sent by Martijn (e-mail 2026-12-03); the dark
+  screenshot corners around its white tile were made transparent, then scaled. Next to the title of
+  /blog-post/flexible-hydrogel-screen-protectors.
