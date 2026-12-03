@@ -25,7 +25,7 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
-import { cn, formatEuro, normalizeSearch, priceRowNote } from "@/lib/utils";
+import { cn, formatEuro, isSoftOled, normalizeSearch, priceRowNote } from "@/lib/utils";
 
 export type FinderCategory = { id: string; name: string; plural: string; description: string };
 export type FinderBrand = {
@@ -663,7 +663,7 @@ function FinderResult({
       ? formatEuro(r.amount, locale)
       : r.status === "expected"
         ? t("Binnenkort", "Coming soon")
-        : t("Op aanvraag", "On request");
+        : t("Prijs op aanvraag", "Price on request");
   const name = fullName(device, brandName);
   const appointmentHref = `/afspraak?toestel=${encodeURIComponent(device.id)}&reparatie=${encodeURIComponent(repair.id)}`;
   const devicePageHref = `/reparaties/${device.brandId}/${device.slug}`;
@@ -740,6 +740,11 @@ function FinderResult({
                         {t("Origineel", "Original")}
                       </span>
                     )}
+                    {isSoftOled(r.label) && (
+                      <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                        Soft OLED
+                      </span>
+                    )}
                     {r.popular && (
                       <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                         {t("Meest gekozen", "Most chosen")}
@@ -790,7 +795,7 @@ function FinderResult({
                 {formatEuro(fromPrice, locale)}
               </p>
             ) : (
-              <p className="text-3xl font-semibold tracking-tight text-ink">{t("Op aanvraag", "On request")}</p>
+              <p className="text-3xl font-semibold tracking-tight text-ink">{t("Prijs op aanvraag", "Price on request")}</p>
             )}
             <p className="mt-1 text-sm text-muted">
               {t("Inclusief montage en btw · klaar binnen 30 minuten", "Including fitting and VAT · ready within 30 minutes")}
@@ -830,8 +835,8 @@ function FinderResult({
         <p className="mt-5 flex gap-2 text-sm leading-relaxed text-ink-soft">
           <Timer className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           {t(
-            "Dit is een aanvraag: je bericht staat klaar met je keuze. We spreken samen een tijdstip af; je afspraak staat pas vast als wij die bevestigen.",
-            "This is a request: your message is ready with your choice. We agree on a time together; your appointment is only fixed once we confirm it.",
+            "We spreken samen een tijdstip af, maar je afspraak staat pas vast als wij die bevestigen.",
+            "We agree on a time together, but your appointment is only fixed once we confirm it.",
           )}
         </p>
 

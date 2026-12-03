@@ -1,5 +1,5 @@
 import { Link } from "@/components/i18n/link";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image from "next/image";
 import { DemoNote } from "@/components/devices/demo-note";
 import { DeviceCard } from "@/components/devices/device-card";
@@ -15,6 +15,7 @@ import type { Crumb } from "@/components/ui/breadcrumbs";
 import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath } from "@/lib/catalog";
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
+import { site } from "@/lib/site";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
@@ -25,6 +26,7 @@ import klantenservicePhoneRepairsIcon from "@/assets/page-icons/klantenservice-p
 import verzekeringIcon from "@/assets/page-icons/verzekering.png";
 import origineleOnderdelenIcon from "@/assets/page-icons/originele-onderdelen-phone-repairs.png";
 import preOwnedIcon from "@/assets/page-icons/pre-owned-toestellen.png";
+import reparatieOpsturenIcon from "@/assets/page-icons/reparatie-opsturen.png";
 
 /**
  * Small illustration next to the title of some info pages (client mail 2026-11-05), keyed by page id.
@@ -39,6 +41,8 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
   "verzekering": verzekeringIcon,
   "originele-onderdelen-phone-repairs": origineleOnderdelenIcon,
   "pre-owned-toestellen": preOwnedIcon,
+  // Sent by Martijn, e-mail 2 December 2026.
+  "reparatie-opsturen": reparatieOpsturenIcon,
 };
 
 /** Crumbs per page kind (page already localized); area pages hang under /werkgebied, FAQ topics under the FAQ. */
@@ -136,7 +140,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
                 delay={i * 0.04}
                 className={page.sections.length === 1 || s.image ? "md:col-span-2" : undefined}
               >
-                <SectionCard section={s} />
+                <SectionCard section={s} t={t} />
               </Reveal>
             ))}
           </div>
@@ -226,13 +230,29 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
   );
 }
 
-function SectionCard({ section }: { section: LandingSection }) {
+/** "algemene voorwaarden" in CMS text links to the terms PDF (client request 2026-12-02). */
+const TERMS = /(algemene voorwaarden|terms and conditions)/i;
+const linkTerms = (text: string) =>
+  TERMS.test(text)
+    ? text.split(TERMS).map((part, i) =>
+        i % 2 ? (
+          <a key={i} href={site.legal.terms} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong">
+            {part}
+          </a>
+        ) : (
+          part
+        ),
+      )
+    : text;
+
+function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
+  const mentionsTerms = [...section.intro, ...section.body, ...section.bullets, ...section.steps].some((x) => TERMS.test(x));
   return (
     <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9">
       <h2 className="text-title font-semibold text-ink">{section.heading}</h2>
       {section.intro.map((p) => (
         <p key={p} className="mt-4 leading-relaxed text-muted">
-          {p}
+          {linkTerms(p)}
         </p>
       ))}
       {section.steps.length > 0 && (
@@ -242,7 +262,7 @@ function SectionCard({ section }: { section: LandingSection }) {
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent-strong">
                 {i + 1}
               </span>
-              <span className="pt-1 leading-relaxed text-muted">{step}</span>
+              <span className="pt-1 leading-relaxed text-muted">{linkTerms(step)}</span>
             </li>
           ))}
         </ol>
@@ -259,7 +279,7 @@ function SectionCard({ section }: { section: LandingSection }) {
                 ) : (
                   <Check className="mt-1 size-4 shrink-0 text-accent-strong" aria-hidden />
                 )}
-                {excluded ? b.replace(/^[✕✗✘×❌]\s*/, "") : b}
+                {linkTerms(excluded ? b.replace(/^[✕✗✘×❌]\s*/, "") : b)}
               </li>
             );
           })}
@@ -274,24 +294,35 @@ function SectionCard({ section }: { section: LandingSection }) {
                 {r.label}
                 {r.note && <span className="mt-0.5 block text-sm text-muted">{r.note}</span>}
               </dt>
-              <dd className="shrink-0 font-semibold text-ink tabular-nums">{r.price}</dd>
+              <dd className="shrink-0 font-semibold text-ink tabular-nums">{/^(prijs )?op aanvraag$/i.test(r.price.trim()) ? "Prijs op aanvraag" : r.price}</dd>
             </div>
           ))}
         </dl>
       )}
       {section.body.map((p) => (
         <p key={p} className="mt-4 leading-relaxed text-muted">
-          {p}
+          {linkTerms(p)}
         </p>
       ))}
+      {mentionsTerms && (
+        <a
+          href={site.legal.terms}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-1 font-medium text-accent-strong hover:underline"
+        >
+          {t("Bekijk de algemene voorwaarden (PDF)", "View the terms and conditions (PDF, Dutch)")}
+          <ArrowUpRight className="size-4" aria-hidden />
+        </a>
+      )}
       {section.image && (
-        <a href={section.image.src} target="_blank" rel="noopener" className="mt-6 block max-w-xl overflow-hidden rounded-2xl ring-1 ring-line">
+        <a href={section.image.src} target="_blank" rel="noopener" className={`mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
           <Image
             src={section.image.src}
             alt={section.image.alt}
             width={section.image.width}
             height={section.image.height}
-            sizes="(min-width: 768px) 42rem, 100vw"
+            sizes={section.image.width >= 1000 ? "(min-width: 768px) 48rem, 100vw" : "(min-width: 768px) 42rem, 100vw"}
             className="h-auto w-full"
           />
         </a>

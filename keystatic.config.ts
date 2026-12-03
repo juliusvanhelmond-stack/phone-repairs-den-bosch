@@ -48,8 +48,8 @@ export default config({
   ui: {
     brand: { name: "Phone Repairs" },
     navigation: {
-      Winkel: ["toestellen", "openingstijden", "mededeling"],
-      Inhoud: ["overOns", "faq", "blog", "pages", "seo"],
+      Winkel: ["toestellen", "accessoires", "accessoiresPagina", "openingstijden", "mededeling"],
+      Inhoud: ["homepage", "overOns", "faq", "blog", "pages", "seo"],
     },
   },
   singletons: {
@@ -71,6 +71,40 @@ export default config({
           description: "Bijv. 'Op feestdagen gelden de openingstijden van zondag.' Laat leeg voor geen opmerking. Tijdelijke wijzigingen (vakantie) kun je beter in de mededeling bovenaan zetten.",
           multiline: true,
         }),
+      },
+    }),
+    // The text at the top of the homepage (client request 2026-12-02). The small H1 label, the buttons and
+    // the photo stay in code.
+    homepage: singleton({
+      label: "Homepage: tekst bovenaan",
+      path: "src/content/homepage",
+      format: { data: "json" },
+      schema: {
+        heading: fields.text({ label: "Grote kop", validation: { isRequired: true } }),
+        intro: fields.text({ label: "Tekst onder de kop", multiline: true, validation: { isRequired: true } }),
+        point1: fields.text({ label: "Punt 1 (klokje)", description: "De vier korte punten onder de knoppen." }),
+        point2: fields.text({ label: "Punt 2 (oog)" }),
+        point3: fields.text({ label: "Punt 3 (schild)" }),
+        point4: fields.text({ label: "Punt 4 (vinkje)" }),
+        card1Title: fields.text({ label: "Kaartje 1 op de foto: kopje", description: "Het kaartje met het klokje." }),
+        card1Text: fields.text({ label: "Kaartje 1: regel eronder" }),
+        card2Title: fields.text({ label: "Kaartje 2 op de foto: kopje", description: "Het kaartje met het oog." }),
+        card2Text: fields.text({ label: "Kaartje 2: regel eronder" }),
+        en: fields.object(
+          {
+            heading: fields.text({ label: "Grote kop" }),
+            intro: fields.text({ label: "Tekst onder de kop", multiline: true }),
+            point1: fields.text({ label: "Punt 1" }),
+            point2: fields.text({ label: "Punt 2" }),
+            point3: fields.text({ label: "Punt 3" }),
+            point4: fields.text({ label: "Punt 4" }),
+            card1Title: fields.text({ label: "Kaartje 1: kopje" }),
+            card1Text: fields.text({ label: "Kaartje 1: regel" }),
+            card2Title: fields.text({ label: "Kaartje 2: kopje" }),
+            card2Text: fields.text({ label: "Kaartje 2: regel" }),
+          },
+          { label: "Engelse versie (optioneel)", description: "Voor de Engelse homepage. Een leeg veld toont de Nederlandse tekst." },
+        ),
       },
     }),
     // The text of /over-ons (client request 2026-10-29). Paragraphs are separated by a blank line.
@@ -96,6 +130,23 @@ export default config({
             storyEyebrow: fields.text({ label: "Klein kopje" }),
             storyTitle: fields.text({ label: "Kop van het verhaal" }),
             story: fields.text({ label: "Verhaal", multiline: true }),
+          },
+          { label: "Engelse versie (optioneel)", description: "Voor de Engelse pagina. Een leeg veld toont de Nederlandse tekst." },
+        ),
+      },
+    }),
+    // Title and intro of /accessoires (client request 2026-12-02).
+    accessoiresPagina: singleton({
+      label: "Accessoires: tekst bovenaan",
+      path: "src/content/accessoires-pagina",
+      format: { data: "json" },
+      schema: {
+        title: fields.text({ label: "Titel bovenaan", validation: { isRequired: true } }),
+        intro: fields.text({ label: "Introductie onder de titel", description: "Een lege regel begint een nieuwe alinea.", multiline: true }),
+        en: fields.object(
+          {
+            title: fields.text({ label: "Titel" }),
+            intro: fields.text({ label: "Introductie", multiline: true }),
           },
           { label: "Engelse versie (optioneel)", description: "Voor de Engelse pagina. Een leeg veld toont de Nederlandse tekst." },
         ),
@@ -234,6 +285,34 @@ export default config({
     // Blog posts (client request 2026-10-21): text with headings, lists, links and images.
     // Frequently asked questions (client request 2026-10-27): the FAQ page shows them all, the homepage
     // the first six, repair and device pages the ones linked to their repair plus the general ones.
+    // Accessories the shop sells (client request 2026-12-02), one file per article. The page
+    // /accessoires and its menu link appear once there is at least one article.
+    accessoires: collection({
+      label: "Accessoires",
+      path: "src/content/accessoires/*",
+      format: { data: "json" },
+      slugField: "name",
+      columns: ["name", "price", "order"],
+      schema: {
+        name: fields.slug({
+          name: { label: "Naam van het artikel", validation: { isRequired: true } },
+          slug: {
+            label: "Interne naam",
+            description: "Wordt automatisch ingevuld; niet zichtbaar op de site.",
+            validation: { pattern: { regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/, message: "Alleen kleine letters, cijfers en streepjes." } },
+          },
+        }),
+        price: fields.text({ label: "Prijs", description: "Zoals je hem wilt tonen, bijv. € 19,95. Leeg = Prijs op aanvraag." }),
+        image: fields.image({
+          label: "Foto",
+          description: "Een eigen foto (of een foto waarvoor je toestemming hebt), liefst op een witte achtergrond, ongeveer vierkant.",
+          directory: "public/images/accessoires",
+          publicPath: "/images/accessoires/",
+        }),
+        description: fields.text({ label: "Korte omschrijving (optioneel)", multiline: true }),
+        order: fields.integer({ label: "Volgorde", description: "Lager getal = eerder op de pagina.", defaultValue: 100 }),
+      },
+    }),
     faq: collection({
       label: "Veelgestelde vragen",
       path: "src/content/faq/*",

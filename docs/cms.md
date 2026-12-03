@@ -19,6 +19,8 @@ reverted.
 | **Toestellen en prijzen**: every device (name, brand, kind, series, order, year, example image, "popular", search names, SEO) with its price list (description, price text, repair, "Meest gekozen", links); new devices can be added | `src/content/toestellen/<url-naam>.json` | Client request 2026-10-21. Prices are typed as €130,- (whole euros), "op aanvraag" or "verwacht"; an unreadable price stops the build with a clear message. Rows set to "Automatisch" get their repair from the description, like the import. Provenance (old URLs, sources) is kept in the file but not shown. |
 | **Blog**: posts with headings, lists, links and images; new posts can be added | `src/content/blog/<url-naam>.mdoc` (Markdoc), images in `public/images/blog/` | Client request 2026-10-21. A YouTube link on its own line becomes a video. Without a summary the start of the text is used. Posts without an English version show Dutch on /en (warning only). |
 | **Veelgestelde vragen**: vraag, antwoord, volgorde en de reparaties waar de vraag bij hoort | `src/content/faq/<id>.json` | Client request 2026-10-27. The first six (lowest order) are on the homepage; a question linked to a repair also shows on that repair's page and on device pages, general questions everywhere. Questions without an English version show Dutch on /en (warning only). |
+| **Accessoires** and **Accessoires: tekst bovenaan**: articles the shop sells (name, price as typed, photo, description, order) and the page title/intro | `src/content/accessoires/<id>.json`, `src/content/accessoires-pagina.json`, photos in `public/images/accessoires/` | Client request 2026-12-02. /accessoires (/en/accessories) and its links in Overig and the footer exist only once there is at least one article; no online ordering, each article has a WhatsApp "in stock?" button. Names, prices and descriptions are shown as typed in both languages. |
+| **Homepage: tekst bovenaan**: the big heading, the text under it, the four short points and the two cards on the photo (optional English) | `src/content/homepage.json` | Client request 2026-12-02. The small H1 "Telefoon reparatie Den Bosch" (SEO), the buttons and the photo stay in code. An empty point or card title hides it. |
 | **Openingstijden**: hours per day (or closed) and the note below them | `src/content/openingstijden.json` | Client request 2026-10-21. Read by `site.openingHours` (top bar, contact, structured data). |
 
 Deleting a device or blog post in the CMS is safe: its old URLs then 301 to the brand overview or the blog (`src/lib/legacy-targets.ts`; the data check only warns).
@@ -98,7 +100,7 @@ production (or work on a separate branch and merge after review, if you want a c
 
 ## Wanneer staan wijzigingen live? (sinds 7 november 2026)
 
-Wijzigingen in het beheer gaan één keer per dag live, om 13:00. Alles wat vóór 13:00 is opgeslagen, staat
-daarna binnen een paar minuten op de site; wat na 13:00 wordt opgeslagen, gaat de volgende dag om 13:00 live.
+Wijzigingen in het beheer gaan één keer per dag live, om 10:00. Alles wat vóór 10:00 is opgeslagen, staat
+daarna binnen een paar minuten op de site; wat na 10:00 wordt opgeslagen, gaat de volgende dag om 10:00 live.
 Dit scheelt veel bouwkosten bij Vercel (elke opslag bouwde eerst de hele site opnieuw). Moet iets eerder live,
 dan zetten wij het handmatig door.

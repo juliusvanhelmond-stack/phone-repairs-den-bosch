@@ -209,8 +209,9 @@ function MegaMenu({ nav }: { nav: NavData }) {
                   <NavigationMenu.Link asChild>
                     <Link
                       href={b.href}
-                      className="block rounded-full bg-mist px-3.5 py-1.5 text-[0.9375rem] whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-[0.9375rem] whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                     >
+                      <MenuBrandMark path={b.mark} />
                       {b.name}
                     </Link>
                   </NavigationMenu.Link>
@@ -313,8 +314,9 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                               key={b.href}
                               href={b.href}
                               onClick={close}
-                              className="rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                              className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                             >
+                              <MenuBrandMark path={b.mark} />
                               {b.name}
                             </Link>
                           ))}
@@ -391,5 +393,15 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
+  );
+}
+
+/** Brand logo in the menu's brand pills (client request 2026-12-02), as on the homepage brand strip. */
+function MenuBrandMark({ path }: { path: string | null }) {
+  if (!path) return null;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-4 shrink-0 fill-current">
+      <path d={path} />
+    </svg>
   );
 }

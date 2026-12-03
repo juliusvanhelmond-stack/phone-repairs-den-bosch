@@ -39,7 +39,8 @@ export async function ContactDetails({ className }: { className?: string }) {
     { icon: Phone, label: t("Telefoon", "Phone"), value: site.phone.display, href: site.phone.href },
     { icon: MapPin, label: t("Adres", "Address"), value: fullAddress, href: mapsUrl, external: true },
     { icon: Mail, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
-    { icon: CalendarCheck, label: t("Afspraak", "Appointment"), value: t("Altijd op afspraak", "Always by appointment") },
+    // Tap to call (client request 2026-12-02).
+    { icon: CalendarCheck, label: t("Afspraak", "Appointment"), value: t("Altijd op afspraak", "Always by appointment"), href: site.phone.href },
     { icon: Car, label: t("Parkeren", "Parking"), value: t(site.parkingNote, "Free parking right outside") },
   ];
   return (
@@ -49,7 +50,7 @@ export async function ContactDetails({ className }: { className?: string }) {
           <Clock className="size-[1.125rem]" aria-hidden />
         </span>
         <span className="min-w-0">
-          <span className="block text-sm text-muted">{t("Openingstijden (altijd op afspraak)", "Opening hours (always by appointment)")}</span>
+          <span className="block text-base font-semibold text-ink">{t("Openingstijden (altijd op afspraak)", "Opening hours (always by appointment)")}</span>
           <OpeningHoursList className="mt-1.5 text-[0.9375rem]" />
         </span>
       </li>

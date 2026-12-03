@@ -213,11 +213,12 @@ async function main() {
     assert(/€\s?\d+/.test((await row.textContent()) ?? ""), `row: ${await row.textContent()}`);
     await page.getByRole("heading", { name: "Batterij vervangen" }).waitFor();
     await page.getByRole("heading", { name: "Accessoires" }).waitFor();
-    // "Meest gekozen" and the quality links, as in the original table (iPhone 14 Pro screenshot)
+    // "Meest gekozen", and the "Origineel" badge linking to the quality's explanation page (client request 2026-12-02)
     await page.goto(BASE + "/reparaties/apple/iphone-14-pro");
     await page.getByText("Meest gekozen").first().waitFor();
     const pulled = page.getByRole("listitem").filter({ hasText: /^Scherm vervangen origineel pulled/ });
-    assert((await pulled.getByRole("link", { name: "origineel pulled" }).getAttribute("href")) === "/iphone-onderdelen-kalibreren", "quality link");
+    assert((await pulled.getByRole("link", { name: "origineel pulled" }).count()) === 0, "quality text still a link");
+    assert((await pulled.getByRole("link", { name: /Origineel/ }).getAttribute("href")) === "/iphone-onderdelen-kalibreren", "badge link");
   });
 
   await check("canonical + JSON-LD on device page", async () => {
@@ -278,14 +279,14 @@ async function main() {
     const last = options.last();
     await last.check();
     const label = (await last.locator("xpath=..").locator("span").first().textContent())?.replace(/Batterijcapaciteit \d+% tot 100%$/, "").replace(/Meest gekozen$/, "").replace(/Origineel$/, "").trim() ?? "";
-    assert(/€\s?\d+|Op aanvraag/.test((await finder.locator("p.text-4xl").textContent()) ?? ""), "no price for the chosen option");
+    assert(/€\s?\d+|op aanvraag/i.test((await finder.locator("p.text-4xl").textContent()) ?? ""), "no price for the chosen option");
     assert(page.url().includes("model=apple-iphone-15-pro-max"), `url not synced: ${page.url()}`);
     const href = await finder.getByRole("link", { name: /Afspraak aanvragen via WhatsApp/ }).getAttribute("href");
     const text = waText(href);
     assert(href?.startsWith(`${WA}?text=`), `cta ${href}`);
     assert(text.includes("Toestel: iPhone 15 Pro Max") && text.includes("Reparatie: Batterij vervangen"), `message: ${text}`);
     assert(text.includes(`Uitvoering: ${label}`) && text.includes("Prijs: "), `option missing in message: ${text}`);
-    await finder.getByText(/Dit is een aanvraag/).waitFor();
+    await finder.getByText(/je afspraak staat pas vast/).waitFor();
   });
 
   await check("device finder: back navigation and breadcrumbs", async () => {
@@ -304,7 +305,7 @@ async function main() {
 
   await check("device finder: deep link restores selection", async () => {
     await page.goto(BASE + "/?model=samsung-galaxy-s23&reparatie=scherm-vervangen#toestel-zoeken");
-    await page.locator("#toestel-zoeken").getByRole("heading", { name: /Scherm vervangen voor je Galaxy S23/ }).waitFor();
+    await page.locator("#toestel-zoeken").getByRole("heading", { name: /Scherm vervangen voor je (Samsung )?Galaxy S23/ }).waitFor();
   });
 
   await check("device finder: global search with keyboard + empty state", async () => {
@@ -313,7 +314,7 @@ async function main() {
     const input = page.getByPlaceholder("Bijvoorbeeld iPhone 15 Pro of Galaxy S23");
     await input.fill("s23 ultra");
     await page.keyboard.press("Enter");
-    await page.locator("#toestel-zoeken").getByRole("heading", { name: /Wat is er mis met je Galaxy S23 Ultra/ }).waitFor();
+    await page.locator("#toestel-zoeken").getByRole("heading", { name: /Wat is er mis met je (Samsung )?Galaxy S23 Ultra/ }).waitFor();
     await page.goto(BASE + "/#toestel-zoeken", { waitUntil: "networkidle" });
     // Terms match from the start of a word: no iPhone 11 or 7 for "iPhone 16" (client report 2026-10-19).
     await page.getByPlaceholder("Bijvoorbeeld iPhone 15 Pro of Galaxy S23").fill("iPhone 16");
@@ -384,10 +385,8 @@ async function main() {
     const list = page.getByRole("heading", { name: "Wanneer geldt de garantie niet?" }).locator("xpath=..");
     assert((await list.locator("svg.lucide-x").count()) >= 3, "no crosses");
     assert((await list.getByText(/^✕/).count()) === 0, "raw ✕ still shown");
-    // Owner-supplied warranty text (e-mail 13 October).
-    for (const heading of ["Wanneer geldt de garantie niet?", "Batterijgarantie", "Garantie op screenprotectors"]) {
-      assert(await page.getByRole("heading", { name: heading }).isVisible(), `missing: ${heading}`);
-    }
+    // The shop edits this page in the CMS: only the exclusions block is checked.
+    assert(await page.getByRole("heading", { name: "Wanneer geldt de garantie niet?" }).isVisible(), "missing exclusions");
   });
 
   await check("seo: server HTML has correct language links, one H1 and clean titles", async () => {

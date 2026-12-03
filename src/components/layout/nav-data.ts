@@ -12,6 +12,8 @@ import {
   repairPath,
   repairs,
 } from "@/lib/catalog";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
+import { ACCESSORIES_PATH, hasAccessories } from "@/lib/accessories";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -24,7 +26,8 @@ const moreLinks: { label: string; labelEn?: string; page?: string; blog?: string
   { label: "Waterschade reparatie", page: "waterschade-reparatie-phone-repairs" },
   { label: "Telefoon- en tablethulp", page: "telefoon-en-tablet-hulp" },
   { label: "Moederbord reparatie", page: "moederbord-reparatie-den-bosch" },
-  { label: "Pre-owned toestellen", page: "pre-owned-toestellen" },
+  // Renamed on client request 2026-12-02; the page keeps its URL and its own title.
+  { label: "Telefoon kopen?", labelEn: "Buy a phone?", page: "pre-owned-toestellen" },
   { label: "Originele onderdelen", page: "originele-onderdelen-phone-repairs" },
   { label: "Reparatie opsturen", page: "reparatie-opsturen" },
   { label: "Verzekering", page: "verzekering" },
@@ -32,6 +35,8 @@ const moreLinks: { label: string; labelEn?: string; page?: string; blog?: string
   { label: "Data recovery", page: "data-recovery" },
   { label: "Klantenservice", page: "klantenservice-phone-repairs" },
   { label: "Blog", href: "/blog-post" },
+  // Shown once the shop has added an article in the CMS (client request 2026-12-02).
+  ...(hasAccessories ? [{ label: "Accessoires", labelEn: "Accessories", href: ACCESSORIES_PATH }] : []),
   // The shop's Trade-in partner link with its referral code (client request 2026-11-03), kept exactly.
   { label: "Toestel verkopen?", labelEn: "Sell your device?", href: site.partners.tradeIn, external: true },
 ];
@@ -63,6 +68,8 @@ export function getNavData(locale: Locale) {
       brands: brandEntries(c.id).map((b) => ({
           name: b.label,
           href: b.href,
+          // Logo as on the homepage brand strip (client request 2026-12-02); null for wordmark-only brands.
+          mark: BRAND_MARKS[b.brandId] ?? null,
           models: devicesForBrand(b.brandId, c.id)
             .slice(0, 4)
             .map((d) => ({ name: d.name, href: devicePath(d) })),
@@ -78,7 +85,7 @@ export function getNavData(locale: Locale) {
         if (l.href) return [{ label: locale === "en" && l.labelEn ? l.labelEn : l.label, href: l.href, ...(l.external ? { external: true } : {}) }];
         if (l.blog) return getBlogPost(l.blog) ? [{ label: locale === "en" ? "Hydrogel screen protector" : l.label, href: blogPath(l.blog) }] : [];
         const page = landingPages.find((p) => p.id === l.page);
-        return page ? [{ label: locale === "en" ? localizeLanding(page, locale).title : l.label, href: page.path }] : [];
+        return page ? [{ label: locale === "en" ? (l.labelEn ?? localizeLanding(page, locale).title) : l.label, href: page.path }] : [];
       })
       .sort((a, b) => b.label.length - a.label.length),
   };

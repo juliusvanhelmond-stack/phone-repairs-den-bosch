@@ -87,3 +87,14 @@ export function priceRowsDisplay<T extends { label: string; original?: boolean }
       : r,
   );
 }
+
+/**
+ * Part-quality links in price rows ("origineel pulled", "origineel Apple service pack", "Phone Repairs Soft
+ * OLED"): since the client request of 2026-12-02 they are not underlined in the label; the "Origineel" and
+ * "Soft OLED" badges link to the explanation page instead.
+ */
+export const QUALITY_LINK = /^(origineel (pulled|apple service pack)|phone repairs soft oled|premium oled)$/i;
+export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
+/** Rows with the shop's own Soft OLED screen get a "Soft OLED" badge. */
+export const isSoftOled = (label: string) => /\b(soft|premium) oled\b/i.test(label);
+

@@ -86,8 +86,8 @@ export default async function BrandPage({
         eyebrow={t("Kies je model", "Choose your model")}
         title={t(`${name} reparatie`, `${name} repair`)}
         intro={t(
-          `Selecteer je ${name} toestel om te zien welke reparaties mogelijk zijn. Staat je model of defect er niet tussen? Neem contact op, dan kijken we graag met je mee.`,
-          `Select your ${name} device to see which repairs are possible. Model not listed? Get in touch and we'll gladly take a look.`,
+          `Selecteer je ${name} toestel om te zien welke reparaties mogelijk zijn. Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met ons op, dan kijken we graag met je mee.`,
+          `Select your ${name} device to see which repairs are possible. Device or problem not listed? Not sure what's wrong? Get in touch and we'll gladly help you figure it out.`,
         )}
       >
         <BrandModelSearch
@@ -123,7 +123,7 @@ export default async function BrandPage({
               <h2 className="text-title font-semibold text-ink">
                 {brand.id === "apple"
                   ? s.label
-                  : `${brand.name} ${s.category.plural}`}
+                  : `${brand.name} ${s.category.plural.toLowerCase()}` /* lowercase after the brand (client request 2026-12-02) */}
               </h2>
               {s.series.map((series) => (
                 <div key={series.name} data-model-group className="mt-7">

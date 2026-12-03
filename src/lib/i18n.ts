@@ -26,6 +26,7 @@ const topLevel: Record<string, string> = {
   afspraak: "appointment",
   werkgebied: "service-area",
   "blog-post": "blog",
+  accessoires: "accessories",
 };
 
 /** Second segment under a translated first segment, Dutch → English. */

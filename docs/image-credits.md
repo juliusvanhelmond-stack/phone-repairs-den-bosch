@@ -70,3 +70,15 @@ Licence (Open Icecat Open Content License, https://iceclog.com/open-content-lice
   disappears.
 Apple, Google, Xiaomi/Poco/Redmi, Huawei, OnePlus, Sony, Nokia, Realme and Vivo are not in the free tier;
 those models, and 36 models of the brands above that Icecat lacks, keep their current photo.
+
+## Supplied by the shop (e-mail 2 December 2026)
+- `src/assets/payment/pin.png` ("Contactloos betalen") and `src/assets/payment/contant.png` (cash): payment
+  logos sent by Martijn, only scaled. Shown in "Goed om te weten" and in the footer.
+- `public/wp-content/uploads/2026/12/iphone-scherm-vergelijking-soft-oled.webp`: Martijn's comparison table
+  (Soft OLED / pulled origineel / Apple service pack), only converted to WebP; on /iphone-premium-oled-scherm
+  as the block image (editable in the CMS).
+- `src/assets/page-icons/reparatie-opsturen.png`: illustration sent by Martijn (send-in box), only scaled; next to
+  the title of /veelgestelde-vragen/reparatie-opsturen.
+- `src/assets/page-icons/blog-hydrogel.png`: illustration sent by Martijn (book with phone); the checkerboard
+  painted into the background of the file was made transparent (illustration itself unchanged), then scaled.
+  Next to the title of /blog-post/flexible-hydrogel-screen-protectors.

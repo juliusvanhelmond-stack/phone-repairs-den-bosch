@@ -1,7 +1,10 @@
 import { Link } from "@/components/i18n/link";
 import { Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
+import { PaymentLogos } from "@/components/ui/payment-methods";
+import { SOCIAL_MARKS } from "@/components/layout/social-marks";
 import { Logo } from "@/components/layout/logo";
 import { blogPath, brandEntries, devices, getBlogPost, landingPages, localizeLanding, localizeRepair, repairPath, repairs } from "@/lib/catalog";
+import { ACCESSORIES_PATH, hasAccessories } from "@/lib/accessories";
 import { getI18n } from "@/lib/i18n-server";
 import { fullAddress, mapsUrl, site, whatsappHref, whatsappMessage } from "@/lib/site";
 
@@ -44,11 +47,15 @@ export async function SiteFooter() {
       const page = landingPages.find((p) => p.id === id);
       return page ? [{ label: localizeLanding(page, locale).title, href: page.path }] : [];
     });
-  const moreLinks = pageLinks(moreIds);
+  // "Telefoon kopen?" for the pre-owned page, as in the header menu (client request 2026-12-02).
+  const moreLinks = pageLinks(moreIds).map((l) =>
+    l.href === "/pre-owned-toestellen" ? { ...l, label: t("Telefoon kopen?", "Buy a phone?") } : l,
+  );
   // The hydrogel screen protector page (a blog post on the current site), asked for in the menu (2026-10-14).
   if (getBlogPost("flexible-hydrogel-screen-protectors")) {
     moreLinks.push({ label: t("Hydrogel screenprotector", "Hydrogel screen protector"), href: blogPath("flexible-hydrogel-screen-protectors") });
   }
+  if (hasAccessories) moreLinks.push({ label: t("Accessoires", "Accessories"), href: ACCESSORIES_PATH });
   companyLinks.push(
     ...pageLinks(infoIds).map((l) =>
       l.href === "/iphone-onderdelen-kalibreren" ? { ...l, label: t("iPhone onderdelen kalibreren", "Calibrating iPhone parts") } : l,
@@ -130,6 +137,28 @@ export async function SiteFooter() {
               </li>
             )}
           </ul>
+          {/* Payment methods (client request 2026-12-02). */}
+          <PaymentLogos />
+          {/* Social media (client request 2026-12-02). */}
+          <p className="mt-6 text-sm font-medium text-white">{t("Volg ons", "Follow us")}</p>
+          <ul className="mt-3 flex gap-2.5">
+            {site.socials.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+                >
+                  <svg viewBox="0 0 24 24" className="size-[1.125rem]" fill="currentColor" aria-hidden>
+                    <path d={SOCIAL_MARKS[s.id]} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <FooterColumn
           title={t("Reparaties", "Repairs")}
@@ -143,7 +172,8 @@ export async function SiteFooter() {
         <FooterColumn title="Phone Repairs" links={byLength(companyLinks)} />
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page space-y-3 py-6 text-sm leading-relaxed text-neutral-400 md:pb-24">
+        <div className="container-page py-6 text-sm leading-relaxed text-neutral-400 md:pb-24">
+          {/* One running paragraph and no blank lines, all the same size (client request 2026-12-02). */}
           {/* Disclaimer as in the footer of the current site (client request). */}
           <p>
             © {process.env.BUILD_YEAR} {site.name} | All rights reserved | All product names, logo&apos;s, photo&apos;s, and brands,
@@ -159,10 +189,10 @@ export async function SiteFooter() {
               {t("privacy policy", "privacy policy")}
             </a>
             {t(" accepteert.", ".")}
-          </p>
           {/* Open Icecat licence (Open Content License): copyright notice, warranty disclaimer and a copy of the licence. */}
           {devices.some((d) => d.photoCredit === "icecat") && (
-            <p className="text-xs">
+            <>
+              {" "}
               {t("Officiële productfoto's", "Official product photos")}: Database Right data-sheet {process.env.BUILD_YEAR} Icecat. All
               rights reserved.{" "}
               {t(
@@ -177,8 +207,9 @@ export async function SiteFooter() {
               >
                 {t("Open Icecat-licentie", "Open Icecat licence")}
               </a>
-            </p>
+            </>
           )}
+          </p>
           {/* Maker credit, as on the studio's other client sites (request 2026-11-04). */}
           <p>
             {t("Website door", "Website by")}{" "}

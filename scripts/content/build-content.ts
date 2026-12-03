@@ -7,13 +7,14 @@
  *   future URL as source ("owner-confirmed": written by the shop or its agency).
  * - seo/*.json → seo-overrides.json: title/description per URL path.
  * - announcement.json → announcement.json: the announcement bar, or null when switched off.
+ * - accessoires/*.json → accessories.json: articles the shop sells (client request 2026-12-02), as typed.
  * - faq/*.json → faqs.json: the FAQ (client request 2026-10-27), answers split into paragraphs on
  *   blank lines. A question added in the CMS gets the FAQ page as its (owner-confirmed) source.
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DEVICES_DIR, fromEntry, type DeviceEntry } from "./devices";
-import { BLOG_DIR, FAQ_DIR, GENERATED_DIR, PAGES_DIR, SEO_DIR, readEntries } from "./files";
+import { ACCESSORIES_DIR, BLOG_DIR, FAQ_DIR, GENERATED_DIR, PAGES_DIR, SEO_DIR, readEntries } from "./files";
 import Markdoc from "@markdoc/markdoc";
 import yaml from "js-yaml";
 
@@ -210,7 +211,21 @@ const faqs = readEntries<Raw>(ROOT, FAQ_DIR)
   .filter((f) => f.question && f.answer.length)
   .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 
+// Accessories (CMS collection src/content/accessoires, one file per article), shown as typed.
+const accessories = readEntries<Raw>(ROOT, ACCESSORIES_DIR)
+  .map((e) => ({
+    id: e.id,
+    name: str(e.name),
+    ...(opt(e.price) ? { price: str(e.price) } : {}),
+    ...(opt(e.image) ? { image: str(e.image) } : {}),
+    ...(opt(e.description) ? { description: str(e.description) } : {}),
+    order: typeof e.order === "number" ? e.order : 100,
+  }))
+  .filter((a) => a.name)
+  .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "nl"));
+
 mkdirSync(join(ROOT, GENERATED_DIR), { recursive: true });
+writeFileSync(join(ROOT, GENERATED_DIR, "accessories.json"), JSON.stringify(accessories, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "faqs.json"), JSON.stringify(faqs, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "blog.json"), JSON.stringify(blogPosts, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "devices.json"), JSON.stringify(devices, null, 2) + "\n");
@@ -218,4 +233,4 @@ writeFileSync(join(ROOT, GENERATED_DIR, "price-lists.json"), JSON.stringify(pric
 writeFileSync(join(ROOT, GENERATED_DIR, "announcement.json"), JSON.stringify(announcement, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "landing-pages.json"), JSON.stringify(pages, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "seo-overrides.json"), JSON.stringify(seo, null, 2) + "\n");
-console.log(`Content: ${pages.length} pages, ${seo.length} SEO overrides, ${devices.length} devices, ${blogPosts.length} blog posts, ${faqs.length} FAQs → ${GENERATED_DIR}/`);
+console.log(`Content: ${pages.length} pages, ${seo.length} SEO overrides, ${devices.length} devices, ${blogPosts.length} blog posts, ${faqs.length} FAQs, ${accessories.length} accessories → ${GENERATED_DIR}/`);
