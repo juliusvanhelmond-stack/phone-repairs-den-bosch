@@ -4,7 +4,7 @@
   "kind": "service",
   "title": "Garantie op reparatie",
   "eyebrow": "Garantie",
-  "intro": "Bij Phone Repairs Den Bosch staan we achter de kwaliteit van onze reparaties. Daarom krijg je op vrijwel iedere reparatie garantie. De garantietermijn is afhankelijk van het type reparatie en loopt uiteen van 60 dagen tot 12 maanden. Zo weet je vooraf precies waar je aan toe bent.",
+  "intro": "Bij Phone Repairs staan we volledig achter de kwaliteit van ons werk. Daarom krijg je op vrijwel elke reparatie garantie. Hoe lang die garantie is, hangt af van het type reparatie en varieert van 60 dagen tot 12 maanden. Zo weet je vooraf precies waar je aan toe bent.",
   "seo": {
     "title": "Garantie op Reparaties: Wat je moet weten",
     "description": "Bij Phone Repairs Den Bosch profiteer je van garantie op reparaties tot 12 maanden. Ontdek onze betrouwbare diensten."
@@ -13,38 +13,26 @@
   "focus": "",
   "sections": [
     {
-      "heading": "Garantie op jouw reparatie",
-      "intro": [],
-      "bullets": [],
-      "steps": [],
-      "prices": [],
-      "body": [
-        "Bij Phone Repairs Den Bosch kan je meekijken tijdens de meeste reparaties, hoe we je toestel met grote deskundigheid repareren. Bij Phone Repairs Den Bosch zetten we ons dagelijks volledig in om elke reparatie de benodigde tijd en aandacht te geven. Daarom hanteren we een afspraak systeem. Als je een afspraak wilt maken, kun je ons telefonisch bereiken of een WhatsApp bericht sturen."
-      ],
-      "image": {}
-    },
-    {
       "heading": "Hoeveel garantie krijg je op een reparatie?",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Voor de meeste reparaties geldt een termijn van 12 maanden garantie. Voor waterschade en specialistische moederbordreparaties gelden andere garantietermijnen. Zie de algemene voorwaarden onderaan onze website."
+        "Voor de meeste reparaties geldt een termijn van 12 maanden garantie. Voor waterschade en specialistische moederbordreparaties gelden andere garantietermijnen. Zie de algemene voorwaarden onderaan onze website.",
+        "En de pagina voor waterschade of specialistische moederbordreparaties, voor meer informatie."
       ],
       "image": {}
     },
     {
-      "heading": "Schermreparaties - 12 maanden garantie",
+      "heading": "Schermreparatie 12 maanden garantie",
       "intro": [
-        "Op alle schermreparaties krijg je 12 maanden garantie op de werking van het door ons gemonteerde scherm."
+        "Op alle schermreparaties krijg je 12 maanden garantie op de werking van het door ons gemonteerde scherm. Bij fysieke schade vervalt de garantie."
       ],
       "bullets": [],
       "steps": [],
       "prices": [],
-      "body": [
-        "De garantietermijn gaat in op het moment dat het gerepareerde toestel aan je wordt overhandigd of naar je wordt verzonden."
-      ],
+      "body": [],
       "image": {}
     },
     {
@@ -54,8 +42,8 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Een batterij slijt na verloop van tijd, dat is normaal.",
-        "Je krijgt op batterijen 12 maanden garantie. Binnen deze periode geldt garantie als de maximumcapaciteit onder 80% zakt."
+        "Een batterij is een verbruiksartikel en verliest door laadcycli, leeftijd en gebruik geleidelijk capaciteit; dat is normaal.",
+        "Op de batterij zit 12 maanden garantie. Binnen deze periode heb je recht op garantie als de maximale batterijcapaciteit onder 80% zakt, mits de slijtage niet het gevolg is van onjuist gebruik (zoals extreme temperaturen, diepontlading of schade door een verkeerde lader)."
       ],
       "image": {}
     },
@@ -66,7 +54,9 @@
       "steps": [],
       "prices": [],
       "body": [
-        "De garantie geldt uitsluitend voor de werking van het onderdeel dat tijdens de betreffende reparatie door Phone Repairs is vervangen of gerepareerd. Hebben we bijvoorbeeld een scherm vervangen, dan heeft de garantie betrekking op de werking van dat scherm. Andere onderdelen en functies van het toestel die tijdens de reparatie niet zijn vervangen of gerepareerd, vallen niet onder deze garantie. Dit geldt ook voor zogenoemde randcomponenten. Bij een schermreparatie vallen bijvoorbeeld de nabijheidssensor, Face ID, Touch ID, luidsprekers en andere niet-vervangen onderdelen niet onder de garantie van het nieuwe scherm."
+        "De garantie geldt uitsluitend voor de werking van het onderdeel dat tijdens de betreffende reparatie door Phone Repairs is vervangen of gerepareerd. Hebben we bijvoorbeeld een scherm vervangen, dan heeft de garantie betrekking op de werking van dat scherm. ",
+        "Andere onderdelen en functies van het toestel die tijdens de reparatie niet zijn vervangen of gerepareerd, vallen niet onder deze garantie. Dit geldt ook voor zogenoemde randcomponenten. ",
+        "Bij een schermreparatie vallen bijvoorbeeld de nabijheidssensor, Face ID, Touch ID, luidsprekers en andere niet-vervangen onderdelen niet onder de garantie van het nieuwe scherm."
       ],
       "image": {}
     },
@@ -93,9 +83,9 @@
       ],
       "bullets": [
         "✕ Vochtschade, val- of stootschade",
-        "✕ Normale slijtage zoals krassen of OLED, LCD, enz. burn-in",
-        "✕ Fysieke schade, schade aan behuizingen, frame, barsten in het glas, strepen / vlekken / verkleuringen / zwart beeld, wit, groen, blauw, rood enz. beeld bij LCD, OLED, AMOLED schermen enz.",
-        "✕ Flex kabel breuk bij vouwbare apparaten (zoals Samsung Z-serie, iPhone Duo, MacBooks, enz. - door slijtage bij veelvuldig open- en dichtvouwen",
+        "✕ Normale slijtage zoals krassen of burn-in bij OLED, LCD,  AMOLED, enz. ",
+        "✕ Fysieke schade, schade aan behuizing, frame, barsten in het glas, strepen / vlekken / verkleuringen / zwart, wit, groen, blauw, rood enz. beeld bij LCD, OLED, AMOLED schermen enz.",
+        "✕ Flexkabel breuk bij vouwbare apparaten (zoals Samsung Z-serie, iPhone Duo, MacBooks, enz. - slijtage bij veelvuldig open- en dichtvouwen.",
         "✕ Waterschade reparaties",
         "✕ Schade veroorzaakt door jezelf of anderen"
       ],
@@ -133,12 +123,13 @@
       "heading": "Problemen met jouw reparatie?",
       "intro": [],
       "bullets": [],
-      "steps": [
-        "Ervaar je een probleem? Maak een afspraak en kom langs: onze specialist onderzoekt kosteloos de oorzaak.",
-        "Blijkt dat het probleem toe te wijzen is aan het eerder vervangen onderdeel? Dan vervangen we dat gratis voor je."
-      ],
+      "steps": [],
       "prices": [],
-      "body": [],
+      "body": [
+        "Ervaar je een probleem? Maak een afspraak en kom langs: onze specialist onderzoekt kosteloos de oorzaak.",
+        "Blijkt dat het probleem toe te wijzen is aan het eerder vervangen onderdeel? Dan vervangen we dat gratis voor je.",
+        "Neem altijd de originele reparatiefactuur mee. Dat is het garantie bewijs."
+      ],
       "image": {}
     }
   ],
