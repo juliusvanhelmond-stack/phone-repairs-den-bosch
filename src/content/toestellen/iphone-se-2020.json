@@ -131,22 +131,6 @@
       "links": []
     },
     {
-      "label": "Silicone case",
-      "price": "€10,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": false,
-      "links": []
-    },
-    {
-      "label": "Apple EarPods met mini jack connector",
-      "price": "€20,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
