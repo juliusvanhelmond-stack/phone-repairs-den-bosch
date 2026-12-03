@@ -12,7 +12,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€145,-",
+      "price": "€175,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -25,7 +25,7 @@
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "€185,-",
+      "price": "€285,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "label": "Oplaadpoort origineel Apple service pack vervangen",
+      "label": "Oplaadpoort vervangen origineel Apple service pack",
       "price": "€120,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
@@ -200,32 +200,6 @@
       "popular": false,
       "original": true,
       "links": []
-    },
-    {
-      "label": "Apple MagSafe oplader MFi (Made For iPhone) certificaat",
-      "price": "€45,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "Apple USB-C kabel MFi (Made For iPhone) certificaat",
-      "price": "€20,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
