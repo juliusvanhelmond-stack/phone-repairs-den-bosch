@@ -1,0 +1,15 @@
+{
+  "question": "Voeren jullie ook reparaties onder fabrieksgarantie uit?",
+  "answer": "Nee, wij repareren niet onder de fabrieksgarantie. Je dient altijd zelf te betalen voor een reparatie bij ons.",
+  "order": 500,
+  "repairIds": [
+    "scherm-vervangen",
+    "batterij-vervangen",
+    "oplaadpoort-repareren",
+    "achterkant-vervangen",
+    "camera-repareren",
+    "waterschade",
+    "toetsenbord-vervangen",
+    "overige-reparaties"
+  ]
+}
