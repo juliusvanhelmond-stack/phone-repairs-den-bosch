@@ -12,7 +12,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€160,-",
+      "price": "€170,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -25,7 +25,7 @@
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "€200,-",
+      "price": "€225,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "label": "Oplaadpoort origineel Apple service pack vervangen",
+      "label": "Oplaadpoort vervangen origineel Apple service pack",
       "price": "€120,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
@@ -182,7 +182,7 @@
     },
     {
       "label": "Simkaart lezer vervangen",
-      "price": "€195,-",
+      "price": "€15,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
