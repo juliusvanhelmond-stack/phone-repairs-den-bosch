@@ -1,13 +1,13 @@
 {
+  "id": "telefoon-reparatie-rosmalen",
   "path": "/telefoon-reparatie-rosmalen",
   "kind": "area",
-  "originalTitle": "Telefoon reparatie Rosmalen",
   "title": "Telefoon reparatie Rosmalen",
   "eyebrow": "Voor Rosmalen",
-  "intro": "Heeft je telefoon schade opgelopen en bent u op zoek naar een betrouwbare telefoon reparatie Rosmalen? Bij Phone Repairs begrijpen we dat uw telefoon een essentieel onderdeel van uw dagelijks leven is. Of het nu gaat om persoonlijke communicatie, werk gerelateerde zaken, of het bijhouden van uw sociale media, een goed functionerende telefoon is cruciaal. Onze deskundige technici staan klaar om u te helpen met alle soorten telefoonreparaties. Wij bieden een breed scala aan diensten, variërend van het repareren van gebroken schermen en het vervangen van batterijen tot het herstellen van waterschade en het oplossen van softwareproblemen.",
+  "intro": "Is je telefoon kapot en woon je in Rosmalen? Phone Repairs zit in Den Bosch, aan de Ploossche Hof 13, en repareert telefoons, tablets en MacBooks op afspraak. Een gebroken scherm, een batterij die snel leeg is, een oplaadpoort die niet meer laadt of waterschade: de meeste reparaties zijn binnen ongeveer een half uur klaar en je kijkt mee.",
   "seo": {
-    "title": "Telefoon reparatie Rosmalen: Deskundige Technici",
-    "description": "Telefoon reparatie Rosmalen nodig? Onze deskundige technici staan klaar om uw telefoon snel en vakkundig te repareren."
+    "title": "Telefoon reparatie Rosmalen | Phone Repairs Den Bosch",
+    "description": "Telefoon kapot en woon je in Rosmalen? Phone Repairs in Den Bosch repareert op afspraak, meestal binnen ongeveer 30 minuten, en je kijkt mee."
   },
   "place": "Rosmalen",
   "placeKind": "plaats",
@@ -15,27 +15,36 @@
   "sections": [
     {
       "heading": "Telefoon reparatie Rosmalen nodig?",
-      "body": [
-        "Bij Phone Repairs Den Bosch kan je meekijken tijdens de meeste reparaties, hoe we je toestel met grote deskundigheid repareren. Bij Phone Repairs Den Bosch zetten we ons dagelijks volledig in om elke reparatie de benodigde tijd en aandacht te geven. Daarom hanteren we een afspraak systeem. Als je een afspraak wilt maken, kun je ons telefonisch bereiken of een WhatsApp bericht sturen."
-      ],
+      "intro": [],
       "bullets": [],
-      "steps": []
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Phone Repairs werkt op afspraak, zodat elke reparatie de tijd en aandacht krijgt die nodig is. Je kijkt mee terwijl Martijn je toestel repareert. Een afspraak maak je via WhatsApp of telefoon op 073 822 0013."
+      ],
+      "image": {}
     },
     {
-      "heading": "Telefoon reparatie Rosmalen bij Phone Repairs",
-      "body": [
-        "Phone Repairs in Den Bosch biedt uitgebreide telefoon reparatie Rosmalen voor diverse telefoons. Of het nu gaat om een iPhone, Samsung, Huawei, of een ander merk, onze ervaren technici hebben de kennis en vaardigheden om je toestel snel en effectief te repareren. Bij Phone Repairs werken we alleen met hoogwaardige, originele onderdelen. Dit garandeert dat uw telefoon na een telefoon reparatie Rosmalen weer als nieuw functioneert. Wij zijn trots op onze transparante dienstverlening: voordat we met een reparatie beginnen, ontvangt u een duidelijke prijsopgave en wordt u geïnformeerd over de geschatte reparatietijd. Onze klantenservice staat altijd klaar om uw vragen te beantwoorden en u te voorzien van de beste oplossing voor uw probleem. Met meer dan 20 jaar ervaring in de reparatiebranche, kunt u vertrouwen op onze expertise en toewijding aan kwaliteit. Wij bieden eerlijke prijzen zonder verborgen kosten en zorgen ervoor dat u een keurige BTW-factuur ontvangt na elke reparatie. Dit maakt ons niet alleen betrouwbaar, maar ook een favoriet bij onze klanten."
-      ],
+      "heading": "iPhone, Samsung en andere merken",
+      "intro": [],
       "bullets": [],
-      "steps": []
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Phone Repairs repareert onder andere iPhone, Samsung, Google, Huawei, OnePlus en Xiaomi, en ook iPads, Samsung-tablets en MacBooks. Voor reparaties worden originele service packs gebruikt van onder andere Apple, Samsung en Google Pixel. Je hoort vooraf wat de reparatie kost en krijgt altijd een btw-factuur. Lukt de reparatie niet, dan betaal je niets. Op de meeste reparaties krijg je 12 maanden garantie op het vervangen onderdeel. Bij waterschade geldt geen garantie."
+      ],
+      "image": {}
     },
     {
-      "heading": "Plan direct een telefoon reparatie Rosmalen in",
-      "body": [
-        "Wacht niet langer en plan vandaag nog uw telefoon reparatie Rosmalen. U kunt eenvoudig een afspraak maken via onze website of door telefonisch contact met ons op te nemen. Onze vriendelijke medewerkers staan klaar om u te helpen en uw telefoon weer in topconditie te brengen. Kies voor Phone Repairs in Rosmalen voor snelle, betrouwbare en professionele telefoonreparaties. Wij zijn uw lokale experts en zorgen ervoor dat je toestel snel weer perfect functioneert. Maak vandaag nog een afspraak en ervaar onze uitstekende service en vakmanschap! Wij begrijpen dat een kapotte telefoon erg vervelend kan zijn en vaak op de meest ongelegen momenten gebeurt. Daarom hebben wij ruime openingstijden en zijn we 7 dagen per week beschikbaar, ook op feestdagen en in de avonden. Dit maakt het eenvoudig voor u om langs te komen wanneer het u uitkomt, zonder lange wachttijden."
-      ],
+      "heading": "Afspraak maken vanuit Rosmalen",
+      "intro": [],
       "bullets": [],
-      "steps": []
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Plan je afspraak via WhatsApp, telefoon of de afspraakpagina. Je kunt zeven dagen per week terecht: van maandag tot en met donderdag tot 20:00 uur, op vrijdag, zaterdag en zondag tot 17:00 uur. Phone Repairs zit aan de Ploossche Hof 13 in Den Bosch en je parkeert gratis voor de deur. Tijdens de reparatie kijk je mee, met een kop koffie of thee erbij. Wil je liever niet langskomen, dan kun je je telefoon ook opsturen."
+      ],
+      "image": {}
     }
   ],
   "unconfirmed": [],
@@ -50,5 +59,5 @@
       "note": "WordPress export 2026-10-12; page last changed 2026-10-09."
     }
   ],
-  "id": "telefoon-reparatie-rosmalen"
+  "originalTitle": "Telefoon reparatie Rosmalen"
 }
