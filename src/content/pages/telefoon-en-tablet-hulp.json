@@ -77,19 +77,19 @@
       "prices": [
         {
           "label": "Nieuwe telefoon of tablet instellen",
-          "price": "€30"
+          "price": "€35"
         },
         {
           "label": "Software updaten naar de nieuwste versie",
-          "price": "€20"
+          "price": "€25"
         },
         {
           "label": "Software herstellen",
-          "price": "€30"
+          "price": "€35"
         },
         {
           "label": "Een bricked Android toestel herstellen",
-          "price": "€85",
+          "price": "€65",
           "note": "Is herstellen niet mogelijk? Dan betaal je €35,-. voor de tijd die we eraan hebben besteed."
         },
         {
