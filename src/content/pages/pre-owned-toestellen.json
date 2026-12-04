@@ -36,35 +36,35 @@
       "prices": [
         {
           "label": "iPhone 15 Pro 256GB",
-          "price": "€725"
+          "price": "€795"
         },
         {
           "label": "iPhone 15 Pro 128GB",
-          "price": "€650"
+          "price": "€700"
         },
         {
           "label": "iPhone 15 256GB",
-          "price": "€600"
+          "price": "€675"
         },
         {
           "label": "iPhone 15 128GB",
-          "price": "€570"
+          "price": "€620"
         },
         {
           "label": "iPhone 14 Pro 256GB",
-          "price": "€615"
+          "price": "€685"
         },
         {
           "label": "iPhone 14 Pro 128GB",
-          "price": "€550"
+          "price": "€625"
         },
         {
           "label": "iPhone 14 256GB",
-          "price": "€550"
+          "price": "€585"
         },
         {
           "label": "iPhone 14 128GB",
-          "price": "€465"
+          "price": "€500"
         }
       ],
       "body": [],
