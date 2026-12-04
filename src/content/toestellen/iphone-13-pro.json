@@ -26,7 +26,7 @@
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "175,-",
+      "price": "€230,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "label": "Oplaadpoort origineel Apple service pack vervangen",
+      "label": "Oplaadpoort vervangen origineel Apple service pack",
       "price": "€115,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
@@ -212,48 +212,6 @@
       "original": true,
       "softOled": false,
       "links": []
-    },
-    {
-      "label": "Apple MagSafe oplader MFi (Made For iPhone) certificaat",
-      "price": "€45,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "Apple Lightning kabel MFi (Made For iPhone) certificaat",
-      "price": "€20,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "Apple lader 20 Watt USB-C MFi (Made For iPhone) certificaat",
-      "price": "€25,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",

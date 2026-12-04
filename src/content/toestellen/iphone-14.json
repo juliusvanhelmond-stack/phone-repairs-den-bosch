@@ -12,7 +12,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€115,-",
+      "price": "€155,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -26,7 +26,7 @@
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "€140,-",
+      "price": "€210,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "label": "Oplaadpoort origineel Apple service pack vervangen",
+      "label": "Oplaadpoort vervangen origineel Apple service pack",
       "price": "€110,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
@@ -217,62 +217,6 @@
       "original": true,
       "softOled": false,
       "links": []
-    },
-    {
-      "label": "Apple MagSafe oplader MFi (Made For iPhone) certificaat",
-      "price": "€45,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "Apple Lightning kabel MFi (Made For iPhone) certificaat",
-      "price": "€20,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "Apple lader 20 Watt USB-C MFi (Made For iPhone) certificaat",
-      "price": "€25,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "Apple USB‑C-naar-Lightning-kabel (1 m) MFi (Made For iPhone) certificaat",
-      "price": "€20,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",

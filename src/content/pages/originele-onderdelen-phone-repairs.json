@@ -4,7 +4,7 @@
   "kind": "service",
   "title": "Originele onderdelen",
   "eyebrow": "Onderdelen",
-  "intro": "Bij Phone Repairs Den Bosch leveren we betrouwbaar vakwerk voor je telefoon, tablet, MacBook of Nintendo Switch. Dankzij onze 20 jaar ervaring en het gebruik van originele en hoogwaardige onderdelen bieden we kwaliteit zonder concessies, zodat je toestel weer optimaal functioneert en je er met een gerust hart op kunt vertrouwen.",
+  "intro": "Bij Phone Repairs Den Bosch leveren we betrouwbaar vakwerk voor je telefoon, tablet, MacBook of Nintendo Switch. Dankzij onze ruim 20 jaar lange ervaring met reparaties. En het gebruik van originele en hoogwaardige onderdelen bieden we kwaliteit reparaties zonder concessies, zodat je toestel weer optimaal functioneert en je er met een gerust hart op kunt vertrouwen.",
   "seo": {
     "title": "Originele onderdelen voor het behoud van originele kwaliteit",
     "description": "Ontdek waarom originele onderdelen essentieel zijn voor je toestel. Kwaliteit en vakmanschap staan voorop in onze reparaties."
@@ -32,28 +32,13 @@
       "image": {}
     },
     {
-      "heading": "iPhone schermen en onderdelen",
-      "intro": [
-        "Voor iPhone scherm, batterij en achtercamera maken wij gebruik van originele Apple Service Pack onderdelen of originele pulled onderdelen, aan jouw de keuze. Voor alle andere onderdelen gebruiken we uitsluitend Apple Service Pack onderdelen.",
-        "Originele Pulled schermen en onderdelen demonteren wij zelf uit nieuwe iPhone’s of wij kopen deze in bij demontage bedrijven. Op deze manier verkrijgen wij de volledig originele schermen en onderdelen. En kunnen we jou de beste reparaties aanbieden voor je iPhone."
-      ],
-      "bullets": [
-        "Apple Service Pack schermen en onderdelen verschijnen in de reparatie geschiedenis in je instellingen app (vanaf iOS 18) als 'origineel Apple onderdeel'.",
-        "Origineel pulled schermen en onderdelen verschijnen in de reparatie geschiedenis in je instellingen app (vanaf iOS 18) als 'gebruikt' onderdeel. Omdat het scherm of ander vervangen onderdeel afkomstig (pulled) is van een andere iPhone. "
-      ],
-      "steps": [],
-      "prices": [],
-      "body": [],
-      "image": {}
-    },
-    {
       "heading": "iPhone onderdelen kalibreren",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Vanaf iOS 18 en de iPhone 12 en hoger, is het mogelijk na een scherm, batterij, camera en backcover reparaties het onderdeel te kalibreren (de nieuwe onderdelen koppelen) aan je iPhone. Je toestel moet ge-update zijn naar de nieuwste iOS versie die beschikbaar is, anders is kalibreren niet mogelijk. ",
+        "Vanaf iOS 26 en de iPhone 13 en hoger, is het mogelijk na een scherm, batterij, camera, behuizing, Face Id module en backcover reparaties het onderdeel te kalibreren (de nieuwe onderdelen koppelen) aan je iPhone. Je toestel moet ge-update zijn naar de nieuwste iOS versie die beschikbaar is, anders is kalibreren niet mogelijk. ",
         "Als een van bovenstaande onderdelen vervangen zijn dan ben je na reparatie in staat om te controleren, in de instellingen, dat het een origineel onderdeel betreft. Dit is een 'onderhoudsboekje', zodat je inzicht krijgt welke onderdelen vervangen zijn en welke kwaliteit is gebruikt.",
         "Als je iPhone is gerepareerd, verschijnt het gedeelte 'Onderdelen- en servicegeschiedenis' onder 'Instellingen' > 'Algemeen' > 'Info’ op je iPhone. Als de reparatie met originele Apple service pack onderdelen en processen is uitgevoerd, zie je 'Origineel' naast het onderdeel staan. ",
         "Bij pulled onderdelen staat er ‘Gebruikt’ omdat deze onderdelen uit een andere nieuwe iPhone komen."
