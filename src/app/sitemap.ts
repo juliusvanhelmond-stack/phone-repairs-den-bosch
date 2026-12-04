@@ -6,6 +6,7 @@ import {
   brands,
   devicePath,
   devices,
+  isDutchOnly,
   landingPages,
   repairPath,
   repairs,
@@ -16,8 +17,10 @@ import { absoluteUrl } from "@/lib/seo";
 
 /** One entry per locale, each listing its language alternates (hreflang). */
 function entries(path: string, priority: number): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(locales.map((l) => [l, absoluteUrl(localizePath(path, l))]));
-  return locales.map((l) => ({
+  // Dutch-only pages (area pages, untranslated posts): no English URL in the sitemap.
+  const langs = isDutchOnly(path) ? locales.filter((l) => l === "nl") : locales;
+  const languages = Object.fromEntries(langs.map((l) => [l, absoluteUrl(localizePath(path, l))]));
+  return langs.map((l) => ({
     url: absoluteUrl(localizePath(path, l)),
     priority: l === "nl" ? priority : Math.round(priority * 0.8 * 10) / 10,
     alternates: { languages },

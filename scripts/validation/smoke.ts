@@ -80,11 +80,17 @@ const ROUTES = [
 const REDIRECTS: [string, string][] = [
   ["/over-phone-repairs/", "/over-ons"],
   ["/afspraak-maken/", "/afspraak"],
-  ["/iphone-reparaties-oirschot/", "/telefoon-reparatie-oirschot"],
+  // Place pages merged by HV Media (2026-12-03): small places without their own page go to /werkgebied.
+  ["/iphone-reparaties-oirschot/", "/werkgebied"],
   // SEO audit HV Media (2026-10-13): old series and utility pages
   ["/pixel-9-serie/", "/reparaties/google"],
   ["/iphone-16-serie/", "/reparaties/apple"],
-  ["/telefoon-reparatie-eindhoven-2/", "/telefoon-reparatie-eindhoven"],
+  ["/telefoon-reparatie-eindhoven-2/", "/werkgebied"],
+  // Dutch-only pages (HV Media, 2026-12-03): no English area pages or untranslated posts.
+  ["/en/telefoon-reparatie-waalwijk", "/en/service-area"],
+  // Model renamed by the shop in the CMS (GT2 Pro → GT 8 Pro).
+  ["/reparaties/realme/realme-gt2-pro", "/reparaties/realme/realme-gt-8-pro"],
+  ["/en/blog/iphone-diagnostic-mode", "/blog-post/iphone-diagnostic-mode"],
   ["/moederbord-reparatie/", "/moederbord-reparatie-den-bosch"],
   // Old place URL not in the export (renamed page): matched by place
   ["/iphone-reparaties-vught/", "/telefoon-reparatie-vught"],
@@ -399,8 +405,10 @@ async function main() {
     const home = await (await fetch(BASE + "/")).text();
     const h1s = home.match(/<h1[\s>][\s\S]*?<\/h1>/g) ?? [];
     assert(h1s.length === 1 && /Telefoon reparatie Den Bosch/.test(h1s[0]), `homepage h1: ${h1s.join(" | ")}`);
-    const area = await (await fetch(BASE + "/iphone-reparatie-waalwijk")).text();
-    assert(area.includes("Snelle en betrouwbare iPhone reparatie in Waalwijk"), "area page lacks its original text");
+    // Area pages were rewritten by HV Media (2026-12-03): check the merged page, not its wording.
+    const area = await (await fetch(BASE + "/telefoon-reparatie-waalwijk")).text();
+    assert(/<h1[\s>][\s\S]*?Waalwijk[\s\S]*?<\/h1>/.test(area), "area page lacks its heading");
+    assert(!area.includes('hreflang="en"'), "Dutch-only area page still has an English alternate");
   });
 
   await check("theme: follows the device, switch toggles and remembers the choice", async () => {

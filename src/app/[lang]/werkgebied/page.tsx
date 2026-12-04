@@ -55,10 +55,18 @@ export default async function AreaIndexPage() {
                   <ul className="mt-5 space-y-2">
                     {g.pages.map((page) => localizeLanding(page, locale)).map((p) => (
                       <li key={p.id}>
-                        <Link href={p.path} className="group inline-flex items-center gap-2 text-accent-strong hover:text-accent">
-                          {p.title}
-                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                        </Link>
+                        {locale === "en" ? (
+                          // Area pages are Dutch only (SEO advice HV Media, 2026-12-03).
+                          <a href={p.path} hrefLang="nl" className="group inline-flex items-center gap-2 text-accent-strong hover:text-accent">
+                            {p.title} <span className="text-sm text-muted">(Dutch)</span>
+                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                          </a>
+                        ) : (
+                          <Link href={p.path} className="group inline-flex items-center gap-2 text-accent-strong hover:text-accent">
+                            {p.title}
+                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                          </Link>
+                        )}
                       </li>
                     ))}
                   </ul>

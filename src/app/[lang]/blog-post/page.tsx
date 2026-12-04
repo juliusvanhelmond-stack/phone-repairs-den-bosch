@@ -5,7 +5,7 @@ import { DemoNote } from "@/components/devices/demo-note";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Reveal } from "@/components/motion/reveal";
-import { blogPath, blogPosts, localizeBlog } from "@/lib/catalog";
+import { blogPath, blogPosts, isDutchOnly, localizeBlog } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
@@ -52,7 +52,11 @@ export default async function BlogIndexPage() {
       </PageIntro>
       <section className="py-10 lg:py-14">
         <ul className="container-page grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.map((p) => localizeBlog(p, locale)).map((post, i) => (
+          {/* English lists only translated posts; the others are Dutch only (SEO advice HV Media, 2026-12-03). */}
+          {blogPosts
+            .filter((p) => locale === "nl" || !isDutchOnly(blogPath(p.slug)))
+            .map((p) => localizeBlog(p, locale))
+            .map((post, i) => (
             <li key={post.id}>
               <Reveal delay={i * 0.04} className="h-full">
                 <Link
