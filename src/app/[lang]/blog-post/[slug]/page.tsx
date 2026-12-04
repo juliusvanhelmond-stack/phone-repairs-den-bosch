@@ -13,7 +13,7 @@ import { BlogPriceList } from "@/components/blog/blog-price-list";
 import Image, { type StaticImageData } from "next/image";
 import hydrogelIcon from "@/assets/page-icons/blog-hydrogel.png";
 
-/** Illustration next to the title of some posts, as on the info pages (sent by Martijn, e-mail 2026-12-02). */
+/** Illustration next to the title of some posts, as on the info pages (sent by Martijn; hydrogel logo e-mail 2026-12-03). */
 const POST_ICONS: Record<string, StaticImageData> = {
   "flexible-hydrogel-screen-protectors": hydrogelIcon,
 };

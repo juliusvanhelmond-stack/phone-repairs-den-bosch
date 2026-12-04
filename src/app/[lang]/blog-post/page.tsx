@@ -8,6 +8,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { blogPath, blogPosts, localizeBlog } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
+import Image from "next/image";
+// Sent by Martijn (e-mail 2026-12-02, placement corrected 2026-12-03).
+import blogIcon from "@/assets/page-icons/blog-overzicht.png";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
@@ -34,6 +37,11 @@ export default async function BlogIndexPage() {
           "Over waterschade, batterijen, schermen en hoe je je toestel heel houdt.",
           "About water damage, batteries, screens and how to keep your device in one piece.",
         )}
+        aside={
+          <div className="tone-light mx-auto grid size-40 place-items-center rounded-[var(--radius-panel)] bg-white p-4 shadow-[var(--shadow-lift)] sm:size-48 lg:size-56">
+            <Image src={blogIcon} alt="" sizes="(min-width: 1024px) 14rem, 12rem" className="h-full w-full object-contain" />
+          </div>
+        }
       >
         <DemoNote className="max-w-2xl">
           {t(
