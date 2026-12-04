@@ -16,9 +16,9 @@
       "heading": "Waar kunnen we je mee helpen?",
       "intro": [],
       "bullets": [
-        "Gegevens overzetten: we helpen je met het overzetten van foto’s, contacten, bestanden, apps en – waar mogelijk – WhatsApp-gesprekken van je oude naar je nieuwe toestel.",
+        "Gegevens overzetten: we helpen je met het overzetten van foto’s, contacten, bestanden, apps en WhatsApp-gesprekken van je oude naar je nieuwe toestel.",
         "Nieuw toestel instellen: van accounts en e-mail tot de belangrijkste instellingen en apps. Zo is je nieuwe telefoon of tablet direct klaar voor gebruik.",
-        "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter of andere apparaten.",
+        "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter, saturatiemeter, bloeddruk meter of andere medische apparaten.",
         "Instellingen en problemen oplossen: werkt een bepaalde functie niet zoals verwacht? Dan kijken we samen naar de instellingen en zoeken we naar een passende oplossing.",
         "Persoonlijke uitleg: geen ingewikkelde technische verhalen, maar heldere uitleg en praktische tips waarmee je direct aan de slag kunt."
       ],
@@ -42,27 +42,27 @@
           "price": "€15"
         },
         {
-          "label": "Oorluidspreker schoonmaken (inwendig)*",
+          "label": "Oorluidspreker schoonmaken (inwendig)",
           "price": "€40"
         },
         {
-          "label": "Medialuidspreker schoonmaken (inwendig)*",
+          "label": "Medialuidspreker schoonmaken (inwendig)",
           "price": "€40"
         },
         {
-          "label": "Microfoon schoonmaken (inwendig)*",
+          "label": "Microfoon schoonmaken (inwendig)",
           "price": "€40"
         },
         {
-          "label": "Selfiecamera voorzijde schoonmaken (inwendig)*",
+          "label": "Selfiecamera voorzijde schoonmaken (inwendig)",
           "price": "€40"
         },
         {
-          "label": "Camera's achterzijde schoonmaken (inwendig)*",
+          "label": "Camera's achterzijde schoonmaken (inwendig)",
           "price": "€40"
         },
         {
-          "label": "Toestel geheel inwendig schoonmaken: speakers, oplaadpoort, camera's, microfoons enz.*",
+          "label": "Toestel geheel inwendig schoonmaken: speakers, oplaadpoort, camera's, microfoons enz.",
           "price": "€80"
         }
       ],
@@ -111,12 +111,17 @@
       "steps": [],
       "prices": [
         {
+          "label": "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter of andere apparaten.",
+          "price": "€50",
+          "note": "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter of andere apparaten."
+        },
+        {
           "label": "Uitleg en demonstratie van mogelijkheden toestel (per half uur)",
-          "price": "€35"
+          "price": "€40"
         },
         {
           "label": "Problemen oplossen (per half uur)",
-          "price": "€35"
+          "price": "€40"
         }
       ],
       "body": [],

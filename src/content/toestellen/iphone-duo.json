@@ -13,7 +13,7 @@
   "prices": [
     {
       "label": "Scherm buitendisplay vervangen origineel Apple service pack.",
-      "price": "€575,-",
+      "price": "€500,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -145,40 +145,6 @@
       "label": "Simkaart houder vervangen",
       "price": "€25,-",
       "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "links": []
-    },
-    {
-      "label": "Apple MagSafe oplader MFi (Made For iPhone) certificaat",
-      "price": "€45,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "Apple USB-C kabel MFi (Made For iPhone) certificaat",
-      "price": "€20,-",
-      "repairId": "accessoire",
-      "popular": false,
-      "original": false,
-      "links": [
-        {
-          "text": "MFi",
-          "href": "https://en.wikipedia.org/wiki/MFi_Program"
-        }
-      ]
-    },
-    {
-      "label": "TPU iPhone Duo case, shock absorberend ",
-      "price": "€25,-",
-      "repairId": "auto",
       "popular": false,
       "original": true,
       "links": []
