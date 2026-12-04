@@ -15,6 +15,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -23,6 +24,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "softOled": false,
       "links": []
     },
     {
@@ -31,6 +33,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     }
   ],

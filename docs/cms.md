@@ -104,3 +104,5 @@ Wijzigingen in het beheer gaan één keer per dag live, om 10:00. Alles wat vó�
 daarna binnen een paar minuten op de site; wat na 10:00 wordt opgeslagen, gaat de volgende dag om 10:00 live.
 Dit scheelt veel bouwkosten bij Vercel (elke opslag bouwde eerst de hele site opnieuw). Moet iets eerder live,
 dan zetten wij het handmatig door.
+
+Price rows (Toestellen en prijzen): the switches "Meest gekozen", "Origineel" and, since 2026-12-04, "Soft OLED" (badge linking to /iphone-premium-oled-scherm) are set per row by the shop. Every existing row got an explicit Soft OLED value (on where the label names Soft/premium OLED), so saving a device in the CMS keeps today's badges.

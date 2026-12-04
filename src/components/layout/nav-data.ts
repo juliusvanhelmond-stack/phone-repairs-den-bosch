@@ -34,6 +34,8 @@ const moreLinks: { label: string; labelEn?: string; page?: string; blog?: string
   // Added on client request 2026-11-02.
   { label: "Data recovery", page: "data-recovery" },
   { label: "Klantenservice", page: "klantenservice-phone-repairs" },
+  // Back on client request 2026-12-04; the shop fills the page in the CMS.
+  { label: "Zakelijke reparatie", labelEn: "Business repairs", page: "zakelijke-reparatie" },
   { label: "Blog", href: "/blog-post" },
   // Shown once the shop has added an article in the CMS (client request 2026-12-02).
   ...(hasAccessories ? [{ label: "Accessoires", labelEn: "Accessories", href: ACCESSORIES_PATH }] : []),

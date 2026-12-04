@@ -25,7 +25,7 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
-import { cn, formatEuro, isSoftOled, normalizeSearch, priceRowNote } from "@/lib/utils";
+import { cn, formatEuro, normalizeSearch, priceRowNote } from "@/lib/utils";
 
 export type FinderCategory = { id: string; name: string; plural: string; description: string };
 export type FinderBrand = {
@@ -602,7 +602,7 @@ function ModelSearch({
   );
 }
 
-type PriceOption = { repairId: string; label: string; amount: number | null; status: string; popular: boolean; original?: boolean };
+type PriceOption = { repairId: string; label: string; amount: number | null; status: string; popular: boolean; original?: boolean; softOled?: boolean };
 
 /** Price rows per device, fetched once from the prerendered /api/prijzen/[device]. */
 const priceCache = new Map<string, Promise<PriceOption[]>>();
@@ -740,7 +740,7 @@ function FinderResult({
                         {t("Origineel", "Original")}
                       </span>
                     )}
-                    {isSoftOled(r.label) && (
+                    {r.softOled && (
                       <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
                         Soft OLED
                       </span>

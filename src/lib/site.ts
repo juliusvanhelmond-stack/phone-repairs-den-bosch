@@ -111,6 +111,9 @@ export const site = {
   },
   parkingNote: "Gratis parkeren voor de deur",
   /** "Plan je route" link the client asked for (e-mail 2026-10-16), verbatim. */
+  /** Starts navigation in Google Maps (on phones the app), from Martijn's e-mail signature (2026-12-04), kept exactly. */
+  navigateUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=Phone%20Repairs%2C%20Ploossche%20Hof%2013%2C%205233%20HA%20%27s-Hertogenbosch&dir_action=navigate",
   routeUrl: "https://www.google.com/maps?ll=51.71568,5.323959&z=13&t=m&hl=nl&gl=NL&mapclient=embed&cid=15650285209832125331",
   /** The Google Maps card embedded on the current site (contact block), verbatim (client request 2026-10-21). */
   mapEmbedUrl:

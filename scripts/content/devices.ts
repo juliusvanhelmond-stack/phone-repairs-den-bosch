@@ -20,7 +20,9 @@ type Link = { text: string; href: string };
 
 /** One price row as stored in the CMS: the price is the text the shop types, e.g. "€130,-". */
 /** `original`: shows the "Origineel" badge (client request 2026-11-04); missing = the label mentions "origineel". */
-export type PriceEntry = { label: string; price: string; repairId: string; popular: boolean; original?: boolean; links: Link[] };
+export type PriceEntry = { label: string; price: string; repairId: string; popular: boolean; original?: boolean; softOled?: boolean; links: Link[] };
+/** `softOled`: shows the "Soft OLED" badge (client request 2026-12-04); missing = the label mentions Soft/premium OLED. */
+const SOFT_OLED_LABEL = /\b(soft|premium) oled\b/i;
 
 export type DeviceEntry = {
   name: string;
@@ -164,6 +166,7 @@ export function fromEntry(slug: string, e: DeviceEntry, errors: string[], root =
           ...(p.popular ? { popular: true } : {}),
           // Accessories never get the badge; a row without the field falls back to its label.
           original: repairId !== null && (p.original ?? /\borigine(el|le)\b/i.test(label)),
+          ...(repairId !== null && (p.softOled ?? SOFT_OLED_LABEL.test(label)) ? { softOled: true } : {}),
           ...(links.length ? { links } : {}),
         },
       ];
