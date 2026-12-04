@@ -212,7 +212,7 @@ async function main() {
     // The shop edits its prices in the CMS since 2026-10-21: check that an amount is shown, not which one.
     assert(/€\s?\d+/.test((await row.textContent()) ?? ""), `row: ${await row.textContent()}`);
     await page.getByRole("heading", { name: "Batterij vervangen" }).waitFor();
-    await page.getByRole("heading", { name: "Accessoires" }).waitFor();
+    // No "Accessoires" check: the shop moved accessories to their own page (CMS, 2026-12-04).
     // "Meest gekozen", and the "Origineel" badge linking to the quality's explanation page (client request 2026-12-02)
     await page.goto(BASE + "/reparaties/apple/iphone-14-pro");
     await page.getByText("Meest gekozen").first().waitFor();
