@@ -112,16 +112,16 @@
       "prices": [
         {
           "label": "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter of andere apparaten.",
-          "price": "€45",
+          "price": "€50",
           "note": "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter of andere apparaten."
         },
         {
           "label": "Uitleg en demonstratie van mogelijkheden toestel (per half uur)",
-          "price": "€35"
+          "price": "€40"
         },
         {
           "label": "Problemen oplossen (per half uur)",
-          "price": "€35"
+          "price": "€40"
         }
       ],
       "body": [],
