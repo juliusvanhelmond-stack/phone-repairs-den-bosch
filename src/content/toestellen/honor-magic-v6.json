@@ -1,0 +1,103 @@
+{
+  "name": "Honor Magic V6",
+  "brandId": "honor",
+  "categoryId": "smartphone",
+  "series": "Honor Magic V",
+  "order": 26400,
+  "art": "phone-foldable",
+  "photo": "/images/toestellen/honor-magic-v6/photo.jpg",
+  "popular": false,
+  "aliases": [],
+  "prices": [
+    {
+      "label": "Scherm buitendisplay origineel vervangen (origineel Honor service pack, zoals Honor vereist)",
+      "price": "€350,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Scherm binnendisplay, frame en scharnier vervangen Scherm incl. frame vervangen (origineel Honor service pack, zoals Honor vereist)",
+      "price": "€1200,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Backcover incl. cameralenzen vervangen",
+      "price": "€225,-",
+      "repairId": "achterkant-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterijen vervangen",
+      "price": "€200,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€150,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€140,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€30,--",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Honor Magic V6 reparatie bij Phone Repairs",
+    "description": "Heeft u schade aan uw Honor Magic V6? Wij bieden snelle en professionele Honor Magic V5 reparatie met garantie."
+  },
+  "legacyUrls": [
+    "https://www.phonerepairs.nl/honor-reparatie/honor-magic-v5/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.phonerepairs.nl/honor-reparatie/honor-magic-v5/",
+      "verification": "verified-source",
+      "capturedAt": "2026-10-12",
+      "note": "WordPress export 2026-10-12; page last changed 2026-07-07."
+    }
+  ],
+  "extra": {
+    "wordpress": {
+      "pageId": "41936",
+      "pageTitle": "Honor Magic V5",
+      "modified": "2026-07-07 10:56:00"
+    }
+  },
+  "priceSource": {
+    "sourceUrl": "https://www.phonerepairs.nl/honor-reparatie/honor-magic-v5/",
+    "capturedAt": "2026-10-12",
+    "updatedAt": "2026-07-07"
+  }
+}
