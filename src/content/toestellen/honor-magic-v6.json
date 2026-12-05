@@ -3,7 +3,7 @@
   "brandId": "honor",
   "categoryId": "smartphone",
   "series": "Honor Magic V",
-  "order": 26400,
+  "order": 26300,
   "art": "phone-foldable",
   "photo": "/images/toestellen/honor-magic-v6/photo.jpg",
   "popular": false,
@@ -20,7 +20,7 @@
     },
     {
       "label": "Scherm binnendisplay, frame en scharnier vervangen Scherm incl. frame vervangen (origineel Honor service pack, zoals Honor vereist)",
-      "price": "€1200,-",
+      "price": "€995,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -29,7 +29,7 @@
     },
     {
       "label": "Backcover incl. cameralenzen vervangen",
-      "price": "€225,-",
+      "price": "€185,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
