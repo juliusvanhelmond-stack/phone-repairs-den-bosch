@@ -1,0 +1,14 @@
+{
+  "question": "Repareren jullie ook Apple Watch?",
+  "answer": "Helaasj zijn we hiermee gestopt omdat de reparatie met originele onderdelen duurder is dan de Apple Watch waard is.",
+  "order": 500,
+  "repairIds": [
+    "scherm-vervangen",
+    "batterij-vervangen",
+    "oplaadpoort-repareren",
+    "achterkant-vervangen",
+    "camera-repareren",
+    "waterschade",
+    "overige-reparaties"
+  ]
+}
