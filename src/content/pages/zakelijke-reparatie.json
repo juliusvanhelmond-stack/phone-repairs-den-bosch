@@ -3,8 +3,8 @@
   "path": "/veelgestelde-vragen/zakelijke-reparatie",
   "kind": "faq-topic",
   "title": "Zakelijke reparatie",
-  "eyebrow": "Voor bedrijven",
-  "intro": "Werkt je team met smartphones en tablets? Dan wil je dat een kapot toestel snel weer werkt.",
+  "eyebrow": "Phone Repairs Business",
+  "intro": "Jouw bedrijf verdient een betrouwbare reparatiepartner.\n\nEen zakelijke smartphone, tablet of MacBook is tegenwoordig een onmisbaar onderdeel van de werkdag. Een defect toestel betekent verminderde productiviteit, verminderde bereikbaarheid en onnodige kosten.",
   "seo": {
     "title": "Zakelijke reparatie · Phone Repairs Den Bosch",
     "description": "Smartphone van een medewerker kapot? Zakelijke reparaties bij Phone Repairs zijn meestal binnen 30 minuten klaar, met originele onderdelen."
@@ -19,30 +19,37 @@
       "steps": [],
       "prices": [],
       "body": [
+        "Bij Phone Repairs begrijpen we dat als geen ander. Daarom combineren we professionele reparaties met snelheid, kwaliteit, flexibiliteit en persoonlijke service. Of je nu zelfstandig ondernemer bent of verantwoordelijk bent voor honderden zakelijke toestellen, bij Phone Repairs ben je aan het juiste adres.",
         "Zakelijke reparaties zijn meestal binnen 30 minuten klaar, terwijl jij of je medewerker meekijkt."
       ],
       "image": {}
     },
     {
-      "heading": "Onderdelen",
+      "heading": "originele onderdelen",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Er wordt gewerkt met originele onderdelen. Reparaties met onderdelen die je zelf hebt gekocht, worden niet uitgevoerd."
+        "Er wordt gewerkt met originele onderdelen. Reparaties met onderdelen die je zelf hebt gekocht, worden niet uitgevoerd.",
+        "Wij gebruiken originele servicepack-onderdelen, voor alle merken. Direct aan ons geleverd vanuit de fabrikant. Nieuw in de fabrieksverpakking, met de top kwaliteit die je van het betreffende merk mag verwachten.\n"
       ],
       "image": {}
     },
     {
-      "heading": "Prijzen",
+      "heading": "De zakelijke voordelen op een rij",
       "intro": [],
-      "bullets": [],
+      "bullets": [
+        "De meeste reparaties binnen 30 minuten",
+        "Originele service pack onderdelen",
+        "Eén vast en deskundig aanspreekpunt",
+        "Zeven dagen per week geopend",
+        "Zorgvuldige omgang met concurrentie gevoelige bedrijfsgegevens",
+        "Duidelijke prijzen vooraf"
+      ],
       "steps": [],
       "prices": [],
-      "body": [
-        "Alle prijzen zijn inclusief montage en 21% btw."
-      ],
+      "body": [],
       "image": {}
     }
   ],
