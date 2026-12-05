@@ -22,7 +22,7 @@ export async function PaymentFact({ compact = false }: { compact?: boolean }) {
           {t("Betalen met pin of contant", "Pay by card or cash")}
         </span>
         <span className="block text-sm leading-relaxed text-muted">
-          {t("Contactloos pinnen of contant betalen in de winkel.", "Contactless card payment or cash in the shop.")}
+          {t("Contactloos pinnen of contant betalen.", "Contactless card payment or cash.")}
         </span>
       </span>
     </li>

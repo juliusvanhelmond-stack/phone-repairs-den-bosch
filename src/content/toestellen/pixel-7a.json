@@ -22,6 +22,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -30,6 +31,7 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -38,6 +40,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -46,6 +49,7 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -54,6 +58,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -62,6 +67,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -70,6 +76,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     }
   ],

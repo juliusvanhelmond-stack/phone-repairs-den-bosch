@@ -95,6 +95,4 @@ export function priceRowsDisplay<T extends { label: string; original?: boolean }
  */
 export const QUALITY_LINK = /^(origineel (pulled|apple service pack)|phone repairs soft oled|premium oled)$/i;
 export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
-/** Rows with the shop's own Soft OLED screen get a "Soft OLED" badge. */
-export const isSoftOled = (label: string) => /\b(soft|premium) oled\b/i.test(label);
 

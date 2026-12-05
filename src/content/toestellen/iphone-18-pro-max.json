@@ -19,6 +19,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -32,6 +33,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -45,6 +47,7 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -58,6 +61,7 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -71,6 +75,7 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -84,6 +89,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -97,6 +103,7 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -105,6 +112,7 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -118,6 +126,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -131,6 +140,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -144,6 +154,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -152,6 +163,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -165,6 +177,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -178,6 +191,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -186,6 +200,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "softOled": false,
       "links": []
     },
     {
@@ -194,6 +209,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     }
   ],

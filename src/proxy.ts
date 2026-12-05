@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { blogPath, blogPosts, brands, devices, landingPages, repairs } from "@/lib/catalog";
+import { blogPath, blogPosts, brands, devices, dutchOnlyEnglishTarget, isDutchOnly, landingPages, repairs } from "@/lib/catalog";
 import { hasUntranslatedSegment, localizePath, parsePublicPath } from "@/lib/i18n";
 import { staticPaths } from "@/lib/routes";
 
@@ -64,6 +64,10 @@ export async function proxy(request: NextRequest) {
   }
 
   const { locale, nlPath } = parsePublicPath(pathname);
+  // Dutch-only pages have no English version (SEO advice HV Media, 2026-12-03).
+  if (locale === "en" && isDutchOnly(nlPath)) {
+    return NextResponse.redirect(new URL(dutchOnlyEnglishTarget(nlPath), request.url), 301);
+  }
   // Old place pages that are no longer in the export (renamed or trashed, but possibly still
   // linked from elsewhere): to the page for the same place.
   const place = locale === "nl" && !known.has(nlPath) ? placePageFor(nlPath) : null;

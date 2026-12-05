@@ -254,6 +254,11 @@ export default config({
               description: "Toont het label 'Origineel' bij deze reparatie (niet bij accessoires).",
               defaultValue: true,
             }),
+            softOled: fields.checkbox({
+              label: "Soft OLED",
+              description: "Toont het label 'Soft OLED' (met link naar de uitlegpagina) bij deze reparatie.",
+              defaultValue: false,
+            }),
             links: fields.array(
               fields.object({
                 text: fields.text({ label: "Tekst uit de omschrijving", description: "Precies zoals in de omschrijving, bijv. 'origineel Apple service pack'." }),

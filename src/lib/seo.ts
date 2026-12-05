@@ -4,6 +4,7 @@ import { localeTag, localizePath, type Locale } from "@/lib/i18n";
 import { allowIndexing, site } from "@/lib/site";
 // Title/description per URL, edited in the CMS (src/content/seo), merged by `npm run content`.
 import seoOverridesJson from "@/data/generated/seo-overrides.json";
+import { isDutchOnly } from "@/lib/catalog";
 
 type SeoOverride = { path: string; title?: string; description?: string };
 const seoOverrides = new Map((seoOverridesJson as SeoOverride[]).map((o) => [o.path, o]));
@@ -52,7 +53,8 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: { nl: path, en: localizePath(path, "en"), "x-default": path },
+      // Dutch-only pages (area pages, untranslated posts) have no English alternate.
+      languages: isDutchOnly(path) ? { nl: path, "x-default": path } : { nl: path, en: localizePath(path, "en"), "x-default": path },
     },
     openGraph: {
       title,

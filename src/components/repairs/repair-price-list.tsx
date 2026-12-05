@@ -5,7 +5,7 @@ import { fromPrice, getBrand, getPriceList, repairPath } from "@/lib/catalog";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
-import { QUALITY_LINK, SOFT_OLED_PAGE, formatEuro, isSoftOled, priceRowNote, priceRowsDisplay } from "@/lib/utils";
+import { QUALITY_LINK, SOFT_OLED_PAGE, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
@@ -114,7 +114,7 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
             <span className="text-ink-soft" lang="nl">
               <RowLabel row={{ ...row, label: shown.label }} />
               {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i)} />}
-              {isSoftOled(row.label) && <OriginalBadge label="Soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
+              {row.softOled && <OriginalBadge label="Soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
               {row.popular && (
                 <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                   {t("Meest gekozen", "Most chosen")}

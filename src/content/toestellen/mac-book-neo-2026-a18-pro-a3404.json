@@ -20,6 +20,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -33,6 +34,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -46,6 +48,7 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -59,6 +62,7 @@
       "repairId": "accessoire",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -72,6 +76,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -85,6 +90,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -98,6 +104,7 @@
       "repairId": "overige-reparaties",
       "popular": true,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -111,6 +118,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -124,6 +132,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -132,6 +141,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "softOled": false,
       "links": []
     },
     {
@@ -140,6 +150,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "softOled": false,
       "links": []
     },
     {
@@ -148,6 +159,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     }
   ],

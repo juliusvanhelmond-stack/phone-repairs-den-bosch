@@ -16,6 +16,7 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -24,6 +25,7 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -32,6 +34,7 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -40,6 +43,7 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     }
   ],

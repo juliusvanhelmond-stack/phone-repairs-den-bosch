@@ -16,6 +16,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -24,6 +25,7 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -32,6 +34,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -40,6 +43,7 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -48,6 +52,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "softOled": false,
       "links": []
     },
     {
@@ -56,6 +61,7 @@
       "repairId": "auto",
       "popular": false,
       "original": false,
+      "softOled": false,
       "links": []
     }
   ],

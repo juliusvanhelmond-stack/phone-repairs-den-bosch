@@ -20,6 +20,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -33,6 +34,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -41,6 +43,7 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     },
     {
@@ -49,6 +52,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "softOled": false,
       "links": []
     }
   ],

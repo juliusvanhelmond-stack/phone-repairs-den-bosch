@@ -276,3 +276,17 @@ export const localizeFaq = (f: z.infer<typeof faqItemSchema>, locale: Locale) =>
 export const localizeClaim = (c: z.infer<typeof claimSchema>, locale: Locale) => overlay(c, englishContent.claims, locale);
 export const localizeLanding = (p: LandingPage, locale: Locale) => overlay(p, englishContent.landingPages, locale);
 export const localizeBlog = (p: z.infer<typeof blogArticleSchema>, locale: Locale) => overlay(p, englishContent.blog, locale);
+
+/**
+ * Pages that exist in Dutch only (SEO advice HV Media, 2026-12-03): area pages and blog posts without an
+ * English text. Their /en URL redirects (area pages to the English service area, posts to the Dutch post)
+ * and they have no English hreflang or sitemap entry.
+ */
+export function isDutchOnly(path: string): boolean {
+  return (
+    landingPages.some((p) => p.kind === "area" && p.path === path) ||
+    blogPosts.some((p) => blogPath(p.slug) === path && !englishContent.blog[p.slug])
+  );
+}
+/** Where the English URL of a Dutch-only page goes. */
+export const dutchOnlyEnglishTarget = (path: string) => (path.startsWith("/blog-post/") ? path : "/en/service-area");

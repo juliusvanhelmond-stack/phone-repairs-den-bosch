@@ -66,6 +66,30 @@
 }
 
 @layer base {
+  /* Squircle corners on every rounded element (client request 2026-12-04). Browsers without
+     corner-shape (Safari, Firefox in 2026) keep the normal round corners. */
+  /* A squircle needs a larger radius to look as soft as a round corner (iOS-style), so the radii
+     grow by 1.6x only where squircles are drawn. */
+  @supports (corner-shape: squircle) {
+    *,
+    ::before,
+    ::after {
+      corner-shape: squircle;
+    }
+
+    :root {
+      --radius-sm: 0.4rem;
+      --radius-md: 0.6rem;
+      --radius-lg: 0.8rem;
+      --radius-xl: 1.2rem;
+      --radius-2xl: 1.6rem;
+      --radius-3xl: 2.4rem;
+      --radius-4xl: 3.2rem;
+      --radius-card: 2.4rem;
+      --radius-panel: 3.2rem;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;

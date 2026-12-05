@@ -18,6 +18,8 @@ export type FinderPriceRow = {
   popular: boolean;
   /** The row mentions "origineel": shown with an "Origineel" badge. */
   original: boolean;
+  /** "Soft OLED" badge (CMS switch, client request 2026-12-04). */
+  softOled: boolean;
 };
 
 export async function GET(_request: Request, { params }: { params: Promise<{ device: string }> }) {
@@ -25,7 +27,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ dev
   const list = getPriceList(device);
   if (!list) return Response.json([], { status: 404 });
   const rows: FinderPriceRow[] = priceRowsDisplay(list.rows).flatMap((r) =>
-    r.repairId ? [{ repairId: r.repairId, label: r.label, original: r.original, amount: r.amount, status: r.status, popular: !!r.popular }] : [],
+    r.repairId ? [{ repairId: r.repairId, label: r.label, original: r.original, softOled: !!r.softOled, amount: r.amount, status: r.status, popular: !!r.popular }] : [],
   );
   return Response.json(rows);
 }

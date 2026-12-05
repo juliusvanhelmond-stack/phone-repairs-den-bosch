@@ -19,6 +19,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -32,6 +33,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
       "links": []
     }
   ],
