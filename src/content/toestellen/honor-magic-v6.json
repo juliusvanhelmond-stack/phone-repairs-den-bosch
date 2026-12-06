@@ -7,7 +7,9 @@
   "art": "phone-foldable",
   "photo": "/images/toestellen/honor-magic-v6/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "PNM-N49"
+  ],
   "prices": [
     {
       "label": "Scherm buitendisplay origineel vervangen (origineel Honor service pack, zoals Honor vereist)",
