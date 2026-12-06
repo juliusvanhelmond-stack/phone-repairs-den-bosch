@@ -1,9 +1,10 @@
 {
-  "name": "MacBook Air 13\" 2026 M5 A3449",
+  "name": "MacBook Air 13 inch 2026 M5 (A3449)",
   "brandId": "apple",
   "categoryId": "laptop",
   "series": "MacBook Air",
   "order": 53101,
+  "releaseYear": "2026",
   "art": "laptop",
   "photo": "/images/toestellen/mac-book-air-13-2026-m5-a3449/photo.png",
   "popular": false,
