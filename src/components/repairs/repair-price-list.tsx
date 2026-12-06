@@ -70,14 +70,15 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
               <a
                 href={wa ?? site.phone.href}
                 {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-white hover:text-accent hover:ring-1 hover:ring-accent hover:ring-inset"
+                // Smaller outline button, "Deze reparatie boeken" (client request 2026-12-06: the filled one was too dominant).
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium text-accent-strong ring-1 ring-accent/60 ring-inset transition-colors hover:bg-accent hover:text-white hover:ring-accent dark:text-accent-light"
                 aria-label={t(
-                  `Afspraak maken voor ${r.name.toLowerCase()} van je ${name} via ${wa ? "WhatsApp" : "telefoon"}`,
-                  `Make an appointment for ${r.name.toLowerCase()} of your ${name} via ${wa ? "WhatsApp" : "phone"}`,
+                  `${r.name} van je ${name} boeken via ${wa ? "WhatsApp" : "telefoon"}`,
+                  `Book ${r.name.toLowerCase()} of your ${name} via ${wa ? "WhatsApp" : "phone"}`,
                 )}
               >
-                {wa ? <MessageCircle className="size-4" aria-hidden /> : <Phone className="size-4" aria-hidden />}
-                {t("Afspraak maken", "Make an appointment")}
+                {wa ? <MessageCircle className="size-3.5" aria-hidden /> : <Phone className="size-3.5" aria-hidden />}
+                {t("Deze reparatie boeken", "Book this repair")}
               </a>
             </div>
             <PriceRows rows={rows} t={t} locale={locale} />
