@@ -123,8 +123,8 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
             <Phone className="size-4" aria-hidden />
             {phone.display}
           </a>
-          {/* Tablets: the pinned WhatsApp/Bellen bar is mobile-only and the number shows from xl (client request 2026-12-06). */}
-          <Button asChild size="sm" variant="secondary" className="hidden h-10 px-4 md:inline-flex xl:hidden">
+          {/* Tablets (md to lg): the pinned WhatsApp/Bellen bar is mobile-only (client request 2026-12-06); from lg the menu needs the room. */}
+          <Button asChild size="sm" variant="secondary" className="hidden h-10 px-4 md:inline-flex lg:hidden">
             <a href={phone.href}>
               <Phone aria-hidden />
               {t("Bel ons", "Call us")}

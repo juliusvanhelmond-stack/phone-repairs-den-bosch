@@ -401,3 +401,16 @@
 :root[data-theme="dark"] .glass {
   background-color: rgb(38 38 38 / 0.7);
 }
+
+/* Homepage H1: a glass chip from md, plain title text on phones (client request 2026-12-06). */
+@media (width < 48rem) {
+  .hero-h1.glass {
+    /* !important: the dark theme sets the glass background with a more specific selector. */
+    background-color: transparent !important;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+  }
+}
+

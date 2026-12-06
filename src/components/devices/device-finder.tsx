@@ -21,6 +21,7 @@ import {
 import Image from "next/image";
 import { DeviceArt } from "@/components/devices/device-art";
 import { categoryPhoto, DevicePhoto } from "@/components/devices/device-photo";
+import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-quick-start";
 import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -107,6 +108,7 @@ export function DeviceFinder({
   const step = stepFor(sel);
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const [dirty, setDirty] = useState(false);
   const reduce = useReducedMotion();
 
@@ -157,6 +159,37 @@ export function DeviceFinder({
     setSel(next);
   }, []);
 
+  // Shortcuts from the mobile homepage hero (client request 2026-12-06): open a device type or the model search.
+  useEffect(() => {
+    const onShortcut = (e: Event) => {
+      const { category: id, search } = (e as CustomEvent<FinderEventDetail>).detail ?? {};
+      const section = document.getElementById("toestel-zoeken");
+      const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+      if (id && categories.some((c) => c.id === id)) {
+        update({ category: id });
+        (rootRef.current ?? section)?.scrollIntoView({ behavior, block: "start" });
+        return;
+      }
+      if (!search) return;
+      const focusInput = () => {
+        const input = section?.querySelector<HTMLInputElement>("[cmdk-input]");
+        if (!input) return false;
+        // Focus within the tap so the phone opens its keyboard; then bring the field into view.
+        input.focus({ preventScroll: true });
+        input.scrollIntoView({ behavior, block: "center" });
+        return true;
+      };
+      if (stepFor(sel) !== "category") {
+        update({});
+        requestAnimationFrame(() => requestAnimationFrame(focusInput));
+      } else if (!focusInput()) {
+        (rootRef.current ?? section)?.scrollIntoView({ behavior, block: "start" });
+      }
+    };
+    window.addEventListener(FINDER_EVENT, onShortcut);
+    return () => window.removeEventListener(FINDER_EVENT, onShortcut);
+  }, [categories, update, sel, reduce]);
+
   const goBack = () => {
     if (sel.repair) update({ ...sel, repair: undefined });
     else if (sel.device) update({ category: sel.category, brand: sel.brand });
@@ -202,7 +235,7 @@ export function DeviceFinder({
   };
 
   return (
-    <div className="glass overflow-hidden rounded-[var(--radius-panel)]">
+    <div ref={rootRef} className="glass scroll-mt-24 overflow-hidden rounded-[var(--radius-panel)]">
       {/* Progress */}
       <div className="flex items-center justify-between gap-4 border-b border-white/80 bg-surface/50 px-5 py-4 sm:px-8">
         <ol className="hidden items-center gap-2 md:flex" aria-label={t("Stappen", "Steps")}>

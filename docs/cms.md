@@ -106,3 +106,6 @@ Dit scheelt veel bouwkosten bij Vercel (elke opslag bouwde eerst de hele site op
 dan zetten wij het handmatig door.
 
 Price rows (Toestellen en prijzen): the switches "Meest gekozen", "Origineel" and, since 2026-12-04, "Soft OLED" (badge linking to /iphone-premium-oled-scherm) are set per row by the shop. Every existing row got an explicit Soft OLED value (on where the label names Soft/premium OLED), so saving a device in the CMS keeps today's badges.
+
+Since 2026-12-06: "Homepage: tekst bovenaan" has an icon per point (klok, oog, schild, vinkje, parkeren, kalender, snel, ster, gereedschap; `src/components/home/hero-icons.ts`). A page block's image can sit between the paragraphs before the list ("Plek: na alinea nummer"; empty = at the end of the block).
+

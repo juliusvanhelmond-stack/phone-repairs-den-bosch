@@ -85,3 +85,9 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
 - `src/assets/page-icons/blog-hydrogel.png`: hydrogel illustration sent by Martijn (e-mail 2026-12-03); the dark
   screenshot corners around its white tile were made transparent, then scaled. Next to the title of
   /blog-post/flexible-hydrogel-screen-protectors.
+- `src/assets/page-icons/zakelijke-reparatie.png` and `src/assets/page-icons/accessoires.png`: illustrations sent by Martijn
+  (e-mail 2026-12-06), trimmed and scaled; next to the titles of /veelgestelde-vragen/zakelijke-reparatie and /accessoires.
+- `src/assets/photos/hero-phone.png`: the shop's own iPhone 18 Pro Max photo from the CMS
+  (`public/images/toestellen/iphone-18-pro-max/photo.jpeg`), white background made transparent; beside the H1 of the
+  mobile homepage hero (client request 2026-12-06). A product photo, not presented as the shop.
+
