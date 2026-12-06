@@ -7,7 +7,9 @@
   "art": "phone-foldable",
   "photo": "/images/toestellen/honor-magic-v2/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "VER-AN10"
+  ],
   "prices": [
     {
       "label": "Scherm buitendisplay vervangen (origineel Honor service pack, zoals Honor vereist)",
