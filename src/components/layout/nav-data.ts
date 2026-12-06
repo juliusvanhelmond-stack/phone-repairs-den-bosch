@@ -38,7 +38,7 @@ const moreLinks: { label: string; labelEn?: string; page?: string; blog?: string
   { label: "Zakelijke reparatie", labelEn: "Business repairs", page: "zakelijke-reparatie" },
   { label: "Blog", href: "/blog-post" },
   // Shown once the shop has added an article in the CMS (client request 2026-12-02).
-  ...(hasAccessories ? [{ label: "Accessoires", labelEn: "Accessories", href: ACCESSORIES_PATH }] : []),
+  ...(hasAccessories ? [{ label: "Top telefoon accessoires", labelEn: "Top phone accessories", href: ACCESSORIES_PATH }] : []),
   // The shop's Trade-in partner link with its referral code (client request 2026-11-03), kept exactly.
   { label: "Toestel verkopen?", labelEn: "Sell your device?", href: site.partners.tradeIn, external: true },
 ];

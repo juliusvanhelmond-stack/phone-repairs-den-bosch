@@ -294,6 +294,8 @@ export const landingImageSchema = z.object({
   alt: z.string().min(1),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  /** Shown right after this intro paragraph (1-based); missing = at the end of the block (client request 2026-12-06). */
+  after: z.number().int().positive().optional(),
 });
 export type LandingImage = z.infer<typeof landingImageSchema>;
 

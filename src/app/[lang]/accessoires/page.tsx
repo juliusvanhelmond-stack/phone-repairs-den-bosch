@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MessageCircle, Package } from "lucide-react";
+// Sent by Martijn (e-mail 2026-12-06).
+import accessoiresIcon from "@/assets/page-icons/accessoires.png";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ContactActions } from "@/components/contact/contact-actions";
 import { ACCESSORIES_PATH, accessories, accessoriesPageText, hasAccessories } from "@/lib/accessories";
@@ -39,6 +41,11 @@ export default async function AccessoriesPage() {
         eyebrow={t("Overig", "More")}
         title={text.title}
         intro={paragraphs.length ? paragraphs.map((p, i) => (i ? <span key={p} className="mt-3 block">{p}</span> : <span key={p}>{p}</span>)) : undefined}
+        aside={
+          <div className="tone-light mx-auto grid size-40 place-items-center rounded-[var(--radius-panel)] bg-white p-4 shadow-[var(--shadow-lift)] sm:size-48 lg:size-56">
+            <Image src={accessoiresIcon} alt="" sizes="(min-width: 1024px) 14rem, 12rem" className="h-full w-full object-contain" />
+          </div>
+        }
       >
         <ContactActions />
       </PageIntro>

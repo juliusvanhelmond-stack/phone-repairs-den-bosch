@@ -1,16 +1,20 @@
 import { Link } from "@/components/i18n/link";
-import { ArrowRight, BadgeCheck, Eye, MapPin, MessageCircle, ShieldCheck, Timer } from "lucide-react";
+import { ArrowRight, Eye, MapPin, MessageCircle, Timer } from "lucide-react";
 import Image from "next/image";
 import heroPhoto from "@/assets/photos/martijn-workplace.jpg";
 import { Button } from "@/components/ui/button";
 import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
+import { HERO_ICONS } from "@/components/home/hero-icons";
 import heroJson from "@/content/homepage.json";
 import type { Locale } from "@/lib/i18n";
 
 // The texts are edited by the shop in the CMS ("Homepage: tekst bovenaan", client request 2026-12-02).
 const KEYS = ["heading", "intro", "point1", "point2", "point3", "point4", "card1Title", "card1Text", "card2Title", "card2Text"] as const;
+const ICON_DEFAULTS = ["klok", "oog", "schild", "vinkje"];
+/** Icon per point, chosen in the CMS (same in both languages). */
+const pointIcons = () => [1, 2, 3, 4].map((n, i) => HERO_ICONS[(heroJson as Record<string, unknown>)[`icon${n}`] as string] ?? HERO_ICONS[ICON_DEFAULTS[i]]);
 type HeroText = Record<(typeof KEYS)[number], string>;
 function heroText(locale: Locale): HeroText {
   const nl = heroJson as Partial<HeroText> & { en?: Partial<HeroText> };
@@ -21,6 +25,7 @@ export async function Hero() {
   const { locale, t } = await getI18n();
   const wa = whatsappHref(whatsappMessage({ locale }));
   const text = heroText(locale);
+  const icons = pointIcons();
   return (
     <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:pt-[4.5rem]">
       <Aura variant="hero" />
@@ -63,7 +68,7 @@ export async function Hero() {
             )}
           </div>
           <ul className="mt-10 lg:mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft">
-            {([[Timer, text.point1], [Eye, text.point2], [ShieldCheck, text.point3], [BadgeCheck, text.point4]] as const)
+            {([[icons[0], text.point1], [icons[1], text.point2], [icons[2], text.point3], [icons[3], text.point4]] as const)
               .filter(([, label]) => label)
               .map(([Icon, label]) => (
                 <li key={label} className="flex items-center gap-2">

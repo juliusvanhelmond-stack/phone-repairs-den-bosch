@@ -672,7 +672,7 @@ function FinderResult({
       "Hoi Phone Repairs, ik wil graag een afspraak aanvragen.",
       `Toestel: ${name}`,
       `Reparatie: ${repair.name}`,
-      option && `Uitvoering: ${option.label}`,
+      option && `Onderdeelkwaliteit: ${option.label}`,
       option && `Prijs: ${priceLabel(option)}`,
       "Wanneer kan ik langskomen?",
     ]
@@ -715,7 +715,7 @@ function FinderResult({
       <div className="flex flex-col">
         {rows && rows.length > 1 && (
           <fieldset>
-            <legend className="font-medium text-ink">{t("Kies de uitvoering", "Choose the part option")}</legend>
+            <legend className="font-medium text-ink">{t("Kies de onderdeelkwaliteit", "Choose the part quality")}</legend>
             <p className="mt-1 text-sm text-muted">{t("Prijzen inclusief montage en btw.", "Prices include fitting and VAT.")}</p>
             <div className="mt-3 grid gap-2">
               {rows.map((r, i) => (
@@ -781,7 +781,7 @@ function FinderResult({
             <dd className="text-ink">{repair.name}</dd>
             {option && (
               <>
-                <dt className="text-muted">{t("Uitvoering", "Option")}</dt>
+                <dt className="text-muted">{t("Onderdeelkwaliteit", "Part quality")}</dt>
                 <dd className="text-ink" lang="nl">{option.label}</dd>
               </>
             )}
@@ -804,7 +804,7 @@ function FinderResult({
               <p className="mt-3 flex gap-2 text-sm leading-relaxed text-muted">
                 <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {t(
-                  "Voor deze uitvoering geldt geen vaste prijs. De actuele prijs hoor je via WhatsApp, telefonisch of per e-mail.",
+                  "Voor deze onderdeelkwaliteit geldt geen vaste prijs. De actuele prijs hoor je via WhatsApp, telefonisch of per e-mail.",
                   "There is no fixed price for this option. Ask us for the current price via WhatsApp, phone or e-mail.",
                 )}
               </p>
