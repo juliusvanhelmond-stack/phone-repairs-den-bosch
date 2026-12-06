@@ -7,7 +7,9 @@
   "art": "phone-foldable",
   "photo": "/images/toestellen/honor-magic-v5/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "MHG-AN00 MBH-AN10"
+  ],
   "prices": [
     {
       "label": "Scherm buitendisplay origineel vervangen (origineel Honor service pack, zoals Honor vereist)",
