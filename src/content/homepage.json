@@ -8,7 +8,7 @@
   "card1Title": "Meeste reparaties",
   "card1Text": "Klaar binnen 30 minuten",
   "card2Title": "Kijk gerust mee",
-  "card2Text": "Martijn legt graag uit wat hij doet",
+  "card2Text": "Martijn legt graag uit wat hij doet. en waarom",
   "en": {
     "heading": "Your device, professionally repaired while you watch",
     "intro": "A cracked screen, a fast-draining battery, a damaged back cover, or a faulty charging port? Mobile Device Engineer Martijn fixes your device expertly, usually within 30 minutes. While you watch, your device is repaired with precision and care.\n\nThis way, you can see exactly what happens to your device and ask all your questions during the repair. Personal service, transparency, and craftsmanship are at the heart of every repair.",
@@ -19,6 +19,6 @@
     "card1Title": "Screen repair",
     "card1Text": "Within 30 minutes",
     "card2Title": "Feel free to watch",
-    "card2Text": "Martijn is happy to explain what he does"
+    "card2Text": "Martijn is happy to explain what he does and why"
   }
 }
