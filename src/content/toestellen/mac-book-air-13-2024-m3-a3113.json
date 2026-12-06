@@ -1,14 +1,15 @@
 {
-  "name": "MacBook Air 13\" 2024 M3 A3113 ",
+  "name": "MacBook Air 13 inch 2024 M3 (A3113)",
   "brandId": "apple",
   "categoryId": "laptop",
   "series": "MacBook Air",
-  "order": 53401,
+  "order": 53350,
+  "releaseYear": "2024",
   "art": "laptop",
   "photo": "/images/toestellen/mac-book-air-13-2024-m3-a3113/photo.jpg",
   "popular": false,
   "aliases": [
-    "A2941"
+    "A3113"
   ],
   "prices": [
     {
