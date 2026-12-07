@@ -13,15 +13,22 @@
   "focus": "",
   "sections": [
     {
-      "heading": "Snel weer aan het werk",
-      "intro": [],
-      "bullets": [],
+      "heading": "De zakelijke voordelen op een rij",
+      "intro": [
+        "Bij Phone Repairs begrijpen we dat als geen ander. Daarom combineren we professionele reparaties met snelheid, kwaliteit, flexibiliteit en persoonlijke service. Of je nu zelfstandig ondernemer bent of verantwoordelijk bent voor honderden zakelijke toestellen, bij Phone Repairs ben je aan het juiste adres.\nZakelijke reparaties zijn meestal binnen 30 minuten klaar, terwijl jij of je medewerker meekijkt."
+      ],
+      "bullets": [
+        "De meeste reparaties binnen 30 minuten",
+        "Originele service pack onderdelen",
+        "Je bedrijft krijgt een zakelijk btw factuur",
+        "Eén vast en deskundig aanspreekpunt",
+        "Zeven dagen per week geopend",
+        "Zorgvuldige omgang met concurrentie gevoelige bedrijfsgegevens",
+        "Duidelijke prijzen vooraf"
+      ],
       "steps": [],
       "prices": [],
-      "body": [
-        "Bij Phone Repairs begrijpen we dat als geen ander. Daarom combineren we professionele reparaties met snelheid, kwaliteit, flexibiliteit en persoonlijke service. Of je nu zelfstandig ondernemer bent of verantwoordelijk bent voor honderden zakelijke toestellen, bij Phone Repairs ben je aan het juiste adres.",
-        "Zakelijke reparaties zijn meestal binnen 30 minuten klaar, terwijl jij of je medewerker meekijkt."
-      ],
+      "body": [],
       "image": {}
     },
     {
@@ -41,25 +48,6 @@
         "✔ Origineel Apple Service Pack batterijen, worden direct vanuit Apple aan ons geleverd. De Apple Service Pack batterijen hebben een batterijcapaciteit van 100%.",
         "✔ Origineel pulled batterijen worden uit een andere iPhone's gedemonteerd. Deze pulled batterijen hebben een batterijcapaciteit van 94% tot 100%."
       ],
-      "image": {}
-    },
-    {
-      "heading": "De zakelijke voordelen op een rij",
-      "intro": [
-        "Bij Phone Repairs begrijpen we dat als geen ander. Daarom combineren we professionele reparaties met snelheid, kwaliteit, flexibiliteit en persoonlijke service. Of je nu zelfstandig ondernemer bent of verantwoordelijk bent voor honderden zakelijke toestellen, bij Phone Repairs ben je aan het juiste adres.\nZakelijke reparaties zijn meestal binnen 30 minuten klaar, terwijl jij of je medewerker meekijkt."
-      ],
-      "bullets": [
-        "De meeste reparaties binnen 30 minuten",
-        "Originele service pack onderdelen",
-        "Je bedrijft krijgt een zakelijk btw factuur",
-        "Eén vast en deskundig aanspreekpunt",
-        "Zeven dagen per week geopend",
-        "Zorgvuldige omgang met concurrentie gevoelige bedrijfsgegevens",
-        "Duidelijke prijzen vooraf"
-      ],
-      "steps": [],
-      "prices": [],
-      "body": [],
       "image": {}
     },
     {
