@@ -39,7 +39,7 @@ function section(raw: Raw) {
       .filter((r) => str(r.label) && str(r.price))
       .map((r) => ({ label: str(r.label), price: str(r.price), ...(opt(r.note) ? { note: str(r.note) } : {}) })),
     ...(str(image.src)
-      ? { image: { src: str(image.src), alt: str(image.alt), width: Number(image.width), height: Number(image.height) } }
+      ? { image: { src: str(image.src), alt: str(image.alt), width: Number(image.width), height: Number(image.height), ...(Number(image.after) > 0 ? { after: Number(image.after) } : {}) } }
       : {}),
   };
 }

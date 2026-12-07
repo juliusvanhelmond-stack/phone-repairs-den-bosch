@@ -33,6 +33,19 @@ const day = (label: string) =>
 const lines = (label: string, description?: string) =>
   fields.array(fields.text({ label, multiline: true }), { label, description, itemLabel: (p) => p.value.slice(0, 80) || "(leeg)" });
 
+/** Icons for the homepage points (client request 2026-12-06); the keys match src/components/home/hero-icons.ts. */
+const HERO_ICONS = [
+  { label: "Klokje", value: "klok" },
+  { label: "Oog", value: "oog" },
+  { label: "Schild", value: "schild" },
+  { label: "Vinkje", value: "vinkje" },
+  { label: "Parkeerbord (P)", value: "parkeren" },
+  { label: "Kalender", value: "kalender" },
+  { label: "Bliksem (snel)", value: "snel" },
+  { label: "Ster", value: "ster" },
+  { label: "Gereedschap", value: "gereedschap" },
+] as const;
+
 export default config({
   storage:
     process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "github"
@@ -82,10 +95,14 @@ export default config({
       schema: {
         heading: fields.text({ label: "Grote kop", validation: { isRequired: true } }),
         intro: fields.text({ label: "Tekst onder de kop", multiline: true, validation: { isRequired: true } }),
-        point1: fields.text({ label: "Punt 1 (klokje)", description: "De vier korte punten onder de knoppen." }),
-        point2: fields.text({ label: "Punt 2 (oog)" }),
-        point3: fields.text({ label: "Punt 3 (schild)" }),
-        point4: fields.text({ label: "Punt 4 (vinkje)" }),
+        point1: fields.text({ label: "Punt 1", description: "De vier korte punten onder de knoppen." }),
+        icon1: fields.select({ label: "Icoontje bij punt 1", options: HERO_ICONS, defaultValue: "klok" }),
+        point2: fields.text({ label: "Punt 2" }),
+        icon2: fields.select({ label: "Icoontje bij punt 2", options: HERO_ICONS, defaultValue: "oog" }),
+        point3: fields.text({ label: "Punt 3" }),
+        icon3: fields.select({ label: "Icoontje bij punt 3", options: HERO_ICONS, defaultValue: "schild" }),
+        point4: fields.text({ label: "Punt 4" }),
+        icon4: fields.select({ label: "Icoontje bij punt 4", options: HERO_ICONS, defaultValue: "vinkje" }),
         card1Title: fields.text({ label: "Kaartje 1 op de foto: kopje", description: "Het kaartje met het klokje." }),
         card1Text: fields.text({ label: "Kaartje 1: regel eronder" }),
         card2Title: fields.text({ label: "Kaartje 2 op de foto: kopje", description: "Het kaartje met het oog." }),
@@ -499,6 +516,10 @@ export default config({
                 alt: fields.text({ label: "Alt-tekst" }),
                 width: fields.integer({ label: "Breedte (px)" }),
                 height: fields.integer({ label: "Hoogte (px)" }),
+                after: fields.integer({
+                  label: "Plek: na alinea nummer",
+                  description: "Bijv. 4 = direct na de 4e alinea vóór de lijst. Leeg laten = onderaan het blok.",
+                }),
               },
               { label: "Afbeelding (optioneel)" },
             ),

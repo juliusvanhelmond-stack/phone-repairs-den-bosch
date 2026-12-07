@@ -55,7 +55,7 @@ export async function SiteFooter() {
   if (getBlogPost("flexible-hydrogel-screen-protectors")) {
     moreLinks.push({ label: t("Hydrogel screenprotector", "Hydrogel screen protector"), href: blogPath("flexible-hydrogel-screen-protectors") });
   }
-  if (hasAccessories) moreLinks.push({ label: t("Accessoires", "Accessories"), href: ACCESSORIES_PATH });
+  if (hasAccessories) moreLinks.push({ label: t("Top telefoon accessoires", "Top phone accessories"), href: ACCESSORIES_PATH });
   companyLinks.push(
     ...pageLinks(infoIds).map((l) =>
       l.href === "/iphone-onderdelen-kalibreren" ? { ...l, label: t("iPhone onderdelen kalibreren", "Calibrating iPhone parts") } : l,

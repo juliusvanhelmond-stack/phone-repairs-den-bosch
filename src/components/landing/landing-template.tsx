@@ -1,6 +1,7 @@
 import { Link } from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image from "next/image";
+import { Fragment } from "react";
 import { DemoNote } from "@/components/devices/demo-note";
 import { DeviceCard } from "@/components/devices/device-card";
 import { FinalCta } from "@/components/home/final-cta";
@@ -27,6 +28,7 @@ import verzekeringIcon from "@/assets/page-icons/verzekering.png";
 import origineleOnderdelenIcon from "@/assets/page-icons/originele-onderdelen-phone-repairs.png";
 import preOwnedIcon from "@/assets/page-icons/pre-owned-toestellen.png";
 import reparatieOpsturenIcon from "@/assets/page-icons/reparatie-opsturen.png";
+import zakelijkeReparatieIcon from "@/assets/page-icons/zakelijke-reparatie.png";
 
 /**
  * Small illustration next to the title of some info pages (client mail 2026-11-05), keyed by page id.
@@ -43,6 +45,8 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
   "pre-owned-toestellen": preOwnedIcon,
   // Sent by Martijn, e-mail 2 December 2026.
   "reparatie-opsturen": reparatieOpsturenIcon,
+  // Sent by Martijn, e-mail 2026-12-06.
+  "zakelijke-reparatie": zakelijkeReparatieIcon,
 };
 
 /** Crumbs per page kind (page already localized); area pages hang under /werkgebied, FAQ topics under the FAQ. */
@@ -246,14 +250,29 @@ const linkTerms = (text: string) =>
     : text;
 
 function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
+  const after = section.image?.after && section.image.after <= section.intro.length ? section.image.after : undefined;
+  const image = section.image && (
+        <a href={section.image.src} target="_blank" rel="noopener" className={`mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
+          <Image
+            src={section.image.src}
+            alt={section.image.alt}
+            width={section.image.width}
+            height={section.image.height}
+            sizes={section.image.width >= 1000 ? "(min-width: 768px) 48rem, 100vw" : "(min-width: 768px) 42rem, 100vw"}
+            className="h-auto w-full"
+          />
+        </a>
+  );
   const mentionsTerms = [...section.intro, ...section.body, ...section.bullets, ...section.steps].some((x) => TERMS.test(x));
   return (
     <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9">
       <h2 className="text-title font-semibold text-ink">{section.heading}</h2>
-      {section.intro.map((p) => (
-        <p key={p} className="mt-4 leading-relaxed text-muted">
-          {linkTerms(p)}
-        </p>
+      {section.intro.map((p, i) => (
+        <Fragment key={p}>
+          <p className="mt-4 leading-relaxed text-muted">{linkTerms(p)}</p>
+          {/* The image can sit between the paragraphs (CMS "Plek: na alinea nummer", client request 2026-12-06). */}
+          {after === i + 1 && image}
+        </Fragment>
       ))}
       {section.steps.length > 0 && (
         <ol className="mt-6 space-y-4">
@@ -315,18 +334,7 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
           <ArrowUpRight className="size-4" aria-hidden />
         </a>
       )}
-      {section.image && (
-        <a href={section.image.src} target="_blank" rel="noopener" className={`mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
-          <Image
-            src={section.image.src}
-            alt={section.image.alt}
-            width={section.image.width}
-            height={section.image.height}
-            sizes={section.image.width >= 1000 ? "(min-width: 768px) 48rem, 100vw" : "(min-width: 768px) 42rem, 100vw"}
-            className="h-auto w-full"
-          />
-        </a>
-      )}
+      {section.image && !after && image}
     </div>
   );
 }

@@ -279,7 +279,7 @@ async function main() {
     await option.click();
     await finder.getByRole("button", { name: /Batterij vervangen/ }).click();
     // Part options from the price list (client request 2026-10-19): choose one, the summary and message follow.
-    const options = finder.getByRole("group", { name: "Kies de uitvoering" }).getByRole("radio");
+    const options = finder.getByRole("group", { name: "Kies de onderdeelkwaliteit" }).getByRole("radio");
     await options.first().waitFor();
     assert((await options.count()) > 1, "no part options to choose from");
     const last = options.last();
@@ -291,7 +291,7 @@ async function main() {
     const text = waText(href);
     assert(href?.startsWith(`${WA}?text=`), `cta ${href}`);
     assert(text.includes("Toestel: iPhone 15 Pro Max") && text.includes("Reparatie: Batterij vervangen"), `message: ${text}`);
-    assert(text.includes(`Uitvoering: ${label}`) && text.includes("Prijs: "), `option missing in message: ${text}`);
+    assert(text.includes(`Onderdeelkwaliteit: ${label}`) && text.includes("Prijs: "), `option missing in message: ${text}`);
     await finder.getByText(/je afspraak staat pas vast/).waitFor();
   });
 
