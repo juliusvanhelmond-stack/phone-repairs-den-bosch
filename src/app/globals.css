@@ -414,3 +414,12 @@
   }
 }
 
+/* Phones: while the keyboard is open (a text field has focus) the pinned WhatsApp/Bellen bar and the back-to-top
+   button step aside, or iOS lifts them over the field being typed in (client report 2026-12-07). */
+@media (width < 48rem) {
+  html:has(input:not([type="radio"]):not([type="checkbox"]):focus) .hide-while-typing,
+  html:has(textarea:focus) .hide-while-typing {
+    display: none;
+  }
+}
+

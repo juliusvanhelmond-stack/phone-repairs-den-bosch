@@ -174,9 +174,10 @@ export function DeviceFinder({
       const focusInput = () => {
         const input = section?.querySelector<HTMLInputElement>("[cmdk-input]");
         if (!input) return false;
-        // Focus within the tap so the phone opens its keyboard; then bring the field into view.
+        // Focus within the tap so the phone opens its keyboard; then put the field at the top (below the sticky
+        // header, via scroll-padding), so the suggestions show between it and the keyboard (client report 2026-12-07).
         input.focus({ preventScroll: true });
-        input.scrollIntoView({ behavior, block: "center" });
+        input.scrollIntoView({ behavior, block: "start" });
         return true;
       };
       if (stepFor(sel) !== "category") {
