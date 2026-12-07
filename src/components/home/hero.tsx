@@ -7,7 +7,7 @@ import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
-import { MobileQuickStart } from "@/components/home/mobile-quick-start";
+import { MobileDeviceTypes, MobileSearch } from "@/components/home/mobile-quick-start";
 import heroPhone from "@/assets/photos/hero-phone.png";
 import { categories } from "@/lib/catalog";
 import heroJson from "@/content/homepage.json";
@@ -63,7 +63,7 @@ export async function Hero() {
             {text.intro}
           </p>
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
-          <MobileQuickStart categories={categories.map((c) => c.id)} />
+          <MobileSearch />
           <div className="mt-4 flex flex-wrap gap-3 max-md:hidden sm:mt-9 lg:mt-6">
             <Button asChild size="lg">
               <Link href="#toestel-zoeken">
@@ -81,7 +81,7 @@ export async function Hero() {
               </Button>
             )}
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft max-md:mt-5 max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2.5 max-md:text-[0.8125rem] lg:mt-5">
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft max-md:mt-6 max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2.5 max-md:text-[0.8125rem] lg:mt-5">
             {([[icons[0], text.point1], [icons[1], text.point2], [icons[2], text.point3], [icons[3], text.point4]] as const)
               .filter(([, label]) => label)
               .map(([Icon, label]) => (
@@ -91,6 +91,8 @@ export async function Hero() {
                 </li>
               ))}
           </ul>
+          {/* Phones: device types and the price button below the benefits, out of the first screen. */}
+          <MobileDeviceTypes categories={categories.map((c) => c.id)} />
         </div>
 
         {/* The photo of Martijn stays on tablet and desktop; phones get the compact hero (client request 2026-12-06). */}
