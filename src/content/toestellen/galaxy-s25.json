@@ -23,6 +23,15 @@
       "links": []
     },
     {
+      "label": "Scherm vervangen, frame mag geen schade hebben",
+      "price": "€250,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
       "label": "Achterzijde (incl.camera lenzen) vervangen",
       "price": "€80,-",
       "repairId": "achterkant-vervangen",
@@ -157,15 +166,6 @@
       "label": "Software herstel",
       "price": "€30,--",
       "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Scherm vervangen, frame mag geen schade hebben",
-      "price": "€199,-",
-      "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
