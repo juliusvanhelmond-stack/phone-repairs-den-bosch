@@ -29,7 +29,7 @@
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€95,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -38,7 +38,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€95,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -47,7 +47,7 @@
     },
     {
       "label": "oorluidspreker vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€95,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -56,43 +56,7 @@
     },
     {
       "label": "luidspreker vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Camera 50 MP wide angel achterzijde vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Camera 50 MP Ultra wide achterzijde vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Microscoop camera achterzijde vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Flister vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€95,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -103,15 +67,6 @@
       "label": "Camera's voorzijde vervangen",
       "price": "Prijs op aanvraag",
       "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Trilmotor vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
       "softOled": false,

@@ -11,7 +11,7 @@
   "prices": [
     {
       "label": " Scherm incl. frame vervangen (origineel OPPO service pack, zoals OPPO vereist)",
-      "price": "Prijs op aanvraag",
+      "price": "€495,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -19,8 +19,8 @@
       "links": []
     },
     {
-      "label": "Achterkant excl. camera lenzen vervangen",
-      "price": "Prijs op aanvraag",
+      "label": "Achterkant incl. camera lenzen vervangen",
+      "price": "€160,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -28,17 +28,8 @@
       "links": []
     },
     {
-      "label": "Camera lenzen vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Batterij origineel vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€110,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -47,7 +38,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€95,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -56,7 +47,7 @@
     },
     {
       "label": "oorluidspreker vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€95,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -65,61 +56,7 @@
     },
     {
       "label": "luidspreker vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Camera 50 MP wide angel achterzijde vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Camera 50 MP Ultra wide achterzijde vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Microscoop camera achterzijde vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Flister vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Camera's voorzijde vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Trilmotor vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€95,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
