@@ -7,15 +7,18 @@ import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
-import { MobileDeviceTypes, MobileSearch } from "@/components/home/mobile-quick-start";
+import { MobileSearch } from "@/components/home/mobile-quick-start";
+import { ContentIcon } from "@/components/repairs/icon";
 import heroPhone from "@/assets/photos/hero-phone.png";
-import { categories } from "@/lib/catalog";
+import { claims, localizeClaim } from "@/lib/catalog";
 import heroJson from "@/content/homepage.json";
 import type { Locale } from "@/lib/i18n";
 
 // The texts are edited by the shop in the CMS ("Homepage: tekst bovenaan", client request 2026-12-02).
 const KEYS = ["heading", "intro", "point1", "point2", "point3", "point4", "card1Title", "card1Text", "card2Title", "card2Text"] as const;
 const ICON_DEFAULTS = ["klok", "oog", "schild", "vinkje"];
+/** Claims (claims.json) the hero points already cover; the mobile benefit blocks skip them. */
+const HERO_POINT_CLAIMS = ["op-afspraak", "gegevens-veilig", "originele-onderdelen"];
 /** Icon per point, chosen in the CMS (same in both languages). */
 const pointIcons = () => [1, 2, 3, 4].map((n, i) => HERO_ICONS[(heroJson as Record<string, unknown>)[`icon${n}`] as string] ?? HERO_ICONS[ICON_DEFAULTS[i]]);
 type HeroText = Record<(typeof KEYS)[number], string>;
@@ -91,8 +94,19 @@ export async function Hero() {
                 </li>
               ))}
           </ul>
-          {/* Phones: device types and the price button below the benefits, out of the first screen. */}
-          <MobileDeviceTypes categories={categories.map((c) => c.id)} />
+          {/* Phones: more benefits in small blocks; the "Waarom Phone Repairs" list further down is hidden there
+              (client request 2026-12-07). Benefits the points above already name are left out. */}
+          <ul className="mt-6 grid grid-cols-3 gap-2 md:hidden">
+            {claims
+              .filter((c) => !HERO_POINT_CLAIMS.includes(c.id))
+              .map((c) => localizeClaim(c, locale))
+              .map((c) => (
+                <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface px-1.5 py-3 text-center ring-1 ring-line">
+                  <ContentIcon name={c.icon} className="size-6 text-accent" />
+                  <span className="text-[0.75rem] leading-tight font-semibold text-ink">{c.title}</span>
+                </li>
+              ))}
+          </ul>
         </div>
 
         {/* The photo of Martijn stays on tablet and desktop; phones get the compact hero (client request 2026-12-06). */}

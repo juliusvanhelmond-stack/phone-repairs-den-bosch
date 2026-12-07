@@ -180,7 +180,7 @@ export function IphoneExperience({
           <div className={cn("max-w-xl transition-opacity duration-500", ui.selected && "opacity-25")}>
             <p className="eyebrow mb-3">{t("iPhone reparatie", "iPhone repair")}</p>
             <h2 id="iphone-explode-title" className="text-headline font-semibold text-balance text-ink">
-              {t("Ontdek wat wij voor jouw iPhone kunnen betekenen.", "Discover what we can do for your iPhone.")}
+              {t("Ontdek wat wij voor jouw iPhone kunnen betekenen", "Discover what we can do for your iPhone")}
             </h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-pretty text-muted max-sm:text-base">
               {t(

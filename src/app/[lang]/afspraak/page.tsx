@@ -40,7 +40,7 @@ export default async function AppointmentPage() {
       <PageIntro
         crumbs={[{ name: t("Afspraak maken", "Appointment"), href: "/afspraak" }]}
         eyebrow={t("Afspraak maken", "Make an appointment")}
-        title={t("Plan je reparatie.", "Plan your repair.")}
+        title={t("Plan je reparatie", "Plan your repair")}
         intro={t(
           "Een afspraak maak je het snelst via WhatsApp: stuur je toestel en wat er kapot is, dan plannen we samen een moment. Bellen kan natuurlijk ook.",
           "The quickest way to book is WhatsApp: send your device and what is broken, and we'll find a time together. You can of course also call.",

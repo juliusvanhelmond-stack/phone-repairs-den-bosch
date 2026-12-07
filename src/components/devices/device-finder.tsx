@@ -425,16 +425,17 @@ export function DeviceFinder({
             )}
 
             {step === "repair" && device && (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              // Two smaller blocks side by side on phones, less scrolling (client request 2026-12-07).
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
                 {repairs
                   .filter((r) => device.repairs.includes(r.id))
                   .map((r) => (
-                    <ChoiceCard key={r.id} onClick={() => update({ ...sel, repair: r.id })}>
-                      <span className="grid size-11 place-items-center rounded-xl bg-mist text-ink ring-1 ring-line transition-colors group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
-                        <ContentIcon name={r.icon} className="size-5" />
+                    <ChoiceCard key={r.id} onClick={() => update({ ...sel, repair: r.id })} className="max-sm:p-3.5">
+                      <span className="grid size-11 place-items-center rounded-xl bg-mist text-ink ring-1 ring-line transition-colors group-hover:bg-accent group-hover:text-white group-hover:ring-accent max-sm:size-9">
+                        <ContentIcon name={r.icon} className="size-5 max-sm:size-[1.125rem]" />
                       </span>
-                      <span className="mt-5 block font-medium text-ink">{r.name}</span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted">{r.summary}</span>
+                      <span className="mt-5 block font-medium text-ink max-sm:mt-3 max-sm:text-[0.9375rem] max-sm:leading-snug">{r.name}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:line-clamp-3 max-sm:text-[0.8125rem] max-sm:leading-snug">{r.summary}</span>
                     </ChoiceCard>
                   ))}
               </div>

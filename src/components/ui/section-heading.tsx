@@ -20,7 +20,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <p className={cn("eyebrow mb-4", tone === "dark" && "text-accent-light")}>{eyebrow}</p>}
+      {eyebrow && <p className={cn("eyebrow mb-4", tone === "dark" && "text-white")}>{eyebrow}</p>}
       <Heading
         className={cn(
           "text-headline font-semibold text-balance",

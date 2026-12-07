@@ -34,7 +34,7 @@ export default async function AreaIndexPage() {
       <PageIntro
         crumbs={[{ name: t("Werkgebied", "Service area"), href: "/werkgebied" }]}
         eyebrow={t("Werkgebied", "Service area")}
-        title={t("Vanuit de hele regio naar Den Bosch.", "From all over the region to Den Bosch.")}
+        title={t("Vanuit de hele regio naar Den Bosch", "From all over the region to Den Bosch")}
         intro={t(
           "De werkplaats zit aan de Ploossche Hof in Den Bosch. Klanten komen uit de stad zelf en uit de plaatsen eromheen.",
           "The workshop is at Ploossche Hof in Den Bosch. Customers come from the city itself and from the surrounding towns.",

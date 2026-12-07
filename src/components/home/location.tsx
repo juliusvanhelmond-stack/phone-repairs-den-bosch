@@ -88,7 +88,7 @@ export async function Location() {
       <Aura variant="soft" />
       <div className="container-page">
         <Reveal>
-          <SectionHeading eyebrow={t("Locatie & contact", "Location & contact")} title={t("Langskomen in Den Bosch.", "Visit us in Den Bosch.")} />
+          <SectionHeading eyebrow={t("Locatie & contact", "Location & contact")} title={t("Langskomen in Den Bosch", "Visit us in Den Bosch")} />
         </Reveal>
         <Skyline className="mt-10 text-accent-strong/45 lg:mt-12" title={t("Skyline van Den Bosch", "Den Bosch skyline")} />
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr]">

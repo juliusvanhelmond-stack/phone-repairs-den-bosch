@@ -209,6 +209,7 @@
     --color-line: rgb(255 255 255 / 0.14);
     --color-line-strong: rgb(255 255 255 / 0.26);
     --color-accent-soft: rgb(134 209 158 / 0.16);
+    --eyebrow-color: #ffffff;
     color: var(--color-ink);
   }
   .tone-dark {
@@ -233,6 +234,7 @@
     --color-line-strong: #c2c8c4;
     --color-accent-strong: #0c5a27;
     --color-accent-soft: #e7f2ea;
+    --eyebrow-color: var(--color-accent-strong);
     color: var(--color-ink);
   }
 }
@@ -254,7 +256,8 @@
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--color-accent-strong);
+  /* White on dark and grey surfaces (client request 2026-12-07), green on light ones. */
+  color: var(--eyebrow-color, var(--color-accent-strong));
 }
 
 @utility text-balance {
@@ -390,6 +393,7 @@
   --color-line: rgb(255 255 255 / 0.12);
   --color-line-strong: rgb(255 255 255 / 0.22);
   --color-accent-strong: #86d19e;
+  --eyebrow-color: #ffffff;
   --color-accent-soft: rgb(134 209 158 / 0.15);
   --color-night: #111111;
   --color-night-soft: #1c1c1c;

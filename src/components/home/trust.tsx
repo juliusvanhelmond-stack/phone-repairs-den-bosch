@@ -14,18 +14,19 @@ export async function Trust() {
     <section className="relative isolate overflow-hidden bg-night py-10 text-white lg:py-14">
             <div className="absolute -top-40 left-1/2 -z-10 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px]" aria-hidden />
       <div className="container-page">
-        <Reveal>
+        {/* On phones the benefits sit in the hero (client request 2026-12-07); only the reviews show here. */}
+        <Reveal className="max-md:hidden">
           <SectionHeading
             tone="dark"
             eyebrow={t("Waarom Phone Repairs", "Why Phone Repairs")}
-            title={t("Vakwerk waar je zelf bij bent.", "Craftsmanship you can watch.")}
+            title={t("Vakwerk waar je zelf bij bent", "Craftsmanship you can watch")}
             intro={t(
               "Geen anoniem reparatieloket, maar een persoonlijke aanpak met heldere afspraken.",
               "Not an anonymous repair counter, but a personal approach with clear agreements.",
             )}
           />
         </Reveal>
-        <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-3 max-md:hidden sm:grid-cols-2 lg:grid-cols-3">
           {claims.map((claim) => localizeClaim(claim, locale)).map((c, i) => (
             <li key={c.id} className="glass-dark rounded-[var(--radius-card)] p-7 lg:p-8">
               <Reveal delay={i * 0.04}>
@@ -40,7 +41,7 @@ export async function Trust() {
           // Google reviews as the client's Trustindex widget renders them (asked for on 2026-10-15).
           // In the dark theme the card is dark too (client request 2026-10-29). The widget's own styles cannot be set
           // from here, so its colours are inverted (hue turned back) and photos and logos are inverted again.
-          <div className="tone-light mt-3 rounded-[var(--radius-card)] bg-white p-4 text-ink sm:p-6 dark:bg-surface">
+          <div className="tone-light mt-3 rounded max-md:mt-0-[var(--radius-card)] bg-white p-4 text-ink sm:p-6 dark:bg-surface">
             <TrustindexBadge
               widgetId={site.reviews.carouselId}
               className="min-h-40 dark:[filter:invert(1)_hue-rotate(180deg)] dark:[&_img]:[filter:invert(1)_hue-rotate(180deg)] dark:[&_.ti-widget-header]:!bg-transparent"

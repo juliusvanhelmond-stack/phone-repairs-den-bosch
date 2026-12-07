@@ -32,7 +32,7 @@ export default async function BlogIndexPage() {
       <PageIntro
         crumbs={[{ name: "Blog", href: "/blog-post" }]}
         eyebrow="Blog"
-        title={t("Tips en uitleg.", "Tips and explanations.")}
+        title={t("Tips en uitleg", "Tips and explanations")}
         intro={t(
           "Over waterschade, batterijen, schermen en hoe je je toestel heel houdt.",
           "About water damage, batteries, screens and how to keep your device in one piece.",

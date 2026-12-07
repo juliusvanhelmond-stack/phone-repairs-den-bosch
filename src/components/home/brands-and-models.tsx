@@ -63,7 +63,7 @@ export async function PopularModels() {
           <Reveal>
             <SectionHeading
               eyebrow={t("Populaire modellen", "Popular models")}
-              title={t("Veelgevraagde reparaties.", "Frequently requested repairs.")}
+              title={t("Veelgevraagde reparaties", "Frequently requested repairs")}
               intro={t("Bekijk direct welke reparaties mogelijk zijn voor jouw model.", "See straight away which repairs are possible for your model.")}
             />
           </Reveal>

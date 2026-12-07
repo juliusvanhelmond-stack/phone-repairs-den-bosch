@@ -28,7 +28,7 @@ export default async function ProcessPage() {
       <PageIntro
         crumbs={[{ name: t("Werkwijze", "How it works"), href: "/werkwijze" }]}
         eyebrow={t("Werkwijze", "How it works")}
-        title={t("Helder, persoonlijk en snel.", "Clear, personal and fast.")}
+        title={t("Helder, persoonlijk en snel", "Clear, personal and fast")}
         intro={t(
           "Van het kiezen van je toestel tot het moment dat je weer naar buiten loopt: zo verloopt een reparatie bij Phone Repairs.",
           "From choosing your device to the moment you walk back out: this is how a repair at Phone Repairs goes.",
