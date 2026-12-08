@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Huawei Nova",
   "order": 31,
+  "releaseYear": "2018",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/huawei-nova-3/photo.jpg",
   "popular": false,
   "aliases": [
-    "Huawei Nova 3 (PAR-LXI)"
+    "Huawei Nova 3 (PAR-LXI)",
+    "PAR-LX1"
   ],
   "prices": [
     {
