@@ -4,13 +4,15 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 55206,
+  "releaseYear": "2023",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s9-plus/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung Tab S9 Plus (SM-X810 / SM-X816)",
     "SM-X810",
-    "SM-X816"
+    "SM-X816",
+    "SM-X816B"
   ],
   "prices": [
     {
