@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Xiaomi",
   "order": 37200,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xiaomi-14t/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "2406APNFAG"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Xiaomi service pack, zoals Xiaomi vereist)",
