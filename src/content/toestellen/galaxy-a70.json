@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12050,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a70/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A70",
     "Samsung A70 (SM-705F)",
-    "SM-705F"
+    "SM-705F",
+    "SM-A705FN"
   ],
   "prices": [
     {
