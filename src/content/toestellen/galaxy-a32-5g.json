@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12250,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a32-5g/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A32 5G",
-    "Samsung A32 4G"
+    "Samsung A32 4G",
+    "SM-A326B"
   ],
   "prices": [
     {
