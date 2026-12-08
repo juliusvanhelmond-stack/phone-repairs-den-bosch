@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Huawei P",
   "order": 1,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/huawei-p50-pro/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "JAD-LX9"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Huawei service pack, zoals Huawei vereist)",
