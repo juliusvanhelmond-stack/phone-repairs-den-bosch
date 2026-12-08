@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO Reno",
   "order": 14,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-reno-10-pro-plus/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2521"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel OPPO service pack, zoals OPPO vereist)",
