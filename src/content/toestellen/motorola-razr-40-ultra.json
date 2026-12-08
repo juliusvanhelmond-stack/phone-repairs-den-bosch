@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Motorola Razr",
   "order": 51000,
+  "releaseYear": "2023",
   "art": "phone-flip",
   "photo": "/images/toestellen/motorola-razr-40-ultra/photo.jpg",
   "popular": false,
   "aliases": [
     "Motorola Razr 40 Ultra (XT2323)",
-    "XT2323"
+    "XT2323",
+    "XT2321"
   ],
   "prices": [
     {
