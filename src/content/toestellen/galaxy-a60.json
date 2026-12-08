@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12060,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a60/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A60"
+    "Samsung A60",
+    "SM-A6060"
   ],
   "prices": [
     {
