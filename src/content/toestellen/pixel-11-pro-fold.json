@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Pixel Pro Fold",
   "order": 7,
+  "releaseYear": "2026",
   "art": "phone-foldable",
   "photo": "/images/toestellen/pixel-11-pro-fold/photo.jpg",
   "popular": false,
   "aliases": [
-    "Google Pixel 11 Pro Fold"
+    "Google Pixel 11 Pro Fold",
+    "GZDQ6"
   ],
   "prices": [
     {
