@@ -8,7 +8,9 @@
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xiaomi-14/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "23127PN0CG"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Xiaomi service pack, zoals Xiaomi vereist)",
