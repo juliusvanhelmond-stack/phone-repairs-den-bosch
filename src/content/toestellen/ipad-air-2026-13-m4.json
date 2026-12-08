@@ -13,8 +13,17 @@
   ],
   "prices": [
     {
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "price": "€365,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
       "label": "Scherm (glas) en LCD inch vervangen origineel Apple service pack",
-      "price": "Prijs op aanvraag",
+      "price": "€699,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
