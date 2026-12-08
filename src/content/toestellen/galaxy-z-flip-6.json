@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Flip",
   "order": 16200,
+  "releaseYear": "2024",
   "art": "phone-flip",
   "photo": "/images/toestellen/galaxy-z-flip-6/photo.jpeg",
   "popular": false,
   "aliases": [
     "Samsung Galaxy Z Flip 6",
-    "Samsung Galaxy Z Flip 6 SM-F741"
+    "Samsung Galaxy Z Flip 6 SM-F741",
+    "SM-F741B"
   ],
   "prices": [
     {
