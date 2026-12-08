@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Fold",
   "order": 3000,
+  "releaseYear": "2026",
   "art": "phone-foldable",
   "photo": "/images/toestellen/galaxy-z-fold-8-ultra/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung Galaxy Z Fold 8 Ultra"
+    "Samsung Galaxy Z Fold 8 Ultra",
+    "SM-F976B"
   ],
   "prices": [
     {
