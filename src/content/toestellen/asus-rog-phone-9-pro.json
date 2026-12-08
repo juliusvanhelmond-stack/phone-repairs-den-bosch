@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Asus ROG Phone",
   "order": 49300,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/asus-rog-phone-9-pro/photo.jpg",
   "popular": false,
   "aliases": [
-    "Asus ROG Phone 9 Pro (Republic Of Gamers)"
+    "Asus ROG Phone 9 Pro (Republic Of Gamers)",
+    "AI2501"
   ],
   "prices": [
     {
