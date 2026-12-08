@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OnePlus",
   "order": 24050,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-13s/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2723"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OnePlus service pack, zoals OnePlus vereist)",
