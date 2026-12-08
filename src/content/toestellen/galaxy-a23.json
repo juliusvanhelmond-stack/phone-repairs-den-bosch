@@ -4,11 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12330,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a23/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A23"
+    "Samsung A23",
+    "SM-A235F",
+    "SM-A236B"
   ],
   "prices": [
     {
