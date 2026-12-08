@@ -8,7 +8,9 @@
   "art": "laptop",
   "photo": "/images/toestellen/mac-book-air-13-2025-m4-a3240/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A3240"
+  ],
   "prices": [
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
