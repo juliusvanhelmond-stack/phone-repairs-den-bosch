@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-15/photo.jpeg",
   "popular": true,
-  "aliases": [],
+  "aliases": [
+    "A3090",
+    "A2846",
+    "A3089",
+    "A3092"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
