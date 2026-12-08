@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Xiaomi",
   "order": 36900,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xiaomi-14-ultra/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "24030PN60G"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Xiaomi service pack, zoals Xiaomi vereist)",
