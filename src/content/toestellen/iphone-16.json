@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-16/photo.jpeg",
   "popular": true,
-  "aliases": [],
+  "aliases": [
+    "A3287",
+    "A3081",
+    "A3286",
+    "A3288"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
