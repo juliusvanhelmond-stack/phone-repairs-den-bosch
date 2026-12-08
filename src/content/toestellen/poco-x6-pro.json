@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Poco X",
   "order": 42400,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/poco-x6-pro/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "2311DRK48G"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Poco service pack, zoals Xiaomi vereist)",
