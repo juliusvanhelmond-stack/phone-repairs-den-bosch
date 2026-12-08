@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12150,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a51/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A51"
+    "Samsung A51",
+    "SM-A515F"
   ],
   "prices": [
     {
