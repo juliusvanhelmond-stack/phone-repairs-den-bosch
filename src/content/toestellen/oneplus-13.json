@@ -8,7 +8,11 @@
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-13/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2653",
+    "CPH2655",
+    "CPH2649"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OnePlus service pack, zoals OnePlus vereist)",
