@@ -4,6 +4,7 @@
   "categoryId": "smartphone",
   "series": "Pixel 7",
   "order": 20000,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/pixel-7/photo.jpeg",
   "popular": false,
@@ -11,7 +12,8 @@
     "Google Pixel 7",
     "Google Pixel 7 (GVU6C, GQML3)",
     "GVU6C",
-    "GQML3"
+    "GQML3",
+    "GO3Z5"
   ],
   "prices": [
     {
