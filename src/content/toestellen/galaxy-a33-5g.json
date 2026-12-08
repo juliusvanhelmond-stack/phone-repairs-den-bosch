@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12240,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a33-5g/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A33 5G"
+    "Samsung A33 5G",
+    "SM-A336B"
   ],
   "prices": [
     {
