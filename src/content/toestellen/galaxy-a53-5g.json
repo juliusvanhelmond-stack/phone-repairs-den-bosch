@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12120,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a53-5g/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A53 5G"
+    "Samsung A53 5G",
+    "SM-A536B"
   ],
   "prices": [
     {
