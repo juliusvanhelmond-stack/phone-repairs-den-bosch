@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Xiaomi",
   "order": 37300,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xiaomi-13t-pro/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "23078PND5G"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Xiaomi service pack, zoals Xiaomi vereist)",
