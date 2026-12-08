@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12320,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a24/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A24"
+    "Samsung A24",
+    "SM-A245F"
   ],
   "prices": [
     {
