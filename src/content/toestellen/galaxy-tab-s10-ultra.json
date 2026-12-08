@@ -4,12 +4,15 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 55200,
+  "releaseYear": "2024",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s10-ultra/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung Tab S10 Ultra (SM-X920, SM-X926)",
-    "SM-X920 SM-X926B SM-X926N SM-X920N"
+    "SM-X920 SM-X926B SM-X926N SM-X920N",
+    "SM-X920",
+    "SM-X926B"
   ],
   "prices": [
     {
