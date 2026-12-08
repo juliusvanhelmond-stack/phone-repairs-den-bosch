@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO Find N",
   "order": 44000,
+  "releaseYear": "2023",
   "art": "phone-flip",
   "photo": "/images/toestellen/oppo-find-n3-flip/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2519"
+  ],
   "prices": [
     {
       "label": "Scherm binnendisplay, frame en scharnier  vervangen (origineel OPPO service pack, zoals OPPO vereist)",
