@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Flip",
   "order": 16000,
+  "releaseYear": "2025",
   "art": "phone-flip",
   "photo": "/images/toestellen/galaxy-z-flip-7/photo.jpeg",
   "popular": false,
   "aliases": [
-    "Samsung Galaxy Z Flip 7"
+    "Samsung Galaxy Z Flip 7",
+    "SM-F766B"
   ],
   "prices": [
     {
