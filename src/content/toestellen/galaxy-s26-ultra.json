@@ -4,13 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy S",
   "order": 6400,
-  "releaseYear": "2027",
+  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-s26-ultra/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung S26 Ultra",
-    "Samsung Galaxy S26 Ultra"
+    "Samsung Galaxy S26 Ultra",
+    "SM-S948B"
   ],
   "prices": [
     {
