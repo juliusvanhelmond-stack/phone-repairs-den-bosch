@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-17-pro/photo.jpeg",
   "popular": true,
-  "aliases": [],
+  "aliases": [
+    "A3523",
+    "A3256",
+    "A3522",
+    "A3524"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
