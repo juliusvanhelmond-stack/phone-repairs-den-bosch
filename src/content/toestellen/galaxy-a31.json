@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12260,
+  "releaseYear": "2020",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a31/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A31"
+    "Samsung A31",
+    "SM-A315F"
   ],
   "prices": [
     {
