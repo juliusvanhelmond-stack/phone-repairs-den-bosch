@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Fold",
   "order": 15200,
+  "releaseYear": "2024",
   "art": "phone-foldable",
   "photo": "/images/toestellen/galaxy-z-fold-6/photo.jpeg",
   "popular": false,
   "aliases": [
-    "Samsung Galaxy Z Fold 6"
+    "Samsung Galaxy Z Fold 6",
+    "SM-F956B"
   ],
   "prices": [
     {
