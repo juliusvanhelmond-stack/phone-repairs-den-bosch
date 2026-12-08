@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12340,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a22-5g/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A22 5G",
-    "Samsung A22 4G"
+    "Samsung A22 4G",
+    "SM-A226B"
   ],
   "prices": [
     {
