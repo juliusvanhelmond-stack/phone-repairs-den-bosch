@@ -744,7 +744,9 @@ function ModelRow({
       </Command.Item>
       {quick.length > 0 && (
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
-        <div className="flex flex-wrap gap-1.5 pr-3 pb-2.5 pl-[3.75rem]">
+        <div className="flex flex-wrap items-center gap-1.5 pr-3 pb-2.5 pl-[3.75rem]">
+          {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
+          <span className="text-xs text-muted">{t("Vanaf", "From")}</span>
           {quick.map((r) => (
             <button
               key={r.id}
