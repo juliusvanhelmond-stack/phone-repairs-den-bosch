@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12130,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a52s-5g/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A52s 5G",
     "Samsung A52s 5G (SM-A528)",
-    "SM-A528"
+    "SM-A528",
+    "SM-A528B"
   ],
   "prices": [
     {
