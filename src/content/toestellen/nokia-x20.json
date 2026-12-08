@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Nokia X",
   "order": 27900,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/nokia-x20/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "TA-1341"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Nokia service pack, zoals Nokia vereist)",
