@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Fold",
   "order": 15500,
+  "releaseYear": "2021",
   "art": "phone-foldable",
   "photo": "/images/toestellen/galaxy-z-fold-3/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung Galaxy Z Fold 3",
     "Samsung Galaxy Z Fold 3 5G (SM-F926)",
-    "SM-F926"
+    "SM-F926",
+    "SM-F926B"
   ],
   "prices": [
     {
