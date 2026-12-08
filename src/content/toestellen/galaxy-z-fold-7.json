@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Fold",
   "order": 15100,
+  "releaseYear": "2025",
   "art": "phone-foldable",
   "photo": "/images/toestellen/galaxy-z-fold-7/photo.jpeg",
   "popular": false,
   "aliases": [
-    "Samsung Galaxy Z Fold 7"
+    "Samsung Galaxy Z Fold 7",
+    "SM-F966B"
   ],
   "prices": [
     {
