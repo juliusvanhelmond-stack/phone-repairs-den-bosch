@@ -4,11 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12440,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a13/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A13"
+    "Samsung A13",
+    "SM-A135F",
+    "SM-A137F"
   ],
   "prices": [
     {
