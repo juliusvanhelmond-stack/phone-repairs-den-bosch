@@ -4,13 +4,15 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 55202,
+  "releaseYear": "2025",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s10-fe-plus/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung Tab S10 FE+ (SM-X620, SM-X626)",
     "SM-X620",
-    "SM-X626"
+    "SM-X626",
+    "SM-X626B"
   ],
   "prices": [
     {
