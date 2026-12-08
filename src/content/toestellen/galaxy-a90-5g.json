@@ -4,6 +4,7 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12000,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a90-5g/photo.jpg",
   "popular": false,
@@ -12,7 +13,8 @@
     "Samsung A90 5g (A908F/DS)",
     "A908F",
     "DS",
-    "Samsung A90"
+    "Samsung A90",
+    "SM-A908B"
   ],
   "prices": [
     {
