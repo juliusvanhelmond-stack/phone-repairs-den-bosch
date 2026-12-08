@@ -8,7 +8,13 @@
   "art": "phone-notch",
   "photo": "/images/toestellen/iphone-13-mini/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A2628",
+    "A2481",
+    "A2626",
+    "A2629",
+    "A2630"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
