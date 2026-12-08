@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12280,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a30/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A30",
     "Samsung A30 (SM-305F)",
-    "SM-305F"
+    "SM-305F",
+    "SM-A305F"
   ],
   "prices": [
     {
