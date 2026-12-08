@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Fold",
   "order": 14200,
+  "releaseYear": "2026",
   "art": "phone-foldable",
   "photo": "/images/toestellen/galaxy-z-fold-8/photo.webp",
   "popular": false,
   "aliases": [
-    "Samsung Galaxy Z Fold 8"
+    "Samsung Galaxy Z Fold 8",
+    "SM-F971B"
   ],
   "prices": [
     {
