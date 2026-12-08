@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Huawei P",
   "order": 7,
+  "releaseYear": "2020",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/huawei-p40-lite-e/photo.jpg",
   "popular": false,
   "aliases": [
     "Huawei P40 Lite (JNY-L21A)",
-    "JNY-L21A"
+    "JNY-L21A",
+    "ART-L29"
   ],
   "prices": [
     {
