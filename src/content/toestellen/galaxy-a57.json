@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12080,
+  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a57/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A57"
+    "Samsung A57",
+    "SM-A576B"
   ],
   "prices": [
     {
