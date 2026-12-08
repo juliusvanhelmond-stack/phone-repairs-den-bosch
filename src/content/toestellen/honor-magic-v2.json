@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Honor Magic V",
   "order": 26500,
+  "releaseYear": "2024",
   "art": "phone-foldable",
   "photo": "/images/toestellen/honor-magic-v2/photo.jpg",
   "popular": false,
   "aliases": [
-    "VER-AN10"
+    "VER-AN10",
+    "VER-N49"
   ],
   "prices": [
     {
