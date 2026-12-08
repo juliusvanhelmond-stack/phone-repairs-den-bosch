@@ -8,7 +8,10 @@
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-nord-3/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2493",
+    "CPH2491"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OnePlus service pack, zoals OnePlus vereist)",
