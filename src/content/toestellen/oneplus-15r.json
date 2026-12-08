@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "OnePlus",
   "order": 23900,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-15r/photo.jpeg",
   "popular": false,
   "aliases": [
-    "CPH2769"
+    "CPH2769",
+    "CPH2767"
   ],
   "prices": [
     {
