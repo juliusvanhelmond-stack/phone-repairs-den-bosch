@@ -12,7 +12,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€145,-",
+      "price": "€110,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -26,7 +26,7 @@
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "€200,-",
+      "price": "€155,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -40,7 +40,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€315,-",
+      "price": "€220,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
