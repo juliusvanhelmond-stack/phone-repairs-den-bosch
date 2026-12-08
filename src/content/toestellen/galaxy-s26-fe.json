@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy S",
   "order": 6700,
+  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-s26-fe/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung S26 FE",
-    "Samsung Galaxy S26 FE"
+    "Samsung Galaxy S26 FE",
+    "SM-S741B"
   ],
   "prices": [
     {
