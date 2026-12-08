@@ -4,11 +4,15 @@
   "categoryId": "smartphone",
   "series": "Pixel 10",
   "order": 18700,
+  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/pixel-10a/photo.jpg",
   "popular": false,
   "aliases": [
-    "Google Pixel 10a"
+    "Google Pixel 10a",
+    "G4H7L",
+    "GE1GQ",
+    "GV0BP"
   ],
   "prices": [
     {
