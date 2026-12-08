@@ -4,11 +4,16 @@
   "categoryId": "smartphone",
   "series": "iPhone Duo",
   "order": 300,
+  "releaseYear": "2026",
   "art": "phone-foldable",
   "photo": "/images/toestellen/iphone-duo/photo.jpg",
   "popular": false,
   "aliases": [
-    "A3720 A3721 A3447 A3719"
+    "A3720 A3721 A3447 A3719",
+    "A3720",
+    "A3447",
+    "A3719",
+    "A3721"
   ],
   "prices": [
     {
