@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Honor Magic V",
   "order": 26400,
+  "releaseYear": "2025",
   "art": "phone-foldable",
   "photo": "/images/toestellen/honor-magic-v5/photo.jpg",
   "popular": false,
   "aliases": [
     "MHG-AN00 ",
-    "MBH-AN10"
+    "MBH-AN10",
+    "MBH-N49"
   ],
   "prices": [
     {
