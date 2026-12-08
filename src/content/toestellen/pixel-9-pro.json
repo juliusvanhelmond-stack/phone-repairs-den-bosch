@@ -4,11 +4,15 @@
   "categoryId": "smartphone",
   "series": "Pixel 9",
   "order": 19100,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/pixel-9-pro/photo.jpg",
   "popular": true,
   "aliases": [
-    "Google Pixel 9 Pro"
+    "Google Pixel 9 Pro",
+    "GEC77",
+    "GWVK6",
+    "GR83Y"
   ],
   "prices": [
     {
