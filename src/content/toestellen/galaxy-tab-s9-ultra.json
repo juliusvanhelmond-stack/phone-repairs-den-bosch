@@ -4,13 +4,15 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 55205,
+  "releaseYear": "2023",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s9-ultra/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung Tab S9 Ultra (SM-X910 / SM-X916)",
     "SM-X910",
-    "SM-X916"
+    "SM-X916",
+    "SM-X916B"
   ],
   "prices": [
     {
