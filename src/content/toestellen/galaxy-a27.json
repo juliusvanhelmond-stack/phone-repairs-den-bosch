@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12290,
+  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a27/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A27"
+    "Samsung A27",
+    "SM-A276B"
   ],
   "prices": [
     {
