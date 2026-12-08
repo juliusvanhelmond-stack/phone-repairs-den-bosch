@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Flip",
   "order": 4000,
+  "releaseYear": "2026",
   "art": "phone-flip",
   "photo": "/images/toestellen/galaxy-z-flip-8/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung Galaxy Z Flip 8"
+    "Samsung Galaxy Z Flip 8",
+    "SM-F776B"
   ],
   "prices": [
     {
