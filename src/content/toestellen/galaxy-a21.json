@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12360,
+  "releaseYear": "2020",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a21/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A21"
+    "Samsung A21",
+    "SM-A215U"
   ],
   "prices": [
     {
