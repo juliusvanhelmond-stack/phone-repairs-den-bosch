@@ -3,7 +3,6 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { claims, localizeClaim } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
-import { ReviewsBanner } from "@/components/contact/reviews-link";
 import { TrustindexBadge } from "@/components/contact/trustindex-badge";
 import { KiyohReviews } from "@/components/contact/kiyoh-reviews";
 import { site } from "@/lib/site";
@@ -49,9 +48,7 @@ export async function Trust() {
           </div>
         )}
         <KiyohReviews className="mt-3" />
-        <Reveal>
-          <ReviewsBanner className="mt-3" />
-        </Reveal>
+        {/* The "Wat klanten zeggen" banner was dropped from the homepage (client request 2026-12-08). */}
       </div>
     </section>
   );

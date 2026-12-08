@@ -8,6 +8,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  HelpCircle,
   Check,
   ChevronRight,
   Info,
@@ -26,7 +27,8 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
-import { cn, formatEuro, normalizeSearch, priceRowNote } from "@/lib/utils";
+import { cn, formatEuro, priceRowNote } from "@/lib/utils";
+import { searchDevices } from "@/lib/model-search";
 
 export type FinderCategory = { id: string; name: string; plural: string; description: string };
 export type FinderBrand = {
@@ -211,6 +213,14 @@ export function DeviceFinder({
     if (d) update({ category: d.categoryId, brand: d.brandId, device: d.id });
   };
 
+  /** A price in the search results: straight to that repair's price step (client request 2026-12-07). */
+  const chooseRepair = (id: string, repairId: string) => {
+    const d = deviceById.get(id);
+    if (!d || !d.repairs.includes(repairId)) return chooseDevice(id);
+    update({ category: d.categoryId, brand: d.brandId, device: d.id, repair: repairId });
+    rootRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
   const crumbs = [
     category && { label: category.plural, onClick: () => update({ category: sel.category }) },
     brand && { label: brandName(brand, sel.category), onClick: () => update({ category: sel.category, brand: sel.brand }) },
@@ -345,6 +355,7 @@ export function DeviceFinder({
                     devices={devices}
                     brands={brands}
                     onSelect={chooseDevice}
+                    onSelectRepair={chooseRepair}
                     placeholder={t("Bijvoorbeeld iPhone 15 Pro of Galaxy S23", "For example iPhone 15 Pro or Galaxy S23")}
                     contact={contact}
                     dropdown
@@ -415,6 +426,7 @@ export function DeviceFinder({
                 devices={devices.filter((d) => d.brandId === brand.id && d.categoryId === category.id)}
                 brands={brands}
                 onSelect={chooseDevice}
+                onSelectRepair={chooseRepair}
                 placeholder={t(
                   `Zoek een ${brandName(brand, category.id)} model`,
                   `Search for a ${brandName(brand, category.id)} model`,
@@ -438,6 +450,46 @@ export function DeviceFinder({
                       <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:line-clamp-3 max-sm:text-[0.8125rem] max-sm:leading-snug">{r.summary}</span>
                     </ChoiceCard>
                   ))}
+                {/* For visitors who don't know what is broken: direct contact (client request 2026-12-08). */}
+                <div className="flex h-full flex-col rounded-[var(--radius-card)] bg-accent-soft p-5 ring-1 ring-accent/30 max-sm:p-3.5 dark:bg-white/5 dark:ring-line">
+                  <span className="grid size-11 place-items-center rounded-xl bg-accent text-white max-sm:size-9">
+                    <HelpCircle className="size-5 max-sm:size-[1.125rem]" aria-hidden />
+                  </span>
+                  <span className="mt-5 block font-medium text-ink max-sm:mt-3 max-sm:text-[0.9375rem] max-sm:leading-snug">
+                    {t("Ik weet niet wat er defect is", "I don't know what's broken")}
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:text-[0.8125rem] max-sm:leading-snug">
+                    {t("Neem direct contact op, we denken met je mee.", "Get in touch directly, we'll help you find out.")}
+                  </span>
+                  <span className="mt-auto flex flex-wrap gap-2 pt-4 max-sm:pt-3">
+                    {whatsappLink(contact, "") && (
+                      <a
+                        href={whatsappLink(
+                          contact,
+                          t(
+                            `Hoi Phone Repairs, ik weet niet wat er defect is aan mijn ${device.name}. Kunnen jullie meekijken?`,
+                            `Hi Phone Repairs, I don't know what's wrong with my ${device.name}. Can you help?`,
+                          ),
+                        )!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("Stuur ons een WhatsApp", "Send us a WhatsApp")}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
+                      >
+                        <MessageCircle className="size-4" aria-hidden />
+                        {t("App", "Chat")}
+                      </a>
+                    )}
+                    <a
+                      href={contact.phoneHref}
+                      aria-label={t(`Bel ons: ${contact.phoneDisplay}`, `Call us: ${contact.phoneDisplay}`)}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-surface px-3 text-sm font-medium text-ink ring-1 ring-line transition-colors hover:ring-line-strong"
+                    >
+                      <Phone className="size-4" aria-hidden />
+                      {t("Bel", "Call")}
+                    </a>
+                  </span>
+                </div>
               </div>
             )}
 
@@ -488,10 +540,18 @@ function ChoiceCard({
   );
 }
 
+/** The most asked-for repairs, shown with their "vanaf" price in the search results (client request 2026-12-07). */
+const QUICK_REPAIRS = [
+  { id: "scherm-vervangen", nl: "Scherm", en: "Screen" },
+  { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
+  { id: "achterkant-vervangen", nl: "Achterkant", en: "Back" },
+] as const;
+
 function ModelSearch({
   devices,
   brands,
   onSelect,
+  onSelectRepair,
   placeholder,
   contact,
   dropdown = false,
@@ -500,6 +560,8 @@ function ModelSearch({
   devices: FinderDevice[];
   brands: FinderBrand[];
   onSelect: (id: string) => void;
+  /** A price in a result: straight to the price step of that repair. */
+  onSelectRepair: (id: string, repairId: string) => void;
   placeholder: string;
   contact: FinderContact;
   dropdown?: boolean;
@@ -515,29 +577,39 @@ function ModelSearch({
     },
     [brandById],
   );
-  const showList = !dropdown || query.trim().length > 0;
+  const searchable = useMemo(
+    () =>
+      devices.map((d) => ({
+        ...d,
+        brandNames: [...new Set([brandById.get(d.brandId)?.name ?? "", labelOf(d)].filter(Boolean))],
+      })),
+    [devices, brandById, labelOf],
+  );
+  const results = useMemo(() => (query.trim() ? searchDevices(searchable, query) : null), [searchable, query]);
+  const showList = !dropdown || results !== null;
 
   const groups = useMemo(() => {
     const map = new Map<string, FinderDevice[]>();
-    for (const d of devices) {
-      const label = labelOf(d);
-      const key = !dropdown ? d.series : d.series.startsWith(label) ? d.series : `${label} ${d.series}`.trim();
-      map.set(key, [...(map.get(key) ?? []), d]);
-    }
+    for (const d of devices) map.set(d.series, [...(map.get(d.series) ?? []), d]);
     return [...map.entries()];
-  }, [devices, dropdown, labelOf]);
+  }, [devices]);
+
+  const row = (d: FinderDevice) => (
+    <ModelRow
+      key={d.id}
+      device={d}
+      name={dropdown ? fullName(d, labelOf(d)) : d.name}
+      onSelect={() => onSelect(d.id)}
+      onSelectRepair={(repairId) => onSelectRepair(d.id, repairId)}
+    />
+  );
 
   return (
     <Command
       label={t("Zoek je model", "Find your model")}
       loop
-      filter={(value, search, keywords) => {
-        // Every term must start a word: "iPhone 16" must not match the model number A2161 of an iPhone 11
-        // (client report 2026-10-19). A term glued to letters ("16e", "s23") still matches by prefix.
-        const words = normalizeSearch([value, ...(keywords ?? [])].join(" ")).split(/[^a-z0-9]+/).filter(Boolean);
-        const terms = normalizeSearch(search).split(/[^a-z0-9]+/).filter(Boolean);
-        return terms.every((term) => words.some((w) => w.startsWith(term))) ? 1 : 0;
-      }}
+      // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
+      shouldFilter={false}
       className="relative"
     >
       <div className="relative">
@@ -554,7 +626,7 @@ function ModelSearch({
       <Command.List
           hidden={!showList}
           className={cn(
-            "mt-3 max-h-[26rem] overflow-y-auto overscroll-contain rounded-2xl bg-surface ring-1 ring-line [scrollbar-width:thin]",
+            "mt-3 max-h-[32rem] overflow-y-auto overscroll-contain rounded-2xl bg-surface ring-1 ring-line [scrollbar-width:thin]",
             dropdown && "bg-surface shadow-[var(--shadow-lift)]",
           )}
         >
@@ -596,44 +668,100 @@ function ModelSearch({
               </Button>
             </div>
           </Command.Empty>
-          {/* The global search renders its 800+ options only once the visitor types. */}
-          {showList && groups.map(([group, items]) => (
-            <Command.Group
-              key={group}
-              heading={group}
-              className="px-2 py-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
-            >
-              {items.map((d) => (
-                <Command.Item
-                  key={d.id}
-                  value={d.id}
-                  keywords={[d.name, ...d.aliases, d.series, labelOf(d), brandById.get(d.brandId)?.name ?? ""]}
-                  onSelect={() => onSelect(d.id)}
-                  className="group flex cursor-pointer items-center gap-4 rounded-xl px-3 py-1.5 data-[selected=true]:bg-mist"
-                >
-                  <span className="grid h-11 w-9 shrink-0 place-items-center">
-                    {/* The model's own photo, for every brand (client request 2026-11-06). */}
-                    {d.photo ? (
-                      <span className="tone-light relative block h-11 w-9 overflow-hidden rounded-md bg-white">
-                        <Image src={d.photo} alt="" fill sizes="36px" className="object-contain p-0.5" />
-                      </span>
-                    ) : (
-                      <DeviceArt art={d.art} className={d.art === "laptop" ? "w-9" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-7" : "w-[1.15rem]"} />
-                    )}
+          {results !== null ? (
+            results.length > 0 && (
+              <>
+                {/* "Tik op je model · 4 modellen", as on telefoonmaken.nl (client request 2026-12-07). */}
+                <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 text-sm text-muted">
+                  <span>{t("Tik op je model", "Tap your model")}</span>
+                  <span className="font-medium text-ink tabular-nums" aria-live="polite">
+                    {results.length === 1 ? t("1 model", "1 model") : t(`${results.length} modellen`, `${results.length} models`)}
                   </span>
-                  <span className="flex-1">
-                    <span className="block text-[0.9375rem] text-ink">
-                      {dropdown ? fullName(d, labelOf(d)) : d.name}
-                    </span>
-                    {d.releaseYear && <span className="block text-xs text-muted">{d.releaseYear}</span>}
-                  </span>
-                  <ChevronRight className="size-4 text-muted opacity-0 group-data-[selected=true]:opacity-100" aria-hidden />
-                </Command.Item>
-              ))}
-            </Command.Group>
-          ))}
+                </div>
+                <div className="px-2 py-2">{results.map(row)}</div>
+              </>
+            )
+          ) : (
+            /* The global search renders its 800+ options only once the visitor types. */
+            showList &&
+            groups.map(([group, items]) => (
+              <Command.Group
+                key={group}
+                heading={group}
+                className="px-2 py-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
+              >
+                {items.map(row)}
+              </Command.Group>
+            ))
+          )}
         </Command.List>
     </Command>
+  );
+}
+
+/** One model in the search: the row opens the model, its prices open that repair's price step. */
+function ModelRow({
+  device: d,
+  name,
+  onSelect,
+  onSelectRepair,
+}: {
+  device: FinderDevice;
+  name: string;
+  onSelect: () => void;
+  onSelectRepair: (repairId: string) => void;
+}) {
+  const { t } = useI18n();
+  const quick = QUICK_REPAIRS.filter((r) => d.prices[r.id]);
+  return (
+    <div className="rounded-xl transition-colors has-[[data-selected=true]]:bg-mist">
+      <Command.Item
+        value={d.id}
+        onSelect={onSelect}
+        className={cn("group flex cursor-pointer items-center gap-3.5 rounded-xl px-3 pt-2.5", quick.length ? "pb-1.5" : "pb-2.5")}
+      >
+        <span className="grid h-11 w-9 shrink-0 place-items-center">
+          {/* The model's own photo, for every brand (client request 2026-11-06). */}
+          {d.photo ? (
+            <span className="tone-light relative block h-11 w-9 overflow-hidden rounded-md bg-white">
+              <Image src={d.photo} alt="" fill sizes="36px" className="object-contain p-0.5" />
+            </span>
+          ) : (
+            <DeviceArt art={d.art} className={d.art === "laptop" ? "w-9" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-7" : "w-[1.15rem]"} />
+          )}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[0.9375rem] leading-snug font-medium text-ink">{name}</span>
+          {d.releaseYear && <span className="block text-xs text-muted">{d.releaseYear}</span>}
+        </span>
+        {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
+        <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong dark:text-white">
+          {t("Prijzen", "Prices")}
+          <span className="grid size-8 place-items-center rounded-full bg-accent-soft text-accent-strong transition-colors group-data-[selected=true]:bg-accent group-data-[selected=true]:text-white dark:bg-white/10 dark:text-white">
+            <ArrowRight className="size-4" aria-hidden />
+          </span>
+        </span>
+      </Command.Item>
+      {quick.length > 0 && (
+        // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
+        <div className="flex flex-wrap gap-1.5 pr-3 pb-2.5 pl-[3.75rem]">
+          {quick.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              onClick={() => onSelectRepair(r.id)}
+              aria-label={t(
+                `${r.nl} ${name}: vanaf ${formatEuro(d.prices[r.id])}`,
+                `${r.en} ${name}: from ${formatEuro(d.prices[r.id])}`,
+              )}
+              className="rounded-lg bg-mist px-2.5 py-1 text-[0.8125rem] text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {t(r.nl, r.en)} <span className="font-semibold">{formatEuro(d.prices[r.id])}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 

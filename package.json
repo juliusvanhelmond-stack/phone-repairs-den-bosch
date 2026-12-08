@@ -14,7 +14,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "validate:data": "tsx scripts/validation/check-data.ts",
-    "test:parser": "tsx scripts/validation/test-parser.ts",
+    "test:parser": "tsx scripts/validation/test-parser.ts && tsx scripts/validation/test-model-search.ts",
     "test:smoke": "tsx scripts/validation/smoke.ts",
     "test:a11y": "tsx scripts/validation/axe-report.ts / /reparaties/apple/iphone-15-pro /afspraak /contact",
     "screenshots": "tsx scripts/validation/screenshots.ts / /reparaties/apple/iphone-15-pro /reparaties/samsung /afspraak",

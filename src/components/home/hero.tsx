@@ -1,13 +1,11 @@
-import { Link } from "@/components/i18n/link";
-import { ArrowRight, Eye, MapPin, MessageCircle, Timer } from "lucide-react";
+import { Eye, MapPin, Timer } from "lucide-react";
 import Image from "next/image";
 import heroPhoto from "@/assets/photos/martijn-workplace.jpg";
-import { Button } from "@/components/ui/button";
 import { getI18n } from "@/lib/i18n-server";
-import { site, whatsappHref, whatsappMessage } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
-import { MobileSearch } from "@/components/home/mobile-quick-start";
+import { HeroSearch } from "@/components/home/mobile-quick-start";
 import { ContentIcon } from "@/components/repairs/icon";
 import heroPhone from "@/assets/photos/hero-phone.png";
 import { claims, localizeClaim } from "@/lib/catalog";
@@ -29,7 +27,6 @@ function heroText(locale: Locale): HeroText {
 
 export async function Hero() {
   const { locale, t } = await getI18n();
-  const wa = whatsappHref(whatsappMessage({ locale }));
   const text = heroText(locale);
   const icons = pointIcons();
   return (
@@ -59,31 +56,16 @@ export async function Hero() {
           />
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           {/* The CMS heading: the big line from md, the green subline under the H1 on phones. */}
-          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:pr-28 max-md:text-[1.0625rem] max-md:leading-snug max-md:text-accent-strong lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
+          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:pr-28 max-md:text-[1.0625rem] max-md:leading-snug max-md:text-accent-strong max-md:dark:text-white lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
             {text.heading}
           </p>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
             {text.intro}
           </p>
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
-          <MobileSearch />
-          <div className="mt-4 flex flex-wrap gap-3 max-md:hidden sm:mt-9 lg:mt-6">
-            <Button asChild size="lg">
-              <Link href="#toestel-zoeken">
-                {t("Bekijk jouw reparatieprijs", "See your repair price")}
-                <ArrowRight className="rotate-90" aria-hidden />
-              </Link>
-            </Button>
-            {wa && (
-              <Button asChild size="lg" variant="secondary" className="max-md:hidden">
-                <a href={wa} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle aria-hidden />
-                  {/* Only here, next to the personal introduction (client request 2026-10-21). */}
-                  {t("WhatsApp Martijn", "WhatsApp Martijn")}
-                </a>
-              </Button>
-            )}
-          </div>
+          {/* The search is the central element on every screen (client requests 2026-12-07/08); the price and
+              WhatsApp buttons were dropped: the search leads to the price, the WhatsApp button sits in the header. */}
+          <HeroSearch />
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft max-md:mt-6 max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2.5 max-md:text-[0.8125rem] lg:mt-5">
             {([[icons[0], text.point1], [icons[1], text.point2], [icons[2], text.point3], [icons[3], text.point4]] as const)
               .filter(([, label]) => label)

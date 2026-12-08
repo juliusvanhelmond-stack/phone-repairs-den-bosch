@@ -478,11 +478,11 @@ async function main() {
     assert(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2], `order ${links.join(" | ")}`);
   });
 
-  await check("google reviews: Trustindex badge in the top bar and link in the trust section", async () => {
+  await check("google reviews: Trustindex badge in the top bar and a reviews link on the homepage", async () => {
     await page.goto(BASE + "/");
-    // With the Google score (2026-10-27) the label reads "Google: 4,9 uit … reviews. Bekijk alle reviews".
-    const link = page.getByRole("link", { name: /^(Bekijk alle reviews op Google|Google: \d,\d uit [\d.]+ reviews\. Bekijk alle reviews)$/ });
-    assert((await link.getAttribute("href"))?.startsWith("https://www.google.com/maps/place/Phone+Repairs/"), "reviews link");
+    // The "Wat klanten zeggen" banner was dropped (client request 2026-12-08); the location block links to the reviews.
+    const links = page.locator('a[href^="https://www.google.com/maps/place/Phone+Repairs/"]');
+    assert((await links.count()) > 0, "reviews link");
     // The badge itself is rendered by Trustindex (external) once it scrolls into view; here we
     // check that the embed is in place, not the third-party service.
     assert((await page.locator('[data-reviews-badge="2b08aab83f291770e106912ec94"]').count()) === 1, "trustindex embed missing");

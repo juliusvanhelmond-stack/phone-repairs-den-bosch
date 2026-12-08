@@ -388,8 +388,9 @@
   --color-surface: #262626;
   --color-mist: #313131;
   --color-ink: #f3f3f3;
-  --color-ink-soft: #e2e2e2;
-  --color-muted: #b9bdbb;
+  --color-ink-soft: #ececec;
+  /* Body text is (nearly) white in the dark theme, not grey (client request 2026-12-08). */
+  --color-muted: #e6e6e6;
   --color-line: rgb(255 255 255 / 0.12);
   --color-line-strong: rgb(255 255 255 / 0.22);
   --color-accent-strong: #86d19e;
@@ -401,6 +402,12 @@
   --color-warning: #f2b35a;
   --color-warning-soft: #33280f;
   --color-danger: #f87171;
+}
+:root[data-theme="dark"] :is(.tone-dark, .tone-grey) {
+  --color-muted: #e6e6e6;
+}
+:root[data-theme="dark"] :is(.text-neutral-300, .text-neutral-400) {
+  color: #e6e6e6;
 }
 :root[data-theme="dark"] .glass {
   background-color: rgb(38 38 38 / 0.7);
