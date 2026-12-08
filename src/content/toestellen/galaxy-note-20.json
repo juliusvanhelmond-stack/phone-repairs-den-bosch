@@ -4,6 +4,7 @@
   "categoryId": "smartphone",
   "series": "Galaxy Note",
   "order": 16900,
+  "releaseYear": "2020",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-note-20/photo.jpeg",
   "popular": false,
@@ -11,7 +12,8 @@
     "Samsung Note 20",
     "Samsung Galaxy Note 20 (SM-N980F / SM-N981F)",
     "SM-N980F",
-    "SM-N981F"
+    "SM-N981F",
+    "SM-N981B"
   ],
   "prices": [
     {
