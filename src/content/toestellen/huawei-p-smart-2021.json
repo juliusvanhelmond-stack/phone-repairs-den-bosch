@@ -8,7 +8,10 @@
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/huawei-p-smart-2021/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "PPA-LX1",
+    "PPA-LX2"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Huawei service pack, zoals Huawei vereist)",
