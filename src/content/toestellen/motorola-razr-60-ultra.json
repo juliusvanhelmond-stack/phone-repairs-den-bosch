@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Motorola Razr",
   "order": 10700,
+  "releaseYear": "2025",
   "art": "phone-flip",
   "photo": "/images/toestellen/motorola-razr-60-ultra/photo.jpeg",
   "popular": false,
   "aliases": [
     "Motorola Razr 60",
-    "XT2553"
+    "XT2553",
+    "XT2551"
   ],
   "prices": [
     {
