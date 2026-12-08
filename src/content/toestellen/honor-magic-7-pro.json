@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Honor Magic",
   "order": 26600,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/honor-magic-7-pro/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "BVL-N49"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Honor service pack, zoals Honor vereist)",
