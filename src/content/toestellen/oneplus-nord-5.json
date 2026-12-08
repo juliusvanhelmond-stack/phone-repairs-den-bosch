@@ -4,10 +4,14 @@
   "categoryId": "smartphone",
   "series": "OnePlus Nord",
   "order": 22500,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-nord-5/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2709",
+    "CPH2707"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OnePlus service pack, zoals OnePlus vereist)",
