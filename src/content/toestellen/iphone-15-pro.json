@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-15-pro/photo.jpeg",
   "popular": true,
-  "aliases": [],
+  "aliases": [
+    "A3102",
+    "A2848",
+    "A3101",
+    "A3104"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
