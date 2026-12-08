@@ -4,11 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12400,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a17/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A17"
+    "Samsung A17",
+    "SM-A175F",
+    "SM-A176B"
   ],
   "prices": [
     {
