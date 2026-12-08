@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "OPPO Find N",
   "order": 44100,
+  "releaseYear": "2023",
   "art": "phone-flip",
   "photo": "/images/toestellen/oppo-find-n2-flip/photo.jpg",
   "popular": false,
   "aliases": [
     "OPPO Find N2 Flip (CHP2437)",
-    "CHP2437"
+    "CHP2437",
+    "CPH2437"
   ],
   "prices": [
     {
