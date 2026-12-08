@@ -4,12 +4,15 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 52202,
+  "releaseYear": "2025",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s11/photo.webp",
   "popular": false,
   "aliases": [
     "Samsung Tab S11",
-    "SM-X730 SM-X736 SM-X736B"
+    "SM-X730 SM-X736 SM-X736B",
+    "SM-X730",
+    "SM-X736B"
   ],
   "prices": [
     {
