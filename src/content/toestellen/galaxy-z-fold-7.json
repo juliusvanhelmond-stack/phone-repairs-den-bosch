@@ -41,17 +41,8 @@
       "links": []
     },
     {
-      "label": "Batterij (main) origineel vervangen",
-      "price": "€125,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Batterij (sub) origineel vervangen",
-      "price": "€95,-",
+      "label": "Batterijen vervangen",
+      "price": "€200,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
