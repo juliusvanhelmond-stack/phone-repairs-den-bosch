@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 16 inch 2024 M4 Max (A3186)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 53203,
+  "releaseYear": "2024",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-16-2024-m4-max-a3186/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2024 16″ M4 Max",
+    "A3186"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€699,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€219,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€299,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2024 16″ M4 Max reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2024 16″ M4 Max snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}

@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 14 inch 2024 M4 (A3112)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 53204,
+  "releaseYear": "2024",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-14-2024-m4-a3112/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2024 14″ M4",
+    "A3112"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€669,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€199,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€299,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2024 14″ M4 reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2024 14″ M4 snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}

@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 16 inch 2023 M2 (A2780)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 53298,
+  "releaseYear": "2023",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-16-2023-m2-a2780/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2023 16″ M2",
+    "A2780"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€699,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€219,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€299,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2023 16″ M2 reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2023 16″ M2 snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}

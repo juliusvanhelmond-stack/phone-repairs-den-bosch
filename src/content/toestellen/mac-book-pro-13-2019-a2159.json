@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 13 inch 2019 (A2159)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 53315,
+  "releaseYear": "2019",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-13-2019-a2159/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2019 13″",
+    "A2159"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€359,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€179,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€199,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2019 13″ reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2019 13″ snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}

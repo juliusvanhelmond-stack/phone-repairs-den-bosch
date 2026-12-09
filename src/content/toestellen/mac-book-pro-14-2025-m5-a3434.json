@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 14 inch 2025 M5 (A3434)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 51000,
+  "releaseYear": "2025",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-14-2025-m5-a3434/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2025 14″ M5",
+    "A3434"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€769,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€209,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€299,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2025 14″ M5 reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2025 14″ M5 snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}

@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 13 inch 2016-2017 (A1708)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 53319,
+  "releaseYear": "2016",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-13-2016-a1708/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2016-2017 13″",
+    "A1708"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€359,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€179,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€199,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2016-2017 13″ reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2016-2017 13″ snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}

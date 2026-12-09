@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 14 inch 2023 M3 (A2918)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 53299,
+  "releaseYear": "2023",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-14-2023-m3-a2918/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2023 14″ M3",
+    "A2918"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€669,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€199,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€299,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2023 14″ M3 reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2023 14″ M3 snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}

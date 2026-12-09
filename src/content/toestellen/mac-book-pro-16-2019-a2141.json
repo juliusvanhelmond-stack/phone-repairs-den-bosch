@@ -1,0 +1,49 @@
+{
+  "name": "MacBook Pro 16 inch 2019 (A2141)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Pro",
+  "order": 53314,
+  "releaseYear": "2019",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-pro-16-2019-a2141/photo.webp",
+  "popular": false,
+  "aliases": [
+    "MacBook Pro 2019 16″",
+    "A2141"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€679,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€199,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord reparatie",
+      "price": "€249,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "MacBook Pro 2019 16″ reparatie Den Bosch",
+    "description": "Bij Phone Repairs Den Bosch herstellen wij jouw MacBook Pro 2019 16″ snel en professioneel. Ontdek onze reparatiemogelijkheden en prijzen"
+  },
+  "legacyUrls": []
+}
