@@ -32,6 +32,24 @@
       "original": false,
       "softOled": false,
       "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€179,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€179,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
     }
   ],
   "seo": {},
