@@ -30,7 +30,7 @@
     },
     {
       "label": "Batterij vervangen origineel Apple service pack",
-      "price": "€235,-",
+      "price": "€240,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -44,7 +44,7 @@
     },
     {
       "label": "Oplaadpoort vervangen per poort origineel Apple service pack",
-      "price": "€155,-",
+      "price": "€160,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -58,7 +58,7 @@
     },
     {
       "label": "Toetsenbord vervangen (gehele top case) origineel Apple service pack",
-      "price": "€295,-",
+      "price": "€300,-",
       "repairId": "toetsenbord-vervangen",
       "popular": false,
       "original": true,
@@ -72,7 +72,7 @@
     },
     {
       "label": "Trackpad vervangen origineel Apple service pack",
-      "price": "€195,-",
+      "price": "€200,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -86,7 +86,7 @@
     },
     {
       "label": "Headjack vervangen origineel Apple service pack",
-      "price": "€145,-",
+      "price": "€150,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -100,7 +100,7 @@
     },
     {
       "label": "Speaker links vervangen origineel Apple service pack",
-      "price": "€125,-",
+      "price": "€130,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -114,7 +114,7 @@
     },
     {
       "label": "Speaker rechts vervangen origineel Apple service pack",
-      "price": "€125,-",
+      "price": "€130,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -128,7 +128,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€45,-",
+      "price": "€50,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -137,7 +137,7 @@
     },
     {
       "label": "Chemische reiniging i.v.m. waterschade reiniging",
-      "price": "€95,-",
+      "price": "€100,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
