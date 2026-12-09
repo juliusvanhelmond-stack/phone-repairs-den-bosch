@@ -6,7 +6,7 @@
   "order": 53314,
   "releaseYear": "2019",
   "art": "laptop",
-  "photo": "/images/toestellen/mac-book-pro-16-2019-a2141/photo.webp",
+  "photo": "/images/toestellen/mac-book-pro-16-2019-a2141/photo.jpg",
   "popular": false,
   "aliases": [
     "MacBook Pro 2019 16″",
@@ -46,7 +46,7 @@
       "price": "€200,-",
       "repairId": "batterij-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
