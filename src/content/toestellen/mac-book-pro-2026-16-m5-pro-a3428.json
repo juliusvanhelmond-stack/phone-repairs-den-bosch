@@ -29,6 +29,60 @@
       ]
     },
     {
+      "label": "USB-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Magsafe-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Trackpad vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Speaker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Topcase vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "MacBook onderhoudsbeurt (interne reiniging: grondig stofvrij maken van de binnenkant en ventilatoren; koelpasta vervangen: oude pasta verwijderen en nieuwe topkwaliteit koelpasta aanbrengen; hardware-check: inspectie van de ventilatoren en de conditie van de batterij; schermreiniging: scherm en behuizing streeploos en vetvrij maken)",
+      "price": "€125,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
       "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
       "price": "€80,-",
       "repairId": "overige-reparaties",
