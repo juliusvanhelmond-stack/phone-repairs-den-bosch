@@ -1,6 +1,6 @@
 {
   "question": "Zijn jullie door Apple gecertificeerd?",
-  "answer": "Nee, Phone Repairs is niet door Apple gecertificeerd. Dat willen we ook niet, dan bepaald Apple namelijk welke reparaties we wel of niet mogen uitvoeren. Phone Repairs biedt een onafhankelijke reparatieservice (Independent Repair Provider). Wij hebben wel officieel toegang tot alle originele Apple servicepack-onderdelen, tools en diagnostiek. Je iPhone, iPad of Mac wordt bij ons dus gerepareerd met originele Apple onderdelen en volgens Apple’s kwaliteitsnormen. ",
+  "answer": "Nee, Phone Repairs is bewust geen Apple Authorized Service Provider (AASP). Wij hechten waarde aan onze onafhankelijkheid, zodat we zelf kunnen bepalen welke reparaties we aanbieden, zonder de beperkingen van Apple.\n\nAls onafhankelijke reparatieprovider (Independent Repair Provider) hebben wij officieel toegang tot originele Apple Service Pack-onderdelen, professionele Apple-gereedschappen en diagnostische software.\n\nHierdoor kunnen wij je iPhone, iPad of Mac repareren met originele Apple onderdelen en volgens de kwaliteitsnormen van Apple, terwijl we de vrijheid behouden om ook reparaties uit te voeren die Apple zelf niet aanbiedt.",
   "order": 500,
   "repairIds": []
 }
