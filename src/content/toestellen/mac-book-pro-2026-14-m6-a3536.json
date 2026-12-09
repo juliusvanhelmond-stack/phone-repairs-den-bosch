@@ -42,8 +42,8 @@
       ]
     },
     {
-      "label": "Moederbord onderzoek",
-      "price": "€69,-",
+      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
+      "price": "€80,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
@@ -60,8 +60,8 @@
       "links": []
     },
     {
-      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
-      "price": "€60,-",
+      "label": "Moederbord onderzoek",
+      "price": "€69,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
