@@ -42,7 +42,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€275,-",
+      "price": "€280,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -52,6 +52,24 @@
     {
       "label": "Moederbord onderzoek",
       "price": "€69,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemische reiniging i.v.m. waterschade reiniging",
+      "price": "€150,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
+      "price": "€60,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
