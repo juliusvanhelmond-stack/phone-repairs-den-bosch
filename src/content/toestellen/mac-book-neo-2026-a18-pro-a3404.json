@@ -138,7 +138,7 @@
     {
       "label": "Chemische reiniging i.v.m. waterschade reiniging",
       "price": "€95,-",
-      "repairId": "waterschade",
+      "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
       "softOled": false,
