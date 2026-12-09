@@ -15,7 +15,7 @@
   "prices": [
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
-      "price": "€779,-",
+      "price": "€780,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -43,7 +43,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€199,-",
+      "price": "€200,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": false,
@@ -53,6 +53,24 @@
     {
       "label": "Moederbord onderzoek",
       "price": "€69,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemische reiniging i.v.m. waterschade reiniging",
+      "price": "€150,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
+      "price": "€60,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
