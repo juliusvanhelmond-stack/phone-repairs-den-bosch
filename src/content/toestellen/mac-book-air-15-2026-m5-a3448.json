@@ -1,0 +1,62 @@
+{
+  "name": "MacBook Air 15 inch 2026 M5 (A3448)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Air",
+  "order": 53100,
+  "releaseYear": "2026",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-air-15-2026-m5-a3448/photo.webp",
+  "popular": false,
+  "aliases": [
+    "A3448"
+  ],
+  "prices": [
+    {
+      "label": "Scherm unit (complete bovenkant) vervangen OEM Premium",
+      "price": "Prijs op aanvraag",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Scherm unit (complete bovenkant) vervangen origineel refurbished",
+      "price": "Prijs op aanvraag",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Scherm unit (complete bovenkant) vervangen origineel nieuw",
+      "price": "€709,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord (logic board) reparatie",
+      "price": "€299,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {}
+}
