@@ -17,7 +17,7 @@
   ],
   "prices": [
     {
-      "label": "Scherm unit vervangen pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
       "price": "€235,-",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -25,13 +25,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "pulled",
+          "text": "origineel pulled",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Scherm unit vervangen Apple service pack",
+      "label": "Scherm vervangen origineel Apple service pack",
       "price": "€285,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -39,13 +39,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "Apple service pack",
+          "text": "origineel Apple service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Batterij pulled vervangen",
+      "label": "Batterij origineel pulled vervangen",
       "price": "€75,-",
       "repairId": "batterij-vervangen",
       "popular": true,
@@ -53,13 +53,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "pulled",
+          "text": "origineel pulled",
           "href": "/iphone-batterij-vervanging"
         }
       ]
     },
     {
-      "label": "Batterij Apple Service pack vervangen",
+      "label": "Batterij origineel Apple Service pack vervangen",
       "price": "€125,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -67,13 +67,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "Apple Service pack",
+          "text": "origineel Apple Service pack",
           "href": "/iphone-batterij-vervanging"
         }
       ]
     },
     {
-      "label": "Oplaadpoort vervangen Apple service pack",
+      "label": "Oplaadpoort vervangen origineel Apple service pack",
       "price": "€95,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
@@ -81,13 +81,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "Apple service pack",
+          "text": "origineel Apple service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Volledige achterkant vervangen (incl. knoppen, oplaadpoort, antennes, taptic engine, luidspreker) Apple service pack",
+      "label": "Volledige achterkant vervangen (incl. knoppen, oplaadpoort, antennes, taptic engine, luidspreker) origineel Apple service pack",
       "price": "€170,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
@@ -95,13 +95,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "Apple service pack",
+          "text": "origineel Apple service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Face ID true depth camera / front camera module Apple Service pack vervangen",
+      "label": "Face ID true depth camera / front camera module origineel Apple Service pack vervangen",
       "price": "€220,-",
       "repairId": "camera-repareren",
       "popular": false,
@@ -109,7 +109,7 @@
       "softOled": false,
       "links": [
         {
-          "text": "Apple Service pack",
+          "text": "origineel Apple Service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
@@ -133,7 +133,7 @@
       "links": []
     },
     {
-      "label": "Camera's aan de achterkant pulled vervangen",
+      "label": "Camera's aan de achterkant origineel pulled vervangen",
       "price": "€100,-",
       "repairId": "camera-repareren",
       "popular": false,
@@ -141,13 +141,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "pulled",
+          "text": "origineel pulled",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Camera's aan de achterkant Apple service pack vervangen",
+      "label": "Camera's aan de achterkant origineel Apple service pack vervangen",
       "price": "€250,-",
       "repairId": "camera-repareren",
       "popular": false,
@@ -155,7 +155,7 @@
       "softOled": false,
       "links": [
         {
-          "text": "Apple service pack",
+          "text": "origineel Apple service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
