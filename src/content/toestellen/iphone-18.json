@@ -10,7 +10,7 @@
   "aliases": [],
   "prices": [
     {
-      "label": "Scherm unit vervangen origineel Apple service pack",
+      "label": "Scherm unit vervangen Apple service pack",
       "price": "Prijs op aanvraag",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -18,7 +18,7 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel Apple service pack",
+          "text": "Apple service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
