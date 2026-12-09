@@ -16,7 +16,7 @@
   ],
   "prices": [
     {
-      "label": "Scherm unit vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "label": "Scherm unit vervangen pulled (origineel scherm afkomstig uit een nieuw toestel)",
       "price": "€125,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -24,13 +24,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel pulled",
+          "text": "pulled",
           "href": "/originele-onderdelen-phone-repairs"
         }
       ]
     },
     {
-      "label": "Batterij origineel pulled vervangen",
+      "label": "Batterij pulled vervangen",
       "price": "€60,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -38,7 +38,7 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel pulled",
+          "text": "pulled",
           "href": "/iphone-batterij-vervanging"
         }
       ]
