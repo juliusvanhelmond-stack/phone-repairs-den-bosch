@@ -38,15 +38,6 @@
       "original": true,
       "softOled": false,
       "links": []
-    },
-    {
-      "label": "Moederbord (logic board) reparatie",
-      "price": "€179,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": false,
-      "softOled": false,
-      "links": []
     }
   ],
   "seo": {}
