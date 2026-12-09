@@ -14,11 +14,11 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen",
-      "price": "€669,-",
+      "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
+      "price": "€899,-",
       "repairId": "scherm-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
@@ -26,15 +26,6 @@
       "label": "Batterij vervangen",
       "price": "€199,-",
       "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": false,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Moederbord reparatie",
-      "price": "€299,-",
-      "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
       "softOled": false,
