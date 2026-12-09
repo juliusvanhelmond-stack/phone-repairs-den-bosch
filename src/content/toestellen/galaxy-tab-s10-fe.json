@@ -35,15 +35,6 @@
       "links": []
     },
     {
-      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
-      "price": "€80,-",
-      "repairId": "waterschade",
-      "popular": false,
-      "original": false,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Batterij vervangen",
       "price": "€179,-",
       "repairId": "auto",
@@ -58,6 +49,15 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€80,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
       "softOled": false,
       "links": []
     }
