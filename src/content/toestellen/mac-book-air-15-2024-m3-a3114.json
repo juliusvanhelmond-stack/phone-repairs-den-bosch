@@ -14,7 +14,7 @@
   "prices": [
     {
       "label": "Scherm unit (complete bovenkant) vervangen OEM Premium",
-      "price": "€529,-",
+      "price": "€530,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -23,7 +23,7 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel refurbished",
-      "price": "€689,-",
+      "price": "€690,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -32,7 +32,7 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel nieuw",
-      "price": "€709,-",
+      "price": "€710,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -41,7 +41,7 @@
     },
     {
       "label": "Batterij vervangen (vanafprijs)",
-      "price": "€189,-",
+      "price": "€190,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
