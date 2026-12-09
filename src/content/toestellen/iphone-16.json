@@ -16,7 +16,7 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen Phone Repairs Soft OLED",
+      "label": "Scherm unit vervangen Phone Repairs Soft OLED",
       "price": "€195,-",
       "repairId": "scherm-vervangen",
       "popular": true,
@@ -30,21 +30,21 @@
       ]
     },
     {
-      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "€310,-",
+      "label": "Scherm unit vervangen pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "price": "€295,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
       "links": [
         {
-          "text": "origineel pulled",
+          "text": "pulled",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Scherm vervangen origineel Apple service pack",
+      "label": "Scherm unit vervangen Apple service pack",
       "price": "€410,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -52,13 +52,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel Apple service pack",
+          "text": "Apple service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Batterij origineel pulled vervangen",
+      "label": "Batterij pulled vervangen",
       "price": "€80,-",
       "repairId": "batterij-vervangen",
       "popular": true,
@@ -66,13 +66,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel pulled",
+          "text": "pulled",
           "href": "/iphone-batterij-vervanging"
         }
       ]
     },
     {
-      "label": "Batterij origineel Apple Service pack vervangen",
+      "label": "Batterij Apple Service pack vervangen",
       "price": "€135,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -80,13 +80,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel Apple Service pack",
+          "text": "Apple Service pack",
           "href": "/iphone-batterij-vervanging"
         }
       ]
     },
     {
-      "label": "Oplaadpoort vervangen origineel Apple Service pack",
+      "label": "Oplaadpoort vervangen Apple Service pack",
       "price": "€130,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
@@ -94,13 +94,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel Apple Service pack",
+          "text": "Apple Service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Achterkant glas vervangen (incl. cameralenzen) origineel Apple Service pack",
+      "label": "Achterkant glas vervangen (incl. cameralenzen) Apple Service pack",
       "price": "€145,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
@@ -108,13 +108,13 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel Apple Service pack",
+          "text": "Apple Service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
     },
     {
-      "label": "Volledig midframe vervangen (incl. knoppen, oplaadpoort, antennes, taptic engine, luidspreker) origineel Apple Service pack",
+      "label": "Volledig midframe vervangen (incl. knoppen, oplaadpoort, antennes, taptic engine, luidspreker) Apple Service pack",
       "price": "€230,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
@@ -122,7 +122,7 @@
       "softOled": false,
       "links": [
         {
-          "text": "origineel Apple Service pack",
+          "text": "Apple Service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
@@ -237,7 +237,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },
