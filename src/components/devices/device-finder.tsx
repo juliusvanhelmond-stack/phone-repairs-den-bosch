@@ -713,6 +713,9 @@ function ModelRow({
 }) {
   const { t } = useI18n();
   const quick = QUICK_REPAIRS.filter((r) => d.prices[r.id]);
+  // "+N" for the other repairs, as on gefixt.nl (client mail 2026-12-08): their price rows (at least one each).
+  const shown = new Set<string>(quick.map((r) => r.id));
+  const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
   return (
     <div className="rounded-xl transition-colors has-[[data-selected=true]]:bg-mist">
       <Command.Item
@@ -744,7 +747,8 @@ function ModelRow({
       </Command.Item>
       {quick.length > 0 && (
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
-        <div className="flex flex-wrap items-center gap-1.5 pr-3 pb-2.5 pl-[3.75rem]">
+        // Full width on phones, under the photo too: more room, as on gefixt.nl (client mail 2026-12-08).
+        <div className="flex flex-wrap items-center gap-1.5 px-3 pb-2.5 sm:pl-[3.75rem]">
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
           <span className="text-xs text-muted">{t("Vanaf", "From")}</span>
           {quick.map((r) => (
@@ -761,6 +765,16 @@ function ModelRow({
               {t(r.nl, r.en)} <span className="font-semibold">{formatEuro(d.prices[r.id])}</span>
             </button>
           ))}
+          {more > 0 && (
+            <button
+              type="button"
+              onClick={onSelect}
+              aria-label={t(`Nog ${more} reparaties voor ${name}`, `${more} more repairs for ${name}`)}
+              className="rounded-lg bg-accent-soft px-2.5 py-1 text-[0.8125rem] font-semibold text-accent-strong ring-1 ring-accent/30 transition-colors hover:bg-accent hover:text-white hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent dark:bg-white/10 dark:text-white dark:ring-line"
+            >
+              +{more}
+            </button>
+          )}
         </div>
       )}
     </div>
