@@ -15,7 +15,7 @@
   "prices": [
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
-      "price": "€419,-",
+      "price": "€420,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -43,7 +43,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€179,-",
+      "price": "€180,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": false,
