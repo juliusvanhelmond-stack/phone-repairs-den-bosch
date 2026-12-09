@@ -6,7 +6,7 @@
   "order": 53318,
   "releaseYear": "2016",
   "art": "laptop",
-  "photo": "/images/toestellen/mac-book-pro-13-2016-a1706/photo.jpg",
+  "photo": "/images/toestellen/mac-book-pro-13-2016-a1706/photo.webp",
   "popular": false,
   "aliases": [
     "MacBook Pro 2016-2017 13″",
@@ -46,7 +46,7 @@
       "price": "€180,-",
       "repairId": "batterij-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
