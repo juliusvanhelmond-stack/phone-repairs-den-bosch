@@ -114,7 +114,7 @@
       "price": "€49,-",
       "repairId": "auto",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }
