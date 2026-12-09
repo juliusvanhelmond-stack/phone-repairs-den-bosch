@@ -136,6 +136,15 @@
       "links": []
     },
     {
+      "label": "MacBook onderhoudsbeurt (Interne reiniging & stofverwijdering, koelpasta vervangen, ventilator- & batterijcontrole, scherm- & behuizingsreiniging)",
+      "price": "€125,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
       "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
       "price": "€80,-",
       "repairId": "overige-reparaties",
