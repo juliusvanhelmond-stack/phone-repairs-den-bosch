@@ -8,7 +8,10 @@
   "art": "phone-island",
   "photo": "/images/toestellen/oppo-find-x10/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2911",
+    "PMW110"
+  ],
   "prices": [
     {
       "label": " Scherm incl. frame vervangen (origineel OPPO service pack, zoals OPPO vereist)",
