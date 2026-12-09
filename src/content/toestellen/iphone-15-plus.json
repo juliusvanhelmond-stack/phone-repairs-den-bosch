@@ -30,7 +30,7 @@
       ]
     },
     {
-      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "label": "Scherm unit vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
       "price": "€285,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "label": "Scherm vervangen origineel Apple service pack",
+      "label": "Scherm unit vervangen origineel Apple service pack",
       "price": "€385,-",
       "repairId": "scherm-vervangen",
       "popular": false,
