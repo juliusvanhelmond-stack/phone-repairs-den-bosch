@@ -23,12 +23,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": [
-        {
-          "text": "origineel Apple service pack",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
+      "links": []
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
@@ -37,12 +32,7 @@
       "popular": true,
       "original": true,
       "softOled": false,
-      "links": [
-        {
-          "text": "origineel pulled",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
+      "links": []
     },
     {
       "label": "Batterij origineel vervangen",
@@ -60,12 +50,7 @@
       "popular": true,
       "original": true,
       "softOled": false,
-      "links": [
-        {
-          "text": "Batterij origineel pulled vervangen",
-          "href": "/iphone-batterij-vervanging"
-        }
-      ]
+      "links": []
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
