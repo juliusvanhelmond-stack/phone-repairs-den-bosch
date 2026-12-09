@@ -36,7 +36,12 @@
       "popular": true,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Scherm unit vervangen Apple service pack",
@@ -45,7 +50,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Batterij pulled vervangen",
@@ -54,7 +64,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "pulled",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
     },
     {
       "label": "Batterij Apple Service pack vervangen",
@@ -63,7 +78,12 @@
       "popular": true,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple Service pack",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
     },
     {
       "label": "Oplaadpoort vervangen Apple Service pack",
@@ -72,7 +92,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple Service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Achterkant glas vervangen (incl. draadloos laden coil) Apple Service pack",
@@ -81,7 +106,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple Service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Volledige achterkant vervangen (incl. achterkant glas, knoppen, oplaadpoort, antennes, taptic engine, luidspreker, cameralenzen) Apple Service pack",
@@ -90,7 +120,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple Service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Camera lens aan de achterkant vervangen (per lens)",
@@ -108,7 +143,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple Service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Simkaart lezer vervangen",
@@ -135,7 +175,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Camera's aan de achterkant Apple service pack vervangen",
@@ -144,7 +189,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Gesprekspartner hoort mij niet, microfoon Apple service pack vervangen",
@@ -153,7 +203,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Ik hoor mijn gesprekspartner niet, oorluidspreker Apple service pack vervangen",
@@ -162,7 +217,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Handsfree/muziek luidspreker defect Apple service pack vervangen",
@@ -171,7 +231,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Simkaart houder vervangen",

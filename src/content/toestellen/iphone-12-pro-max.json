@@ -37,7 +37,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "pulled",
+          "href": "/originele-onderdelen-phone-repairs"
+        }
+      ]
     },
     {
       "label": "Scherm unit vervangen Apple service pack",
@@ -46,7 +51,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Batterij pulled vervangen",
@@ -55,7 +65,12 @@
       "popular": true,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "pulled",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
     },
     {
       "label": "Batterij Apple Service pack vervangen",
@@ -64,7 +79,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple Service pack",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
     },
     {
       "label": "Oplaadpoort vervangen Apple service pack",
@@ -73,7 +93,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Volledige achterkant vervangen (incl. knoppen, oplaadpoort, antennes, taptic engine, luidspreker) Apple service pack",
@@ -82,7 +107,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Face ID true depth camera / front camera module Apple Service pack vervangen",
@@ -91,7 +121,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple Service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Taptic Engine vervangen",
@@ -118,7 +153,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Camera's aan de achterkant Apple service pack vervangen",
@@ -127,7 +167,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Gesprekspartner hoort mij niet, microfoon vervangen",

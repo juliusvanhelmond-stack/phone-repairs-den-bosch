@@ -31,7 +31,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
     },
     {
       "label": "Oplaadpoort vervangen",

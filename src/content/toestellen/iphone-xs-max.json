@@ -23,7 +23,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/originele-onderdelen-phone-repairs"
+        }
+      ]
     },
     {
       "label": "Batterij origineel pulled vervangen",
@@ -32,7 +37,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
     },
     {
       "label": "Oplaadpoort vervangen",

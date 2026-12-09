@@ -22,7 +22,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "origineel Apple service pack",
+          "href": "/originele-onderdelen-phone-repairs"
+        }
+      ]
     },
     {
       "label": "Geen/slecht beeld LCD vervangen incl. nieuw scherm (glas) origineel Apple service pack",
@@ -31,7 +36,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "origineel Apple service pack",
+          "href": "/originele-onderdelen-phone-repairs"
+        }
+      ]
     },
     {
       "label": "Batterij origineel vervangen incl. nieuw scherm (glas) origineel Apple service pack",
@@ -40,7 +50,12 @@
       "popular": false,
       "original": true,
       "softOled": false,
-      "links": []
+      "links": [
+        {
+          "text": "origineel Apple service pack",
+          "href": "/originele-onderdelen-phone-repairs"
+        }
+      ]
     },
     {
       "label": "Software herstellen",
