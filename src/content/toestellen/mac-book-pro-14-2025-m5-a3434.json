@@ -49,6 +49,15 @@
       "original": true,
       "softOled": false,
       "links": []
+    },
+    {
+      "label": "Moederbord onderzoek",
+      "price": "€69,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
     }
   ],
   "seo": {
