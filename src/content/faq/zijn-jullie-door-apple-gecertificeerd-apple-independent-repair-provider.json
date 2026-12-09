@@ -1,6 +1,15 @@
 {
   "question": "Zijn jullie door Apple gecertificeerd?",
-  "answer": "Nee, Phone Repairs is bewust geen Apple Authorized Service Provider (AASP). Wij hechten waarde aan onze onafhankelijkheid, zodat we zelf kunnen bepalen welke reparaties we aanbieden, zonder de bizarre beperkingen die Apple oplegt.\n\nAls onafhankelijke reparatieprovider (Independent Repair Provider) hebben wij officieel toegang tot originele Apple Service Pack-onderdelen, professionele Apple-gereedschappen en diagnostische software.\n\nHierdoor kunnen wij je iPhone, iPad of Mac repareren met originele Apple onderdelen en volgens de kwaliteitsnormen van Apple, terwijl we de vrijheid behouden om ook reparaties uit te voeren die Apple zelf niet aanbiedt.",
-  "order": 500,
-  "repairIds": []
+  "answer": "Nee, Phone Repairs is bewust geen Apple Authorized Service Provider (AASP). Wij hechten waarde aan onze onafhankelijkheid, zodat we zelf kunnen bepalen welke reparaties we aanbieden, zonder de bizarre beperkingen die Apple oplegt.\n\nAls onafhankelijke reparatieprovider (Independent Repair Provider) hebben wij officieel toegang tot originele Apple Service Pack-onderdelen, professionele Apple-gereedschappen en diagnostische software.\n\nHierdoor kunnen wij je iPhone, iPad of Mac repareren met originele Apple onderdelen en volgens de kwaliteitsnormen van Apple, terwijl we de vrijheid behouden om ook reparaties uit te voeren die Apple zelf niet aanbiedt. Of zelfs volgend Apple niet mogelijk zijn, zoals moederbord reparatie, waterschade reparatie en data recovery.",
+  "order": 15,
+  "repairIds": [
+    "scherm-vervangen",
+    "batterij-vervangen",
+    "oplaadpoort-repareren",
+    "achterkant-vervangen",
+    "camera-repareren",
+    "waterschade",
+    "toetsenbord-vervangen",
+    "overige-reparaties"
+  ]
 }
