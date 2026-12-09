@@ -41,7 +41,7 @@
       "links": []
     },
     {
-      "label": "Batterijen vervangen",
+      "label": "Batterijen vervangen (main én sub) – beide worden altijd samen vervangen, want ze werken als één pakket en met één nieuwe naast een oude batterij laden ze ongelijk op, slijt de oude sneller en kan het toestel onverwacht uitvallen",
       "price": "€135,-",
       "repairId": "batterij-vervangen",
       "popular": false,
