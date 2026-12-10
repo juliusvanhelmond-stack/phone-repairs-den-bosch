@@ -17,24 +17,10 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "€235,-",
+      "label": "Scherm vervangen origineel Apple service pack",
+      "price": "€245,-",
       "repairId": "scherm-vervangen",
       "popular": true,
-      "original": true,
-      "softOled": false,
-      "links": [
-        {
-          "text": "origineel pulled",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
-    },
-    {
-      "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€285,-",
-      "repairId": "scherm-vervangen",
-      "popular": false,
       "original": true,
       "softOled": false,
       "links": [
