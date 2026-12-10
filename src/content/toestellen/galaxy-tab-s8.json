@@ -3,7 +3,7 @@
   "brandId": "samsung",
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
-  "order": 100,
+  "order": 55208,
   "releaseYear": "2022",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s8/photo.jpeg",
@@ -32,5 +32,8 @@
       "links": []
     }
   ],
-  "seo": {}
+  "seo": {
+    "title": "Samsung Tab S8 reparatie Den Bosch",
+    "description": "Tab S8 scherm of batterij kapot? Reparatie bij Phone Repairs Den Bosch. Scherm €239, batterij €149. Maak een afspraak."
+  }
 }
