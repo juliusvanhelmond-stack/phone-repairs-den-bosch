@@ -7,7 +7,9 @@
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/poco-f8-ultra/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "25102PCBEG"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Poco service pack, zoals Xiaomi vereist)",

@@ -1,0 +1,134 @@
+{
+  "name": "MacBook Air 15 inch 2025 M4 (A3241)",
+  "brandId": "apple",
+  "categoryId": "laptop",
+  "series": "MacBook Air",
+  "order": 53199,
+  "releaseYear": "2025",
+  "art": "laptop",
+  "photo": "/images/toestellen/mac-book-air-15-2025-m4-a3241/photo.webp",
+  "popular": false,
+  "aliases": [
+    "A3241"
+  ],
+  "prices": [
+    {
+      "label": "Scherm unit (complete bovenkant) vervangen OEM Premium",
+      "price": "Prijs op aanvraag",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Scherm unit (complete bovenkant) vervangen origineel refurbished",
+      "price": "€670,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Scherm unit (complete bovenkant) vervangen origineel nieuw",
+      "price": "€710,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen (vanafprijs)",
+      "price": "€200,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "USB-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Magsafe-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Trackpad vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Speaker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Topcase vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "MacBook onderhoudsbeurt (Interne reiniging & stofverwijdering, koelpasta vervangen, ventilator- & batterijcontrole, scherm- & behuizingsreiniging)",
+      "price": "€125,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
+      "price": "€80,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemische reiniging i.v.m. waterschade reiniging",
+      "price": "€150,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord onderzoek",
+      "price": "€69,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {}
+}

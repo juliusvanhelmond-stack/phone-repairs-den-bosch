@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Poco F",
   "order": 41300,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/poco-f7-ultra/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "24122RKC7G"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Poco service pack, zoals Xiaomi vereist)",

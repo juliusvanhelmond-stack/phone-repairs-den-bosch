@@ -10,7 +10,8 @@
   "popular": false,
   "aliases": [
     "Samsung S24 Plus",
-    "Samsung Galaxy S24 Plus"
+    "Samsung Galaxy S24 Plus",
+    "SM-S926B"
   ],
   "prices": [
     {
@@ -145,11 +146,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

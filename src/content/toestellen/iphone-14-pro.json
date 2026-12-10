@@ -8,7 +8,13 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-14-pro/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A2890",
+    "A2650",
+    "A2889",
+    "A2891",
+    "A2892"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -227,7 +233,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Xperia 1",
   "order": 102,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xperia-1-v/photo.jpeg",
   "popular": false,
   "aliases": [
     "Xperia 1 V",
-    "XQDQ62/B XQ-DQ72"
+    "XQDQ62/B XQ-DQ72",
+    "XQ-DQ54"
   ],
   "prices": [
     {
@@ -107,7 +109,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

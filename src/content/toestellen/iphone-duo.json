@@ -4,11 +4,16 @@
   "categoryId": "smartphone",
   "series": "iPhone Duo",
   "order": 300,
+  "releaseYear": "2026",
   "art": "phone-foldable",
   "photo": "/images/toestellen/iphone-duo/photo.jpg",
   "popular": false,
   "aliases": [
-    "A3720 A3721 A3447 A3719"
+    "A3720 A3721 A3447 A3719",
+    "A3720",
+    "A3447",
+    "A3719",
+    "A3721"
   ],
   "prices": [
     {
@@ -54,7 +59,7 @@
       ]
     },
     {
-      "label": "Batterijen origineel Apple Service pack vervangen",
+      "label": "Batterijen (main en sub) Apple Service pack vervangen",
       "price": "€245,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -174,7 +179,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

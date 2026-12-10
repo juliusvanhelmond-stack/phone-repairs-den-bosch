@@ -4,6 +4,7 @@
   "categoryId": "console",
   "series": "Nintendo Switch",
   "order": 1010802,
+  "releaseYear": "2017",
   "art": "console",
   "photo": "/images/toestellen/nintendo-switch/photo.jpeg",
   "popular": false,
@@ -130,7 +131,7 @@
       "price": "€49,-",
       "repairId": "auto",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

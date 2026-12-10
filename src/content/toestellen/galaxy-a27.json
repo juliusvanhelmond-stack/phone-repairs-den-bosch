@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12290,
+  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a27/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A27"
+    "Samsung A27",
+    "SM-A276B"
   ],
   "prices": [
     {
@@ -116,11 +118,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

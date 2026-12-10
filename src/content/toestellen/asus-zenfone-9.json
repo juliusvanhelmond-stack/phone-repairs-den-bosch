@@ -4,6 +4,7 @@
   "categoryId": "smartphone",
   "series": "Asus Zenfone",
   "order": 50300,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/asus-zenfone-9/photo.jpg",
   "popular": false,
@@ -98,7 +99,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

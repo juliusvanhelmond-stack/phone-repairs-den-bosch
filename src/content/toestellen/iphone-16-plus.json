@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-16-plus/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A3290",
+    "A3082",
+    "A3289",
+    "A3291"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -232,7 +237,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

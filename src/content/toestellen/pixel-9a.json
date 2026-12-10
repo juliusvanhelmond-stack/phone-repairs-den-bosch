@@ -4,13 +4,16 @@
   "categoryId": "smartphone",
   "series": "Pixel 9",
   "order": 19300,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/pixel-9a/photo.jpg",
   "popular": true,
   "aliases": [
     "Google Pixel 9a",
     "GTF7P",
-    "GXQ96 GTF7P G3Y12"
+    "GXQ96 GTF7P G3Y12",
+    "GXQ96",
+    "G3Y12"
   ],
   "prices": [
     {
@@ -91,11 +94,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

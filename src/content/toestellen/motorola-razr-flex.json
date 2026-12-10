@@ -40,7 +40,7 @@
       "links": []
     },
     {
-      "label": "Batterijen vervangen",
+      "label": "Batterijen vervangen (main én sub) – beide worden altijd samen vervangen, want ze werken als één pakket en met één nieuwe naast een oude batterij laden ze ongelijk op, slijt de oude sneller en kan het toestel onverwacht uitvallen",
       "price": "Prijs op aanvraag",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -104,7 +104,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€150,-",
+      "price": "€140,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,

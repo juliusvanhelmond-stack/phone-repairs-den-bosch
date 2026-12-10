@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO Reno",
   "order": 11,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-reno-12-pro/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2629"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel OPPO service pack, zoals OPPO vereist)",

@@ -1,5 +1,5 @@
 {
-  "name": "iPad mini 8 2026",
+  "name": "iPad mini 8 2026 A20 Pro",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad mini",
@@ -11,7 +11,10 @@
   "aliases": [
     "iPad mini 8 2026",
     "iPad mini 2026",
-    "A3595 A3596 A3597"
+    "A3595 A3596 A3597",
+    "A3595",
+    "A3596",
+    "A3597"
   ],
   "prices": [
     {
@@ -33,7 +36,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },
@@ -57,8 +60,8 @@
     }
   ],
   "seo": {
-    "title": "iPad mini 8 2026 reparatie De Bosch",
-    "description": "iPad mini 8 2026 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
+    "title": "iPad mini 8 2026 A20 Pro reparatie De Bosch",
+    "description": "iPad mini 8 2026 A20 Pro reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"

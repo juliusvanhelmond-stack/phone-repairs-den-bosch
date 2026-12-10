@@ -36,9 +36,9 @@
         }
       ],
       "body": [
-        "We nemen de tijd om je toestel zorgvuldig te onderzoeken en uit te zoeken wat er aan de hand is. Samen kijken we naar een passende oplossing. We leggen je uit wat we voor je kunnen betekenen en welke kosten daarbij komen kijken, zodat je zelf kunt bepalen wat je wilt.",
+        "We nemen de tijd om je toestel zorgvuldig te onderzoeken en uit te zoeken wat er aan de hand is. Als we weten wat er aan de hand is, dan leggen we dat in begrijpelijke taal aan je uit. En ook wat we voor je kunnen betekenen en welke kosten daarbij komen kijken, zodat je zelf kunt beslissen wat je wilt.",
         "We kunnen je moederbord al repareren vanaf € 250.",
-        "Besluit je niet tot reparatie over te gaan? Dan betaal je alleen de moederbord onderzoekskosten. De onderzoekstijd / reparatietijd is ongeveer 7 werkdagen, exclusief weekenden."
+        "Besluit je niet tot reparatie over te gaan? Dan betaal je alleen de moederbord onderzoekskosten. De onderzoekstijd / reparatietijd is enkele werkdagen, exclusief weekenden."
       ],
       "image": {}
     },
@@ -50,13 +50,13 @@
       "prices": [],
       "body": [
         "Moederbord reparaties voeren we uit onder onze high-end trinoculaire Amscope microscoop. Afhankelijk van het onderdeel en de soldeerverbinding wordt een precisie soldeerbout, soldeer pincet of hetelucht reworkstation gebruikt. Met nauwkeurig geregelde temperatuur en luchtstroom kunnen componenten gericht worden losgesoldeerd en vervangen. ",
-        "Bij BGA-chips bevinden de soldeerverbindingen zich onder de chip, waardoor een gecontroleerde opwarming en nauwkeurige uitlijning essentieel zijn. Zo kan een defect onderdeel worden vervangen zonder dat het volledige moederbord vervangen hoeft te worden. ",
+        "Bij BGA-chips bevinden de soldeerverbindingen zich onder de chip, waardoor een gecontroleerde opwarming en nauwkeurige uitlijning essentieel zijn. Zo kan een defect moederbord onderdeel worden vervangen, en het moederbord gerepareerd worden.",
         "Wij gebruiken professioneel gereedschap en apparatuur van o.a. Amscope, Wiha, Weller, Quick, FLIR, Fluke, Guide, Atten en JBC voor onze specialistische logicboard reparaties, waarmee wij zorgvuldig aan jouw apparaat kunnen werken."
       ],
       "image": {}
     },
     {
-      "heading": "Risico’s bij logicboard reparaties",
+      "heading": "Risico’s bij moederbord reparaties",
       "intro": [],
       "bullets": [],
       "steps": [],
@@ -65,7 +65,7 @@
         "Bij logicboard reparaties is vooraf niet vast te stellen of volledig herstel mogelijk is. Je apparaat kan onherstelbaar blijken of tijdens onderzoek of reparatie verder beschadigd raken en daardoor geheel onbruikbaar worden.",
         "Elektronische onderdelen en verbindingen kunnen door veroudering, slijtage of eerdere schade verzwakken en onverwacht uitvallen. Bij apparaten met vloeistofschade kunnen achtergebleven vocht en verontreinigingen corrosie en kortsluiting veroorzaken. ",
         "De gevolgen zijn niet altijd direct zichtbaar: ook na een aanvankelijk geslaagde reparatie kunnen later alsnog storingen ontstaan.",
-        "Bij logicboardreparaties is databehoud in circa 95% van de gevallen mogelijk. Het behoud van gegevens kan echter nooit worden gegarandeerd, zowel voorafgaand aan als tijdens de reparatie niet.",
+        "Bij moederbord reparaties is databehoud in circa 95% van de gevallen mogelijk. Het behoud van gegevens kan echter nooit worden gegarandeerd, zowel voorafgaand aan als tijdens de reparatie niet.",
         "Wanneer de gegevens op het apparaat van groot belang zijn, adviseren wij om te kiezen voor onze gespecialiseerde data recovery procedure in plaats van een logicboard reparatie."
       ],
       "image": {}
@@ -77,8 +77,9 @@
       "steps": [],
       "prices": [],
       "body": [
+        "Vertel ons altijd eerlijk bij het aanbieden van je reparatie, wat er met en toestel en/of moederbord gebeurt is. Deze informatie is onmisbaar en levert veel tijdswinst op, en dus ook een kosten besparing op.",
         "Wij werken in principe niet aan moederborden waar eerder (ondeskundig) aan is gewerkt. De schade die daarbij is aangericht kan enorm zijn. Als wij zien dat er eerder aan het moederbord is gewerkt, staken we meteen het onderzoek en brengen de onderzoekskosten in rekening.",
-        "Wil je toch dat we tot moederbord reparatie overgaan? Dan hanteren we een uur tarief van €80 en bieden we geen enkele garantie op de reparatie."
+        "Wil je toch dat we tot moederbord reparatie overgaan? Dan hanteren we een uur tarief van €75 (vooruit te betalen) en bieden we geen enkele garantie op de reparatie."
       ],
       "image": {}
     }

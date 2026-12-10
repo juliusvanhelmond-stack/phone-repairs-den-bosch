@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Xperia 10",
   "order": 98,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xperia-10-v/photo.jpg",
   "popular": false,
   "aliases": [
-    "Sony Xperia 10 V"
+    "Sony Xperia 10 V",
+    "XQ-DC54"
   ],
   "prices": [
     {
@@ -106,7 +108,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

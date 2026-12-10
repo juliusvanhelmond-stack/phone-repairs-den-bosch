@@ -11,7 +11,8 @@
   "aliases": [
     "Samsung S22 Plus",
     "Samsung Galaxy S22 Plus (SM-S906)",
-    "SM-S906"
+    "SM-S906",
+    "SM-S906B"
   ],
   "prices": [
     {
@@ -146,11 +147,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

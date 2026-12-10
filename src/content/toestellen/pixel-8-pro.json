@@ -4,13 +4,16 @@
   "categoryId": "smartphone",
   "series": "Pixel 8",
   "order": 19500,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/pixel-8-pro/photo.jpeg",
   "popular": false,
   "aliases": [
     "Google Pixel 8 Pro",
     "Google Pixel 8 Pro (GC3VE)",
-    "GC3VE"
+    "GC3VE",
+    "G1MNW",
+    "GZPFO"
   ],
   "prices": [
     {

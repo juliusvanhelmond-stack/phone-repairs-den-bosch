@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO Reno",
   "order": 13,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-reno-11/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2599"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel OPPO service pack, zoals OPPO vereist)",

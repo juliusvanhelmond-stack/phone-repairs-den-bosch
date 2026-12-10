@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-15-plus/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A3094",
+    "A2847",
+    "A3093",
+    "A3096"
+  ],
   "prices": [
     {
       "label": "Phone Repairs Soft OLED",
@@ -232,7 +237,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO A",
   "order": 47300,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-a94/photo.webp",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2211"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel OPPO service pack, zoals OPPO vereist)",

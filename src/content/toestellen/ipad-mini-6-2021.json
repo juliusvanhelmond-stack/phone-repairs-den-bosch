@@ -1,5 +1,5 @@
 {
-  "name": "iPad mini 6 2021",
+  "name": "iPad mini 6 2021 A15",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad mini",
@@ -10,7 +10,10 @@
   "popular": false,
   "aliases": [
     "iPad mini 6 2021",
-    "iPad mini 6"
+    "iPad mini 6",
+    "A2567",
+    "A2568",
+    "A2569"
   ],
   "prices": [
     {
@@ -75,7 +78,7 @@
     }
   ],
   "seo": {
-    "description": "iPad Mini 6 2021 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
+    "description": "iPad Mini 6 2021 A15 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"

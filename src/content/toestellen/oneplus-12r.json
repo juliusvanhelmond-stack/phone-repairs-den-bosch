@@ -4,10 +4,15 @@
   "categoryId": "smartphone",
   "series": "OnePlus",
   "order": 24600,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-12r/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2609",
+    "CPH2585",
+    "CPH2611"
+  ],
   "prices": [
     {
       "label": "Scherm, Fluid OLED vervangen",
@@ -167,7 +172,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Nokia XR",
   "order": 27800,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/nokia-xr20/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "TA-1362"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Nokia service pack, zoals Nokia vereist)",
@@ -33,11 +36,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -10,7 +10,8 @@
   "popular": false,
   "aliases": [
     "Samsung S21",
-    "Samsung Galaxy S21"
+    "Samsung Galaxy S21",
+    "SM-G991B"
   ],
   "prices": [
     {
@@ -154,11 +155,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

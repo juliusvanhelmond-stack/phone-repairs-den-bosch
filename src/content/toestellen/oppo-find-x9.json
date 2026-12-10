@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO Find X",
   "order": 43600,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-find-x9/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2797"
+  ],
   "prices": [
     {
       "label": " Scherm incl. frame vervangen (origineel OPPO service pack, zoals OPPO vereist)",

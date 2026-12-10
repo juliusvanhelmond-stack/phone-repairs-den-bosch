@@ -8,7 +8,12 @@
   "art": "phone-notch",
   "photo": "/images/toestellen/iphone-16e/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A3409",
+    "A3212",
+    "A3408",
+    "A3410"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -232,7 +237,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Honor Magic",
   "order": 26700,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/honor-magic-7/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "PTP-AN00"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Honor service pack, zoals Honor vereist)",
@@ -113,7 +116,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

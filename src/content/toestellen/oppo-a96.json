@@ -4,9 +4,12 @@
   "categoryId": "smartphone",
   "series": "OPPO A",
   "order": 43206,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2333"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel OPPO service pack, zoals OPPO vereist)",

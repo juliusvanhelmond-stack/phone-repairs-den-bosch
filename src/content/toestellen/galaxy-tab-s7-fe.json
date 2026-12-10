@@ -1,0 +1,40 @@
+{
+  "name": "Samsung Galaxy Tab S7 FE",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab S",
+  "order": 55211,
+  "releaseYear": "2021",
+  "art": "tablet",
+  "photo": "/images/toestellen/galaxy-tab-s7-fe/photo.webp",
+  "popular": false,
+  "aliases": [
+    "SM-T730",
+    "SM-T736B",
+    "SM-T733"
+  ],
+  "prices": [
+    {
+      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "price": "€290,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€170,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Samsung Tab S7 FE reparatie Den Bosch",
+    "description": "Tab S7 FE scherm of batterij kapot? Reparatie bij Phone Repairs Den Bosch. Scherm €290, batterij €170. Maak een afspraak."
+  }
+}

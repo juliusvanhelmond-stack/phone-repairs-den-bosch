@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OnePlus",
   "order": 24000,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-13t/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "PKX110"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OnePlus service pack, zoals OnePlus vereist) vervangen",
@@ -167,7 +170,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

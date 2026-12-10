@@ -12,7 +12,8 @@
     "iPhone 11 (A2111, A222 en A2223)",
     "A2111",
     "A222",
-    "A2223"
+    "A2223",
+    "A2221"
   ],
   "prices": [
     {
@@ -147,7 +148,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

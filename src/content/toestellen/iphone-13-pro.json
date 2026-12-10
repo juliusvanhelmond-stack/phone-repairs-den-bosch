@@ -8,7 +8,13 @@
   "art": "phone-notch",
   "photo": "/images/toestellen/iphone-13-pro/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A2638",
+    "A2483",
+    "A2636",
+    "A2639",
+    "A2640"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -227,7 +233,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

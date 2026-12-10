@@ -109,3 +109,4 @@ Price rows (Toestellen en prijzen): the switches "Meest gekozen", "Origineel" an
 
 Since 2026-12-06: "Homepage: tekst bovenaan" has an icon per point (klok, oog, schild, vinkje, parkeren, kalender, snel, ster, gereedschap; `src/components/home/hero-icons.ts`). A page block's image can sit between the paragraphs before the list ("Plek: na alinea nummer"; empty = at the end of the block).
 
+

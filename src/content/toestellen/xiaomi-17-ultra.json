@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Xiaomi",
   "order": 36245,
+  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xiaomi-17-ultra/photo.jpg",
   "popular": false,
   "aliases": [
-    "Xiaomi Mi 17 Ultra"
+    "Xiaomi Mi 17 Ultra",
+    "2512BPNDAG"
   ],
   "prices": [
     {

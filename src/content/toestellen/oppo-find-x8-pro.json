@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO Find X",
   "order": 43700,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-find-x8-pro/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2659"
+  ],
   "prices": [
     {
       "label": " Scherm incl. frame vervangen (origineel OPPO service pack, zoals OPPO vereist)",

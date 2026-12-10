@@ -1,0 +1,40 @@
+{
+  "name": "Samsung Galaxy Tab S7",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab S",
+  "order": 55213,
+  "releaseYear": "2020",
+  "art": "tablet",
+  "photo": "/images/toestellen/galaxy-tab-s7/photo.jpeg",
+  "popular": false,
+  "aliases": [
+    "SM-T870",
+    "SM-T875",
+    "SM-T876B"
+  ],
+  "prices": [
+    {
+      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "price": "€270,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€170,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Samsung Tab S7 reparatie Den Bosch",
+    "description": "Tab S7 scherm of batterij kapot? Reparatie bij Phone Repairs Den Bosch. Scherm €270, batterij €170. Maak een afspraak."
+  }
+}

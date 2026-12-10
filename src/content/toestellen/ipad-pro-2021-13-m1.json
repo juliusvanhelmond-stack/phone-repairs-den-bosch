@@ -10,7 +10,10 @@
   "popular": false,
   "aliases": [
     "A2378",
-    "iPad Pro 2021 12,9\" M1"
+    "iPad Pro 2021 12,9\" M1",
+    "A2461",
+    "A2379",
+    "A2462"
   ],
   "prices": [
     {
@@ -32,7 +35,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },

@@ -10,7 +10,8 @@
   "popular": false,
   "aliases": [
     "Samsung S26 Plus",
-    "Samsung Galaxy S26 Plus"
+    "Samsung Galaxy S26 Plus",
+    "SM-S947B"
   ],
   "prices": [
     {
@@ -154,11 +155,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

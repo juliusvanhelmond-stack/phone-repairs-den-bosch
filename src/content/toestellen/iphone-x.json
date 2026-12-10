@@ -10,7 +10,9 @@
   "popular": false,
   "aliases": [
     "iPhone X (A1901)",
-    "A1901"
+    "A1901",
+    "A1865",
+    "A1902"
   ],
   "prices": [
     {
@@ -154,7 +156,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

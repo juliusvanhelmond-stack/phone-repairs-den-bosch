@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Xperia 10",
   "order": 100,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xperia-10-iv/photo.jpeg",
   "popular": false,
   "aliases": [
-    "Sony Xperia 10 IV"
+    "Sony Xperia 10 IV",
+    "XQ-CC54"
   ],
   "prices": [
     {
@@ -79,7 +81,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

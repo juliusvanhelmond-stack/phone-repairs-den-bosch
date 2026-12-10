@@ -1,5 +1,5 @@
 {
-  "name": "iPad mini 7 2024",
+  "name": "iPad mini 7 2024 A17 Pro",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad mini",
@@ -10,7 +10,10 @@
   "popular": false,
   "aliases": [
     "iPad mini 7 2024",
-    "iPad mini 7 "
+    "iPad mini 7 ",
+    "A2993",
+    "A2995",
+    "A2996"
   ],
   "prices": [
     {
@@ -41,7 +44,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },
@@ -56,8 +59,8 @@
     }
   ],
   "seo": {
-    "title": "iPad Mini 7 2024 reparatie Den Bosch",
-    "description": "iPad Mini 7 2024 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
+    "title": "iPad Mini 7 2024 A17 Pro reparatie Den Bosch",
+    "description": "iPad Mini 7 2024 A17 Pro reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie. Bel 073-8220013"
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"

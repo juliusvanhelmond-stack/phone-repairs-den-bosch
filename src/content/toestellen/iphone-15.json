@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-15/photo.jpeg",
   "popular": true,
-  "aliases": [],
+  "aliases": [
+    "A3090",
+    "A2846",
+    "A3089",
+    "A3092"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -96,7 +101,7 @@
     },
     {
       "label": "Achterkant glas vervangen (incl. cameralenzen, flitser, draadloos laden coil) origineel Apple Service pack",
-      "price": "€130,-",
+      "price": "€135,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -232,7 +237,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

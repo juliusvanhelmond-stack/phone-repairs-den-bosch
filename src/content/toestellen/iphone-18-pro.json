@@ -10,12 +10,15 @@
   "popular": false,
   "aliases": [
     "iPhone 18 Pro",
-    "A3714 A3472 A3713 A3715"
+    "A3714 A3472 A3713 A3715",
+    "A3714",
+    "A3472",
+    "A3713"
   ],
   "prices": [
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€575,-",
+      "price": "€555,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -203,7 +206,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

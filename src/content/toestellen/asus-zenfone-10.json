@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Asus Zenfone",
   "order": 50200,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/asus-zenfone-10/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "AI2302"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Asus service pack, zoals Asus vereist)",
@@ -32,7 +35,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

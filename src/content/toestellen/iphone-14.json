@@ -8,7 +8,13 @@
   "art": "phone-notch",
   "photo": "/images/toestellen/iphone-14/photo.jpeg",
   "popular": true,
-  "aliases": [],
+  "aliases": [
+    "A2882",
+    "A2649",
+    "A2881",
+    "A2883",
+    "A2884"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -232,7 +238,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

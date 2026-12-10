@@ -10,7 +10,8 @@
   "popular": false,
   "aliases": [
     "Samsung S25 Ultra",
-    "Samsung Galaxy S25 Ultra"
+    "Samsung Galaxy S25 Ultra",
+    "SM-S938B"
   ],
   "prices": [
     {
@@ -154,11 +155,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },

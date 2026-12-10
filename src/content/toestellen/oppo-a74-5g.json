@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO A",
   "order": 48000,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-a74-5g/photo.webp",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2197"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OPPO service pack, zoals OPPO vereist)",

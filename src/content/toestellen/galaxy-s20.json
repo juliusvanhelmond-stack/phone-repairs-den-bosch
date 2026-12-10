@@ -12,7 +12,8 @@
     "Samsung S20",
     "Samsung Galaxy S20 (SM-G980F / G981F)",
     "SM-G980F",
-    "G981F"
+    "G981F",
+    "SM-G981B"
   ],
   "prices": [
     {
@@ -165,11 +166,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

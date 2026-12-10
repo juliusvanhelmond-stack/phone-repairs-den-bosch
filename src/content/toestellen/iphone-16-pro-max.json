@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-16-pro-max/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A3296",
+    "A3084",
+    "A3295",
+    "A3297"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -96,7 +101,7 @@
     },
     {
       "label": "Achterkant glas vervangen (incl. cameralenzen) origineel Apple Service pack",
-      "price": "€195,-",
+      "price": "€185,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -232,7 +237,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -4,18 +4,39 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 51202,
+  "releaseYear": "2025",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s11-ultra/photo.webp",
   "popular": false,
   "aliases": [
     "Samsung Tab S11 Ultra",
-    "SM-X730 SM-X736 SM-X736B"
+    "SM-X730 SM-X736 SM-X736B",
+    "SM-X930",
+    "SM-X936B"
   ],
   "prices": [
     {
       "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
       "price": "€495,-",
       "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "softOled": false,

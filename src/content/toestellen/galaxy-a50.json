@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12160,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a50/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A50",
     "Samsung A50 (SM-A505F)",
-    "SM-A505F"
+    "SM-A505F",
+    "SM-A505FN"
   ],
   "prices": [
     {
@@ -127,11 +129,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

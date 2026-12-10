@@ -4,11 +4,14 @@
   "categoryId": "smartphone",
   "series": "OnePlus",
   "order": 23800,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-15/photo.jpg",
   "popular": false,
   "aliases": [
-    "CPH2747"
+    "CPH2747",
+    "CPH2745",
+    "CPH2749"
   ],
   "prices": [
     {
@@ -169,7 +172,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

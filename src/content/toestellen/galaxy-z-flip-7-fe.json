@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Flip",
   "order": 16100,
+  "releaseYear": "2025",
   "art": "phone-flip",
   "photo": "/images/toestellen/galaxy-z-flip-7-fe/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung Galaxy Z Flip 7 FE"
+    "Samsung Galaxy Z Flip 7 FE",
+    "SM-F761B"
   ],
   "prices": [
     {
@@ -39,7 +41,7 @@
       "links": []
     },
     {
-      "label": "Batterij onder en boven origineel vervangen",
+      "label": "Batterijen vervangen (boven én onder) – beide worden altijd samen vervangen, want ze werken als één pakket en met één nieuwe naast een oude batterij laden ze ongelijk op, slijt de oude sneller en kan het toestel onverwacht uitvallen",
       "price": "€135,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -58,7 +60,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€60,-",
+      "price": "€140,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -71,11 +73,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

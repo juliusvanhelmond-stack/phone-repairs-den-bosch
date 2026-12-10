@@ -1,0 +1,39 @@
+{
+  "name": "Samsung Galaxy Tab S8 Ultra",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab S",
+  "order": 55208,
+  "releaseYear": "2022",
+  "art": "tablet",
+  "photo": "/images/toestellen/galaxy-tab-s8-ultra/photo.webp",
+  "popular": false,
+  "aliases": [
+    "SM-X900",
+    "SM-X906"
+  ],
+  "prices": [
+    {
+      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "price": "€520,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "op aanvraag",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Samsung Tab S8 Ultra reparatie Den Bosch",
+    "description": "Tab S8 Ultra scherm of batterij kapot? Reparatie bij Phone Repairs Den Bosch. Scherm €520, batterij op aanvraag. Maak een afspraak."
+  }
+}

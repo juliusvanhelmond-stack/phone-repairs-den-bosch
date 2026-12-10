@@ -10,7 +10,9 @@
   "popular": false,
   "aliases": [
     "OnePlus 12 (PJD110)",
-    "PJD110"
+    "PJD110",
+    "CPH2581",
+    "CPH2573"
   ],
   "prices": [
     {
@@ -180,7 +182,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

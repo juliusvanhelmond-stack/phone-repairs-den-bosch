@@ -6,7 +6,7 @@
   "order": 53401,
   "releaseYear": "2023",
   "art": "laptop",
-  "photo": "/images/toestellen/mac-book-air-15-2023-m2-a2941/photo.jpg",
+  "photo": "/images/toestellen/mac-book-air-15-2023-m2-a2941/photo.webp",
   "popular": false,
   "aliases": [
     "A2941"
@@ -28,7 +28,7 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
-      "price": "€800,-",
+      "price": "€900,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -42,10 +42,91 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€275,-",
+      "price": "€280,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "USB-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Magsafe-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Trackpad vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Speaker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Topcase vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "MacBook onderhoudsbeurt (Interne reiniging & stofverwijdering, koelpasta vervangen, ventilator- & batterijcontrole, scherm- & behuizingsreiniging)",
+      "price": "€125,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
+      "price": "€80,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemische reiniging i.v.m. waterschade reiniging",
+      "price": "€150,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord onderzoek",
+      "price": "€69,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
       "softOled": false,
       "links": []
     }

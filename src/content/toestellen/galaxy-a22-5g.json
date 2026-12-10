@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12340,
+  "releaseYear": "2021",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a22-5g/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A22 5G",
-    "Samsung A22 4G"
+    "Samsung A22 4G",
+    "SM-A226B"
   ],
   "prices": [
     {
@@ -117,11 +119,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Poco X",
   "order": 42600,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/poco-x5/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "22111317PG"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Poco service pack, zoals Xiaomi vereist)",

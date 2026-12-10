@@ -9,7 +9,9 @@
   "photo": "/images/toestellen/galaxy-a52/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A52"
+    "Samsung A52",
+    "SM-A525F",
+    "SM-A526B"
   ],
   "prices": [
     {
@@ -126,11 +128,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

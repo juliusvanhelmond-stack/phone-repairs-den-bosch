@@ -10,7 +10,10 @@
   "popular": false,
   "aliases": [
     "Samsung S20 FE",
-    "Samsung Galaxy S20 FE 5G"
+    "Samsung Galaxy S20 FE 5G",
+    "SM-G780F",
+    "SM-G781B",
+    "SM-G780G"
   ],
   "prices": [
     {
@@ -163,11 +166,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -1,0 +1,39 @@
+{
+  "name": "Samsung Galaxy Tab S8",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab S",
+  "order": 55210,
+  "releaseYear": "2022",
+  "art": "tablet",
+  "photo": "/images/toestellen/galaxy-tab-s8/photo.jpeg",
+  "popular": false,
+  "aliases": [
+    "SM-X700",
+    "SM-X706"
+  ],
+  "prices": [
+    {
+      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "price": "€260,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€170,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Samsung Tab S8 reparatie Den Bosch",
+    "description": "Tab S8 scherm of batterij kapot? Reparatie bij Phone Repairs Den Bosch. Scherm €260, batterij €170. Maak een afspraak."
+  }
+}

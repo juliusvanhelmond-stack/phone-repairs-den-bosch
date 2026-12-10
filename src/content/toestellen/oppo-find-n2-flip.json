@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "OPPO Find N",
   "order": 44100,
+  "releaseYear": "2023",
   "art": "phone-flip",
   "photo": "/images/toestellen/oppo-find-n2-flip/photo.jpg",
   "popular": false,
   "aliases": [
     "OPPO Find N2 Flip (CHP2437)",
-    "CHP2437"
+    "CHP2437",
+    "CPH2437"
   ],
   "prices": [
     {
@@ -40,17 +42,8 @@
       "links": []
     },
     {
-      "label": "Batterij boven vervangen",
-      "price": "€95,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Batterij onder vervangen",
-      "price": "€75,-",
+      "label": "Batterijen vervangen (boven én onder) – beide worden altijd samen vervangen, want ze werken als één pakket en met één nieuwe naast een oude batterij laden ze ongelijk op, slijt de oude sneller en kan het toestel onverwacht uitvallen",
+      "price": "€150,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,

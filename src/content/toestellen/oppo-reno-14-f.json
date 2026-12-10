@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "OPPO Reno",
   "order": 8,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oppo-reno-14-f/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2743"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OPPO service pack, zoals OPPO vereist)",

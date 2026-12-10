@@ -11,13 +11,32 @@
   "aliases": [
     "Samsung Tab S9 (SM-X710 / SM-X716)",
     "SM-X710",
-    "SM-X716"
+    "SM-X716",
+    "SM-X716B"
   ],
   "prices": [
     {
       "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
       "price": "€295,-",
       "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "softOled": false,

@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Xiaomi",
   "order": 37290,
+  "releaseYear": "2023",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xiaomi-13-pro/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "2210132G"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Xiaomi service pack, zoals Xiaomi vereist)",

@@ -1,9 +1,9 @@
 {
-  "name": "iPad 9 2021",
+  "name": "iPad 9 2021 A13",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad",
-  "order": 30700,
+  "order": 31700,
   "releaseYear": "2021",
   "art": "tablet",
   "photo": "/images/toestellen/ipad-9-2021/photo.webp",
@@ -12,7 +12,8 @@
     "iPad 9 2021 (10.9 inch)",
     "A2602 ",
     "A2603",
-    "A2604"
+    "A2604",
+    "A2605"
   ],
   "prices": [
     {
@@ -52,7 +53,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },
@@ -67,7 +68,7 @@
     }
   ],
   "seo": {
-    "description": "iPad 10 2022 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie, bel 073-8220013"
+    "description": "iPad 10 2022 A13 reparatie snel en vakkundig gerepareerd. Originele onderdelen, uniek 12 maanden garantie, bel 073-8220013"
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-10-2022/"

@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12170,
+  "releaseYear": "2020",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a42-5g/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A42 5G"
+    "Samsung A42 5G",
+    "SM-A426B"
   ],
   "prices": [
     {
@@ -107,11 +109,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

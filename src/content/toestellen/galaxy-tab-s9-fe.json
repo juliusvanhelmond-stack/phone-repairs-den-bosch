@@ -11,13 +11,32 @@
   "aliases": [
     "Samsung Tab S9 FE (SM-X510 / SM-X516)",
     "SM-X510",
-    "SM-X516"
+    "SM-X516",
+    "SM-X516B"
   ],
   "prices": [
     {
       "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
       "price": "€240,-",
       "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "softOled": false,

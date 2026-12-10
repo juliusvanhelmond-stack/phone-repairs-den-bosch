@@ -6,7 +6,7 @@
   "order": 53500,
   "releaseYear": "2026",
   "art": "laptop",
-  "photo": "/images/toestellen/mac-book-neo-2026-a18-pro-a3404/photo.jpg",
+  "photo": "/images/toestellen/mac-book-neo-2026-a18-pro-a3404/photo.webp",
   "popular": false,
   "aliases": [
     "MacBook Neo 2026",
@@ -30,7 +30,7 @@
     },
     {
       "label": "Batterij vervangen origineel Apple service pack",
-      "price": "€235,-",
+      "price": "€240,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -44,7 +44,7 @@
     },
     {
       "label": "Oplaadpoort vervangen per poort origineel Apple service pack",
-      "price": "€155,-",
+      "price": "€160,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -58,8 +58,8 @@
     },
     {
       "label": "Toetsenbord vervangen (gehele top case) origineel Apple service pack",
-      "price": "€295,-",
-      "repairId": "accessoire",
+      "price": "€300,-",
+      "repairId": "toetsenbord-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
@@ -72,7 +72,7 @@
     },
     {
       "label": "Trackpad vervangen origineel Apple service pack",
-      "price": "€195,-",
+      "price": "€200,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -86,7 +86,7 @@
     },
     {
       "label": "Headjack vervangen origineel Apple service pack",
-      "price": "€145,-",
+      "price": "€150,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -100,9 +100,9 @@
     },
     {
       "label": "Speaker links vervangen origineel Apple service pack",
-      "price": "€125,-",
+      "price": "€130,-",
       "repairId": "overige-reparaties",
-      "popular": true,
+      "popular": false,
       "original": true,
       "softOled": false,
       "links": [
@@ -114,7 +114,7 @@
     },
     {
       "label": "Speaker rechts vervangen origineel Apple service pack",
-      "price": "€125,-",
+      "price": "€130,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -128,17 +128,35 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€45,-",
+      "price": "€50,-",
       "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "MacBook onderhoudsbeurt (Interne reiniging & stofverwijdering, koelpasta vervangen, ventilator- & batterijcontrole, scherm- & behuizingsreiniging)",
+      "price": "€125,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "softOled": false,
       "links": []
     },
     {
+      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
+      "price": "€80,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
       "label": "Chemische reiniging i.v.m. waterschade reiniging",
-      "price": "€95,-",
-      "repairId": "waterschade",
+      "price": "€100,-",
+      "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
       "softOled": false,
@@ -150,15 +168,6 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
-      "price": "€60,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
       "softOled": false,
       "links": []
     }

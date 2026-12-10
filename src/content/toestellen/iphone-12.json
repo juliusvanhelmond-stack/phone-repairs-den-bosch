@@ -10,7 +10,10 @@
   "popular": false,
   "aliases": [
     "iPhone 12 (A2403)",
-    "A2403"
+    "A2403",
+    "A2172",
+    "A2402",
+    "A2404"
   ],
   "prices": [
     {
@@ -230,7 +233,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

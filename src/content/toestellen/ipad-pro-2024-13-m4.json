@@ -9,7 +9,10 @@
   "photo": "/images/toestellen/ipad-pro-2024-13-m4/photo.jpeg",
   "popular": false,
   "aliases": [
-    "iPad Pro 2024 13\" M4"
+    "iPad Pro 2024 13\" M4",
+    "A2925",
+    "A2926",
+    "A3007"
   ],
   "prices": [
     {
@@ -31,7 +34,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },

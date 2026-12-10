@@ -9,7 +9,10 @@
   "photo": "/images/toestellen/ipad-air-2024-11-m2/photo.jpeg",
   "popular": false,
   "aliases": [
-    "iPad Air 2024 11\" M2"
+    "iPad Air 2024 11\" M2",
+    "A2902",
+    "A2903",
+    "A2904"
   ],
   "prices": [
     {
@@ -40,7 +43,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },

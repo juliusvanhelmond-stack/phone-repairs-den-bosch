@@ -10,7 +10,9 @@
   "popular": false,
   "aliases": [
     "iPhone SE 2020 (A2296)",
-    "A2296"
+    "A2296",
+    "A2275",
+    "A2298"
   ],
   "prices": [
     {
@@ -154,11 +156,11 @@
       "links": []
     },
     {
-      "label": "Software herstellen.",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

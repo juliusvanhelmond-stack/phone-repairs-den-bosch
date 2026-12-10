@@ -4,6 +4,7 @@
   "categoryId": "smartphone",
   "series": "Huawei P",
   "order": 14,
+  "releaseYear": "2020",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/huawei-p30-lite-new-edition/photo.jpg",
   "popular": false,
@@ -98,7 +99,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

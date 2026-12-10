@@ -4,18 +4,39 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 50202,
+  "releaseYear": "2026",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s12-plus/photo.png",
   "popular": false,
   "aliases": [
     "Galaxy Tab S12+",
-    "SM-X930 SM-X936"
+    "SM-X930 SM-X936",
+    "SM-X840",
+    "SM-X846B"
   ],
   "prices": [
     {
       "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
       "price": "Prijs op aanvraag",
       "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "softOled": false,

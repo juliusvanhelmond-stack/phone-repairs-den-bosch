@@ -11,7 +11,8 @@
   "aliases": [
     "Samsung S20 Plus",
     "Samsung Galaxy S20 Plus (SM-G985F)",
-    "SM-G985F"
+    "SM-G985F",
+    "SM-G986B"
   ],
   "prices": [
     {
@@ -164,11 +165,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

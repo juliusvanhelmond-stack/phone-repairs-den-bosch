@@ -9,7 +9,10 @@
   "photo": "/images/toestellen/ipad-air-2025-13-m3/photo.jpeg",
   "popular": false,
   "aliases": [
-    "iPad Air 2025 13\" M3"
+    "iPad Air 2025 13\" M3",
+    "A3268",
+    "A3269",
+    "A3271"
   ],
   "prices": [
     {
@@ -40,7 +43,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },

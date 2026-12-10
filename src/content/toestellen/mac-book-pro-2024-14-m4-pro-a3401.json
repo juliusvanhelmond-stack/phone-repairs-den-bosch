@@ -6,7 +6,7 @@
   "order": 53201,
   "releaseYear": "2024",
   "art": "laptop",
-  "photo": "/images/toestellen/mac-book-pro-2024-14-m4-pro-a3401/photo.png",
+  "photo": "/images/toestellen/mac-book-pro-2024-14-m4-pro-a3401/photo.webp",
   "popular": false,
   "aliases": [
     "A3401"
@@ -16,7 +16,7 @@
       "label": "Scherm unit (complete bovenkant) vervangen origineel pulled.",
       "price": "Prijs op aanvraag",
       "repairId": "scherm-vervangen",
-      "popular": true,
+      "popular": false,
       "original": true,
       "softOled": false,
       "links": [
@@ -46,6 +46,87 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "USB-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Magsafe-poort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Trackpad vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Speaker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Topcase vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "MacBook onderhoudsbeurt (Interne reiniging & stofverwijdering, koelpasta vervangen, ventilator- & batterijcontrole, scherm- & behuizingsreiniging)",
+      "price": "€125,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
+      "price": "€80,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemische reiniging i.v.m. waterschade reiniging",
+      "price": "€150,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Moederbord onderzoek",
+      "price": "€69,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
       "softOled": false,
       "links": []
     }

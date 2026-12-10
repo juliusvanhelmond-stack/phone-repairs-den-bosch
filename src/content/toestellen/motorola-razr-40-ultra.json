@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Motorola Razr",
   "order": 51000,
+  "releaseYear": "2023",
   "art": "phone-flip",
   "photo": "/images/toestellen/motorola-razr-40-ultra/photo.jpg",
   "popular": false,
   "aliases": [
     "Motorola Razr 40 Ultra (XT2323)",
-    "XT2323"
+    "XT2323",
+    "XT2321"
   ],
   "prices": [
     {
@@ -22,7 +24,7 @@
       "links": []
     },
     {
-      "label": "achterkant (boven) incl. OLED scherm en cameralenzen vervangen",
+      "label": "Achterkant (boven) incl. OLED scherm en cameralenzen vervangen",
       "price": "€175,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
@@ -31,7 +33,7 @@
       "links": []
     },
     {
-      "label": "Batterijen vervangen",
+      "label": "Batterijen vervangen (boven én onder) – beide worden altijd samen vervangen, want ze werken als één pakket en met één nieuwe naast een oude batterij laden ze ongelijk op, slijt de oude sneller en kan het toestel onverwacht uitvallen",
       "price": "€155,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -113,7 +115,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€60,-",
+      "price": "€140,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,

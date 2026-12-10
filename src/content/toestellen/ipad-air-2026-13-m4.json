@@ -9,7 +9,10 @@
   "photo": "/images/toestellen/ipad-air-2026-13-m4/photo.jpeg",
   "popular": false,
   "aliases": [
-    "iPad Air 2026 13\" M4"
+    "iPad Air 2026 13\" M4",
+    "A3461",
+    "A3462",
+    "A3464"
   ],
   "prices": [
     {
@@ -49,7 +52,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },

@@ -10,7 +10,8 @@
   "popular": false,
   "aliases": [
     "Huawei P40 Lite (JNY-L21A)",
-    "JNY-L21A"
+    "JNY-L21A",
+    "JNY-LX1"
   ],
   "prices": [
     {
@@ -144,7 +145,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

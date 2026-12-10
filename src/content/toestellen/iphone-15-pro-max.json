@@ -8,7 +8,12 @@
   "art": "phone-island",
   "photo": "/images/toestellen/iphone-15-pro-max/photo.jpeg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "A3106",
+    "A2849",
+    "A3105",
+    "A3108"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
@@ -96,7 +101,7 @@
     },
     {
       "label": "Achterkant glas vervangen (incl. cameralenzen, flitser, draadloos laden coil) origineel Apple Service pack",
-      "price": "€180,-",
+      "price": "€175,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -223,7 +228,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

@@ -9,7 +9,11 @@
   "photo": "/images/toestellen/iphone-17/photo.jpeg",
   "popular": false,
   "aliases": [
-    "A3520 A3258 A3519 A3521"
+    "A3520 A3258 A3519 A3521",
+    "A3520",
+    "A3258",
+    "A3519",
+    "A3521"
   ],
   "prices": [
     {
@@ -98,7 +102,7 @@
     },
     {
       "label": "Achterkant glas vervangen (incl. cameralenzen, flitser, draadloos laden coil) origineel Apple Service pack",
-      "price": "€190,-",
+      "price": "€185,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -240,7 +244,7 @@
       "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

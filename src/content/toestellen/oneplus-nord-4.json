@@ -4,10 +4,14 @@
   "categoryId": "smartphone",
   "series": "OnePlus Nord",
   "order": 22600,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/oneplus-nord-4/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "CPH2663",
+    "CPH2661"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel OnePlus service pack, zoals OnePlus vereist)",
@@ -104,7 +108,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

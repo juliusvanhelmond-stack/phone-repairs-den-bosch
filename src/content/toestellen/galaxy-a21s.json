@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12350,
+  "releaseYear": "2020",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a21s/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A21s",
     "Samsung A21s (SM-A207)",
-    "SM-A207"
+    "SM-A207",
+    "SM-A217F"
   ],
   "prices": [
     {
@@ -109,11 +111,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

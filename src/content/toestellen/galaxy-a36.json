@@ -9,7 +9,8 @@
   "photo": "/images/toestellen/galaxy-a36/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A36"
+    "Samsung A36",
+    "SM-A366B"
   ],
   "prices": [
     {
@@ -90,11 +91,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

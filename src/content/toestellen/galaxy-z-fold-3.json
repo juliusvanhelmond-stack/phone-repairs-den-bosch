@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy Z Fold",
   "order": 15500,
+  "releaseYear": "2021",
   "art": "phone-foldable",
   "photo": "/images/toestellen/galaxy-z-fold-3/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung Galaxy Z Fold 3",
     "Samsung Galaxy Z Fold 3 5G (SM-F926)",
-    "SM-F926"
+    "SM-F926",
+    "SM-F926B"
   ],
   "prices": [
     {
@@ -41,17 +43,8 @@
       "links": []
     },
     {
-      "label": "Batterij (main) vervangen",
-      "price": "€95,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Batterij (sub) vervangen",
-      "price": "€95,-",
+      "label": "Batterijen vervangen (main én sub) – beide worden altijd samen vervangen, want ze werken als één pakket en met één nieuwe naast een oude batterij laden ze ongelijk op, slijt de oude sneller en kan het toestel onverwacht uitvallen",
+      "price": "€170,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -168,7 +161,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€90,-",
+      "price": "€140,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -181,11 +174,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€50,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

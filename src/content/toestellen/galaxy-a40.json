@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12190,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a40/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A40",
     "Samsung A40 (SM-405F)",
-    "SM-405F"
+    "SM-405F",
+    "SM-A405FN"
   ],
   "prices": [
     {
@@ -136,11 +138,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

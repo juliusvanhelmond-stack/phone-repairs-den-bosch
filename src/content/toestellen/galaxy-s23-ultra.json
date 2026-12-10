@@ -10,7 +10,8 @@
   "popular": true,
   "aliases": [
     "Samsung S23 Ultra",
-    "Samsung Galaxy S23 Ultra"
+    "Samsung Galaxy S23 Ultra",
+    "SM-S918B"
   ],
   "prices": [
     {
@@ -154,11 +155,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     },

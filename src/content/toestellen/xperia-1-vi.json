@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Xperia 1",
   "order": 102,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xperia-1-vi/photo.jpg",
   "popular": false,
   "aliases": [
     "Xperia 1 VI",
-    "XQEC54EUKCB.GC XQEC54EUKCG.GC XQEC54EUKCS.GC XQ-EC72"
+    "XQEC54EUKCB.GC XQEC54EUKCG.GC XQEC54EUKCS.GC XQ-EC72",
+    "XQ-EC54"
   ],
   "prices": [
     {
@@ -107,7 +109,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

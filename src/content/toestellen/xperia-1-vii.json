@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Xperia 1",
   "order": 80,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xperia-1-vii/photo.jpg",
   "popular": false,
   "aliases": [
     "Xperia 1 VII",
-    "XQ-GE54 XQ-GE74 XQGE54 XQGE74 XQ-GE44 XQGE44 XQ-FS54 XQFS54 SO-51G"
+    "XQ-GE54 XQ-GE74 XQGE54 XQGE74 XQ-GE44 XQGE44 XQ-FS54 XQFS54 SO-51G",
+    "XQ-FS54"
   ],
   "prices": [
     {
@@ -71,7 +73,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

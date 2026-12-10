@@ -4,6 +4,7 @@
   "categoryId": "smartphone",
   "series": "Huawei Nova",
   "order": 29,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/huawei-nova-5t/photo.jpg",
   "popular": false,
@@ -71,7 +72,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

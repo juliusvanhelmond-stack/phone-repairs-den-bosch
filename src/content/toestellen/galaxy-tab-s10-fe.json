@@ -4,6 +4,7 @@
   "categoryId": "tablet",
   "series": "Galaxy Tab S",
   "order": 55203,
+  "releaseYear": "2025",
   "art": "tablet",
   "photo": "/images/toestellen/galaxy-tab-s10-fe/photo.jpg",
   "popular": false,
@@ -11,7 +12,8 @@
     "Samsung Tab S10 FE ( SM-X520, SM-X526)",
     "SM-X520",
     "SM-X526",
-    "Samsung Tab S10 FE (SM-X520, SM-X526)"
+    "Samsung Tab S10 FE (SM-X520, SM-X526)",
+    "SM-X526B"
   ],
   "prices": [
     {
@@ -27,6 +29,24 @@
       "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
       "price": "€240,-",
       "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€159,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "softOled": false,

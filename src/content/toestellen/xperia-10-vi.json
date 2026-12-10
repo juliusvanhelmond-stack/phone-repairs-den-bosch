@@ -4,12 +4,14 @@
   "categoryId": "smartphone",
   "series": "Xperia 10",
   "order": 87,
+  "releaseYear": "2024",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/xperia-10-vi/photo.jpg",
   "popular": false,
   "aliases": [
     "Sony  Xperia 10 VI",
-    "XQ-ES72 XQ-ES72/L2TWCX0 XQ-ES72/B2TWCX0 XQ-ES72/W2TWCX0"
+    "XQ-ES72 XQ-ES72/L2TWCX0 XQ-ES72/B2TWCX0 XQ-ES72/W2TWCX0",
+    "XQ-ES54"
   ],
   "prices": [
     {
@@ -107,7 +109,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

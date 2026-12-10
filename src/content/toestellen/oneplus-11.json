@@ -10,7 +10,10 @@
   "popular": false,
   "aliases": [
     "OnePlus 11",
-    "PBH110"
+    "PBH110",
+    "CPH2449",
+    "CPH2451",
+    "CPH2447"
   ],
   "prices": [
     {
@@ -117,7 +120,7 @@
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

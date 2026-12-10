@@ -1,9 +1,9 @@
 {
-  "name": "Motorola Razr 70 Ultra",
+  "name": "Motorola Razr 80 Ultra",
   "brandId": "motorola",
   "categoryId": "smartphone",
   "series": "Motorola Razr",
-  "order": 10100,
+  "order": 10000,
   "art": "phone-flip",
   "photo": "/images/toestellen/motorola-razr-70-ultra/photo.png",
   "popular": false,
@@ -113,7 +113,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€60,-",
+      "price": "€140,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,

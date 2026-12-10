@@ -4,13 +4,15 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12270,
+  "releaseYear": "2019",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a30s/photo.jpg",
   "popular": false,
   "aliases": [
     "Samsung A30s",
     "Samsung A30s (SM-A307F)",
-    "SM-A307F"
+    "SM-A307F",
+    "SM-A307FN"
   ],
   "prices": [
     {
@@ -118,11 +120,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }

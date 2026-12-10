@@ -4,11 +4,13 @@
   "categoryId": "smartphone",
   "series": "Galaxy A",
   "order": 12020,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/galaxy-a73/photo.jpg",
   "popular": false,
   "aliases": [
-    "Samsung A73"
+    "Samsung A73",
+    "SM-A736B"
   ],
   "prices": [
     {
@@ -116,11 +118,11 @@
       ]
     },
     {
-      "label": "Software herstel",
+      "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "softOled": false,
       "links": []
     }
