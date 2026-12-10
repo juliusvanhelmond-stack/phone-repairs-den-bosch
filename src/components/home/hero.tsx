@@ -7,7 +7,7 @@ import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
 import { HeroSearch } from "@/components/home/mobile-quick-start";
 import { ContentIcon } from "@/components/repairs/icon";
-import heroPhone from "@/assets/photos/hero-phone.png";
+import heroDevices from "@/assets/photos/hero-devices.png";
 import { claims, localizeClaim } from "@/lib/catalog";
 import heroJson from "@/content/homepage.json";
 import type { Locale } from "@/lib/i18n";
@@ -36,7 +36,7 @@ export async function Hero() {
         <div className="relative min-w-0 max-w-2xl animate-fade-up">
           {/* The page's H1 carries the keyword the current homepage ranks on (SEO audit HV Media). */}
           {/* On phones the H1 is the big title of the compact hero (client request 2026-12-06); from md it is the chip. */}
-          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:block max-md:py-0 max-md:pr-28 max-md:pl-0">
+          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:block max-md:py-0 max-md:pr-[9rem] max-md:pl-0">
             {/* White icon in the dark theme, like the photo cards (client request 2026-10-29). */}
             <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent dark:bg-white/10 dark:text-white max-md:hidden">
               <MapPin className="size-4" aria-hidden />
@@ -46,17 +46,18 @@ export async function Hero() {
             </h1>
             <span className="hidden text-sm text-muted md:inline">· {t("op afspraak", "by appointment")}</span>
           </div>
-          {/* Phones: a phone beside the title, as in the client's example (the shop's own iPhone photo, background removed). */}
+          {/* Phones: a phone, laptop and tablet beside the title (image sent by the client, 2026-12-10; it replaced the
+              iPhone photo). Wide, so the title makes room for it and the subline below runs full width. */}
           <Image
-            src={heroPhone}
+            src={heroDevices}
             alt=""
-            sizes="7rem"
+            sizes="10rem"
             priority
-            className="pointer-events-none absolute top-1 -right-2 w-28 rotate-[8deg] drop-shadow-[0_14px_18px_rgb(0_0_0/0.25)] md:hidden"
+            className="pointer-events-none absolute top-2 -right-1 w-[9.5rem] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           {/* The CMS heading: the big line from md, the green subline under the H1 on phones. */}
-          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:pr-28 max-md:text-[1.0625rem] max-md:leading-snug max-md:text-accent-strong max-md:dark:text-white lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
+          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug max-md:text-accent-strong max-md:dark:text-white lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
             {text.heading}
           </p>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
