@@ -16,7 +16,7 @@
   "prices": [
     {
       "label": "Scherm 4G vervangen (origineel Samsung service pack, zoals Samsung vereist)",
-      "price": "€115,-",
+      "price": "€110,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -34,7 +34,7 @@
     },
     {
       "label": "Achterzijde vervangen",
-      "price": "€65,-",
+      "price": "€60,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -43,7 +43,7 @@
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "€75,-",
+      "price": "€70,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
