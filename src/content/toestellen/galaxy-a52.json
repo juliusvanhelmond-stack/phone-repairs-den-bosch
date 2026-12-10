@@ -16,7 +16,7 @@
   "prices": [
     {
       "label": "Scherm, LCD en frame vervangen (origineel Samsung service pack, zoals Samsung vereist) A52 4G SM-A525",
-      "price": "€155,-",
+      "price": "€165,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -25,7 +25,7 @@
     },
     {
       "label": "Scherm, LCD en frame vervangen (origineel Samsung service pack, zoals Samsung vereist) A52 5G SM-A526",
-      "price": "€155,-",
+      "price": "€165,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -34,7 +34,7 @@
     },
     {
       "label": "Achterzijde vervangen (incl. cameralenzen)",
-      "price": "€65,-",
+      "price": "€75,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -79,7 +79,7 @@
     },
     {
       "label": "Camera's achterkant vervangen",
-      "price": "€75,-",
+      "price": "€85,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
