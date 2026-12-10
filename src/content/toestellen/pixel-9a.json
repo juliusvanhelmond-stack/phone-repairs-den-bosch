@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "Scherm vervangen (origineel Google service pack, zoals Google vereist)",
-      "price": "€195,-",
+      "price": "€205,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -27,7 +27,7 @@
     },
     {
       "label": "Achterkant incl. camera lenzen vervangen",
-      "price": "€105,-",
+      "price": "€115,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
