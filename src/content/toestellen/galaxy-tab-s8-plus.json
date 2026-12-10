@@ -9,29 +9,9 @@
   "popular": false,
   "aliases": [
     "SM-X800",
-    "SM-X806",
-    "SM-X800",
     "SM-X806"
   ],
   "prices": [
-    {
-      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
-      "price": "€389,-",
-      "repairId": "auto",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Batterij vervangen",
-      "price": "€149,-",
-      "repairId": "auto",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
     {
       "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
       "price": "€389,-",
