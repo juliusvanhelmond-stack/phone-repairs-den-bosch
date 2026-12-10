@@ -16,7 +16,7 @@
   "prices": [
     {
       "label": "Scherm, LCD vervangen",
-      "price": "€135,-",
+      "price": "€155,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -25,7 +25,7 @@
     },
     {
       "label": "Achterzijde vervangen",
-      "price": "€60,-",
+      "price": "€55,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
