@@ -16,7 +16,7 @@
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Samsung service pack, zoals Samsung vereist)",
-      "price": "€240,-",
+      "price": "€220,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -156,7 +156,7 @@
     },
     {
       "label": "Scherm vervangen, frame mag geen schade hebben",
-      "price": "€199,-",
+      "price": "€200,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
