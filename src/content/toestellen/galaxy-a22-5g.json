@@ -25,7 +25,7 @@
     },
     {
       "label": "Achterzijde vervangen",
-      "price": "€65,-",
+      "price": "€60,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -43,7 +43,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€75,-",
+      "price": "€70,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
