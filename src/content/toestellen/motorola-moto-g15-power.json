@@ -1,0 +1,40 @@
+{
+  "name": "Motorola Moto G15 Power",
+  "brandId": "motorola",
+  "categoryId": "smartphone",
+  "series": "Motorola Moto G",
+  "order": 90270,
+  "art": "phone-punch-hole",
+  "popular": false,
+  "aliases": [],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€104,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€84,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Achterzijde vervangen",
+      "price": "€84,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {}
+}
