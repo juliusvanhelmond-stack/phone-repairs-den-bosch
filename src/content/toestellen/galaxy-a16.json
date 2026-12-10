@@ -16,7 +16,7 @@
   "prices": [
     {
       "label": "Scherm A16 4G vervangen (origineel Samsung service pack, zoals Samsung vereist)",
-      "price": "€105,-",
+      "price": "€115,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -43,7 +43,7 @@
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "€55,-",
+      "price": "€65,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
