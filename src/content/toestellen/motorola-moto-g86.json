@@ -13,7 +13,7 @@
       "price": "€154,-",
       "repairId": "auto",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
@@ -22,7 +22,7 @@
       "price": "€84,-",
       "repairId": "auto",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
@@ -31,7 +31,7 @@
       "price": "€84,-",
       "repairId": "auto",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     }
