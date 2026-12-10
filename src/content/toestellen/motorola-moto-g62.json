@@ -1,0 +1,40 @@
+{
+  "name": "Motorola Moto G62",
+  "brandId": "motorola",
+  "categoryId": "smartphone",
+  "series": "Motorola Moto G",
+  "order": 90100,
+  "art": "phone-punch-hole",
+  "popular": false,
+  "aliases": [],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€114,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€84,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Achterzijde vervangen",
+      "price": "op aanvraag",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {}
+}
