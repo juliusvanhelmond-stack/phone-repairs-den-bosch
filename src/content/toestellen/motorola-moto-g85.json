@@ -5,11 +5,12 @@
   "series": "Motorola Moto G",
   "order": 90020,
   "art": "phone-punch-hole",
+  "photo": "/images/toestellen/motorola-moto-g85/photo.jpg",
   "popular": false,
   "aliases": [],
   "prices": [
     {
-      "label": "Scherm vervangen",
+      "label": "Scherm vervangen (origineel Motorola service pack, zoals Motorola vereist)",
       "price": "€155,-",
       "repairId": "auto",
       "popular": false,
@@ -18,7 +19,7 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
+      "label": "Batterij vervangen (origineel Motorola service pack)",
       "price": "€85,-",
       "repairId": "auto",
       "popular": false,
@@ -27,7 +28,7 @@
       "links": []
     },
     {
-      "label": "Achterzijde vervangen",
+      "label": "Achterzijde vervangen (origineel Motorola service pack)",
       "price": "€85,-",
       "repairId": "auto",
       "popular": false,
