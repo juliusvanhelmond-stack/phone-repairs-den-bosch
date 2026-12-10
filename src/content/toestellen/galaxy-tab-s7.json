@@ -1,0 +1,36 @@
+{
+  "name": "Samsung Galaxy Tab S7",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab S",
+  "order": 55212,
+  "releaseYear": "2020",
+  "art": "tablet",
+  "popular": false,
+  "aliases": [
+    "SM-T870",
+    "SM-T875",
+    "SM-T876B"
+  ],
+  "prices": [
+    {
+      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "price": "€249,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€149,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {}
+}
