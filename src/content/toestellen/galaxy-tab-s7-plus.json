@@ -1,0 +1,35 @@
+{
+  "name": "Samsung Galaxy Tab S7+",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab S",
+  "order": 55213,
+  "releaseYear": "2020",
+  "art": "tablet",
+  "popular": false,
+  "aliases": [
+    "SM-T970",
+    "SM-T976B"
+  ],
+  "prices": [
+    {
+      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "price": "€349,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€149,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {}
+}
