@@ -10,7 +10,7 @@
   "prices": [
     {
       "label": "Scherm vervangen",
-      "price": "€154,-",
+      "price": "€155,-",
       "repairId": "auto",
       "popular": false,
       "original": true,
@@ -19,7 +19,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€84,-",
+      "price": "€85,-",
       "repairId": "auto",
       "popular": false,
       "original": true,
@@ -28,7 +28,7 @@
     },
     {
       "label": "Achterzijde vervangen",
-      "price": "€84,-",
+      "price": "€85,-",
       "repairId": "auto",
       "popular": false,
       "original": true,
