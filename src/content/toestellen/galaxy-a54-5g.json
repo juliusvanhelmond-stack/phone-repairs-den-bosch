@@ -16,7 +16,7 @@
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Samsung service pack, zoals Samsung vereist)",
-      "price": "€155,-",
+      "price": "€165,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -25,7 +25,7 @@
     },
     {
       "label": "Achterzijde vervangen (incl. cameralenzen)",
-      "price": "€75,-",
+      "price": "€85,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -43,7 +43,7 @@
     },
     {
       "label": "batterij vervangen",
-      "price": "€65,-",
+      "price": "€75,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
