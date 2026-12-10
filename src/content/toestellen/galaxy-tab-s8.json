@@ -1,0 +1,35 @@
+{
+  "name": "Samsung Galaxy Tab S8",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab S",
+  "order": 100,
+  "releaseYear": "2022",
+  "art": "tablet",
+  "popular": false,
+  "aliases": [
+    "SM-X700",
+    "SM-X706"
+  ],
+  "prices": [
+    {
+      "label": "Scherm, LCD vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "price": "€239,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€149,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {}
+}
