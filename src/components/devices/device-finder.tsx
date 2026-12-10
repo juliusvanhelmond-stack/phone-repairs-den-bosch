@@ -2,6 +2,7 @@
 
 import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
+import { Popover } from "radix-ui";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -107,6 +108,8 @@ export function DeviceFinder({
 }) {
   const { t } = useI18n();
   const [sel, setSel] = useState<Selection>({});
+  /** Part option picked in the search's quality list; the price step starts on it. */
+  const [preferredOption, setPreferredOption] = useState<number | undefined>();
   const step = stepFor(sel);
   const stepIndex = STEPS.findIndex((s) => s.id === step);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -159,6 +162,7 @@ export function DeviceFinder({
   const update = useCallback((next: Selection) => {
     setDirty(true);
     setSel(next);
+    setPreferredOption(undefined);
   }, []);
 
   // Shortcuts from the mobile homepage hero (client request 2026-12-06): open a device type or the model search.
@@ -214,10 +218,11 @@ export function DeviceFinder({
   };
 
   /** A price in the search results: straight to that repair's price step (client request 2026-12-07). */
-  const chooseRepair = (id: string, repairId: string) => {
+  const chooseRepair = (id: string, repairId: string, option?: number) => {
     const d = deviceById.get(id);
     if (!d || !d.repairs.includes(repairId)) return chooseDevice(id);
     update({ category: d.categoryId, brand: d.brandId, device: d.id, repair: repairId });
+    setPreferredOption(option);
     rootRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
@@ -356,7 +361,7 @@ export function DeviceFinder({
                     brands={brands}
                     onSelect={chooseDevice}
                     onSelectRepair={chooseRepair}
-                    placeholder={t("Bijvoorbeeld iPhone 15 Pro of Galaxy S23", "For example iPhone 15 Pro or Galaxy S23")}
+                    placeholder={t("Zoek je merk, model of modelnummer", "Search your brand, model or model number")}
                     contact={contact}
                     dropdown
                   />
@@ -498,6 +503,7 @@ export function DeviceFinder({
                 device={device}
                 repair={repair}
                 contact={contact}
+                initialOption={preferredOption}
                 brandName={(() => {
                   const b = brands.find((x) => x.id === device.brandId);
                   return b ? brandName(b, device.categoryId) : undefined;
@@ -561,7 +567,7 @@ function ModelSearch({
   brands: FinderBrand[];
   onSelect: (id: string) => void;
   /** A price in a result: straight to the price step of that repair. */
-  onSelectRepair: (id: string, repairId: string) => void;
+  onSelectRepair: (id: string, repairId: string, option?: number) => void;
   placeholder: string;
   contact: FinderContact;
   dropdown?: boolean;
@@ -600,7 +606,7 @@ function ModelSearch({
       device={d}
       name={dropdown ? fullName(d, labelOf(d)) : d.name}
       onSelect={() => onSelect(d.id)}
-      onSelectRepair={(repairId) => onSelectRepair(d.id, repairId)}
+      onSelectRepair={(repairId, option) => onSelectRepair(d.id, repairId, option)}
     />
   );
 
@@ -709,7 +715,7 @@ function ModelRow({
   device: FinderDevice;
   name: string;
   onSelect: () => void;
-  onSelectRepair: (repairId: string) => void;
+  onSelectRepair: (repairId: string, option?: number) => void;
 }) {
   const { t } = useI18n();
   const quick = QUICK_REPAIRS.filter((r) => d.prices[r.id]);
@@ -752,18 +758,17 @@ function ModelRow({
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
           <span className="text-xs text-muted">{t("Vanaf", "From")}</span>
           {quick.map((r) => (
-            <button
+            <QualityPicker
               key={r.id}
-              type="button"
-              onClick={() => onSelectRepair(r.id)}
-              aria-label={t(
-                `${r.nl} ${name}: vanaf ${formatEuro(d.prices[r.id])}`,
-                `${r.en} ${name}: from ${formatEuro(d.prices[r.id])}`,
+              device={d}
+              repairId={r.id}
+              label={t(r.nl, r.en)}
+              ariaLabel={t(
+                `${r.nl} ${name}: vanaf ${formatEuro(d.prices[r.id])}, bekijk de kwaliteiten`,
+                `${r.en} ${name}: from ${formatEuro(d.prices[r.id])}, see the part qualities`,
               )}
-              className="rounded-lg bg-mist px-2.5 py-1 text-[0.8125rem] text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {t(r.nl, r.en)} <span className="font-semibold">{formatEuro(d.prices[r.id])}</span>
-            </button>
+              onPick={(option) => onSelectRepair(r.id, option)}
+            />
           ))}
           {more > 0 && (
             <button
@@ -778,6 +783,103 @@ function ModelRow({
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * A "vanaf" price in the search results that opens the part qualities of that repair with their prices, as on
+ * ntrepair.nl (client request 2026-12-09). The rows and badges are the shop's own (never written here); a choice
+ * opens the price step on that option.
+ */
+function QualityPicker({
+  device,
+  repairId,
+  label,
+  ariaLabel,
+  onPick,
+}: {
+  device: FinderDevice;
+  repairId: string;
+  label: string;
+  ariaLabel: string;
+  onPick: (option: number) => void;
+}) {
+  const { locale, t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState<PriceOption[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!open || rows) return;
+    let live = true;
+    loadPrices(device.id)
+      .then((all) => live && setRows(all.filter((r) => r.repairId === repairId)))
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [open, rows, device.id, repairId]);
+  const price = (r: PriceOption) =>
+    r.amount !== null ? formatEuro(r.amount, locale) : r.status === "expected" ? t("Binnenkort", "Coming soon") : t("Op aanvraag", "On request");
+  const badge = "ml-1.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-[0.6875rem] font-semibold text-white";
+
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger
+        aria-label={ariaLabel}
+        className="rounded-lg bg-mist px-2.5 py-1 text-[0.8125rem] text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white data-[state=open]:ring-accent"
+      >
+        {label} <span className="font-semibold">{formatEuro(device.prices[repairId])}</span>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          side="bottom"
+          align="start"
+          sideOffset={6}
+          collisionPadding={12}
+          // Keys stay here: the search list around the trigger would otherwise take Enter and the arrows.
+          onKeyDown={(e) => e.stopPropagation()}
+          className="z-50 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-surface text-left shadow-[var(--shadow-lift)] ring-1 ring-line"
+        >
+          <p className="border-b border-line px-4 py-2.5 text-xs text-muted">
+            {t("Kies de onderdeelkwaliteit · prijzen incl. montage en btw", "Choose the part quality · prices incl. fitting and VAT")}
+          </p>
+          {!rows && !failed && <p className="px-4 py-4 text-sm text-muted">{t("Prijzen laden…", "Loading prices…")}</p>}
+          {failed && (
+            <p className="px-4 py-4 text-sm text-muted">{t("De prijzen konden niet worden geladen.", "The prices could not be loaded.")}</p>
+          )}
+          {rows && (
+            <ul className="max-h-[min(22rem,60vh)] divide-y divide-line overflow-y-auto">
+              {rows.map((r, i) => {
+                const note = priceRowNote(r);
+                return (
+                  <li key={`${r.label}-${i}`}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        onPick(i);
+                      }}
+                      className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-mist focus-visible:bg-mist focus-visible:outline-none"
+                    >
+                      <span className="flex-1 text-sm text-ink-soft" lang="nl">
+                        {r.label}
+                        {r.original && <span className={cn(badge, "bg-accent-strong")}>{t("Origineel", "Original")}</span>}
+                        {r.softOled && <span className={cn(badge, "bg-accent-strong")}>Soft OLED</span>}
+                        {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
+                        {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
+                      </span>
+                      <span className={r.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
+                        {price(r)}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
 
@@ -808,11 +910,14 @@ function FinderResult({
   repair,
   contact,
   brandName,
+  initialOption,
 }: {
   device: FinderDevice;
   repair: FinderRepair;
   contact: FinderContact;
   brandName?: string;
+  /** Option picked in the search's quality list (client request 2026-12-09). */
+  initialOption?: number;
 }) {
   const { locale, t } = useI18n();
   const fromPrice = device.prices[repair.id];
@@ -828,13 +933,14 @@ function FinderResult({
         const own = all.filter((r) => r.repairId === repair.id);
         setRows(own);
         const popular = own.findIndex((r) => r.popular);
-        setChosen(own.length ? Math.max(popular, 0) : null);
+        const picked = initialOption !== undefined && initialOption < own.length ? initialOption : Math.max(popular, 0);
+        setChosen(own.length ? picked : null);
       })
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
-  }, [device.id, repair.id]);
+  }, [device.id, repair.id, initialOption]);
 
   const option = rows && chosen !== null ? rows[chosen] : undefined;
   const priceLabel = (r: PriceOption) =>

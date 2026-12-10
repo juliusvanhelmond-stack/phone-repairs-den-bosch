@@ -8,6 +8,9 @@ import type { Translate } from "@/lib/i18n";
 import { QUALITY_LINK, SOFT_OLED_PAGE, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 
+/** Explanation page for water damage repairs (kept on its original URL). */
+const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
+
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
   if (row.amount !== null) return formatEuro(row.amount, locale);
   return row.status === "expected" ? t("Binnenkort", "Coming soon") : t("Prijs op aanvraag", "Price on request");
@@ -70,15 +73,15 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
               <a
                 href={wa ?? site.phone.href}
                 {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                // Smaller outline button, "Deze reparatie boeken" (client request 2026-12-06: the filled one was too dominant).
+                // Smaller outline button, "Deze reparatie inplannen" (client requests 2026-12-06/09: the filled one was too dominant).
                 className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium text-accent-strong ring-1 ring-accent/60 ring-inset transition-colors hover:bg-accent hover:text-white hover:ring-accent dark:text-accent-light"
                 aria-label={t(
-                  `${r.name} van je ${name} boeken via ${wa ? "WhatsApp" : "telefoon"}`,
-                  `Book ${r.name.toLowerCase()} of your ${name} via ${wa ? "WhatsApp" : "phone"}`,
+                  `${r.name} van je ${name} inplannen via ${wa ? "WhatsApp" : "telefoon"}`,
+                  `Schedule ${r.name.toLowerCase()} of your ${name} via ${wa ? "WhatsApp" : "phone"}`,
                 )}
               >
                 {wa ? <MessageCircle className="size-3.5" aria-hidden /> : <Phone className="size-3.5" aria-hidden />}
-                {t("Deze reparatie boeken", "Book this repair")}
+                {t("Deze reparatie inplannen", "Schedule this repair")}
               </a>
             </div>
             <PriceRows rows={rows} t={t} locale={locale} />
@@ -113,7 +116,9 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang="nl">
-              <RowLabel row={{ ...row, label: shown.label }} />
+              {/* Water damage rows: the explanation page as a badge, no link in the text (client request 2026-12-09). */}
+              <RowLabel row={{ ...row, label: shown.label, ...(row.repairId === "waterschade" ? { links: [] } : {}) }} />
+              {row.repairId === "waterschade" && <OriginalBadge label={t("Waterschade", "Water damage")} href={WATER_DAMAGE_PAGE} />}
               {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i)} />}
               {row.softOled && <OriginalBadge label="Soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
               {row.popular && (

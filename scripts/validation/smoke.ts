@@ -317,17 +317,17 @@ async function main() {
   await check("device finder: global search with keyboard + empty state", async () => {
     // Wait until the finder is hydrated: text typed before that is lost (flaky on a busy machine).
     await page.goto(BASE + "/#toestel-zoeken", { waitUntil: "networkidle" });
-    const input = page.getByPlaceholder("Bijvoorbeeld iPhone 15 Pro of Galaxy S23");
+    const input = page.getByPlaceholder("Zoek je merk, model of modelnummer");
     await input.fill("s23 ultra");
     await page.keyboard.press("Enter");
     await page.locator("#toestel-zoeken").getByRole("heading", { name: /Wat is er mis met je (Samsung )?Galaxy S23 Ultra/ }).waitFor();
     await page.goto(BASE + "/#toestel-zoeken", { waitUntil: "networkidle" });
     // Terms match from the start of a word: no iPhone 11 or 7 for "iPhone 16" (client report 2026-10-19).
-    await page.getByPlaceholder("Bijvoorbeeld iPhone 15 Pro of Galaxy S23").fill("iPhone 16");
+    await page.getByPlaceholder("Zoek je merk, model of modelnummer").fill("iPhone 16");
     await page.getByRole("option", { name: /iPhone 16 Plus/ }).waitFor();
     const names = await page.locator("#toestel-zoeken").getByRole("option").allTextContents();
     assert(names.every((n) => /iPhone 16/.test(n)), `unrelated models for "iPhone 16": ${names.join(", ")}`);
-    await page.getByPlaceholder("Bijvoorbeeld iPhone 15 Pro of Galaxy S23").fill("nokia 3310");
+    await page.getByPlaceholder("Zoek je merk, model of modelnummer").fill("nokia 3310");
     await page.getByText(/Geen model gevonden/).waitFor();
   });
 
