@@ -1,5 +1,5 @@
 {
-  "name": "Xiaomi 15 Ultra",
+  "name": "e",
   "brandId": "xiaomi",
   "categoryId": "smartphone",
   "series": "Xiaomi",
@@ -14,7 +14,7 @@
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Xiaomi service pack, zoals Xiaomi vereist)",
-      "price": "€220,-",
+      "price": "€350,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
