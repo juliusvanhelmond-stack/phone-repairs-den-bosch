@@ -14,7 +14,7 @@
   "prices": [
     {
       "label": "Scherm incl. frame vervangen (origineel Xiaomi service pack, zoals Xiaomi vereist)",
-      "price": "€300,-",
+      "price": "€290,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -23,7 +23,7 @@
     },
     {
       "label": "Achterkant (excl. camera lenzen) vervangen",
-      "price": "€80,-",
+      "price": "€90,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -41,7 +41,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€80,-",
+      "price": "€110,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
