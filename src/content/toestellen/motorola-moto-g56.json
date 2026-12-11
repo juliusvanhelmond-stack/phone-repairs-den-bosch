@@ -1,0 +1,62 @@
+{
+  "name": "Motorola Moto G56",
+  "brandId": "motorola",
+  "categoryId": "smartphone",
+  "series": "Motorola Moto G",
+  "order": 90120,
+  "art": "phone-punch-hole",
+  "photo": "/images/toestellen/motorola-moto-g56/photo.webp",
+  "popular": false,
+  "aliases": [],
+  "prices": [
+    {
+      "label": "Scherm vervangen (origineel Motorola service pack, zoals Motorola vereist)",
+      "price": "€115,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen (origineel Motorola service pack)",
+      "price": "€85,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Achterzijde vervangen (origineel Motorola service pack)",
+      "price": "€85,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€30,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€60,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Motorola Moto G56 reparatie Den Bosch",
+    "description": "Professionele Motorola Moto G56 reparatie met originele onderdelen en transparante prijzen. Bel snel voor een afspraak voor hulp!"
+  }
+}
