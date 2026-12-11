@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Motorola Moto G",
   "order": 90110,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/motorola-moto-g57/photo.webp",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "XT2537"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel Motorola service pack, zoals Motorola vereist)",
