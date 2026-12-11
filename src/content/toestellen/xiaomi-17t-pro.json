@@ -79,7 +79,7 @@
       "price": "€60,-",
       "repairId": "waterschade",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     }
