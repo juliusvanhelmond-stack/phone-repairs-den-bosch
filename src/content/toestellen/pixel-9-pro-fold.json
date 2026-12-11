@@ -16,7 +16,7 @@
   "prices": [
     {
       "label": "Scherm buitendisplay vervangen (origineel Google service pack, zoals Google vereist)",
-      "price": "€175,-",
+      "price": "€170,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -25,7 +25,7 @@
     },
     {
       "label": "Scherm binnendisplay, frame en scharnier vervangen (origineel Google service pack, zoals Google vereist)",
-      "price": "€980,-",
+      "price": "€975,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
