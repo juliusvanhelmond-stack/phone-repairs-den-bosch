@@ -57,24 +57,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€140,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Batterij vervangen",
-      "price": "€140,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
