@@ -116,9 +116,10 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang="nl">
-              {/* Water damage rows: the explanation page as a badge, no link in the text (client request 2026-12-09). */}
-              <RowLabel row={{ ...row, label: shown.label, ...(row.repairId === "waterschade" ? { links: [] } : {}) }} />
-              {row.repairId === "waterschade" && <OriginalBadge label={t("Waterschade", "Water damage")} href={WATER_DAMAGE_PAGE} />}
+              {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
+                  text then (client request 2026-12-09). */}
+              <RowLabel row={{ ...row, label: shown.label, ...(row.waterschade ? { links: [] } : {}) }} />
+              {row.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={WATER_DAMAGE_PAGE} />}
               {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i)} />}
               {row.softOled && <OriginalBadge label="Soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
               {row.popular && (

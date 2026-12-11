@@ -167,6 +167,8 @@ export const priceRowSchema = z.object({
   original: z.boolean().optional(),
   /** Shows the "Soft OLED" badge (CMS switch per row, client request 2026-12-04). */
   softOled: z.boolean().optional(),
+  /** Shows the "Waterschade" badge (CMS switch per row, client request 2026-12-11). */
+  waterschade: z.boolean().optional(),
   /** Parts of the label that link to an explanation ("premium OLED" → /iphone-premium-oled-scherm). */
   links: z.array(z.object({ text: z.string().min(1), href: z.string() })).optional(),
 });

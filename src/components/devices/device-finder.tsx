@@ -812,7 +812,7 @@ function QualityPicker({
     if (!open || rows) return;
     let live = true;
     loadPrices(device.id)
-      .then((all) => live && setRows(all.filter((r) => r.repairId === repairId)))
+      .then((all) => live && setRows(orderOptions(all.filter((r) => r.repairId === repairId))))
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
@@ -883,6 +883,20 @@ function QualityPicker({
   );
 }
 
+/**
+ * Part options in the finder from best to budget (client request 2026-12-11): original service pack first, then
+ * pulled originals, then Soft OLED; other rows keep their price-list order in between.
+ */
+function optionRank(r: PriceOption) {
+  if (/service ?pack/i.test(r.label)) return 0;
+  if (/\bpulled\b/i.test(r.label)) return 1;
+  if (r.softOled) return 3;
+  return 2;
+}
+function orderOptions(rows: PriceOption[]) {
+  return rows.map((r, i) => ({ r, i })).sort((a, b) => optionRank(a.r) - optionRank(b.r) || a.i - b.i).map(({ r }) => r);
+}
+
 type PriceOption = { repairId: string; label: string; amount: number | null; status: string; popular: boolean; original?: boolean; softOled?: boolean };
 
 /** Price rows per device, fetched once from the prerendered /api/prijzen/[device]. */
@@ -930,7 +944,7 @@ function FinderResult({
     loadPrices(device.id)
       .then((all) => {
         if (!live) return;
-        const own = all.filter((r) => r.repairId === repair.id);
+        const own = orderOptions(all.filter((r) => r.repairId === repair.id));
         setRows(own);
         const popular = own.findIndex((r) => r.popular);
         const picked = initialOption !== undefined && initialOption < own.length ? initialOption : Math.max(popular, 0);
@@ -1120,8 +1134,9 @@ function FinderResult({
         <p className="mt-5 flex gap-2 text-sm leading-relaxed text-ink-soft">
           <Timer className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           {t(
-            "We spreken samen een tijdstip af, maar je afspraak staat pas vast als wij die bevestigen.",
-            "We agree on a time together, but your appointment is only fixed once we confirm it.",
+            // Client's wording (mail 2026-12-11).
+            "Samen vinden we een moment dat bij jou past. Zodra je onze bevestiging binnen hebt, is je afspraak officieel ingepland. Tot snel!",
+            "Together we find a time that suits you. As soon as you have our confirmation, your appointment is officially booked. See you soon!",
           )}
         </p>
 

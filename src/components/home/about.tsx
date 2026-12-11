@@ -2,6 +2,7 @@ import { Link } from "@/components/i18n/link";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import aboutPhoto from "@/assets/photos/martijn-portrait.jpg";
+import workplacePhoto from "@/assets/photos/martijn-workplace.jpg";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Aura } from "@/components/ui/aura";
@@ -17,9 +18,23 @@ export async function About({ withLink = true }: { withLink?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden py-10 lg:py-14">
       <Aura variant="soft" className="rotate-180" />
-      <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className="container-page grid items-center gap-14 max-md:gap-8 lg:grid-cols-2 lg:gap-20">
         <Reveal className="order-2 lg:order-1">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-soft)] ring-1 ring-line">
+          {/* Phones: the workbench photo (the desktop hero's, without its cards), smaller (client mail 2026-12-11). */}
+          <div className="relative mx-auto aspect-[5/4] w-full max-w-[20rem] overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-soft)] ring-1 ring-line md:hidden">
+            <Image
+              src={workplacePhoto}
+              alt={t(
+                "Martijn van Phone Repairs aan zijn werkplek met reparatiegereedschap",
+                "Martijn of Phone Repairs at his workbench with repair tools",
+              )}
+              fill
+              placeholder="blur"
+              sizes="20rem"
+              className="object-cover object-[42%_40%]"
+            />
+          </div>
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-soft)] ring-1 ring-line max-md:hidden">
             <Image
               src={aboutPhoto}
               alt={t(

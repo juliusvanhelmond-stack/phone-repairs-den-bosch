@@ -35,31 +35,37 @@ export async function Hero() {
       <div className="container-page grid grid-cols-1 items-center gap-6 pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6">
         <div className="relative min-w-0 max-w-2xl animate-fade-up">
           {/* The page's H1 carries the keyword the current homepage ranks on (SEO audit HV Media). */}
+          {/* Phones: title and subline in one column beside the devices image, so no text runs behind the image at any
+              width (client mail 2026-12-11). From md both wrappers are `contents`: the layout there is unchanged. */}
+          <div className="max-md:flex max-md:items-center max-md:gap-3 md:contents">
+          <div className="min-w-0 flex-1 md:contents">
           {/* On phones the H1 is the big title of the compact hero (client request 2026-12-06); from md it is the chip. */}
-          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:block max-md:py-0 max-md:pr-[9rem] max-md:pl-0">
+          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:block max-md:py-0 max-md:pr-0 max-md:pl-0">
             {/* White icon in the dark theme, like the photo cards (client request 2026-10-29). */}
             <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent dark:bg-white/10 dark:text-white max-md:hidden">
               <MapPin className="size-4" aria-hidden />
             </span>
-            <h1 className="text-[0.9375rem] font-semibold whitespace-nowrap text-ink sm:text-base max-md:text-[1.875rem] max-md:leading-[1.08] max-md:font-bold max-md:tracking-tight max-md:whitespace-normal">
+            <h1 className="text-[0.9375rem] font-semibold whitespace-nowrap text-ink md:text-base max-md:text-[1.875rem] max-md:leading-[1.08] max-md:font-bold max-md:tracking-tight max-md:whitespace-normal">
               {t(`Telefoon reparatie ${site.address.cityShort}`, `Phone repair ${site.address.cityShort}`)}
             </h1>
             <span className="hidden text-sm text-muted md:inline">· {t("op afspraak", "by appointment")}</span>
           </div>
+          {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
+          {/* The CMS heading: the big line from md, the subline under the H1 on phones (text colour, mail 2026-12-11). */}
+          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
+            {text.heading}
+          </p>
+          </div>
           {/* Phones: a phone, laptop and tablet beside the title (image sent by the client, 2026-12-10; it replaced the
-              iPhone photo). Wide, so the title makes room for it and the subline below runs full width. */}
+              iPhone photo). */}
           <Image
             src={heroDevices}
             alt=""
-            sizes="10rem"
+            sizes="9rem"
             priority
-            className="pointer-events-none absolute top-2 -right-1 w-[9.5rem] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
+            className="pointer-events-none w-[8.5rem] shrink-0 drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] min-[480px]:w-40 md:hidden"
           />
-          {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
-          {/* The CMS heading: the big line from md, the green subline under the H1 on phones. */}
-          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug max-md:text-accent-strong max-md:dark:text-white lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
-            {text.heading}
-          </p>
+          </div>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
             {text.intro}
           </p>

@@ -292,7 +292,8 @@ async function main() {
     assert(href?.startsWith(`${WA}?text=`), `cta ${href}`);
     assert(text.includes("Toestel: iPhone 15 Pro Max") && text.includes("Reparatie: Batterij vervangen"), `message: ${text}`);
     assert(text.includes(`Onderdeelkwaliteit: ${label}`) && text.includes("Prijs: "), `option missing in message: ${text}`);
-    await finder.getByText(/je afspraak staat pas vast/).waitFor();
+    // Client wording 2026-12-11: still says the appointment is only booked once we confirm it (rule 8).
+    await finder.getByText(/Zodra je onze bevestiging binnen hebt, is je afspraak officieel ingepland/).waitFor();
   });
 
   await check("device finder: back navigation and breadcrumbs", async () => {

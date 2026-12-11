@@ -109,6 +109,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": true,
       "links": []
     }
   ],
