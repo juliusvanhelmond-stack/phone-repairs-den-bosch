@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Motorola Moto G",
   "order": 90220,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/motorola-moto-g32/photo.webp",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "XT2235"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel Motorola service pack, zoals Motorola vereist)",
