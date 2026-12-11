@@ -23,7 +23,7 @@
     },
     {
       "label": "Achterkant (incl. camera lenzen) vervangen",
-      "price": "€175,-",
+      "price": "€195,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -32,7 +32,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€120,-",
+      "price": "€140,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -86,7 +86,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
-      "price": "€60,-",
+      "price": "€80,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
