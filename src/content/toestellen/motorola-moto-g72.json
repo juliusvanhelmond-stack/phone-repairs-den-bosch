@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Motorola Moto G",
   "order": 90080,
+  "releaseYear": "2022",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/motorola-moto-g72/photo.webp",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "XT2255"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel Motorola service pack, zoals Motorola vereist)",
