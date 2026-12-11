@@ -4,10 +4,13 @@
   "categoryId": "smartphone",
   "series": "Motorola Moto G",
   "order": 90010,
+  "releaseYear": "2025",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/motorola-moto-g86/photo.webp",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "XT2527"
+  ],
   "prices": [
     {
       "label": "Scherm vervangen (origineel Motorola service pack, zoals Motorola vereist)",
