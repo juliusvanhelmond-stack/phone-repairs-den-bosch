@@ -1,5 +1,5 @@
 {
-  "name": "iPad Pro 12,9″ 2021 M1",
+  "name": "iPad Pro 12,9″ 2021 M1 (A2378/A2379/A2461)",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad Pro",
@@ -23,6 +23,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -37,6 +38,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -51,8 +53,8 @@
     }
   ],
   "seo": {
-    "title": "iPad Pro 12,9″ 2021 M1 reparatie Den Bosch | Op afspraak",
-    "description": "iPad Pro 12,9″ 2021 M1 kapot? Phone Repairs in Den Bosch repareert scherm en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
+    "title": "iPad Pro 12,9″ 2021 M1 (A2378/A2379/A2461) reparatie Den Bosch",
+    "description": "iPad Pro 12,9″ 2021 M1 (A2378/A2379/A2461) kapot? Phone Repairs in Den Bosch repareert scherm en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-pro-reparatie/ipad-pro-11-inch-2021/"
