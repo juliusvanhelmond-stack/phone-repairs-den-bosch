@@ -1,12 +1,12 @@
 {
-  "name": "iPad mini 8 8,5″ 2026",
+  "name": "iPad mini 8 8,5″ 2026 A20 Pro",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad mini",
   "order": 25005,
   "releaseYear": "2026",
   "art": "tablet",
-  "photo": "/images/toestellen/ipad-mini-8-2026/photo.jpg",
+  "photo": "/images/toestellen/i-pad-mini-8-8-5-2026-a20-pro/photo.jpg",
   "popular": false,
   "aliases": [
     "iPad mini 8 2026",
@@ -24,6 +24,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -38,6 +39,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -47,6 +49,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -61,8 +64,8 @@
     }
   ],
   "seo": {
-    "title": "iPad mini 8 8,5″ 2026 reparatie Den Bosch | Op afspraak",
-    "description": "iPad mini 8 8,5″ 2026 kapot? Phone Repairs in Den Bosch repareert scherm, batterij en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
+    "title": "iPad mini 8 8,5″ 2026 A20 Pro reparatie Den Bosch | Op afspraak",
+    "description": "iPad mini 8 8,5″ 2026 A20 Pro kapot? Phone Repairs in Den Bosch repareert scherm, batterij en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"
