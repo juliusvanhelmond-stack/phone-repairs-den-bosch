@@ -25,7 +25,7 @@
     },
     {
       "label": "Achterzijde vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -45,7 +45,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
