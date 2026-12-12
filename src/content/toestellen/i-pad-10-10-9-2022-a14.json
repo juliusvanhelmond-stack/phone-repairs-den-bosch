@@ -1,12 +1,12 @@
 {
-  "name": "iPad 10 10,9″ 2022",
+  "name": "iPad 10 10,9″ 2022 A14",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad",
   "order": 30800,
   "releaseYear": "2022",
   "art": "tablet",
-  "photo": "/images/toestellen/ipad-10-2022/photo.jpeg",
+  "photo": "/images/toestellen/i-pad-10-10-9-2022-a14/photo.jpeg",
   "popular": false,
   "aliases": [
     "iPad 10 2022 (10.9 inch)",
@@ -23,6 +23,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -37,6 +38,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -46,6 +48,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -55,6 +58,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -69,8 +73,8 @@
     }
   ],
   "seo": {
-    "title": "iPad 10 10,9″ 2022 reparatie Den Bosch | Scherm & batterij",
-    "description": "Laat je iPad 10 10,9″ 2022 tablet repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
+    "title": "iPad 10 10,9″ 2022 A14 reparatie Den Bosch | Scherm & batterij",
+    "description": "Laat je iPad 10 10,9″ 2022 A14 tablet repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-10-2022/"
