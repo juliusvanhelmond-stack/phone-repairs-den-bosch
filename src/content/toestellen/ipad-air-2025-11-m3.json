@@ -1,5 +1,5 @@
 {
-  "name": "iPad Air 11″ 2025 M3",
+  "name": "iPad Air 11″ 2025 M3 (A3266/A3267)",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad Air",
@@ -22,6 +22,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -36,6 +37,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -45,6 +47,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -59,8 +62,8 @@
     }
   ],
   "seo": {
-    "title": "iPad Air 11″ 2025 M3 reparatie Den Bosch | Op afspraak",
-    "description": "Laat je iPad Air 11″ 2025 M3 tablet repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
+    "title": "iPad Air 11″ 2025 M3 (A3266/A3267) reparatie Den Bosch | Op afspraak",
+    "description": "Laat je iPad Air 11″ 2025 M3 (A3266/A3267) tablet repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-air-2025/"
