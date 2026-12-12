@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€85,-",
+      "price": "€110,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -46,7 +46,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€165,-",
+      "price": "€185,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -230,8 +230,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 12 Pro reparatie met garantie en kwaliteit",
-    "description": "Profiteer van snelle en professionele iPhone 12 Pro reparatie. Bekijk het proces en ontvang 12 maanden garantie."
+    "title": "iPhone 12 Pro reparatie Den Bosch | Scherm & batterij",
+    "description": "iPhone 12 Pro repareren in Den Bosch? Phone Repairs vervangt scherm, batterij en achterkant, altijd met originele onderdelen. Maak een afspraak."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-12-pro/"
