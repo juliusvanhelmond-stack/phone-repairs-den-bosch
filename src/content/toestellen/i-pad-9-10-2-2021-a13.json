@@ -1,12 +1,12 @@
 {
-  "name": "iPad 9 10,2″ 2021",
+  "name": "iPad 9 10,2″ 2021 A13",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad",
   "order": 31700,
   "releaseYear": "2021",
   "art": "tablet",
-  "photo": "/images/toestellen/ipad-9-2021/photo.webp",
+  "photo": "/images/toestellen/i-pad-9-10-2-2021-a13/photo.webp",
   "popular": false,
   "aliases": [
     "iPad 9 2021 (10.9 inch)",
@@ -23,6 +23,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -37,6 +38,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -46,6 +48,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -55,6 +58,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -69,8 +73,8 @@
     }
   ],
   "seo": {
-    "title": "iPad 9 10,2″ 2021 reparatie Den Bosch | Scherm & batterij",
-    "description": "iPad 9 10,2″ 2021 (A2602) defect? Wij repareren scherm, batterij en waterschade van je tablet op afspraak in Den Bosch, met originele onderdelen."
+    "title": "iPad 9 10,2″ 2021 A13 reparatie Den Bosch | Scherm & batterij",
+    "description": "iPad 9 10,2″ 2021 A13 (A2602) defect? Wij repareren scherm, batterij en waterschade van je tablet op afspraak in Den Bosch, met originele onderdelen."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-10-2022/"
