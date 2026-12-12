@@ -1,12 +1,12 @@
 {
-  "name": "iPad 11 11″ 2025",
+  "name": "iPad 11 11″ 2025 A16",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad",
   "order": 25700,
   "releaseYear": "2025",
   "art": "tablet",
-  "photo": "/images/toestellen/ipad-11-2025/photo.jpeg",
+  "photo": "/images/toestellen/i-pad-11-11-2025-a16/photo.jpeg",
   "popular": false,
   "aliases": [
     "iPad 11 2025 (11 inch)",
@@ -22,6 +22,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -36,6 +37,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -50,6 +52,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -64,6 +67,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -78,8 +82,8 @@
     }
   ],
   "seo": {
-    "title": "iPad 11 11″ 2025 reparatie Den Bosch | Scherm & batterij",
-    "description": "iPad 11 11″ 2025 repareren in Den Bosch? Phone Repairs vervangt scherm, batterij en waterschade, altijd met originele onderdelen. Maak een afspraak."
+    "title": "iPad 11 11″ 2025 A16 reparatie Den Bosch | Scherm & batterij",
+    "description": "iPad 11 11″ 2025 A16 repareren in Den Bosch? Phone Repairs vervangt scherm, batterij en waterschade, altijd met originele onderdelen. Maak een afspraak."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-11-2025/"
