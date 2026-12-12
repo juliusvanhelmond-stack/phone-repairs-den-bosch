@@ -17,7 +17,7 @@
   "prices": [
     {
       "label": "Phone Repairs Soft OLED",
-      "price": "€145,-",
+      "price": "€185,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -45,7 +45,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€365,-",
+      "price": "€385,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -243,8 +243,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 15 Plus reparatie: Snel en Professioneel",
-    "description": "Heeft u schade aan uw iPhone 15 Plus? Ontdek de professionele iPhone 15 Plus reparatie met garantie en originele onderdelen."
+    "title": "iPhone 15 Plus reparatie Den Bosch | Scherm & batterij",
+    "description": "Reparatie van je iPhone 15 Plus in Den Bosch: scherm, batterij en achterkant. Originele onderdelen, op afspraak en jij kijkt mee bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-15-plus/"
