@@ -1,5 +1,5 @@
 {
-  "name": "iPad mini 6 8,3″ 2021 A15",
+  "name": "iPad mini 6 8,3″ 2021 A15 (A2567/A2568)",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad mini",
@@ -23,6 +23,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -37,6 +38,7 @@
       "popular": true,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -51,6 +53,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -60,6 +63,7 @@
       "popular": true,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "Batterij origineel pulled vervangen",
@@ -79,8 +83,8 @@
     }
   ],
   "seo": {
-    "title": "iPad mini 6 8,3″ 2021 A15 reparatie Den Bosch",
-    "description": "iPad mini 6 8,3″ 2021 A15 repareren in Den Bosch? Phone Repairs vervangt scherm en batterij, altijd met originele onderdelen. Maak een afspraak."
+    "title": "iPad mini 6 8,3″ 2021 A15 (A2567/A2568) reparatie Den Bosch",
+    "description": "iPad mini 6 8,3″ 2021 A15 (A2567/A2568) repareren in Den Bosch? Phone Repairs vervangt scherm en batterij, altijd met originele onderdelen. Maak een afspraak."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"
