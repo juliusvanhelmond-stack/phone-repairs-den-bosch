@@ -1,5 +1,5 @@
 {
-  "name": "iPad Pro 13″ 2024 M4",
+  "name": "iPad Pro 13″ 2024 M4 (A2925/A2926)",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad Pro",
@@ -22,6 +22,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -36,6 +37,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -50,8 +52,8 @@
     }
   ],
   "seo": {
-    "title": "iPad Pro 13″ 2024 M4 reparatie Den Bosch | Op afspraak",
-    "description": "iPad Pro 13″ 2024 M4 kapot? Phone Repairs in Den Bosch repareert scherm en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
+    "title": "iPad Pro 13″ 2024 M4 (A2925/A2926) reparatie Den Bosch | Op afspraak",
+    "description": "iPad Pro 13″ 2024 M4 (A2925/A2926) kapot? Phone Repairs in Den Bosch repareert scherm en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-pro-reparatie/ipad-pro-13-inch-2024/"
