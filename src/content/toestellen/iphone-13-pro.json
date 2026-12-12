@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€125,-",
+      "price": "€155,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -46,7 +46,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€305,-",
+      "price": "€350,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -239,8 +239,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 13 Pro reparatie met 12 maanden garantie",
-    "description": "Snel en professioneel iPhone 13 Pro reparatie met garantie. Scherm vervangen of batterij vervangen? Bel ons nu!"
+    "title": "iPhone 13 Pro reparatie Den Bosch | Scherm & batterij",
+    "description": "iPhone 13 Pro kapot? Phone Repairs in Den Bosch repareert scherm, batterij en achterkant op afspraak, met originele onderdelen. Jij kijkt mee."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-13-pro-reparatie/"
