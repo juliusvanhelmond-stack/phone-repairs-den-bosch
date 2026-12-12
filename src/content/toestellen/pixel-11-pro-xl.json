@@ -4,7 +4,6 @@
   "categoryId": "smartphone",
   "series": "Pixel 11",
   "order": 17800,
-  "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/pixel-11-pro-xl/photo.webp",
   "popular": false,
@@ -20,15 +19,17 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
       "label": "Achterkant incl. camera lenzen vervangen",
-      "price": "€240,-",
+      "price": "€175,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -38,15 +39,17 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
-      "label": "Oplaadpoort vervangen",
+      "label": "USB oplaad connector vervangen",
       "price": "Prijs op aanvraag",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -56,6 +59,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -65,6 +69,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -74,21 +79,23 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
-      "label": "Simkaart houder vervangen",
+      "label": "Simkaart vervangen",
       "price": "Prijs op aanvraag",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
   "seo": {
-    "title": "Google Pixel 11 Pro XL reparatie Den Bosch | Op afspraak",
-    "description": "Google Pixel 11 Pro XL kapot? Phone Repairs in Den Bosch repareert scherm, batterij en achterkant op afspraak, met originele onderdelen. Jij kijkt mee."
+    "title": "Google Pixel 11 Pro XL reparatie: Snelle Service",
+    "description": "Snel en deskundig Google Pixel 11 Pro XL reparatie met originele service packs. Kijk mee tijdens de reparatie!"
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/google-pixel-reparatie/google-pixel-11-pro-xl/"
