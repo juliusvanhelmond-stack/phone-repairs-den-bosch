@@ -1,12 +1,12 @@
 {
-  "name": "iPad mini 7 8,3″ 2024",
+  "name": "iPad mini 7 8,3″ 2024 A17 Pro",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad mini",
   "order": 51100,
   "releaseYear": "2024",
   "art": "tablet",
-  "photo": "/images/toestellen/ipad-mini-7-2024/photo.jpeg",
+  "photo": "/images/toestellen/i-pad-mini-7-8-3-2024-a17-pro/photo.jpeg",
   "popular": false,
   "aliases": [
     "iPad mini 7 2024",
@@ -23,6 +23,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -37,6 +38,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -46,6 +48,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -60,8 +63,8 @@
     }
   ],
   "seo": {
-    "title": "iPad mini 7 8,3″ 2024 reparatie Den Bosch | Op afspraak",
-    "description": "Reparatie van je iPad mini 7 8,3″ 2024 in Den Bosch: scherm, batterij en waterschade. Originele onderdelen, op afspraak en jij kijkt mee bij Phone Repairs."
+    "title": "iPad mini 7 8,3″ 2024 A17 Pro reparatie Den Bosch | Op afspraak",
+    "description": "Reparatie van je iPad mini 7 8,3″ 2024 A17 Pro in Den Bosch: scherm, batterij en waterschade. Originele onderdelen, op afspraak en jij kijkt mee bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"
