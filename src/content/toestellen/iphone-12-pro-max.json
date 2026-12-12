@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€95,-",
+      "price": "€115,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -46,7 +46,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€295,-",
+      "price": "€485,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -238,7 +238,10 @@
       "links": []
     }
   ],
-  "seo": {},
+  "seo": {
+    "title": "iPhone 12 Pro Max reparatie Den Bosch | Scherm & batterij",
+    "description": "Problemen met je iPhone 12 Pro Max (2020)? Phone Repairs in Den Bosch vervangt scherm, batterij en achterkant met originele onderdelen. Maak een afspraak."
+  },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-12-pro-max-2/",
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-12-pro-max/"
