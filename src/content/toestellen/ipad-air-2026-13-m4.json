@@ -1,5 +1,5 @@
 {
-  "name": "iPad Air 13″ 2026 M4",
+  "name": "iPad Air 13″ 2026 M4 (A3461/A3462)",
   "brandId": "apple",
   "categoryId": "tablet",
   "series": "iPad Air",
@@ -22,6 +22,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -31,6 +32,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -45,6 +47,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -54,6 +57,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -68,8 +72,8 @@
     }
   ],
   "seo": {
-    "title": "iPad Air 13″ 2026 M4 reparatie Den Bosch | Op afspraak",
-    "description": "iPad Air 13″ 2026 M4 repareren in Den Bosch? Phone Repairs vervangt scherm, batterij en waterschade, altijd met originele onderdelen. Maak een afspraak."
+    "title": "iPad Air 13″ 2026 M4 (A3461/A3462) reparatie Den Bosch | Op afspraak",
+    "description": "iPad Air 13″ 2026 M4 (A3461/A3462) repareren in Den Bosch? Phone Repairs vervangt scherm, batterij en waterschade, altijd met originele onderdelen. Maak een afspraak."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-air-2025/"
