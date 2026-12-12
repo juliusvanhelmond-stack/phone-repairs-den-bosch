@@ -120,7 +120,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
-      "waterschade": false,
+      "waterschade": true,
       "links": [
         {
           "text": "Chemisch reinigen",
