@@ -17,7 +17,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€185,-",
+      "price": "€215,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -45,7 +45,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€395-",
+      "price": "€470,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -253,8 +253,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 16 Pro reparatie originele onderdelen",
-    "description": "Snel en professioneel uw iPhone 16 Pro reparatie. Ontvang 12 maanden garantie op originele onderdelen en service."
+    "title": "iPhone 16 Pro reparatie Den Bosch | Scherm & batterij",
+    "description": "Reparatie van je iPhone 16 Pro in Den Bosch: scherm, batterij en achterkant. Originele onderdelen, op afspraak en jij kijkt mee bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-16-pro/"

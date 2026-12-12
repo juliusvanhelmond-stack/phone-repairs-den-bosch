@@ -46,7 +46,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€185,-",
+      "price": "€265,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -239,7 +239,10 @@
       "links": []
     }
   ],
-  "seo": {},
+  "seo": {
+    "title": "iPhone 12 mini reparatie Den Bosch | Scherm & batterij",
+    "description": "Laat je iPhone 12 mini telefoon repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
+  },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-12-mini/"
   ],

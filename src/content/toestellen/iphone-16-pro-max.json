@@ -17,7 +17,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€215,-",
+      "price": "€250,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": false,
@@ -31,7 +31,7 @@
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
-      "price": "€395,-",
+      "price": "€425,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": true,
@@ -45,7 +45,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€495,-",
+      "price": "€510,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -244,8 +244,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 16 Pro Max reparatie: professioneel, originele onderdelen",
-    "description": "Professionele iPhone 16 Pro Max reparatie met garantie. Scherm of batterij vervangen? Bel ons voor een afspraak in Den Bosch."
+    "title": "iPhone 16 Pro Max reparatie Den Bosch | Scherm & batterij",
+    "description": "iPhone 16 Pro Max (A3296) defect? Wij repareren scherm, batterij en achterkant van je telefoon op afspraak in Den Bosch, met originele onderdelen."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-16-pro-max/"

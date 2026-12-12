@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€155,-",
+      "price": "€170,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -46,7 +46,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€385,-",
+      "price": "€440,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -240,8 +240,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 14 Pro reparatie met originele onderdelen",
-    "description": "Snel en professioneel iPhone 14 Pro reparatie met garantie. Bezoek Phone Repairs Den Bosch voor topservice en originele onderdelen"
+    "title": "iPhone 14 Pro reparatie Den Bosch | Scherm & batterij",
+    "description": "Laat je iPhone 14 Pro telefoon repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-14-pro/"

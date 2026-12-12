@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€185,-",
+      "price": "€245,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -46,7 +46,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€465,-",
+      "price": "€490,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -251,8 +251,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 17 reparatie: Professioneel met originele onderdelen",
-    "description": "Laat uw iPhone 17 reparatie snel en professioneel uitvoeren met garantie op originele onderdelen. Bel nu voor een afspraak!"
+    "title": "iPhone 17 reparatie Den Bosch | Scherm & batterij",
+    "description": "iPhone 17 kapot? Phone Repairs in Den Bosch repareert scherm, batterij en achterkant op afspraak, met originele onderdelen. Jij kijkt mee."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-17/"

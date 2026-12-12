@@ -17,7 +17,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Phone Repairs Soft OLED",
-      "price": "€165,-",
+      "price": "€195,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -45,7 +45,7 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€425,-",
+      "price": "€440,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -235,8 +235,8 @@
     }
   ],
   "seo": {
-    "title": "iPhone 15 Pro reparatie: originele onderdelen",
-    "description": "Laat uw iPhone 15 Pro reparatie professioneel uitvoeren bij Phone Repairs Den Bosch met 12 maanden garantie."
+    "title": "iPhone 15 Pro reparatie Den Bosch | Scherm & batterij",
+    "description": "iPhone 15 Pro (A3102) defect? Wij repareren scherm, batterij en achterkant van je telefoon op afspraak in Den Bosch, met originele onderdelen."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-15-pro/"

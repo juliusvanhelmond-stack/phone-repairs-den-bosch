@@ -17,10 +17,24 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€245,-",
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "price": "€235,-",
       "repairId": "scherm-vervangen",
       "popular": true,
+      "original": true,
+      "softOled": false,
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
+      "label": "Scherm vervangen origineel Apple service pack",
+      "price": "€285,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
       "original": true,
       "softOled": false,
       "links": [
@@ -211,7 +225,10 @@
       "links": []
     }
   ],
-  "seo": {},
+  "seo": {
+    "title": "iPhone 13 mini reparatie Den Bosch | Scherm & batterij",
+    "description": "iPhone 13 mini (A2628) defect? Wij repareren scherm, batterij en achterkant van je telefoon op afspraak in Den Bosch, met originele onderdelen."
+  },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-13-mini/"
   ],
