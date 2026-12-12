@@ -32,7 +32,7 @@
     },
     {
       "label": "Scherm vervangen vervangen origineel pulled (origineel scherm afkomstig uit een andertoestel) origineel pulled",
-      "price": "€130,-",
+      "price": "€110,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -238,7 +238,10 @@
       "links": []
     }
   ],
-  "seo": {},
+  "seo": {
+    "title": "iPhone 12 reparatie Den Bosch | Scherm & batterij",
+    "description": "Laat je iPhone 12 telefoon repareren in Den Bosch. Scherm, batterij en achterkant vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
+  },
   "legacyUrls": [
     "https://www.phonerepairs.nl/iphone-reparatie/iphone-12/"
   ],
