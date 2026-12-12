@@ -22,6 +22,7 @@
       "popular": true,
       "original": false,
       "softOled": true,
+      "waterschade": false,
       "links": [
         {
           "text": "Phone Repairs Soft OLED",
@@ -36,6 +37,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -50,6 +52,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -64,6 +67,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -78,6 +82,7 @@
       "popular": true,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -92,6 +97,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -106,6 +112,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -120,6 +127,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -128,12 +136,23 @@
       ]
     },
     {
-      "label": "Face ID true depth camera / front camera module origineel Apple Service pack vervangen",
-      "price": "€350,-",
+      "label": "Face ID true depth camera / front camera module origineel pulled vervangen",
+      "price": "€310,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Face ID true depth camera / front camera module origineel Apple Service pack vervangen",
+      "price": "€400,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -148,6 +167,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -157,6 +177,7 @@
       "popular": true,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -171,6 +192,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -185,6 +207,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -194,6 +217,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -203,6 +227,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -212,6 +237,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -221,6 +247,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -230,6 +257,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -249,6 +277,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
