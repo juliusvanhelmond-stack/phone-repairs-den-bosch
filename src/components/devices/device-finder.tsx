@@ -286,7 +286,7 @@ export function DeviceFinder({
                 </button>
               ) : (
                 <span
-                  className={cn(base, i === stepIndex ? "bg-night text-white" : "text-muted")}
+                  className={cn(base, i === stepIndex ? "bg-accent text-white" : "text-muted")}
                   aria-current={i === stepIndex ? "step" : undefined}
                 >
                   {content}
