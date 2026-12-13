@@ -3,6 +3,7 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { ClearSearch } from "@/components/ui/clear-search";
 import { matchesModelNumber } from "@/lib/model-search";
 import { normalizeSearch } from "@/lib/utils";
 
@@ -47,8 +48,9 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
           value={query}
           onChange={(e) => filter(e.target.value)}
           placeholder={t(`Zoek je ${brandName} model`, `Search your ${brandName} model`)}
-          className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-12 text-base text-ink outline-none placeholder:text-muted/80 focus:border-accent focus:ring-4 focus:ring-accent/10"
+          className="h-12 w-full rounded-full border border-line bg-surface pr-14 pl-12 text-base text-ink outline-none placeholder:text-muted/80 focus:border-accent focus:ring-4 focus:ring-accent/10 [&::-webkit-search-cancel-button]:hidden"
         />
+        {query && <ClearSearch onClear={() => filter("")} />}
       </label>
       <p aria-live="polite" className="mt-2 min-h-5 text-sm text-muted">
         {count === null
