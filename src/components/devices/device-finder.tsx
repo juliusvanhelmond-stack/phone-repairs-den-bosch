@@ -483,7 +483,7 @@ export function DeviceFinder({
                         className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
                       >
                         <MessageCircle className="size-4" aria-hidden />
-                        {t("App", "Chat")}
+                        {t("App ons", "Chat")}
                       </a>
                     )}
                     <a
@@ -492,7 +492,7 @@ export function DeviceFinder({
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-surface px-3 text-sm font-medium text-ink ring-1 ring-line transition-colors hover:ring-line-strong"
                     >
                       <Phone className="size-4" aria-hidden />
-                      {t("Bel", "Call")}
+                      {t("Bel ons", "Call")}
                     </a>
                   </span>
                 </div>
