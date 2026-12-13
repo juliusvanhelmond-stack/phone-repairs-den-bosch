@@ -77,6 +77,12 @@ for (const q of ["vogl29", "vog l29", "VOG-L29"]) expect(`Huawei '${q}'`, found(
 expect("Sony without the letters before the dash", found("ct54"), ["xz"]);
 expect("another model number finds nothing", found("sm722b"), []);
 
+for (const q of `Iphone iphone IPHONE IPhone i-phone i~phone Iphon Iphoen Ipone Iphne Ihpone Iphnone Ipohne Iphome Iphonne Iphhone
+  Ifone Ifoon Aifoon Aiphone Aifone IphOne Iphnoe Iphn Iphoe Iphine Iphane Iph0ne Aaiphone iphoney iphonr iphonw iphond iphonf iphobe iphomee ipjone ipgone ipyone iphpne iphkne iphno aaifoon`.split(/\s+/).map((q) => q.replace("~", " ")))
+  expect(`misspelled '${q} 13'`, ids(`${q} 13`), ids("iphone 13"));
+expect("misspelling glued to the number", ids("ifoon13"), ids("iphone 13"));
+expect("'ipad' is not an iPhone", ids("ipad"), []);
+
 if (failures) {
   console.error(`\n${failures} model search check(s) failed`);
   process.exit(1);
