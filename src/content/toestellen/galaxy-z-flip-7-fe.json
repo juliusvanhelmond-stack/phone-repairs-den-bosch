@@ -15,11 +15,12 @@
   "prices": [
     {
       "label": "Scherm binnendisplay incl. frame en scharnier vervangen (origineel Samsung service pack, zoals Samsung vereist)",
-      "price": "€350,-",
+      "price": "€395,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -29,6 +30,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -38,6 +40,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -47,6 +50,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -56,6 +60,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -80,6 +85,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
