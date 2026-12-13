@@ -56,6 +56,27 @@ expect("'a' starts with the Galaxy A, not an Apple model", first("a"), "a55");
 expect("'se' is still the iPhone SE", first("se"), "se");
 expect("a full model number still works", first("a3517"), "air");
 
+const codes = [
+  dev("s24fe", "Samsung Galaxy S24 FE", "Galaxy S", samsung, ["Samsung S24 FE", "SM-S721B"]),
+  dev("tab", "Samsung Galaxy Tab S11", "Galaxy Tab", samsung, ["SM-X730 SM-X736B"]),
+  dev("xz", "Sony Xperia 1", "Xperia", ["Sony"], ["XQ-CT54"]),
+  dev("ip11", "iPhone 11 Pro", "iPhone 11", apple, ["iPhone 11 Pro (A2160, A2215 en A2217)"]),
+  dev("razr", "Motorola Razr 50 Ultra", "Razr", ["Motorola"], ["Motorola Razr 50 Ultra (XT2451)"]),
+  dev("p30", "Huawei P30 Pro", "P", ["Huawei"], ["VOG-L29"]),
+];
+const found = (q: string) => searchDevices(codes, q).map((d) => d.id);
+for (const q of ["SM-S721B", "sm-s721b", "sms721b", "sm721b", "sm721", "s721b", "s721", "721b", "SM S721 B", "sm-s721b/ds", "samsung sm721b"]) {
+  expect(`model number '${q}'`, found(q), ["s24fe"]);
+}
+expect("second code in one alias, typed without the B", found("x736"), ["tab"]);
+expect("stored without letter suffix, typed with it", found("sm-x730b"), ["tab"]);
+expect("other brands ignore dashes too", found("xqct54"), ["xz"]);
+for (const q of ["a2215", "A 2215", "2215", "iphone a2215"]) expect(`Apple '${q}'`, found(q), ["ip11"]);
+for (const q of ["xt2451", "XT-2451", "2451", "xt2451-3"]) expect(`Motorola '${q}'`, found(q), ["razr"]);
+for (const q of ["vogl29", "vog l29", "VOG-L29"]) expect(`Huawei '${q}'`, found(q), ["p30"]);
+expect("Sony without the letters before the dash", found("ct54"), ["xz"]);
+expect("another model number finds nothing", found("sm722b"), []);
+
 if (failures) {
   console.error(`\n${failures} model search check(s) failed`);
   process.exit(1);
