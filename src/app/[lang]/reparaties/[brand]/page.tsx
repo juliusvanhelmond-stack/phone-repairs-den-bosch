@@ -143,6 +143,7 @@ export default async function BrandPage({
                           d.series,
                           ...(d.aliases ?? []),
                         ].join(" ")}
+                        data-model-codes={(d.aliases ?? []).join("|")}
                         className="overflow-hidden rounded-2xl ring-1 ring-line"
                       >
                         <DeviceTile device={d} />
