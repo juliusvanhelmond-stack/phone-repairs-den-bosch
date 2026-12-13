@@ -791,12 +791,17 @@ function ModelRow({
 /** A part option as heading, part and explanation (client request 2026-12-13). */
 function QualityText({ row, children }: { row: PriceOption; children?: ReactNode }) {
   const q = qualityOption(row);
+  const { t } = useI18n();
   return (
     <>
       <span className="block text-base font-semibold text-ink">
         {q.title}
         {children}
       </span>
+      {/* Client request 2026-12-13; not on rows that take days. */}
+      {!/werkdag|moederbord|waterschade/i.test(row.label) && (
+        <span className="block text-xs font-medium uppercase text-accent-strong">{t("30 minuten", "30 minutes")}</span>
+      )}
       {q.part && <span className="block text-xs text-muted">{q.part}</span>}
       {q.info && <span className="mt-0.5 block text-xs text-muted">{q.info}</span>}
     </>
