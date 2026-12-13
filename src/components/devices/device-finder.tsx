@@ -26,6 +26,7 @@ import { categoryPhoto, DevicePhoto } from "@/components/devices/device-photo";
 import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-quick-start";
 import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
+import { ClearSearch } from "@/components/ui/clear-search";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
 import { cn, formatEuro, priceRowNote } from "@/lib/utils";
@@ -625,8 +626,9 @@ function ModelSearch({
           onValueChange={setQuery}
           placeholder={placeholder}
           autoFocus={autoFocus}
-          className="h-14 w-full rounded-2xl border border-line bg-surface pr-4 pl-12 text-base text-ink outline-none placeholder:text-muted/80 focus:border-accent focus:bg-surface focus:ring-4 focus:ring-accent/10"
+          className="h-14 w-full rounded-2xl border border-line bg-surface pr-14 pl-12 text-base text-ink outline-none placeholder:text-muted/80 focus:border-accent focus:bg-surface focus:ring-4 focus:ring-accent/10"
         />
+        {query && <ClearSearch onClear={() => setQuery("")} />}
       </div>
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
