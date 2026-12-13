@@ -22,7 +22,7 @@ export async function TopBar() {
         <KiyohCompact className="md:hidden" />
         <Link
           href="/contact#openingstijden"
-          className="hidden items-center gap-2 text-muted transition-colors hover:text-ink md:inline-flex"
+          className="hidden items-center gap-2 text-ink md:inline-flex"
           aria-label={t("Openingstijden bekijken", "View opening hours")}
         >
           <Clock className="size-4 text-accent-strong" aria-hidden />
@@ -51,7 +51,7 @@ export async function TopBar() {
       </div>
       <Link
         href="/contact#openingstijden"
-        className="flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-[0.8125rem] text-muted md:hidden"
+        className="flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-[0.8125rem] text-ink md:hidden"
       >
         <Clock className="size-3.5 text-accent-strong" aria-hidden />
         <OpeningToday />
