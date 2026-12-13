@@ -38,7 +38,7 @@ export async function PaymentLogos() {
       <div className="mt-3 flex items-center gap-3">
         <Image src={pinLogo} alt={t("Pin (contactloos betalen)", "Card (contactless payment)")} width={48} height={48} className="size-12 rounded-lg bg-white object-contain" />
         <Image src={cashLogo} alt={t("Contant", "Cash")} width={48} height={48} className="size-12 rounded-lg bg-white object-contain" />
-        <span className="text-sm text-neutral-400">{t("Pin of contant", "Card or cash")}</span>
+        <span className="text-sm text-white">{t("Pin of contant", "Card or cash")}</span>
       </div>
     </div>
   );
