@@ -743,7 +743,6 @@ function ModelRow({
         <span className="min-w-0 flex-1 leading-[1.45]">
           <span className="mr-2.5 text-[0.8125rem] text-accent">{brand}</span>
           <span className="text-[0.9375rem] font-bold text-[#404040]">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
-          {d.releaseYear && <span className="block text-xs text-muted">{d.releaseYear}</span>}
         </span>
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
         <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">
