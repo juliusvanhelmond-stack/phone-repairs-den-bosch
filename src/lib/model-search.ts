@@ -5,6 +5,8 @@ export type SearchableDevice = {
   id: string;
   name: string;
   aliases: string[];
+  brandId: string;
+  categoryId: string;
   /** Series in the menu ("iPhone 13", "Galaxy S", "Pixel Pro Fold"); part of the generation. */
   series: string;
   /** Brand name and the name shown for it (Apple: iPhone/iPad/MacBook). */
@@ -65,8 +67,26 @@ export function generationOf(name: string): string {
 }
 
 /**
+ * Best sellers in the Netherlands first (client request 2026-12-13). Brands follow Statcounter's Dutch mobile market
+ * share of 2026, with Apple on top as the client asked. There are no public sales figures per model, so within a
+ * brand the popular series lead and newer generations come before older ones.
+ */
+const CATEGORY_ORDER = ["smartphone", "tablet", "laptop", "console"];
+const BRAND_ORDER = ["apple", "samsung", "xiaomi", "poco", "redmi", "oppo", "google", "motorola", "oneplus"];
+/** Series not listed come after the listed ones, in menu order; the foldable iPhone comes last of all. */
+const SERIES_ORDER = ["Galaxy S", "Galaxy A", "Galaxy Z Flip", "Galaxy Z Fold"];
+
+const rankIn = (order: string[], value: string) => (order.includes(value) ? order.indexOf(value) : order.length);
+const popularity = (d: SearchableDevice) => [
+  rankIn(CATEGORY_ORDER, d.categoryId),
+  rankIn(BRAND_ORDER, d.brandId),
+  d.series === "iPhone Duo" ? SERIES_ORDER.length + 1 : rankIn(SERIES_ORDER, d.series),
+];
+
+/**
  * Orders search results (client request 2026-12-07). `devices` come in menu order (newest generation first, most
- * expensive model first). Generations keep that order; within a generation the base model comes first ("iPhone 13"
+ * expensive model first). Phones come before tablets, laptops and consoles, then by popularity (above);
+ * generations of the same brand and series keep the menu order; within a generation the base model comes first ("iPhone 13"
  * before "iPhone 13 mini"), then the others from cheapest to most expensive: the menu order reversed. A model whose
  * name the visitor typed in full goes to the top; models found only through another name (alias) go last.
  */
@@ -92,6 +112,10 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const na = byName.get(a.id) ? 0 : 1;
     const nb = byName.get(b.id) ? 0 : 1;
     if (na !== nb) return na - nb;
+    const pa = popularity(a);
+    const pb = popularity(b);
+    const differs = pa.findIndex((rank, i) => rank !== pb[i]);
+    if (differs >= 0) return pa[differs] - pb[differs];
     const ga = generationRank.get(gen(a))!;
     const gb = generationRank.get(gen(b))!;
     if (ga !== gb) return ga - gb;
