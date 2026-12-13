@@ -788,6 +788,23 @@ function ModelRow({
   );
 }
 
+// Quality names inside the shop's row label; "(origineel scherm ...)" is explanation, not a name.
+const QUALITY_NAME =
+  /((?:(?:origineel )?(?:[a-z]+ )?service ?pack|(?:origineel )?pulled|(?:Phone Repairs )?Soft OLED|origineel(?! scherm)(?: nieuw| refurbished)?)(?![a-z]))/i;
+
+/** The shop's row label with the quality name bigger and bold (client request 2026-12-13). */
+function QualityLabel({ label }: { label: string }) {
+  return label.split(QUALITY_NAME).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="text-[1.15em] font-bold text-ink">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 /**
  * A "vanaf" price in the search results that opens the part qualities of that repair with their prices, as on
  * ntrepair.nl (client request 2026-12-09). The rows and badges are the shop's own (never written here); a choice
@@ -864,7 +881,7 @@ function QualityPicker({
                       className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-mist focus-visible:bg-mist focus-visible:outline-none"
                     >
                       <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                        {r.label}
+                        <QualityLabel label={r.label} />
                         {r.original && <span className={cn(badge, "bg-accent-strong")}>{t("Origineel", "Original")}</span>}
                         {r.softOled && <span className={cn(badge, "bg-accent-strong")}>Soft OLED</span>}
                         {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
@@ -1035,7 +1052,7 @@ function FinderResult({
                     className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]"
                   />
                   <span className="flex-1 text-[0.9375rem] text-ink-soft" lang="nl">
-                    {r.label}
+                    <QualityLabel label={r.label} />
                     {r.original && (
                       <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
                         {t("Origineel", "Original")}
