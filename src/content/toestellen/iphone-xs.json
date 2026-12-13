@@ -17,12 +17,13 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
       "price": "€125,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -37,6 +38,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -51,6 +53,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -60,6 +63,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -69,6 +73,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -78,6 +83,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -87,6 +93,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -96,6 +103,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -105,6 +113,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -114,6 +123,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -123,6 +133,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -132,6 +143,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -151,6 +163,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
