@@ -146,7 +146,7 @@ export async function KiyohCompact({ className }: { className?: string }) {
     >
       <KiyohMark className="size-6" />
       <span className="flex flex-col leading-none">
-        <span className="text-[0.625rem] text-muted">Kiyoh</span>
+        <span className="text-[0.625rem] text-white">Kiyoh</span>
         {score ? (
           <span className="mt-0.5 text-base font-extrabold tabular-nums">{score}</span>
         ) : (
@@ -155,7 +155,7 @@ export async function KiyohCompact({ className }: { className?: string }) {
       </span>
       {/* Review count next to the score, like the Google badge (client request 2026-10-29); not on the narrowest phones, where the top bar has no room. */}
       {score && (
-        <span className="border-l border-white/15 pl-2 text-xs leading-tight text-white/80 tabular-nums max-[389px]:hidden">
+        <span className="border-l border-white/15 pl-2 text-xs leading-tight text-white tabular-nums max-[389px]:hidden">
           {count}
           <span className="block">reviews</span>
         </span>
