@@ -104,11 +104,21 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     return q.length > 0 && d.brandNames.some((b) => [n, `${words(b).join(" ")} ${n}`].includes(q));
   };
   const isBase = (d: T) => words(d.name).join(" ") === generationOf(d.name);
+  // Client request 2026-12-13: "s" or "a5" means the Galaxy series, ahead of "SE", "Air", "Apple" and model numbers.
+  const terms = words(query);
+  const galaxy = (d: T) => {
+    const w = words(d.name);
+    const rest = w.slice(w.indexOf("galaxy") + 1);
+    return d.categoryId === "smartphone" && w.includes("galaxy") && terms.every((t, i) => rest[i]?.startsWith(t));
+  };
   const byName = new Map(devices.map((d) => [d.id, matchesDevice(query, d, false)]));
   return [...devices].sort((a, b) => {
     const ea = exact(a) ? 0 : 1;
     const eb = exact(b) ? 0 : 1;
     if (ea !== eb) return ea - eb;
+    const sa = galaxy(a) ? 0 : 1;
+    const sb = galaxy(b) ? 0 : 1;
+    if (terms.length && sa !== sb) return sa - sb;
     const na = byName.get(a.id) ? 0 : 1;
     const nb = byName.get(b.id) ? 0 : 1;
     if (na !== nb) return na - nb;
