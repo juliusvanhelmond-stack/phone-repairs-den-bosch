@@ -575,8 +575,8 @@
           "steps": [],
           "prices": [
             {
-              "label": "Google Pixel 9 Pro Fold 256GB black",
-              "price": "€750,-"
+              "label": "Samsung Z Fold 8 256GB black (A-grade)",
+              "price": "€1450,-"
             }
           ]
         },
@@ -589,35 +589,35 @@
           "prices": [
             {
               "label": "iPhone 15 Pro 256GB",
-              "price": "€725,-"
+              "price": "€795,-"
             },
             {
               "label": "iPhone 15 Pro 128GB",
-              "price": "€650,-"
+              "price": "€700,-"
             },
             {
               "label": "iPhone 15 256GB",
-              "price": "€600,-"
+              "price": "€675,-"
             },
             {
               "label": "iPhone 15 128GB",
-              "price": "€570,-"
+              "price": "€620,-"
             },
             {
               "label": "iPhone 14 Pro 256GB",
-              "price": "€615,-"
+              "price": "€685,-"
             },
             {
               "label": "iPhone 14 Pro 128GB",
-              "price": "€550,-"
+              "price": "€625,-"
             },
             {
               "label": "iPhone 14 256GB",
-              "price": "€550,-"
+              "price": "€585,-"
             },
             {
               "label": "iPhone 14 128GB",
-              "price": "€465,-"
+              "price": "€500,-"
             }
           ]
         }
@@ -1423,7 +1423,7 @@
     "klantenservice-phone-repairs": {
       "title": "Customer service",
       "eyebrow": "Customer service",
-      "intro": "Your device contains sensitive information, and we treat it with the greatest care and discretion. If you can't come by yourself, you can send it in: we return repaired devices by registered post on the same day (cost €11). It is wise to back up your device regularly; Phone Repairs Den Bosch is not responsible for any data loss.",
+      "intro": "Your device contains sensitive information, and we treat it with the greatest care and discretion. If you can't come by yourself, you can send it in: we return repaired devices by registered post on the same day (cost €12). It is wise to back up your device regularly; Phone Repairs Den Bosch is not responsible for any data loss.",
       "seo": {
         "title": "Customer service at Phone Repairs",
         "description": "Customer service is central at Phone Repairs: repairs by appointment while you watch, with original parts and care for your data."
@@ -1701,7 +1701,7 @@
             },
             {
               "label": "Updating software to the latest version",
-              "price": "€30,-"
+              "price": "€25,-"
             },
             {
               "label": "Restoring software",
@@ -1709,7 +1709,7 @@
             },
             {
               "label": "Restoring a bricked device",
-              "price": "€85,-",
+              "price": "€65,-",
               "note": "Can it not be restored? Then you pay €35,-."
             },
             {
@@ -1718,6 +1718,10 @@
             },
             {
               "label": "Transferring data to a new smartphone or tablet",
+              "price": "€35,-"
+            },
+            {
+              "label": "Pairing a smartwatch and (medical) accessories: help connecting, for example, your smartwatch, wireless earbuds, hearing aid, glucose meter or other devices.",
               "price": "€40,-"
             }
           ]
