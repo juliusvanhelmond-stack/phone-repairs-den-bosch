@@ -77,7 +77,7 @@
       "prices": [
         {
           "label": "Nieuwe telefoon of tablet instellen",
-          "price": "€35"
+          "price": "€30"
         },
         {
           "label": "Software updaten naar de nieuwste versie",
@@ -85,20 +85,20 @@
         },
         {
           "label": "Software herstellen",
-          "price": "€35"
+          "price": "€30"
         },
         {
           "label": "Een bricked Android toestel herstellen",
-          "price": "€65",
-          "note": "Is herstellen niet mogelijk? Dan betaal je €35,-. voor de tijd die we eraan hebben besteed."
+          "price": "€50",
+          "note": "Is herstellen niet mogelijk? Dan betaal je €20,-. voor de tijd die we eraan hebben besteed."
         },
         {
           "label": "E-mailaccount instellen (per account)",
-          "price": "€25"
+          "price": "€20"
         },
         {
           "label": "Data overzetten naar een nieuwe telefoon of tablet",
-          "price": "€35"
+          "price": "€30"
         }
       ],
       "body": [],
