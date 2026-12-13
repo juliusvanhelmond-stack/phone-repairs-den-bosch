@@ -233,6 +233,7 @@ const landingSectionText = z.object({
   body: z.array(z.string()).default([]),
   bullets: z.array(z.string()).default([]),
   steps: z.array(z.string()).default([]),
+  prices: z.array(z.object({ label: z.string(), price: z.string(), note: z.string().optional() })).default([]),
   image: landingImageSchema.optional(),
 });
 const translationsSchema = z.object({
