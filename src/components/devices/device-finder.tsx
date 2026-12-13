@@ -876,7 +876,15 @@ function QualityPicker({
                         {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
                       </span>
                       <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
-                        {price(r)}
+                        {/* Small raised euro sign, as on ntrepair.nl (client request 2026-12-13). */}
+                        {r.amount !== null ? (
+                          <>
+                            <span className="mr-px align-top text-[0.65em]">€</span>
+                            {price(r).replace(/€\s?/, "")}
+                          </>
+                        ) : (
+                          price(r)
+                        )}
                       </span>
                     </button>
                   </li>
