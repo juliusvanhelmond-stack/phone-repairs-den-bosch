@@ -3,6 +3,7 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/components/i18n/locale-provider";
+import { matchesModelNumber } from "@/lib/model-search";
 import { normalizeSearch } from "@/lib/utils";
 
 /**
@@ -23,7 +24,9 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
     let shown = 0;
     root.querySelectorAll<HTMLElement>("[data-model-search]").forEach((item) => {
       const words = normalizeSearch(item.dataset.modelSearch ?? "").split(" ");
-      const match = terms.every((term) => words.some((w) => w.startsWith(term)));
+      const codes = (item.dataset.modelCodes ?? "").split("|");
+      const match =
+        terms.every((term) => words.some((w) => w.startsWith(term))) || matchesModelNumber(value, codes, [brandName]);
       item.hidden = !match;
       if (match) shown++;
     });
