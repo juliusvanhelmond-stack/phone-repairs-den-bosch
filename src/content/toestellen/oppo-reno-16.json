@@ -11,7 +11,7 @@
   "aliases": [],
   "prices": [
     {
-      "label": "Scherm incl. frame vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Scherm incl. frame vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "€250,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -20,7 +20,7 @@
       "links": []
     },
     {
-      "label": "Achterkant incl. camera lenzen vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Achterkant incl. camera lenzen vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "€99,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
@@ -29,7 +29,7 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Batterij vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "€99,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -38,7 +38,7 @@
       "links": []
     },
     {
-      "label": "Oplaadpoort vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Oplaadpoort vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "€99,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
@@ -47,7 +47,7 @@
       "links": []
     },
     {
-      "label": "Achtercamera's vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Achtercamera's vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "Prijs op aanvraag",
       "repairId": "camera-repareren",
       "popular": false,
@@ -56,7 +56,7 @@
       "links": []
     },
     {
-      "label": "Front camera vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Front camera vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "Prijs op aanvraag",
       "repairId": "camera-repareren",
       "popular": false,
@@ -65,7 +65,7 @@
       "links": []
     },
     {
-      "label": "Oorluidspreker vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Oorluidspreker vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "Prijs op aanvraag",
       "repairId": "overige-reparaties",
       "popular": false,
@@ -74,7 +74,7 @@
       "links": []
     },
     {
-      "label": "Luidspreker onderkant vervangen (origineel OPPO service pack, zoals OPPO vereist)",
+      "label": "Luidspreker onderkant vervangen origineel OPPO service pack, zoals OPPO vereist",
       "price": "Prijs op aanvraag",
       "repairId": "overige-reparaties",
       "popular": false,

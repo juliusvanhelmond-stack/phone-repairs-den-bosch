@@ -11,7 +11,7 @@
   "aliases": [],
   "prices": [
     {
-      "label": "Scherm vervangen (origineel Vivo service pack, zoals Vivo vereist)",
+      "label": "Scherm vervangen origineel Vivo service pack, zoals Vivo vereist",
       "price": "Prijs op aanvraag",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -20,7 +20,7 @@
       "links": []
     },
     {
-      "label": "Achterkant vervangen (origineel Vivo service pack, zoals Vivo vereist)",
+      "label": "Achterkant vervangen origineel Vivo service pack, zoals Vivo vereist",
       "price": "Prijs op aanvraag",
       "repairId": "achterkant-vervangen",
       "popular": false,
@@ -29,7 +29,7 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen (origineel Vivo service pack, zoals Vivo vereist)",
+      "label": "Batterij vervangen origineel Vivo service pack, zoals Vivo vereist",
       "price": "Prijs op aanvraag",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -38,7 +38,7 @@
       "links": []
     },
     {
-      "label": "Oplaadpoort vervangen (origineel Vivo service pack, zoals Vivo vereist)",
+      "label": "Oplaadpoort vervangen origineel Vivo service pack, zoals Vivo vereist",
       "price": "Prijs op aanvraag",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
