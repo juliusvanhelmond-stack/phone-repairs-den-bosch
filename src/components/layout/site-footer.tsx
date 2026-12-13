@@ -66,7 +66,7 @@ export async function SiteFooter() {
       <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_1fr] lg:py-20">
         <div className="max-w-sm">
           <Logo tone="light" />
-          <p className="mt-5 text-[0.9375rem] leading-relaxed text-neutral-400">
+          <p className="mt-5 text-[0.9375rem] leading-relaxed text-white">
             {t(
               `Reparatie van telefoons, tablets en MacBooks in ${site.address.cityShort}. Op afspraak, binnen 30 minuten klaar.`,
               `Repair of smartphones, tablets and MacBooks in ${site.address.cityShort}. By appointment, ready within 30 minutes.`,
