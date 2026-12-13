@@ -99,7 +99,7 @@ export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
 
 /**
  * Heading, part and explanation of a part option in the finder (client request 2026-12-13): "Origineel",
- * "Origineel pulled" or "Phone Repairs soft OLED" instead of the whole row label in bold. The part is left
+ * "Origineel pulled" or "Soft OLED" instead of the whole row label in bold. The part is left
  * out when it is just "... vervangen"; the explanation is the row's own wording.
  */
 export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean }) {
@@ -109,7 +109,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
   const title = /\bpulled\b/i.test(label)
     ? "Origineel pulled"
     : row.softOled || /soft oled/i.test(label)
-      ? "Phone Repairs soft OLED"
+      ? "Soft OLED"
       : /\brefurbished\b/i.test(label)
         ? "Origineel Refurbished"
         : pack || row.original
@@ -122,7 +122,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     .replace(/phone repairs soft oled|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim();
-  const info = title === "Phone Repairs soft OLED" ? "Alternatief scherm, niet origineel" : (note ?? pack ?? "");
+  const info = title === "Soft OLED" ? "Alternatief scherm, niet origineel" : (note ?? pack ?? "");
   return {
     title,
     part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,
