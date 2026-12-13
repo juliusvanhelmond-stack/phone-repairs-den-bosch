@@ -23,7 +23,12 @@
         "De originele Apple Service Pack batterijen, worden direct vanuit Apple aan ons geleverd. De Apple Service Pack batterijen hebben een batterijcapaciteit van 100%.",
         "Bij origineel pulled batterijen staat er ‘gebruikt’ Omdat deze batterij uit een andere iPhone is gehaald. Deze pulled batterijen hebben een batterijcapaciteit van 94% tot 100%"
       ],
-      "image": {}
+      "image": {
+        "src": "/wp-content/uploads/2026/12/iphone-batterij-pulled-vs-service-pack.jpg",
+        "alt": "Vergelijking iPhone batterij: origineel pulled (gebruikt, batterijconditie 94–100%) en Apple origineel service pack (nieuw, batterijconditie 100%)",
+        "width": 1847,
+        "height": 732
+      }
     },
     {
       "heading": "iPhone onderdelen- en servicegeschiedenis",
