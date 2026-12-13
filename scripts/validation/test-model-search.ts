@@ -3,6 +3,7 @@
  * Usage: npm run test:parser (runs after the parser test)
  */
 import { searchDevices, type SearchableDevice } from "../../src/lib/model-search";
+import { qualityOption } from "../../src/lib/utils";
 
 let failures = 0;
 function expect(name: string, actual: unknown, expected: unknown) {
@@ -82,6 +83,13 @@ for (const q of `Iphone iphone IPHONE IPhone i-phone i~phone Iphon Iphoen Ipone 
   expect(`misspelled '${q} 13'`, ids(`${q} 13`), ids("iphone 13"));
 expect("misspelling glued to the number", ids("ifoon13"), ids("iphone 13"));
 expect("'ipad' is not an iPhone", ids("ipad"), []);
+
+const option = (label: string, extra = {}) => Object.values(qualityOption({ label, ...extra })).join("|");
+expect("Apple service pack", option("Scherm vervangen origineel Apple service pack"), "Origineel||Origineel Apple service pack");
+expect("Samsung service pack", option("Scherm incl. frame vervangen origineel Samsung service pack, zoals Samsung vereist"), "Origineel|Scherm incl. frame vervangen|Origineel Samsung service pack, zoals Samsung vereist");
+expect("pulled screen", option("Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)"), "Origineel Pulled||Origineel scherm afkomstig uit een nieuw toestel");
+expect("Soft OLED", option("Scherm vervangen Phone Repairs Soft OLED"), "Phone Repairs Soft OLED||Alternatief scherm, niet origineel");
+expect("no quality named", option("Software herstellen"), "Software herstellen||");
 
 if (failures) {
   console.error(`\n${failures} model search check(s) failed`);
