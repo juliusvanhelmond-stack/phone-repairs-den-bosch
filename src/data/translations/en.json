@@ -150,7 +150,7 @@
     "faq-wat-kost-een-iphone-reparatie": {
       "question": "What does an iPhone repair cost?",
       "answer": [
-        "The cost of an iPhone repair depends on the type of iPhone and the fault. iPhone repairs start from €60 including fitting and VAT. Repairs are done in 30 minutes while you watch!"
+        "The cost of an iPhone repair depends on the type of iPhone and the fault. iPhone repairs start from €10 including fitting and VAT. Repairs are done in 30 minutes while you watch!"
       ]
     },
     "faq-hoe-lang-duurt-een-iphone-reparatie": {
@@ -1656,7 +1656,7 @@
           "prices": [
             {
               "label": "Charging port, microphone and bottom media speaker (outside)",
-              "price": "€15,-"
+              "price": "€10,-"
             },
             {
               "label": "Earpiece speaker (outside)",
@@ -1664,7 +1664,7 @@
             },
             {
               "label": "Earpiece speaker (inside)*",
-              "price": "€30,-"
+              "price": "€40,-"
             },
             {
               "label": "Media speaker (inside)*",
