@@ -96,3 +96,36 @@ export function priceRowsDisplay<T extends { label: string; original?: boolean }
 export const QUALITY_LINK = /^(origineel (pulled|apple service pack)|phone repairs soft oled|premium oled)$/i;
 export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
 
+
+/**
+ * Heading, part and explanation of a part option in the finder (client request 2026-12-13): "Origineel",
+ * "Origineel Pulled" or "Phone Repairs Soft OLED" instead of the whole row label in bold. The part is left
+ * out when it is just "... vervangen"; the explanation is the row's own wording.
+ */
+export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean }) {
+  const { label } = row;
+  const note = /\((origineel scherm[^)]*)\)/i.exec(label)?.[1];
+  const pack = /(origineel )?([a-z]+ )?service ?pack( scherm)?(, zoals [a-z]+ vereist)?/i.exec(label)?.[0];
+  const title = /\bpulled\b/i.test(label)
+    ? "Origineel Pulled"
+    : row.softOled || /soft oled/i.test(label)
+      ? "Phone Repairs Soft OLED"
+      : /\brefurbished\b/i.test(label)
+        ? "Origineel Refurbished"
+        : pack || row.original
+          ? "Origineel"
+          : null;
+  if (!title) return { title: label, part: "", info: "" };
+  const rest = label
+    .replace(/\(origineel scherm[^)]*\)/i, "")
+    .replace(pack ?? "", "")
+    .replace(/phone repairs soft oled|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const info = title === "Phone Repairs Soft OLED" ? "Alternatief scherm, niet origineel" : (note ?? pack ?? "");
+  return {
+    title,
+    part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,
+    info: info.charAt(0).toUpperCase() + info.slice(1),
+  };
+}
