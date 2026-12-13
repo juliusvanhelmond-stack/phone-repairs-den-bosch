@@ -44,6 +44,18 @@ expect("'s25 u' is the Ultra", ids("s25 u"), ["s25u"]);
 expect("terms start a word (no A2161 for iPhone 16)", ids("iphone 16"), []);
 expect("plus sign", ids("s25+"), ["s25p"]);
 
+const letters = [
+  dev("se", "iPhone SE 2022", "iPhone SE", apple),
+  dev("air", "iPhone Air", "iPhone 17", apple, ["A3517"]),
+  dev("s25", "Samsung Galaxy S25", "Galaxy S", samsung),
+  dev("a55", "Samsung Galaxy A55", "Galaxy A", samsung),
+];
+const first = (q: string) => searchDevices(letters, q)[0]?.id;
+expect("'s' starts with the Galaxy S, not the iPhone SE", first("s"), "s25");
+expect("'a' starts with the Galaxy A, not an Apple model", first("a"), "a55");
+expect("'se' is still the iPhone SE", first("se"), "se");
+expect("a full model number still works", first("a3517"), "air");
+
 if (failures) {
   console.error(`\n${failures} model search check(s) failed`);
   process.exit(1);
