@@ -16,7 +16,6 @@ import {
   Mail,
   MessageCircle,
   Phone,
-  Search,
   SearchX,
   Timer,
 } from "lucide-react";
@@ -185,6 +184,10 @@ export function DeviceFinder({
         // header, via scroll-padding), so the suggestions show between it and the keyboard (client report 2026-12-07).
         input.focus({ preventScroll: true });
         input.scrollIntoView({ behavior, block: "start" });
+        // iPad: the opening keyboard can cancel that scroll, so do it once more when the view shrinks.
+        const again = () => input.scrollIntoView({ behavior, block: "start" });
+        window.visualViewport?.addEventListener("resize", again, { once: true });
+        setTimeout(() => window.visualViewport?.removeEventListener("resize", again), 1500);
         return true;
       };
       if (stepFor(sel) !== "category") {
@@ -606,6 +609,7 @@ function ModelSearch({
       key={d.id}
       device={d}
       name={dropdown ? fullName(d, labelOf(d)) : d.name}
+      brand={brandById.get(d.brandId)?.name ?? ""}
       onSelect={() => onSelect(d.id)}
       onSelectRepair={(repairId, option) => onSelectRepair(d.id, repairId, option)}
     />
@@ -617,26 +621,23 @@ function ModelSearch({
       loop
       // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
       shouldFilter={false}
-      className="relative"
+      // One white card in both themes, sized like the search on ntrepair.nl (client request 2026-12-13).
+      className="tone-light relative overflow-hidden rounded-[1.25rem] bg-white text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50"
     >
       <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" aria-hidden />
         <Command.Input
           value={query}
           onValueChange={setQuery}
           placeholder={placeholder}
           autoFocus={autoFocus}
-          className="h-14 w-full rounded-2xl border border-line bg-surface pr-14 pl-12 text-base text-ink outline-none placeholder:text-muted/80 focus:border-accent focus:bg-surface focus:ring-4 focus:ring-accent/10"
+          className="h-[3.25rem] w-full bg-white pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676]"
         />
         {query && <ClearSearch onClear={() => setQuery("")} />}
       </div>
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
           hidden={!showList}
-          className={cn(
-            "mt-3 max-h-[32rem] overflow-y-auto overscroll-contain rounded-2xl bg-surface ring-1 ring-line [scrollbar-width:thin]",
-            dropdown && "bg-surface shadow-[var(--shadow-lift)]",
-          )}
+          className="max-h-[32rem] overflow-y-auto overscroll-contain border-t border-[#eee] [scrollbar-width:thin]"
         >
           <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
             <SearchX className="size-8 text-line-strong" aria-hidden />
@@ -679,14 +680,10 @@ function ModelSearch({
           {results !== null ? (
             results.length > 0 && (
               <>
-                {/* "Tik op je model · 4 modellen", as on telefoonmaken.nl (client request 2026-12-07). */}
-                <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 text-sm text-muted">
-                  <span>{t("Tik op je model", "Tap your model")}</span>
-                  <span className="font-medium text-ink tabular-nums" aria-live="polite">
-                    {results.length === 1 ? t("1 model", "1 model") : t(`${results.length} modellen`, `${results.length} models`)}
-                  </span>
-                </div>
-                <div className="px-2 py-2">{results.map(row)}</div>
+                <span className="sr-only" aria-live="polite">
+                  {results.length === 1 ? t("1 model", "1 model") : t(`${results.length} modellen`, `${results.length} models`)}
+                </span>
+                <div className="divide-y divide-[#eee]">{results.map(row)}</div>
               </>
             )
           ) : (
@@ -696,7 +693,7 @@ function ModelSearch({
               <Command.Group
                 key={group}
                 heading={group}
-                className="px-2 py-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
+                className="[&_[cmdk-group-items]]:divide-y [&_[cmdk-group-items]]:divide-[#eee] [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
               >
                 {items.map(row)}
               </Command.Group>
@@ -711,11 +708,13 @@ function ModelSearch({
 function ModelRow({
   device: d,
   name,
+  brand,
   onSelect,
   onSelectRepair,
 }: {
   device: FinderDevice;
   name: string;
+  brand: string;
   onSelect: () => void;
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
@@ -725,40 +724,27 @@ function ModelRow({
   const shown = new Set<string>(quick.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
   return (
-    <div className="rounded-xl transition-colors has-[[data-selected=true]]:bg-mist">
-      <Command.Item
-        value={d.id}
-        onSelect={onSelect}
-        className={cn("group flex cursor-pointer items-center gap-3.5 rounded-xl px-3 pt-2.5", quick.length ? "pb-1.5" : "pb-2.5")}
-      >
-        <span className="grid h-11 w-9 shrink-0 place-items-center">
+    <div className="relative flex min-h-[4.75rem] flex-col justify-center py-1 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6]">
+      <Command.Item value={d.id} onSelect={onSelect} className="block cursor-pointer pr-4 pl-[5.1875rem]">
+        {/* Positioned against the row, so it centres next to name and prices and still opens the model. */}
+        <span className="absolute top-1/2 left-[0.9375rem] grid h-[4.1875rem] w-[3.3125rem] -translate-y-1/2 place-items-center p-[0.3125rem]">
           {/* The model's own photo, for every brand (client request 2026-11-06). */}
           {d.photo ? (
-            <span className="tone-light relative block h-11 w-9 overflow-hidden rounded-md bg-white">
-              <Image src={d.photo} alt="" fill sizes="36px" className="object-contain p-0.5" />
+            <span className="relative block h-full w-full overflow-hidden">
+              <Image src={d.photo} alt="" fill sizes="43px" className="object-contain" />
             </span>
           ) : (
-            <DeviceArt art={d.art} className={d.art === "laptop" ? "w-9" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-7" : "w-[1.15rem]"} />
+            <DeviceArt art={d.art} className={d.art === "laptop" ? "w-[2.6875rem]" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-9" : "w-6"} />
           )}
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[0.9375rem] leading-snug font-medium text-ink">{name}</span>
-          {d.releaseYear && <span className="block text-xs text-muted">{d.releaseYear}</span>}
-        </span>
-        {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
-        <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong dark:text-white">
-          {t("Prijzen", "Prices")}
-          <span className="grid size-8 place-items-center rounded-full bg-accent-soft text-accent-strong transition-colors group-data-[selected=true]:bg-accent group-data-[selected=true]:text-white dark:bg-white/10 dark:text-white">
-            <ArrowRight className="size-4" aria-hidden />
-          </span>
+        <span className="block leading-[1.45]">
+          <span className="mr-2.5 text-[0.8125rem] text-accent">{brand}</span>
+          <span className="text-[0.9375rem] font-bold text-[#404040]">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
       </Command.Item>
       {quick.length > 0 && (
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
-        // Full width on phones, under the photo too: more room, as on gefixt.nl (client mail 2026-12-08).
-        <div className="flex flex-wrap items-center gap-1.5 px-3 pb-2.5 sm:pl-[3.75rem]">
-          {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
-          <span className="text-xs text-muted">{t("Vanaf", "From")}</span>
+        <div className="mt-1.5 mb-1 flex flex-wrap items-center gap-2.5 pr-4 pl-[5.1875rem]">
           {quick.map((r) => (
             <QualityPicker
               key={r.id}
@@ -777,7 +763,7 @@ function ModelRow({
               type="button"
               onClick={onSelect}
               aria-label={t(`Nog ${more} reparaties voor ${name}`, `${more} more repairs for ${name}`)}
-              className="rounded-lg bg-accent-soft px-2.5 py-1 text-[0.8125rem] font-semibold text-accent-strong ring-1 ring-accent/30 transition-colors hover:bg-accent hover:text-white hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent dark:bg-white/10 dark:text-white dark:ring-line"
+              className="h-6 rounded-md bg-accent/10 px-3 text-[0.8125rem] font-bold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent"
             >
               +{more}
             </button>
@@ -848,9 +834,9 @@ function QualityPicker({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         aria-label={ariaLabel}
-        className="rounded-lg bg-mist px-2.5 py-1 text-[0.8125rem] text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white data-[state=open]:ring-accent"
+        className="h-6 rounded-md bg-accent/10 px-3 text-[0.8125rem] font-semibold text-[#696969] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
-        {label} <span className="font-semibold">{formatEuro(device.prices[repairId])}</span>
+        {label} <span className="font-bold text-accent">{formatEuro(device.prices[repairId])}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
