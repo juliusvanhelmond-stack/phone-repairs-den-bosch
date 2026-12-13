@@ -13,6 +13,8 @@ function expect(name: string, actual: unknown, expected: unknown) {
 
 const dev = (id: string, name: string, series: string, brandNames: string[], aliases: string[] = []): SearchableDevice => ({
   id,
+  brandId: brandNames[0].toLowerCase(),
+  categoryId: "smartphone",
   name,
   series,
   brandNames,
