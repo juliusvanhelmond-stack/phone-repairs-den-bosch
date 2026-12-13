@@ -121,7 +121,7 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
               <RowLabel row={{ ...row, label: shown.label, ...(row.waterschade ? { links: [] } : {}) }} />
               {row.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={WATER_DAMAGE_PAGE} />}
               {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i)} />}
-              {row.softOled && <OriginalBadge label="Soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
+              {row.softOled && <OriginalBadge label="soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
               {row.popular && (
                 <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                   {t("Meest gekozen", "Most chosen")}
