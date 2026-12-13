@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { ClearSearch } from "@/components/ui/clear-search";
-import { matchesModelNumber } from "@/lib/model-search";
+import { fixSpelling, matchesModelNumber } from "@/lib/model-search";
 import { normalizeSearch } from "@/lib/utils";
 
 /**
@@ -21,7 +21,7 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
     setQuery(value);
     const root = document.getElementById("modellen");
     if (!root) return;
-    const terms = normalizeSearch(value).split(" ").filter(Boolean);
+    const terms = normalizeSearch(fixSpelling(value)).split(" ").filter(Boolean);
     let shown = 0;
     root.querySelectorAll<HTMLElement>("[data-model-search]").forEach((item) => {
       const words = normalizeSearch(item.dataset.modelSearch ?? "").split(" ");
