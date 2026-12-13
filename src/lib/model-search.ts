@@ -15,6 +15,50 @@ export type SearchableDevice = {
 
 const words = (value: string) => normalizeSearch(value).split(" ").filter(Boolean);
 
+/**
+ * The ways a visitor writes the model numbers in an alias: without dashes, without the letters in front ("a2161" →
+ * 2161) or before the dash ("XQ-CT54" → ct54), and for Samsung also s721b and sm721b (letter skipped).
+ */
+function codeForms(alias: string): string[] {
+  // One alias can hold several numbers and a name: "iPhone 11 Pro (A2160, A2215 en A2217)".
+  const codes = alias.toLowerCase().split(/[\s,()/]+/).filter((c) => /\d/.test(c) && /[a-z]/.test(c) && c.length >= 4);
+  return codes.flatMap((code) => {
+    const compact = code.replace(/[^a-z0-9]/g, "");
+    const forms = [compact, compact.replace(/^[a-z]+/, "")];
+    if (code.includes("-")) forms.push(code.slice(code.indexOf("-") + 1).replace(/[^a-z0-9]/g, ""));
+    // Samsung: "SM-S721B", also stored without "SM-" ("G981F").
+    const samsung = /^sm-?([a-z]?)(\d{3}[a-z0-9]*)$/.exec(code) ?? /^([a-z])(\d{3}[a-z]{1,2})$/.exec(code);
+    if (samsung) {
+      const [, letter, rest] = samsung;
+      forms.push(`sm${letter}${rest}`, `${letter}${rest}`, `sm${rest}`, rest);
+    }
+    return forms.filter((form) => form.length >= 4);
+  });
+}
+
+/**
+ * True when the query is (the start of) one of the model numbers, ignoring capitals, dashes and spaces, with or
+ * without the last letter (client request 2026-12-13, all brands). Short input ("s24") and years are left to the
+ * name search.
+ */
+export function matchesModelNumber(query: string, aliases: string[], brandNames: string[] = []): boolean {
+  const brandWords = new Set(brandNames.flatMap(words));
+  // Printed behind model numbers but not stored: "/DS" (Samsung dual SIM) and "-3" (Motorola variant).
+  const codes = [query, query.replace(/-\d{1,2}\b/, "")].map((q) =>
+    words(q.replace(/\/ds\b/i, ""))
+      .filter((term) => !brandWords.has(term))
+      .join(""),
+  );
+  const forms = aliases.flatMap(codeForms);
+  return codes.some(
+    (code) =>
+      code.length >= 4 &&
+      /\d{2}/.test(code) &&
+      !/^(19|20)\d\d$/.test(code) &&
+      forms.some((form) => form.startsWith(code) || (/\d$/.test(form) && code.slice(0, -1) === form && /[a-z]$/.test(code))),
+  );
+}
+
 /** True when the terms start consecutive words of `hay`, each as a prefix ("iphone 13 m" → iPhone 13 mini). */
 function matchesInOrder(terms: string[], hay: string[]): boolean {
   if (!terms.length) return true;
@@ -37,6 +81,7 @@ export function matchesDevice(query: string, device: SearchableDevice, withAlias
   const names = [device.name, ...(withAliases ? device.aliases : [])].map(words);
   const candidates = names.flatMap((n) => device.brandNames.map((b) => [...words(b), ...n]).concat([n]));
   if (candidates.some((hay) => matchesInOrder(terms, hay))) return true;
+  if (withAliases && matchesModelNumber(query, device.aliases, device.brandNames)) return true;
   // "samsung s25": drop complete brand words typed in front of the model name.
   let i = 0;
   while (i < terms.length - 1 && brandWords.has(terms[i])) i++;
