@@ -72,7 +72,7 @@ export async function SiteFooter() {
               `Repair of smartphones, tablets and MacBooks in ${site.address.cityShort}. By appointment, ready within 30 minutes.`,
             )}
           </p>
-          <ul className="mt-6 space-y-3 text-[0.9375rem]">
+          <ul className="mt-6 space-y-3 text-[0.9375rem] text-white">
             {wa && (
               <li>
                 <a
