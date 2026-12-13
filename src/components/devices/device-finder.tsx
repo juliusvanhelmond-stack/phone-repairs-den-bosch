@@ -4,7 +4,7 @@ import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
 import { Popover } from "radix-ui";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -29,7 +29,7 @@ import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
-import { cn, formatEuro, priceRowNote } from "@/lib/utils";
+import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices } from "@/lib/model-search";
 
 export type FinderCategory = { id: string; name: string; plural: string; description: string };
@@ -788,20 +788,18 @@ function ModelRow({
   );
 }
 
-// Quality names inside the shop's row label; "(origineel scherm ...)" is explanation, not a name.
-const QUALITY_NAME =
-  /((?:(?:origineel )?(?:[a-z]+ )?service ?pack|(?:origineel )?pulled|(?:Phone Repairs )?Soft OLED|origineel(?! scherm)(?: nieuw| refurbished)?)(?![a-z]))/i;
-
-/** The shop's row label with the quality name bigger and bold (client request 2026-12-13). */
-function QualityLabel({ label }: { label: string }) {
-  return label.split(QUALITY_NAME).map((part, i) =>
-    i % 2 ? (
-      <strong key={i} className="text-[1.15em] font-bold text-ink">
-        {part}
-      </strong>
-    ) : (
-      part
-    ),
+/** A part option as heading, part and explanation (client request 2026-12-13). */
+function QualityText({ row, children }: { row: PriceOption; children?: ReactNode }) {
+  const q = qualityOption(row);
+  return (
+    <>
+      <span className="block text-base font-semibold text-ink">
+        {q.title}
+        {children}
+      </span>
+      {q.part && <span className="block text-xs text-muted">{q.part}</span>}
+      {q.info && <span className="mt-0.5 block text-xs text-muted">{q.info}</span>}
+    </>
   );
 }
 
@@ -881,13 +879,12 @@ function QualityPicker({
                       className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-mist focus-visible:bg-mist focus-visible:outline-none"
                     >
                       <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                        <QualityLabel label={r.label} />
-                        {r.original && <span className={cn(badge, "bg-accent-strong")}>{t("Origineel", "Original")}</span>}
-                        {r.softOled && <span className={cn(badge, "bg-accent-strong")}>Soft OLED</span>}
-                        {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
+                        <QualityText row={r}>
+                          {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
+                        </QualityText>
                         {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
                       </span>
-                      <span className={r.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
+                      <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
                         {price(r)}
                       </span>
                     </button>
@@ -1052,28 +1049,19 @@ function FinderResult({
                     className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]"
                   />
                   <span className="flex-1 text-[0.9375rem] text-ink-soft" lang="nl">
-                    <QualityLabel label={r.label} />
-                    {r.original && (
-                      <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
-                        {t("Origineel", "Original")}
-                      </span>
-                    )}
-                    {r.softOled && (
-                      <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white">
-                        Soft OLED
-                      </span>
-                    )}
-                    {r.popular && (
-                      <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
-                        {t("Meest gekozen", "Most chosen")}
-                      </span>
-                    )}
+                    <QualityText row={r}>
+                      {r.popular && (
+                        <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                          {t("Meest gekozen", "Most chosen")}
+                        </span>
+                      )}
+                    </QualityText>
                     {(() => {
                       const note = priceRowNote(r);
                       return note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>;
                     })()}
                   </span>
-                  <span className={r.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
+                  <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
                     {priceLabel(r)}
                   </span>
                 </label>
