@@ -263,7 +263,7 @@ export function DeviceFinder({
                 <span
                   className={cn(
                     "grid size-6 place-items-center rounded-full text-xs font-medium",
-                    i === stepIndex ? "bg-[#353535]" : done ? "bg-accent-soft text-accent" : "bg-mist",
+                    i === stepIndex ? "bg-white/15" : done ? "bg-accent-soft text-accent" : "bg-mist",
                   )}
                 >
                   {done ? <Check className="size-3.5" aria-hidden /> : i + 1}
