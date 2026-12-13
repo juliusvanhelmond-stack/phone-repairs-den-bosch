@@ -15,6 +15,14 @@ export type SearchableDevice = {
 
 const words = (value: string) => normalizeSearch(value).split(" ").filter(Boolean);
 
+/** Misspellings of "iPhone", the shop's own list (client request 2026-12-13); "i phone" and "ai-foon" too. */
+const IPHONE_TYPOS =
+  "iphone iphon iphoon iphoen ipone ipon iphne iphn iphoe ihpone iphnone ipohne iphome iphonne iphhone iphnoe iphine iphane iph0ne " +
+  "iphoney iphonr iphonw iphond iphonf iphobe iphomee ipjone ipgone ipyone iphpne iphkne iphno " +
+  "ifon ifone ifoon aifon aifone aifoon aiphone aaifon aaifone aaifoon aaiphone";
+const IPHONE_TYPO = new RegExp(`\\b(?:(?:aai|ai|i)[\\s-]+(?:phone|fone|foon)|${IPHONE_TYPOS.replaceAll(" ", "|")})(?![a-z])`, "gi");
+export const fixSpelling = (query: string) => query.replace(IPHONE_TYPO, "iphone ").trim();
+
 /**
  * The ways a visitor writes the model numbers in an alias: without dashes, without the letters in front ("a2161" →
  * 2161) or before the dash ("XQ-CT54" → ct54), and for Samsung also s721b and sm721b (letter skipped).
@@ -183,8 +191,9 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
 
 /** Matching devices for a query, ranked. */
 export function searchDevices<T extends SearchableDevice>(devices: T[], query: string): T[] {
+  const fixed = fixSpelling(query);
   return rankDevices(
-    devices.filter((d) => matchesDevice(query, d)),
-    query,
+    devices.filter((d) => matchesDevice(fixed, d)),
+    fixed,
   );
 }
