@@ -680,9 +680,13 @@ function ModelSearch({
           {results !== null ? (
             results.length > 0 && (
               <>
-                <span className="sr-only" aria-live="polite">
-                  {results.length === 1 ? t("1 model", "1 model") : t(`${results.length} modellen`, `${results.length} models`)}
-                </span>
+                {/* "Tik op je model · 4 modellen", as on telefoonmaken.nl (client request 2026-12-07). */}
+                <div className="flex items-center justify-between gap-3 border-b border-[#eee] px-4 py-3 text-sm text-muted">
+                  <span>{t("Tik op je model", "Tap your model")}</span>
+                  <span className="font-medium text-ink tabular-nums" aria-live="polite">
+                    {results.length === 1 ? t("1 model", "1 model") : t(`${results.length} modellen`, `${results.length} models`)}
+                  </span>
+                </div>
                 <div className="divide-y divide-[#eee]">{results.map(row)}</div>
               </>
             )
@@ -725,7 +729,7 @@ function ModelRow({
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
   return (
     <div className="relative flex min-h-[4.75rem] flex-col justify-center py-1 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6]">
-      <Command.Item value={d.id} onSelect={onSelect} className="block cursor-pointer pr-4 pl-[5.1875rem]">
+      <Command.Item value={d.id} onSelect={onSelect} className="group flex cursor-pointer items-center gap-3 pr-4 pl-[5.1875rem]">
         {/* Positioned against the row, so it centres next to name and prices and still opens the model. */}
         <span className="absolute top-1/2 left-[0.9375rem] grid h-[4.1875rem] w-[3.3125rem] -translate-y-1/2 place-items-center p-[0.3125rem]">
           {/* The model's own photo, for every brand (client request 2026-11-06). */}
@@ -737,14 +741,24 @@ function ModelRow({
             <DeviceArt art={d.art} className={d.art === "laptop" ? "w-[2.6875rem]" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-9" : "w-6"} />
           )}
         </span>
-        <span className="block leading-[1.45]">
+        <span className="min-w-0 flex-1 leading-[1.45]">
           <span className="mr-2.5 text-[0.8125rem] text-accent">{brand}</span>
           <span className="text-[0.9375rem] font-bold text-[#404040]">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
+          {d.releaseYear && <span className="block text-xs text-muted">{d.releaseYear}</span>}
+        </span>
+        {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
+        <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">
+          {t("Prijzen", "Prices")}
+          <span className="grid size-8 place-items-center rounded-full bg-accent-soft transition-colors group-data-[selected=true]:bg-accent group-data-[selected=true]:text-white">
+            <ArrowRight className="size-4" aria-hidden />
+          </span>
         </span>
       </Command.Item>
       {quick.length > 0 && (
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
         <div className="mt-1.5 mb-1 flex flex-wrap items-center gap-2.5 pr-4 pl-[5.1875rem]">
+          {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
+          <span className="text-xs text-muted">{t("Vanaf", "From")}</span>
           {quick.map((r) => (
             <QualityPicker
               key={r.id}
