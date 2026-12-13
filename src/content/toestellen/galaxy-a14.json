@@ -15,7 +15,7 @@
   ],
   "prices": [
     {
-      "label": "Scherm 4G vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "label": "Scherm 4G vervangen origineel Samsung service pack, zoals Samsung vereist",
       "price": "€105,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -25,7 +25,7 @@
       "links": []
     },
     {
-      "label": "Scherm 5G vervangen (origineel Samsung service pack, zoals Samsung vereist)",
+      "label": "Scherm 5G vervangen origineel Samsung service pack, zoals Samsung vereist",
       "price": "€85,-",
       "repairId": "scherm-vervangen",
       "popular": false,
