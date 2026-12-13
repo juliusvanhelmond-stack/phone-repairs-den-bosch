@@ -17,20 +17,22 @@
   "prices": [
     {
       "label": "Scherm buitendisplay origineel vervangen",
-      "price": "€225,-",
+      "price": "€205,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
       "label": "Scherm binnendisplay incl. frame en scharnier vervangen (origineel Samsung service pack, zoals Samsung vereist)",
-      "price": "€575,-",
+      "price": "€565,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -40,6 +42,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -49,6 +52,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -58,6 +62,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -67,6 +72,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -76,6 +82,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -85,6 +92,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -94,6 +102,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -103,6 +112,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -112,6 +122,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -121,6 +132,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -130,6 +142,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -139,6 +152,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -148,6 +162,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -157,6 +172,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -181,6 +197,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
