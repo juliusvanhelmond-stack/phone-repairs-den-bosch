@@ -728,10 +728,9 @@ function ModelRow({
   const shown = new Set<string>(quick.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
   return (
-    <div className="relative flex min-h-[4.75rem] flex-col justify-center py-1 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6]">
-      <Command.Item value={d.id} onSelect={onSelect} className="group flex cursor-pointer items-center gap-3 pr-4 pl-[5.1875rem]">
-        {/* Positioned against the row, so it centres next to name and prices and still opens the model. */}
-        <span className="absolute top-1/2 left-[0.9375rem] grid h-[4.1875rem] w-[3.3125rem] -translate-y-1/2 place-items-center p-[0.3125rem]">
+    <div className="py-1.5 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6]">
+      <Command.Item value={d.id} onSelect={onSelect} className="group flex cursor-pointer items-center gap-2.5 px-3">
+        <span className="grid h-[3.5625rem] w-[2.6875rem] shrink-0 place-items-center">
           {/* The model's own photo, for every brand (client request 2026-11-06). */}
           {d.photo ? (
             <span className="relative block h-full w-full overflow-hidden">
@@ -756,7 +755,7 @@ function ModelRow({
       </Command.Item>
       {quick.length > 0 && (
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
-        <div className="mt-1.5 mb-1 flex flex-wrap items-center gap-2.5 pr-4 pl-[5.1875rem]">
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-3">
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
           <span className="text-xs text-muted">{t("Vanaf", "From")}</span>
           {quick.map((r) => (
@@ -777,7 +776,7 @@ function ModelRow({
               type="button"
               onClick={onSelect}
               aria-label={t(`Nog ${more} reparaties voor ${name}`, `${more} more repairs for ${name}`)}
-              className="h-6 rounded-md bg-accent/10 px-3 text-[0.8125rem] font-bold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent"
+              className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-bold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent"
             >
               +{more}
             </button>
@@ -848,7 +847,7 @@ function QualityPicker({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         aria-label={ariaLabel}
-        className="h-6 rounded-md bg-accent/10 px-3 text-[0.8125rem] font-semibold text-[#696969] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
+        className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
         {label} <span className="font-bold text-accent">{formatEuro(device.prices[repairId])}</span>
       </Popover.Trigger>
