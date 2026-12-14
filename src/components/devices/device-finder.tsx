@@ -756,7 +756,7 @@ function ModelRow({
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-3">
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
-          <span className="text-xs text-muted">{t("Vanaf", "From")}</span>
+          <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>
           {quick.map((r) => (
             <QualityPicker
               key={r.id}
