@@ -79,6 +79,15 @@
           "href": "/waterschade-reparatie-phone-repairs"
         }
       ]
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€30,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
     }
   ],
   "seo": {
