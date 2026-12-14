@@ -210,7 +210,7 @@ export async function SiteFooter() {
             </>
           )}{" "}
           {/* Maker credit (request 2026-11-04), directly after the licence link (client request 2026-12-14). */}
-          {t("Website door", "Website by")}{" "}
+          {t("Website door:", "Website by:")}{" "}
           <a href="https://june-studio.nl/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent-light">
             JUNE Studio
           </a>
