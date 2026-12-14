@@ -84,7 +84,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                 {t("Deze reparatie inplannen", "Schedule this repair")}
               </a>
             </div>
-            <PriceRows rows={rows} t={t} locale={locale} />
+            <PriceRows rows={rows} device={device} t={t} locale={locale} />
           </section>
         );
       })}
@@ -99,14 +99,14 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
               {t("Accessoires", "Accessories")}
             </h3>
           </div>
-          <PriceRows rows={accessories} t={t} locale={locale} />
+          <PriceRows rows={accessories} device={device} t={t} locale={locale} />
         </section>
       )}
     </div>
   );
 }
 
-function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale: "nl" | "en" }) {
+function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: DeviceModel; t: Translate; locale: "nl" | "en" }) {
   const shownRows = priceRowsDisplay(rows);
   return (
     <ul className="divide-y divide-line">
@@ -120,7 +120,7 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
                   text then (client request 2026-12-09). */}
               <RowLabel row={{ ...row, label: shown.label, ...(row.waterschade ? { links: [] } : {}) }} />
               {row.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={WATER_DAMAGE_PAGE} />}
-              {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i)} />}
+              {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i) ?? originalPage(row, device)} />}
               {row.softOled && <OriginalBadge label="soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
               {row.popular && (
                 <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
@@ -137,6 +137,14 @@ function PriceRows({ rows, t, locale }: { rows: PriceRow[]; t: Translate; locale
       })}
     </ul>
   );
+}
+
+/** Every "Origineel" badge in the price list links to an explanation (client request 2026-12-14). */
+function originalPage(row: PriceRow, device: DeviceModel) {
+  if (device.brandId !== "apple") return "/originele-onderdelen-phone-repairs";
+  return row.repairId === "batterij-vervangen" && device.categoryId === "smartphone"
+    ? "/iphone-batterij-vervanging"
+    : "/iphone-onderdelen-kalibreren";
 }
 
 /** Explanation page of the row's part quality (the link the old label carried), if any. */
