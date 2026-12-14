@@ -787,7 +787,7 @@ function ModelRow({
 }
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
-function QualityText({ row, art, children }: { row: PriceOption; art: FinderDevice["art"]; children?: ReactNode }) {
+function QualityText({ row, device, children }: { row: PriceOption; device: FinderDevice; children?: ReactNode }) {
   const q = qualityOption(row);
   const { t } = useI18n();
   return (
@@ -797,8 +797,12 @@ function QualityText({ row, art, children }: { row: PriceOption; art: FinderDevi
         {children}
       </span>
       {/* Client request 2026-12-13; not on MacBooks or on rows that take days. */}
-      {art !== "laptop" && !/werkdag|moederbord|waterschade/i.test(row.label) && (
+      {device.art !== "laptop" && !/werkdag|moederbord|waterschade/i.test(row.label) && (
         <span className="block text-xs font-medium uppercase text-accent-strong">{t("30 minuten", "30 minutes")}</span>
+      )}
+      {/* Client request 2026-12-14: iPhones only; the capacity line follows below this. */}
+      {device.brandId === "apple" && device.categoryId === "smartphone" && row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label) && (
+        <span className="block text-xs text-muted">{t("Batterij afkomstig uit een andere iPhone", "Battery taken from another iPhone")}</span>
       )}
       {q.part && <span className="block text-xs text-muted">{q.part}</span>}
       {q.info && <span className="mt-0.5 block text-xs text-muted">{q.info}</span>}
@@ -882,7 +886,7 @@ function QualityPicker({
                       className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-mist focus-visible:bg-mist focus-visible:outline-none"
                     >
                       <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                        <QualityText row={r} art={device.art}>
+                        <QualityText row={r} device={device}>
                           {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                         </QualityText>
                         {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
@@ -1060,7 +1064,7 @@ function FinderResult({
                     className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]"
                   />
                   <span className="flex-1 text-[0.9375rem] text-ink-soft" lang="nl">
-                    <QualityText row={r} art={device.art}>
+                    <QualityText row={r} device={device}>
                       {r.popular && (
                         <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                           {t("Meest gekozen", "Most chosen")}
