@@ -2,14 +2,16 @@
   "name": "Realme 16 Pro",
   "brandId": "realme",
   "categoryId": "smartphone",
-  "series": "Realme GT",
-  "order": 50998,
+  "series": "Realme",
+  "order": 50982,
   "releaseYear": "2026",
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/realme-16-pro/photo.jpg",
   "popular": false,
   "aliases": [
-    "Realme 16 Pro"
+    "Realme 16 Pro",
+    "Realme 16 Pro 5G",
+    "RMX5121"
   ],
   "prices": [
     {

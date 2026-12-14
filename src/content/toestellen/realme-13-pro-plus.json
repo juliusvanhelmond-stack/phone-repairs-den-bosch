@@ -1,0 +1,58 @@
+{
+  "name": "Realme 13 Pro+ 5G",
+  "brandId": "realme",
+  "categoryId": "smartphone",
+  "series": "Realme",
+  "order": 50988,
+  "releaseYear": "2024",
+  "art": "phone-punch-hole",
+  "photo": "/images/toestellen/realme-13-pro-plus/photo.jpg",
+  "popular": false,
+  "aliases": [
+    "Realme 13 Pro+ 5G",
+    "RMX3920",
+    "RMX3921"
+  ],
+  "prices": [
+    {
+      "label": "Scherm incl. frame vervangen origineel Realme service pack, zoals Realme vereist",
+      "price": "Prijs op aanvraag",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Achterkant vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "achterkant-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij origineel vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "USB oplaad connector vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Realme 13 Pro+ 5G reparatie Den Bosch | Scherm & batterij",
+    "description": "Realme 13 Pro+ 5G defect? Wij repareren scherm, batterij en achterkant van je telefoon op afspraak in Den Bosch, met originele onderdelen."
+  }
+}

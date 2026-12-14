@@ -1,0 +1,57 @@
+{
+  "name": "Realme 12 5G",
+  "brandId": "realme",
+  "categoryId": "smartphone",
+  "series": "Realme",
+  "order": 50993,
+  "releaseYear": "2024",
+  "art": "phone-punch-hole",
+  "photo": "/images/toestellen/realme-12-5g/photo.jpg",
+  "popular": false,
+  "aliases": [
+    "Realme 12 5G",
+    "RMX3999"
+  ],
+  "prices": [
+    {
+      "label": "Scherm incl. frame vervangen origineel Realme service pack, zoals Realme vereist",
+      "price": "Prijs op aanvraag",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Achterkant vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "achterkant-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij origineel vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "USB oplaad connector vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Realme 12 5G reparatie Den Bosch | Scherm & batterij",
+    "description": "Realme 12 5G defect? Wij repareren scherm, batterij en achterkant van je telefoon op afspraak in Den Bosch, met originele onderdelen."
+  }
+}

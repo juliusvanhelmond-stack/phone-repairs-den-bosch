@@ -1,0 +1,57 @@
+{
+  "name": "Realme 14 Pro+",
+  "brandId": "realme",
+  "categoryId": "smartphone",
+  "series": "Realme",
+  "order": 50985,
+  "releaseYear": "2025",
+  "art": "phone-punch-hole",
+  "photo": "/images/toestellen/realme-14-pro-plus/photo.jpg",
+  "popular": false,
+  "aliases": [
+    "Realme 14 Pro+",
+    "RMX5051"
+  ],
+  "prices": [
+    {
+      "label": "Scherm incl. frame vervangen origineel Realme service pack, zoals Realme vereist",
+      "price": "Prijs op aanvraag",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Achterkant vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "achterkant-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij origineel vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "USB oplaad connector vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Realme 14 Pro+ reparatie Den Bosch | Scherm & batterij",
+    "description": "Realme 14 Pro+ defect? Wij repareren scherm, batterij en achterkant van je telefoon op afspraak in Den Bosch, met originele onderdelen."
+  }
+}
