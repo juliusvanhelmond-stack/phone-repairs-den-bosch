@@ -864,11 +864,11 @@ function QualityPicker({
           onKeyDown={(e) => e.stopPropagation()}
           className="z-50 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-surface text-left shadow-[var(--shadow-lift)] ring-1 ring-line"
         >
-          {new Set(rows?.map((r) => qualityOption(r).title)).size > 1 && (
-            <p className="border-b border-line px-4 py-2.5 text-xs text-muted">
-              {t("Kies de onderdeelkwaliteit · prijzen incl. montage en btw", "Choose the part quality · prices incl. fitting and VAT")}
-            </p>
-          )}
+          <p className="border-b border-line px-4 py-2.5 text-xs text-muted">
+            {new Set(rows?.map((r) => qualityOption(r).title)).size > 1
+              ? t("Kies de onderdeelkwaliteit · prijzen incl. montage en btw", "Choose the part quality · prices incl. fitting and VAT")
+              : t("Prijzen incl. montage en btw", "Prices incl. fitting and VAT")}
+          </p>
           {!rows && !failed && <p className="px-4 py-4 text-sm text-muted">{t("Prijzen laden…", "Loading prices…")}</p>}
           {failed && (
             <p className="px-4 py-4 text-sm text-muted">{t("De prijzen konden niet worden geladen.", "The prices could not be loaded.")}</p>
