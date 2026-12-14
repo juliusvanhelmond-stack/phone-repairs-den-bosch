@@ -359,7 +359,7 @@ export function DeviceFinder({
               <div className="space-y-8">
                 {/* Direct model search first (client request 2026-10-19). */}
                 <div>
-                  <p className="mb-3 text-sm text-muted">{t("Zoek direct op modelnaam", "Search by model name")}</p>
+                  <p className="mb-3 text-sm text-muted">{t("Zoek direct op merk, model, modelnaam of modelnummer", "Search by brand, model, model name or model number")}</p>
                   <ModelSearch
                     devices={devices}
                     brands={brands}
