@@ -81,20 +81,20 @@ export async function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 font-medium text-white transition-colors hover:text-accent-light"
                 >
-                  <MessageCircle className="size-4 text-accent-light" aria-hidden />
+                  <MessageCircle className="size-4 text-white" aria-hidden />
                   WhatsApp {site.whatsapp?.display}
                 </a>
               </li>
             )}
             <li>
               <a href={site.phone.href} className="inline-flex items-center gap-3 transition-colors hover:text-accent-light">
-                <Phone className="size-4 text-neutral-500" aria-hidden />
+                <Phone className="size-4 text-white" aria-hidden />
                 {site.phone.display}
               </a>
             </li>
             <li>
               <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 transition-colors hover:text-accent-light">
-                <Mail className="size-4 text-neutral-500" aria-hidden />
+                <Mail className="size-4 text-white" aria-hidden />
                 {site.email}
               </a>
             </li>
@@ -105,7 +105,7 @@ export async function SiteFooter() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
               >
-                <MapPin className="size-4 text-neutral-500" aria-hidden />
+                <MapPin className="size-4 text-white" aria-hidden />
                 {fullAddress}
               </a>
             </li>
@@ -117,7 +117,7 @@ export async function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
                 >
-                  <Star className="size-4 text-neutral-500" aria-hidden />
+                  <Star className="size-4 text-white" aria-hidden />
                   {t("Reviews op", "Reviews on")} {site.reviews.platform}
                 </a>
               </li>
@@ -131,7 +131,7 @@ export async function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
                 >
-                  <Star className="size-4 text-neutral-500" aria-hidden />
+                  <Star className="size-4 text-white" aria-hidden />
                   {t("Reviews op Kiyoh", "Reviews on Kiyoh")}
                 </a>
               </li>
@@ -176,16 +176,16 @@ export async function SiteFooter() {
           {/* One running paragraph and no blank lines, all the same size (client request 2026-12-02). */}
           {/* Disclaimer as in the footer of the current site (client request). */}
           <p>
-            © {process.env.BUILD_YEAR} {site.name} | All rights reserved | All product names, logo&apos;s, photo&apos;s, and brands,
+            Copyright © {process.env.BUILD_YEAR} {site.name} | All rights reserved | All product names, logo&apos;s, photo&apos;s, and brands,
             etc. are property of their respective owners. All company names, logo&apos;s, photo&apos;s, and brands, etc. products and
             names used in this website are for identification purposes only.{" "}
             {/* One running paragraph, no blank line in between (client request 2026-10-21). */}
             {t("Gebruik van onze website en/of onze (digitale) diensten betekent dat je onze ", "By using our website and/or our (digital) services you accept our ")}
-            <a href={site.legal.terms} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-accent-light">
+            <a href={site.legal.terms} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent-light">
               {t("algemene voorwaarden", "terms and conditions")}
             </a>
             {t(" en ", " and ")}
-            <a href={site.legal.privacy} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-accent-light">
+            <a href={site.legal.privacy} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent-light">
               {t("privacy policy", "privacy policy")}
             </a>
             {t(" accepteert.", ".")}
