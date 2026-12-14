@@ -6,7 +6,7 @@
   "order": 50983,
   "releaseYear": "2026",
   "art": "phone-punch-hole",
-  "photo": null,
+  "photo": "/images/toestellen/realme-16-5g/photo.jpg",
   "popular": false,
   "aliases": [
     "Realme 16 5G",
@@ -20,6 +20,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -29,6 +30,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -38,6 +40,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -47,6 +50,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -56,6 +60,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
