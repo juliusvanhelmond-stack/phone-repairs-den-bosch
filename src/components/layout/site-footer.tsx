@@ -208,14 +208,12 @@ export async function SiteFooter() {
                 {t("Open Icecat-licentie", "Open Icecat licence")}
               </a>
             </>
-          )}
-          </p>
-          {/* Maker credit, as on the studio's other client sites (request 2026-11-04). */}
-          <p>
-            {t("Website door", "Website by")}{" "}
-            <a href="https://june-studio.nl/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent-light">
-              JUNE Studio
-            </a>
+          )}{" "}
+          {/* Maker credit (request 2026-11-04), directly after the licence link (client request 2026-12-14). */}
+          {t("Website door", "Website by")}{" "}
+          <a href="https://june-studio.nl/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent-light">
+            JUNE Studio
+          </a>
           </p>
         </div>
       </div>
