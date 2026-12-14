@@ -122,7 +122,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     .replace(/phone repairs soft oled|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim();
-  const info = title === "Soft OLED" ? "Beste beschikbare alternatief scherm.\nPhone Repairs soft OLED, diepe zwarttinten en hoog contrast voor een sterke prijs-kwaliteitverhouding. Soft OLED-schermen komen qua beeld dichtbij het origineel" : (note ?? pack ?? "");
+  const info = title === "Soft OLED" ? "Het beste alternatieve scherm.\nPhone Repairs Soft OLED biedt diepe zwarttinten, een hoog contrast en een uitstekende prijs-kwaliteitverhouding. De beeldkwaliteit benadert die van het originele scherm" : (note ?? pack ?? "");
   return {
     title,
     part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,
