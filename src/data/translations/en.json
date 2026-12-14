@@ -576,7 +576,7 @@
           "prices": [
             {
               "label": "Samsung Z Fold 8 256GB black (A-grade)",
-              "price": "€1450,-"
+              "price": "€1450"
             }
           ]
         },
@@ -589,35 +589,35 @@
           "prices": [
             {
               "label": "iPhone 15 Pro 256GB",
-              "price": "€795,-"
+              "price": "€795"
             },
             {
               "label": "iPhone 15 Pro 128GB",
-              "price": "€700,-"
+              "price": "€700"
             },
             {
               "label": "iPhone 15 256GB",
-              "price": "€675,-"
+              "price": "€675"
             },
             {
               "label": "iPhone 15 128GB",
-              "price": "€620,-"
+              "price": "€620"
             },
             {
               "label": "iPhone 14 Pro 256GB",
-              "price": "€685,-"
+              "price": "€685"
             },
             {
               "label": "iPhone 14 Pro 128GB",
-              "price": "€625,-"
+              "price": "€625"
             },
             {
               "label": "iPhone 14 256GB",
-              "price": "€585,-"
+              "price": "€585"
             },
             {
               "label": "iPhone 14 128GB",
-              "price": "€500,-"
+              "price": "€500"
             }
           ]
         }
@@ -666,7 +666,7 @@
           "heading": "How does this search service work?",
           "intro": [],
           "body": [
-            "For tracking down rare or hard-to-get parts we charge a fixed research fee of € 30,- on top of the final repair costs. This covers the time and the international search and is paid in advance. You can pay easily by card, cash or a payment request."
+            "For tracking down rare or hard-to-get parts we charge a fixed research fee of € 30 on top of the final repair costs. This covers the time and the international search and is paid in advance. You can pay easily by card, cash or a payment request."
           ],
           "bullets": [],
           "steps": []
@@ -1656,35 +1656,35 @@
           "prices": [
             {
               "label": "Charging port, microphone and bottom media speaker (outside)",
-              "price": "€10,-"
+              "price": "€10"
             },
             {
               "label": "Earpiece speaker (outside)",
-              "price": "€10,-"
+              "price": "€10"
             },
             {
               "label": "Earpiece speaker (inside)*",
-              "price": "€40,-"
+              "price": "€40"
             },
             {
               "label": "Media speaker (inside)*",
-              "price": "€40,-"
+              "price": "€40"
             },
             {
               "label": "Microphone (inside)*",
-              "price": "€40,-"
+              "price": "€40"
             },
             {
               "label": "Front selfie camera*",
-              "price": "€40,-"
+              "price": "€40"
             },
             {
               "label": "Rear cameras*",
-              "price": "€40,-"
+              "price": "€40"
             },
             {
               "label": "Whole device inside: speakers, charging port, cameras, microphones etc.*",
-              "price": "€70,-"
+              "price": "€70"
             }
           ]
         },
@@ -1697,32 +1697,32 @@
           "prices": [
             {
               "label": "Setting up a new smartphone or tablet",
-              "price": "€35,-"
+              "price": "€35"
             },
             {
               "label": "Updating software to the latest version",
-              "price": "€25,-"
+              "price": "€25"
             },
             {
               "label": "Restoring software",
-              "price": "€35,-"
+              "price": "€35"
             },
             {
               "label": "Restoring a bricked device",
-              "price": "€65,-",
-              "note": "Can it not be restored? Then you pay €35,-."
+              "price": "€65",
+              "note": "Can it not be restored? Then you pay €35."
             },
             {
               "label": "Setting up an e-mail account (per account)",
-              "price": "€25,-"
+              "price": "€25"
             },
             {
               "label": "Transferring data to a new smartphone or tablet",
-              "price": "€35,-"
+              "price": "€35"
             },
             {
               "label": "Pairing a smartwatch and (medical) accessories: help connecting, for example, your smartwatch, wireless earbuds, hearing aid, glucose meter or other devices.",
-              "price": "€40,-"
+              "price": "€40"
             }
           ]
         },
@@ -1735,11 +1735,11 @@
           "prices": [
             {
               "label": "Explanation and demonstration (per half hour)",
-              "price": "€35,-"
+              "price": "€35"
             },
             {
               "label": "Troubleshooting (per half hour)",
-              "price": "€35,-"
+              "price": "€35"
             }
           ]
         },
@@ -1754,7 +1754,7 @@
           "prices": [
             {
               "label": "For a smartphone or tablet",
-              "price": "€30,-"
+              "price": "€30"
             }
           ]
         },
