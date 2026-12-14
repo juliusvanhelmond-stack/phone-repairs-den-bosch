@@ -34,7 +34,7 @@ export function HeroSearch() {
       <span className="min-w-0 flex-1">
         <span className="block text-[1.0625rem] font-semibold text-ink md:font-medium">{t("Zoek je toestel", "Find your device")}</span>
         <span className="block truncate text-sm text-muted">
-          {t("Bijv. iPhone 15 Pro, Samsung S23, iPad Air", "E.g. iPhone 15 Pro, Samsung S23, iPad Air")}
+          {t("Bijv. iPhone 15 Pro, Samsung S25 Ultra, Pixel 10 Pro", "E.g. iPhone 15 Pro, Samsung S25 Ultra, Pixel 10 Pro")}
         </span>
       </span>
       <span className="inline-flex h-11 shrink-0 items-center rounded-xl bg-accent px-5 font-semibold text-white transition-colors group-hover:bg-accent-strong max-md:hidden">
