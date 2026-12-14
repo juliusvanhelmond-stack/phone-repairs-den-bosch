@@ -34,7 +34,7 @@
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
       "price": "€310,-",
       "repairId": "scherm-vervangen",
-      "popular": false,
+      "popular": true,
       "original": true,
       "softOled": false,
       "waterschade": false,
