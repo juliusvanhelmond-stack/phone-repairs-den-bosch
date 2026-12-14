@@ -122,7 +122,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     .replace(/phone repairs soft oled|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim();
-  const info = title === "Soft OLED" ? "Alternatief scherm, niet origineel" : (note ?? pack ?? "");
+  const info = title === "Soft OLED" ? "Beste beschikbare alternatief Phone Repairs OLED, niet origineel" : (note ?? pack ?? "");
   return {
     title,
     part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,
