@@ -842,6 +842,16 @@ function QualityPicker({
       live = false;
     };
   }, [open, rows, device.id, repairId]);
+  // The menu always opens downwards (client request 2026-12-14), so scroll the page when it would end below the screen.
+  const menu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const id = setTimeout(() => {
+      const over = (menu.current?.getBoundingClientRect().bottom ?? 0) + 12 - window.innerHeight;
+      if (over > 0) window.scrollBy({ top: over, behavior: "smooth" });
+    }, 100);
+    return () => clearTimeout(id);
+  }, [open, rows]);
   const price = (r: PriceOption) =>
     r.amount !== null ? formatEuro(r.amount, locale) : r.status === "expected" ? t("Binnenkort", "Coming soon") : t("Op aanvraag", "On request");
   const badge = "ml-1.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-[0.6875rem] font-semibold text-white";
@@ -856,10 +866,12 @@ function QualityPicker({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          ref={menu}
           side="bottom"
           align="start"
           sideOffset={6}
           collisionPadding={12}
+          avoidCollisions={false}
           // Keys stay here: the search list around the trigger would otherwise take Enter and the arrows.
           onKeyDown={(e) => e.stopPropagation()}
           className="z-50 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-surface text-left shadow-[var(--shadow-lift)] ring-1 ring-line"
