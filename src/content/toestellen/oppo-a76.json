@@ -32,8 +32,17 @@
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€100,-",
       "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€100,-",
+      "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
       "softOled": false,

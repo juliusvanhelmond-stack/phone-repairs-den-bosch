@@ -12,7 +12,7 @@
   "prices": [
     {
       "label": "Scherm vervangen origineel OPPO service pack, zoals OPPO vereist",
-      "price": "Prijs op aanvraag",
+      "price": "€120,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -21,7 +21,7 @@
     },
     {
       "label": "Achterkant vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€100,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -30,8 +30,17 @@
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€100,-",
       "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€100,-",
+      "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
       "softOled": false,
