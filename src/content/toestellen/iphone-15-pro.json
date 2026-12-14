@@ -19,7 +19,7 @@
       "label": "Scherm vervangen Phone Repairs soft OLED",
       "price": "€195,-",
       "repairId": "scherm-vervangen",
-      "popular": true,
+      "popular": false,
       "original": false,
       "softOled": true,
       "waterschade": false,
