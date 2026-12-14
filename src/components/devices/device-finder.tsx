@@ -805,7 +805,7 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
         <span className="block text-xs text-muted">{t("Batterij afkomstig uit een andere iPhone", "Battery taken from another iPhone")}</span>
       )}
       {q.part && <span className="block text-xs text-muted">{q.part}</span>}
-      {q.info && <span className="mt-0.5 block text-xs text-muted">{q.info}</span>}
+      {q.info && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
     </>
   );
 }
