@@ -870,8 +870,8 @@ function QualityPicker({
           side="bottom"
           align="start"
           sideOffset={6}
-          collisionPadding={12}
-          avoidCollisions={false}
+          // Shift sideways to stay on screen (iPhone Duo); the huge negative bottom stops it flipping upwards.
+          collisionPadding={{ left: 12, right: 12, bottom: -9999 }}
           // Keys stay here: the search list around the trigger would otherwise take Enter and the arrows.
           onKeyDown={(e) => e.stopPropagation()}
           className="z-50 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-surface text-left shadow-[var(--shadow-lift)] ring-1 ring-line"
