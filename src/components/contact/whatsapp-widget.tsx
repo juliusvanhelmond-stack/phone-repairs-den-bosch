@@ -88,7 +88,7 @@ export function WhatsAppWidget() {
 
   return (
     // On mobile the action bar holds the WhatsApp button; the prompt opens just above it.
-    <div className="pointer-events-none fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 flex flex-col items-end gap-3 md:right-6 md:bottom-6">
+    <div className="pointer-events-none fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-6">
       <div
         id={panelId}
         role="dialog"
