@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const meta = pageMetadata({
     title,
     description: t(
-      "Van een gebroken scherm tot een versleten batterij. Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd, binnen 30 minuten terwijl je meekijkt.",
-      "From a cracked screen to a worn-out battery. At Phone Repairs in Den Bosch your device is repaired by appointment, within 30 minutes while you watch.",
+      "Van een gebroken scherm tot een versleten batterij. Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd, meestal binnen 30 minuten terwijl je meekijkt.",
+      "From a cracked screen to a worn-out battery. At Phone Repairs in Den Bosch your device is repaired by appointment, usually within 30 minutes while you watch.",
     ),
     path: "/",
     locale,
