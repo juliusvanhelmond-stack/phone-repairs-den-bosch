@@ -21,6 +21,7 @@ export async function MobileActionBar() {
         {wa && (
           <a
             href={wa}
+            data-whatsapp-open
             target="_blank"
             rel="noopener noreferrer"
             className="relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent font-semibold text-white active:bg-accent-strong"
