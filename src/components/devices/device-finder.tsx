@@ -787,6 +787,15 @@ function ModelRow({
   );
 }
 
+/** "Onderdeelkwaliteit" value, without the repair name: the shop's own pack wording, pulled stays pulled (client request 2026-12-15). */
+function partQuality(row: PriceOption) {
+  const { title } = qualityOption(row);
+  if (title === "Origineel pulled") return "origineel pulled";
+  if (title === "Soft OLED" || title === "Origineel Refurbished") return title;
+  const pack = /(origineel )?([a-z]+ )?service ?pack/i.exec(row.label)?.[0];
+  return pack ? (/^origineel/i.test(pack) ? pack : `origineel ${pack}`) : "origineel service pack";
+}
+
 /** A part option as heading, part and explanation (client request 2026-12-13). */
 function QualityText({ row, device, children }: { row: PriceOption; device: FinderDevice; children?: ReactNode }) {
   const q = qualityOption(row);
@@ -1032,7 +1041,7 @@ function FinderResult({
       "Hoi Phone Repairs, ik wil graag een afspraak aanvragen.",
       `Toestel: ${name}`,
       `Reparatie: ${repair.name}`,
-      option && `Onderdeelkwaliteit: ${option.label}`,
+      option && `Onderdeelkwaliteit: ${partQuality(option)}`,
       option && `Prijs: ${priceLabel(option)}`,
       "Wanneer kan ik langskomen?",
     ]
@@ -1133,7 +1142,7 @@ function FinderResult({
             {option && (
               <>
                 <dt className="text-muted">{t("Onderdeelkwaliteit", "Part quality")}</dt>
-                <dd className="text-ink" lang="nl">{option.label}</dd>
+                <dd className="text-ink" lang="nl">{partQuality(option)}</dd>
               </>
             )}
           </dl>
