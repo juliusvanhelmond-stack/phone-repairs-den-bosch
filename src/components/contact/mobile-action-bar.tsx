@@ -1,4 +1,5 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import { MartijnAvatar } from "@/components/contact/martijn-avatar";
 import { WhatsAppNotifyDot } from "@/components/contact/whatsapp-notify";
 import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
@@ -24,8 +25,11 @@ export async function MobileActionBar() {
             rel="noopener noreferrer"
             className="relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent font-semibold text-white active:bg-accent-strong"
           >
-            <MessageCircle className="size-5" aria-hidden />
-            WhatsApp
+            <MartijnAvatar size={38} />
+            <span className="flex flex-col items-start leading-tight">
+              WhatsApp
+              <span className="text-xs font-normal text-white/80">Martijn</span>
+            </span>
             <WhatsAppNotifyDot />
           </a>
         )}
