@@ -38,8 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s${TITLE_SUFFIX}`,
     },
     description: t(
-      "Van een gebroken scherm tot een versleten batterij. Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd, binnen 30 minuten terwijl je meekijkt.",
-      "From a cracked screen to a worn-out battery. At Phone Repairs in Den Bosch your device is repaired by appointment, within 30 minutes while you watch.",
+      "Van een gebroken scherm tot een versleten batterij. Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd, meestal binnen 30 minuten terwijl je meekijkt.",
+      "From a cracked screen to a worn-out battery. At Phone Repairs in Den Bosch your device is repaired by appointment, usually within 30 minutes while you watch.",
     ),
     applicationName: site.name,
     robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
