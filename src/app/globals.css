@@ -434,3 +434,17 @@
   }
 }
 
+/*
+ * Squircle corners on the whole site (client request 2026-12-15): native corner-shape in Chrome,
+ * Edge and Android; the hyperellipse polyfill (components/theme/squircles.tsx) draws them in
+ * Safari and Firefox. Pills and circles (rounded-full) stay round. Inset rings and elements with
+ * a shadow are left out of the polyfill: it cannot draw inset rings, and with a shadow it stops
+ * clipping photos inside the element; those keep their normal round corners in Safari.
+ */
+:where([class*="rounded"]:not([class*="rounded-full"])) {
+  corner-shape: squircle;
+}
+:where([class*="rounded"]:not([class*="rounded-full"], [class*="ring-inset"], [class*="shadow"])) {
+  --corner-shape: squircle;
+}
+
