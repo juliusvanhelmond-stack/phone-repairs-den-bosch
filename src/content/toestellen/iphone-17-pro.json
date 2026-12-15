@@ -136,16 +136,6 @@
       ]
     },
     {
-      "label": "Camera lens aan de achterkant vervangen (per lens)",
-      "price": "€75,-",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Face ID true depth camera / front camera module origineel pulled vervangen",
       "price": "€275,-",
       "repairId": "camera-repareren",
@@ -169,26 +159,6 @@
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
-    },
-    {
-      "label": "Simkaart lezer vervangen",
-      "price": "€150,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
-      "label": "Taptic Engine vervangen",
-      "price": "€150,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
     },
     {
       "label": "Camera's aan de achterkant origineel pulled vervangen",
@@ -219,6 +189,36 @@
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
+    },
+    {
+      "label": "Camera lens aan de achterkant vervangen (per lens)",
+      "price": "€75,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Simkaart lezer vervangen",
+      "price": "€150,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Taptic Engine vervangen",
+      "price": "€150,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
     },
     {
       "label": "Gesprekspartner hoort mij niet, microfoon origineel Apple service pack vervangen",

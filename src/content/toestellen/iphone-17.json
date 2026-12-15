@@ -162,9 +162,24 @@
       ]
     },
     {
-      "label": "Taptic Engine origineel Apple service pack vervangen",
-      "price": "€95,-",
-      "repairId": "overige-reparaties",
+      "label": "Camera's aan de achterkant origineel pulled vervangen",
+      "price": "€160,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
+      "label": "Camera's aan de achterkant origineel Apple service pack vervangen",
+      "price": "€295,-",
+      "repairId": "camera-repareren",
       "popular": false,
       "original": true,
       "softOled": false,
@@ -187,24 +202,9 @@
       "links": []
     },
     {
-      "label": "Camera's aan de achterkant origineel pulled vervangen",
-      "price": "€160,-",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": [
-        {
-          "text": "origineel pulled",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
-    },
-    {
-      "label": "Camera's aan de achterkant origineel Apple service pack vervangen",
-      "price": "€295,-",
-      "repairId": "camera-repareren",
+      "label": "Taptic Engine origineel Apple service pack vervangen",
+      "price": "€95,-",
+      "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
       "softOled": false,

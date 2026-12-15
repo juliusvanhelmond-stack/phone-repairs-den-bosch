@@ -102,41 +102,6 @@
       ]
     },
     {
-      "label": "Taptic Engine origineel Apple service pack vervangen",
-      "price": "€160,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": [
-        {
-          "text": "origineel Apple service pack",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
-    },
-    {
-      "label": "Simkaart lezer vervangen",
-      "price": "€160,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
-      "label": "Camera lens aan de achterkant vervangen (per lens)",
-      "price": "€85,-",
-      "repairId": "auto",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Camera's aan de achterkant origineel pulled vervangen",
       "price": "€295,-",
       "repairId": "camera-repareren",
@@ -165,6 +130,41 @@
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
+    },
+    {
+      "label": "Camera lens aan de achterkant vervangen (per lens)",
+      "price": "€85,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Taptic Engine origineel Apple service pack vervangen",
+      "price": "€160,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "origineel Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
+      "label": "Simkaart lezer vervangen",
+      "price": "€160,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
     },
     {
       "label": "Ik hoor mijn gesprekspartner niet, oorluidspreker origineel Apple service pack vervangen",

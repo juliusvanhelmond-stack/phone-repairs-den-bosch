@@ -106,16 +106,6 @@
       ]
     },
     {
-      "label": "Camera lens aan de achterkant vervangen (per lens)",
-      "price": "€85,-",
-      "repairId": "auto",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Camera's aan de achterkant origineel pulled vervangen",
       "price": "€275,-",
       "repairId": "auto",
@@ -144,6 +134,16 @@
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
+    },
+    {
+      "label": "Camera lens aan de achterkant vervangen (per lens)",
+      "price": "€85,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
     },
     {
       "label": "Taptic Engine origineel Apple service pack vervangen",

@@ -191,6 +191,16 @@
       ]
     },
     {
+      "label": "Camera lens aan de achterkant vervangen (per lens)",
+      "price": "€70,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
       "label": "Taptic Engine vervangen",
       "price": "€75,-",
       "repairId": "overige-reparaties",
@@ -266,16 +276,6 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
-      "label": "Camera lens aan de achterkant vervangen (per lens)",
-      "price": "€70,-",
-      "repairId": "auto",
-      "popular": false,
-      "original": true,
       "softOled": false,
       "waterschade": false,
       "links": []

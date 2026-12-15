@@ -161,16 +161,6 @@
       ]
     },
     {
-      "label": "Camera lens aan de achterkant vervangen (per lens)",
-      "price": "€70,-",
-      "repairId": "auto",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Camera's aan de achterkant origineel pulled vervangen",
       "price": "€170,-",
       "repairId": "camera-repareren",
@@ -199,6 +189,16 @@
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
+    },
+    {
+      "label": "Camera lens aan de achterkant vervangen (per lens)",
+      "price": "€70,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
     },
     {
       "label": "Gesprekspartner hoort mij niet, microfoon vervangen",
