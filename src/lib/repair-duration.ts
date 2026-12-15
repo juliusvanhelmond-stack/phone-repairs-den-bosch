@@ -2,7 +2,8 @@
  * How long a price row's repair takes, shown above its description (client rules 2026-12-15):
  * water damage 2 to 4 working days; MacBooks and tablets 2-4 hours; a full iPhone back 2-4
  * hours; the inner screen of a foldable 60 minutes; the rest 30.
- * Accessories and motherboard work get no time.
+ * Game consoles 1-3 hours, their motherboard repairs 2 to 7 working days. Accessories and
+ * other motherboard work get no time.
  */
 export type RepairDuration = { nl: string; en: string; noteNl?: string; noteEn?: string };
 
@@ -20,7 +21,16 @@ export function repairDuration(device: Device, row: Row): RepairDuration | null 
       noteNl: "(exclusief weekenden en feestdagen)",
       noteEn: "(excluding weekends and public holidays)",
     };
-  if (/moederbord/i.test(row.label)) return null;
+  if (/moederbord/i.test(row.label))
+    return device.categoryId === "console"
+      ? {
+          nl: "2 tot 7 werkdagen",
+          en: "2 to 7 working days",
+          noteNl: "(exclusief weekenden en feestdagen)",
+          noteEn: "(excluding weekends and public holidays)",
+        }
+      : null;
+  if (device.categoryId === "console") return { nl: "1-3 uur", en: "1-3 hours" };
   if (device.categoryId === "laptop" || device.categoryId === "tablet") return HOURS;
   if (/volledige achterkant/i.test(row.label)) return HOURS;
   if (
