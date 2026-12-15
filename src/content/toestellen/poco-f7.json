@@ -8,7 +8,10 @@
   "art": "phone-punch-hole",
   "photo": "/images/toestellen/poco-f7/photo.jpg",
   "popular": false,
-  "aliases": [],
+  "aliases": [
+    "25053PC47G",
+    "25053PC47I"
+  ],
   "prices": [
     {
       "label": "Scherm incl. frame vervangen origineel Poco service pack, zoals Xiaomi vereist",
@@ -39,7 +42,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
+      "price": "€90,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
