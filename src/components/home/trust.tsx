@@ -20,8 +20,8 @@ export async function Trust() {
             eyebrow={t("Waarom Phone Repairs", "Why Phone Repairs")}
             title={t("Vakwerk waar je zelf bij bent.", "Craftsmanship you can watch.")}
             intro={t(
-              "Geen anoniem reparatieloket, maar een persoonlijke aanpak met heldere afspraken.",
-              "Not an anonymous repair counter, but a personal approach with clear agreements.",
+              "Professionele reparaties met een persoonlijke touch, waarbij ik de tijd neem om je te helpen en je precies weet waar je aan toe bent.",
+              "Professional repairs with a personal touch: I take the time to help you, and you know exactly where you stand.",
             )}
           />
         </Reveal>
