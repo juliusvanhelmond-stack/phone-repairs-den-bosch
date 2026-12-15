@@ -1,6 +1,6 @@
 {
   "question": "Kan ik op mijn reparatie wachten?",
-  "answer": "De meeste reparaties zijn klaar terwijl je meekijkt binnen 30 minuten.",
+  "answer": "De meeste reparaties zijn klaar terwijl je meekijkt, binnen 30 minuten. Sommige reparaties duren langer, de duur staat bij elke reparatie vermeld.",
   "order": 11,
   "repairIds": [
     "scherm-vervangen",
