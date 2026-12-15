@@ -156,7 +156,7 @@ export function WhatsAppWidget() {
           {typed ? (
             <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm dark:bg-[#29352E] dark:text-[#F2F4F3]">
               <p className="text-sm font-semibold text-accent-strong">Martijn</p>
-              <p className="mt-0.5 text-[0.9375rem] leading-snug">{t("Hoi! 👋 Waarmee kan ik je helpen?", "Hi! 👋 How can I help you?")}</p>
+              <p className="mt-0.5 text-[0.9375rem] leading-snug">{t("Hoi! Waarmee kan ik je helpen?", "Hi! How can I help you?")}</p>
               <p className="mt-1 text-right text-[0.6875rem] text-[#52645A] dark:text-[#AABBB0]">
                 {new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }).format(new Date())}
               </p>
