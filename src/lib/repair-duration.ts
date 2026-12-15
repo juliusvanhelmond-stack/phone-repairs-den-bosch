@@ -1,0 +1,33 @@
+/**
+ * How long a price row's repair takes, shown above its description (client rules 2026-12-15):
+ * water damage 2 to 4 working days; MacBooks and tablets 2-4 hours; a full iPhone back with an
+ * original Apple service pack 2-4 hours; the inner screen of a foldable 60 minutes; the rest 30.
+ * Accessories and motherboard work get no time.
+ */
+export type RepairDuration = { nl: string; en: string; noteNl?: string; noteEn?: string };
+
+type Device = { art: string; categoryId: string };
+type Row = { repairId: string | null; label: string };
+
+const HOURS: RepairDuration = { nl: "2-4 uur", en: "2-4 hours" };
+
+export function repairDuration(device: Device, row: Row): RepairDuration | null {
+  if (!row.repairId) return null;
+  if (row.repairId === "waterschade" || /waterschade|vochtschade|vloeistof/i.test(row.label))
+    return {
+      nl: "2 tot 4 werkdagen",
+      en: "2 to 4 working days",
+      noteNl: "(exclusief weekenden en feestdagen)",
+      noteEn: "(excluding weekends and public holidays)",
+    };
+  if (/moederbord/i.test(row.label)) return null;
+  if (device.categoryId === "laptop" || device.categoryId === "tablet") return HOURS;
+  if (/volledige achterkant/i.test(row.label) && /service pack/i.test(row.label)) return HOURS;
+  if (
+    row.repairId === "scherm-vervangen" &&
+    !/buiten/i.test(row.label) &&
+    (device.art === "phone-foldable" || device.art === "phone-flip")
+  )
+    return { nl: "60 minuten", en: "60 minutes" };
+  return { nl: "30 minuten", en: "30 minutes" };
+}
