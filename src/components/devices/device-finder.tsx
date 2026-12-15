@@ -469,7 +469,7 @@ export function DeviceFinder({
                     {t("Ik weet niet wat er defect is", "I don't know what's broken")}
                   </span>
                   <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:text-[0.8125rem] max-sm:leading-snug">
-                    {t("Neem direct contact op, we denken met je mee.", "Get in touch directly, we'll help you find out.")}
+                    {t("Neem contact met ons op, we denken graag met je mee.", "Get in touch with us, we're happy to help you find out.")}
                   </span>
                   <span className="mt-auto flex flex-wrap gap-2 pt-4 max-sm:pt-3">
                     {whatsappLink(contact, "") && (
