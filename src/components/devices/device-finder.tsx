@@ -804,11 +804,14 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
       {device.brandId === "apple" && device.categoryId === "smartphone" && row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label) && (
         <span className="block text-xs text-muted">{t("Batterij afkomstig uit een andere iPhone", "Battery taken from another iPhone")}</span>
       )}
-      {/* Client request 2026-12-15: MacBook pulled screens. */}
-      {device.brandId === "apple" && device.categoryId === "laptop" && row.repairId === "scherm-vervangen" && /\bpulled\b/i.test(row.label) && (
-        <span className="block text-xs text-muted">{t("Origineel scherm afkomstig uit een andere MacBook", "Original screen taken from another MacBook")}</span>
+      {/* Client request 2026-12-15: MacBook pulled screens say where the part comes from, on the same line as the part. */}
+      {q.part && (
+        <span className="block text-xs text-muted">
+          {q.part.replace(/\.$/, "")}
+          {device.brandId === "apple" && device.categoryId === "laptop" && row.repairId === "scherm-vervangen" && /\bpulled\b/i.test(row.label) &&
+            `. ${t("Origineel scherm afkomstig uit een andere MacBook", "Original screen taken from another MacBook")}`}
+        </span>
       )}
-      {q.part && <span className="block text-xs text-muted">{q.part}</span>}
       {q.info && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
     </>
   );
