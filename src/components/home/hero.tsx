@@ -16,7 +16,7 @@ import type { Locale } from "@/lib/i18n";
 const KEYS = ["heading", "intro", "point1", "point2", "point3", "point4", "card1Title", "card1Text", "card2Title", "card2Text"] as const;
 const ICON_DEFAULTS = ["klok", "oog", "schild", "vinkje"];
 /** Claims (claims.json) the hero points already cover; the mobile benefit blocks skip them. */
-const HERO_POINT_CLAIMS = ["op-afspraak", "gegevens-veilig", "originele-onderdelen"];
+const HERO_POINT_CLAIMS = ["op-afspraak", "gegevens-veilig", "originele-onderdelen", "dertig-minuten"]; // 30 min: the photo badge already says it
 /** Icon per point, chosen in the CMS (same in both languages). */
 const pointIcons = () => [1, 2, 3, 4].map((n, i) => HERO_ICONS[(heroJson as Record<string, unknown>)[`icon${n}`] as string] ?? HERO_ICONS[ICON_DEFAULTS[i]]);
 type HeroText = Record<(typeof KEYS)[number], string>;
