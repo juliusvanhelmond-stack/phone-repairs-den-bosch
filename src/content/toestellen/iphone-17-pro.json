@@ -92,7 +92,7 @@
     },
     {
       "label": "Oplaadpoort vervangen origineel Apple Service pack",
-      "price": "€140,-",
+      "price": "€150,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -212,7 +212,7 @@
     },
     {
       "label": "Taptic Engine vervangen",
-      "price": "€150,-",
+      "price": "€140,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -237,7 +237,7 @@
     },
     {
       "label": "Ik hoor mijn gesprekspartner niet, oorluidspreker origineel Apple service pack vervangen",
-      "price": "€150,-",
+      "price": "€125,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -252,7 +252,7 @@
     },
     {
       "label": "Handsfree/muziek luidspreker defect origineel Apple service pack vervangen",
-      "price": "€150,-",
+      "price": "€125,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,

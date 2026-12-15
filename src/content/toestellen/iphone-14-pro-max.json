@@ -179,7 +179,7 @@
     },
     {
       "label": "Taptic Engine vervangen",
-      "price": "€50,-",
+      "price": "€40,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -189,7 +189,7 @@
     },
     {
       "label": "Gesprekspartner hoort mij niet, microfoon vervangen",
-      "price": "€95,-",
+      "price": "€125,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -199,7 +199,7 @@
     },
     {
       "label": "Ik hoor mijn gesprekspartner niet, oorluidspreker vervangen",
-      "price": "€95,-",
+      "price": "€70,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -209,7 +209,7 @@
     },
     {
       "label": "Handsfree/muziek luidspreker defect, vervangen",
-      "price": "€95,-",
+      "price": "€70,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
