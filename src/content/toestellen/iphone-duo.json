@@ -23,6 +23,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -37,6 +38,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -51,6 +53,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -65,6 +68,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -79,6 +83,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -88,11 +93,12 @@
     },
     {
       "label": "Taptic Engine origineel Apple service pack vervangen",
-      "price": "€240,-",
+      "price": "€250,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -107,6 +113,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -121,6 +128,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple Service pack",
@@ -130,11 +138,12 @@
     },
     {
       "label": "Ik hoor mijn gesprekspartner niet, oorluidspreker origineel Apple service pack vervangen",
-      "price": "€225,-",
+      "price": "€250,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -143,12 +152,13 @@
       ]
     },
     {
-      "label": "Handsfree/muziek luidspreker defect origineel Apple service pack vervangen",
-      "price": "€225,-",
+      "label": "Handsfree/muziek luidspreker defect vervangen. Origineel Apple service pack",
+      "price": "€250,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -163,6 +173,7 @@
       "popular": false,
       "original": true,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -172,7 +183,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
-      "waterschade": true,
+      "waterschade": false,
       "links": []
     },
     {
@@ -182,6 +193,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
