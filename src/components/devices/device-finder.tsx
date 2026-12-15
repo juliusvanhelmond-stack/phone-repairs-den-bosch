@@ -790,10 +790,10 @@ function ModelRow({
 /** "Onderdeelkwaliteit" value, without the repair name: the shop's own pack wording, pulled stays pulled (client request 2026-12-15). */
 function partQuality(row: PriceOption) {
   const { title } = qualityOption(row);
-  if (title === "Origineel pulled") return "origineel pulled";
+  if (title === "Origineel pulled") return "Origineel pulled";
   if (title === "Soft OLED" || title === "Origineel Refurbished") return title;
   const pack = /(origineel )?([a-z]+ )?service ?pack/i.exec(row.label)?.[0];
-  return pack ? (/^origineel/i.test(pack) ? pack : `origineel ${pack}`) : "origineel service pack";
+  return pack ? (/^origineel/i.test(pack) ? pack : `origineel ${pack}`).replace(/^o/, "O") : "Origineel service pack";
 }
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
