@@ -150,24 +150,24 @@ export function WhatsAppWidget() {
         </div>
         <div
           aria-live="polite"
-          className="tone-light bg-[#e8e2d8] bg-[radial-gradient(circle,rgba(255,255,255,0.35)_2px,transparent_3px)] bg-[length:22px_22px] px-5 pt-5 pb-2"
+          className="bg-[#E7EFE9] bg-[radial-gradient(circle,#D5E2D9_1.5px,transparent_2px)] bg-[length:22px_22px] px-5 pt-5 pb-2 dark:bg-[#17251D] dark:bg-[radial-gradient(circle,#22362A_1.5px,transparent_2px)]"
         >
           {typed ? (
-            <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-ink shadow-sm">
+            <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm dark:bg-[#29352E] dark:text-[#F2F4F3]">
               <p className="text-sm font-semibold text-accent-strong">Martijn</p>
               <p className="mt-0.5 text-[0.9375rem] leading-snug">{t("Hoi! 👋 Waarmee kan ik je helpen?", "Hi! 👋 How can I help you?")}</p>
-              <p className="mt-1 text-right text-[0.6875rem] text-muted">
+              <p className="mt-1 text-right text-[0.6875rem] text-[#52645A] dark:text-[#AABBB0]">
                 {new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }).format(new Date())}
               </p>
             </div>
           ) : (
-            <div className="inline-flex gap-1.5 rounded-2xl rounded-tl-sm bg-white px-4 py-3.5 shadow-sm" aria-label={t("Martijn is aan het typen", "Martijn is typing")}>
+            <div className="inline-flex gap-1.5 rounded-2xl rounded-tl-sm bg-white px-4 py-3.5 shadow-sm dark:bg-[#29352E]" aria-label={t("Martijn is aan het typen", "Martijn is typing")}>
               {[0, 150, 300].map((d) => (
-                <span key={d} className="size-2 animate-bounce rounded-full bg-muted motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />
+                <span key={d} className="size-2 animate-bounce rounded-full bg-[#52645A] motion-reduce:animate-none dark:bg-[#AABBB0]" style={{ animationDelay: `${d}ms` }} />
               ))}
             </div>
           )}
-          <p className="mt-3 mb-1 text-xs text-ink-soft">
+          <p className="mt-3 mb-1 text-xs text-[#52645A] dark:text-[#AABBB0]">
             {t("Meestal antwoord binnen 10 minuten · 7 dagen per week 10–20 uur", "Usually replies within 10 minutes · 7 days a week 10:00–20:00")}
           </p>
         </div>
