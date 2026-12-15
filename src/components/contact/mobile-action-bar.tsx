@@ -19,6 +19,14 @@ export async function MobileActionBar() {
         className="hide-while-typing fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-surface/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden"
       >
         {/* Squircle buttons (client request 2026-12-15); the shadow keeps the polyfill from clipping the red badge in Safari. */}
+        {/* Bellen left, WhatsApp right (client request 2026-12-16). */}
+        <a
+          href={site.phone.href}
+          className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-line-strong font-semibold text-ink ${wa ? "" : "col-span-2"}`}
+        >
+          <Phone className="size-5" aria-hidden />
+          {t("Bellen", "Call")}
+        </a>
         {wa && (
           <a
             href={wa}
@@ -35,13 +43,6 @@ export async function MobileActionBar() {
             <WhatsAppNotifyDot />
           </a>
         )}
-        <a
-          href={site.phone.href}
-          className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-line-strong font-semibold text-ink ${wa ? "" : "col-span-2"}`}
-        >
-          <Phone className="size-5" aria-hidden />
-          {t("Bellen", "Call")}
-        </a>
       </nav>
     </>
   );
