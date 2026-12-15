@@ -786,8 +786,9 @@ function ModelRow({
   );
 }
 
-/** Foldables (Flip and Fold) take 60 minutes instead of 30 (client request 2026-12-15). */
-const isFoldable = (d: FinderDevice) => d.art === "phone-foldable" || d.art === "phone-flip";
+/** Only the screen repair of foldables (Flip and Fold) takes 60 minutes; the rest stays 30 (client request 2026-12-15). */
+const isFoldableScreen = (d: FinderDevice, repairId: string) =>
+  repairId === "scherm-vervangen" && (d.art === "phone-foldable" || d.art === "phone-flip");
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
 function QualityText({ row, device, children }: { row: PriceOption; device: FinderDevice; children?: ReactNode }) {
@@ -801,7 +802,7 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
       </span>
       {/* Client request 2026-12-13; not on MacBooks or on rows that take days. */}
       {device.art !== "laptop" && !/werkdag|moederbord|waterschade/i.test(row.label) && (
-        <span className="block text-xs font-medium uppercase text-accent-strong">{isFoldable(device) ? t("60 minuten", "60 minutes") : t("30 minuten", "30 minutes")}</span>
+        <span className="block text-xs font-medium uppercase text-accent-strong">{isFoldableScreen(device, row.repairId) ? t("60 minuten", "60 minutes") : t("30 minuten", "30 minutes")}</span>
       )}
       {/* Client request 2026-12-14: iPhones only; the capacity line follows below this. */}
       {device.brandId === "apple" && device.categoryId === "smartphone" && row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label) && (
@@ -1143,7 +1144,7 @@ function FinderResult({
               <p className="text-3xl font-semibold tracking-tight text-ink">{t("Prijs op aanvraag", "Price on request")}</p>
             )}
             <p className="mt-1 text-sm text-muted">
-              {isFoldable(device)
+              {isFoldableScreen(device, repair.id)
                 ? t("Inclusief montage en btw · klaar binnen 60 minuten", "Including fitting and VAT · ready within 60 minutes")
                 : t("Inclusief montage en btw · klaar binnen 30 minuten", "Including fitting and VAT · ready within 30 minutes")}
             </p>
