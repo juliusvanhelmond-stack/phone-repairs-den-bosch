@@ -28,7 +28,7 @@ export async function MobileActionBar() {
             <MartijnAvatar size={38} />
             <span className="flex flex-col items-start leading-tight">
               WhatsApp
-              <span className="text-xs font-normal text-white/80">Martijn</span>
+              <span className="text-xs font-bold text-white/90">Martijn</span>
             </span>
             <WhatsAppNotifyDot />
           </a>
