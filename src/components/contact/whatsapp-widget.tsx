@@ -8,6 +8,7 @@ import { WHATSAPP_NOTIFY_EVENT, WhatsAppNotifyDot } from "@/components/contact/w
 import { parsePublicPath } from "@/lib/i18n";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { martijnAvatar } from "@/assets/photos/martijn-avatar";
 
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
@@ -85,6 +86,9 @@ export function WhatsAppWidget() {
   }, [open, close, panelId]);
 
   if (!wa || !href) return null;
+  // Green while WhatsApp is answered (7 days, 10:00-20:00 Dutch time), orange outside those hours (client request 2026-12-15).
+  const hour = open ? Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Amsterdam" }).format(new Date())) : 10;
+  const online = hour >= 10 && hour < 20;
 
   return (
     // On mobile the action bar holds the WhatsApp button; the prompt opens just above it.
@@ -101,9 +105,20 @@ export function WhatsAppWidget() {
         )}
       >
         <div className="flex items-center justify-between gap-4 bg-accent px-6 py-5 text-white">
-          <h2 id={titleId} className="text-lg font-semibold tracking-tight">
-            {wa.title}
-          </h2>
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="relative shrink-0">
+              <img src={martijnAvatar} alt="" width={52} height={52} className="size-13 rounded-full object-cover ring-2 ring-white" />
+              <span aria-hidden className={cn("absolute right-0 bottom-0 size-3.5 rounded-full ring-2 ring-white", online ? "bg-[#25d366]" : "bg-orange-500")} />
+            </span>
+            <div className="min-w-0">
+              <h2 id={titleId} className="text-lg leading-tight font-semibold tracking-tight">
+                Martijn
+              </h2>
+              <p className="text-sm text-white/80">
+                Phone Repairs · WhatsApp<span className="sr-only">{online ? t(", nu bereikbaar", ", available now") : t(", nu niet bereikbaar", ", not available now")}</span>
+              </p>
+            </div>
+          </div>
           <button
             type="button"
             onClick={() => close(true)}
@@ -115,7 +130,11 @@ export function WhatsAppWidget() {
         </div>
         <div className="px-5 pt-5 pb-5">
           <p className="relative rounded-3xl rounded-bl-md bg-surface px-5 py-4 text-[0.9375rem] leading-relaxed text-ink-soft shadow-[var(--shadow-soft)]">
-            {wa.intro}
+            {/* In Martijn's own words, under his photo (client request 2026-12-15); the contact page card keeps wa.intro. */}
+            {t(
+              "Ik ben het snelst bereikbaar via WhatsApp! Start een gesprek met mij via de onderstaande knop. Ook kun je dan het gesprek gemakkelijk op een ander apparaat voortzetten. Ik ben 7 dagen per week bereikbaar van 10 tot 20 uur. Gemiddelde reactietijd: 10 minuten.",
+              "WhatsApp is the fastest way to reach me! Start a conversation with me using the button below. You can also easily continue the conversation on another device. I am available 7 days a week from 10:00 to 20:00. Average response time: 10 minutes.",
+            )}
           </p>
           <div className="mt-5 flex justify-end">
             <a
