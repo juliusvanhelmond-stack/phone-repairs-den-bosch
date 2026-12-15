@@ -91,19 +91,14 @@
       ]
     },
     {
-      "label": "Face ID true depth camera / front camera module origineel Apple Service pack vervangen",
-      "price": "€350,-",
-      "repairId": "camera-repareren",
+      "label": "Camera lens aan de achterkant vervangen (per lens)",
+      "price": "€85,-",
+      "repairId": "auto",
       "popular": false,
       "original": true,
       "softOled": false,
       "waterschade": false,
-      "links": [
-        {
-          "text": "origineel Apple Service pack",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
+      "links": []
     },
     {
       "label": "Camera's aan de achterkant origineel pulled vervangen",
@@ -136,14 +131,19 @@
       ]
     },
     {
-      "label": "Camera lens aan de achterkant vervangen (per lens)",
-      "price": "€85,-",
-      "repairId": "auto",
+      "label": "Face ID true depth camera / front camera module origineel Apple Service pack vervangen",
+      "price": "€350,-",
+      "repairId": "camera-repareren",
       "popular": false,
       "original": true,
       "softOled": false,
       "waterschade": false,
-      "links": []
+      "links": [
+        {
+          "text": "origineel Apple Service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Taptic Engine origineel Apple service pack vervangen",

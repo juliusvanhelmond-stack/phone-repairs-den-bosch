@@ -136,21 +136,6 @@
       ]
     },
     {
-      "label": "Face ID true depth camera / front camera module origineel Apple Service pack vervangen",
-      "price": "€260,-",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": [
-        {
-          "text": "origineel Apple Service pack",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
-    },
-    {
       "label": "Camera's aan de achterkant origineel pulled vervangen",
       "price": "€150,-",
       "repairId": "camera-repareren",
@@ -176,6 +161,21 @@
       "links": [
         {
           "text": "origineel Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
+      "label": "Face ID true depth camera / front camera module origineel Apple Service pack vervangen",
+      "price": "€260,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "origineel Apple Service pack",
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
