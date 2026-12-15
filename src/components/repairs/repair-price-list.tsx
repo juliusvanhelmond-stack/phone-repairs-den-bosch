@@ -7,6 +7,7 @@ import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
 import { QUALITY_LINK, SOFT_OLED_PAGE, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
+import { repairDuration } from "@/lib/repair-duration";
 
 /** Explanation page for water damage repairs (kept on its original URL). */
 const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
@@ -113,9 +114,17 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
       {rows.map((row, i) => {
         const note = priceRowNote(row);
         const shown = shownRows[i];
+        const dur = repairDuration(device, row);
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang="nl">
+              {/* Repair time above the description (client rules 2026-12-15, see repairDuration). */}
+              {dur && (
+                <span className="block text-xs font-medium uppercase text-accent-strong">
+                  {t(dur.nl, dur.en)}
+                  {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
+                </span>
+              )}
               {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
                   text then (client request 2026-12-09). */}
               <RowLabel row={{ ...row, label: shown.label, ...(row.waterschade ? { links: [] } : {}) }} />
