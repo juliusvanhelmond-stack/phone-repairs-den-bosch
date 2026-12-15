@@ -18,13 +18,14 @@ export async function MobileActionBar() {
         aria-label={t("Snel contact", "Quick contact")}
         className="hide-while-typing fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-surface/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden"
       >
+        {/* Squircle buttons (client request 2026-12-15); the shadow keeps the polyfill from clipping the red badge in Safari. */}
         {wa && (
           <a
             href={wa}
             data-whatsapp-open
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent font-semibold text-white active:bg-accent-strong"
+            className="relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold text-white shadow-sm [--corner-shape:squircle] active:bg-accent-strong"
           >
             <MartijnAvatar size={38} />
             <span className="flex flex-col items-start leading-tight">
@@ -36,7 +37,7 @@ export async function MobileActionBar() {
         )}
         <a
           href={site.phone.href}
-          className={`inline-flex h-12 items-center justify-center gap-2 rounded-full font-semibold text-ink ring-1 ring-line-strong ring-inset ${wa ? "" : "col-span-2"}`}
+          className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-line-strong font-semibold text-ink ${wa ? "" : "col-span-2"}`}
         >
           <Phone className="size-5" aria-hidden />
           {t("Bellen", "Call")}
