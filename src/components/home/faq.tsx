@@ -73,7 +73,7 @@ export async function Faq({ items, title }: { items: FaqItem[]; title?: string }
             title={title ?? t("Veelgestelde vragen", "Frequently asked questions")}
             intro={
               <>
-                {t("Staat je vraag er niet bij? Bel", "Question not listed? Call")}{" "}
+                {t("Staat je vraag er niet bij, of wil je meer verduidelijking? Bel", "Question not listed, or need more clarification? Call")}{" "}
                 <a href={site.phone.href} className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
                   {site.phone.display}
                 </a>{" "}
