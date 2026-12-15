@@ -28,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
+import { repairDuration } from "@/lib/repair-duration";
 import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices } from "@/lib/model-search";
 
@@ -786,23 +787,23 @@ function ModelRow({
   );
 }
 
-/** Only the inner screen repair of foldables (Flip and Fold) takes 60 minutes; the outer display and the rest stay 30 (client request 2026-12-15). */
-const isFoldableScreen = (d: FinderDevice, repairId: string, label = "") =>
-  repairId === "scherm-vervangen" && !/buiten/i.test(label) && (d.art === "phone-foldable" || d.art === "phone-flip");
-
 /** A part option as heading, part and explanation (client request 2026-12-13). */
 function QualityText({ row, device, children }: { row: PriceOption; device: FinderDevice; children?: ReactNode }) {
   const q = qualityOption(row);
   const { t } = useI18n();
+  const dur = repairDuration(device, row);
   return (
     <>
       <span className="block text-base font-semibold text-ink">
         {q.title}
         {children}
       </span>
-      {/* Client request 2026-12-13; not on MacBooks or on rows that take days. */}
-      {device.art !== "laptop" && !(device.brandId === "apple" && device.categoryId === "tablet") && !/werkdag|moederbord|waterschade/i.test(row.label) && (
-        <span className="block text-xs font-medium uppercase text-accent-strong">{isFoldableScreen(device, row.repairId, row.label) ? t("60 minuten", "60 minutes") : t("30 minuten", "30 minutes")}</span>
+      {/* Repair time per row (client rules 2026-12-15, see repairDuration). */}
+      {dur && (
+        <span className="block text-xs font-medium uppercase text-accent-strong">
+          {t(dur.nl, dur.en)}
+          {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
+        </span>
       )}
       {/* Client request 2026-12-14: iPhones only; the capacity line follows below this. */}
       {device.brandId === "apple" && device.categoryId === "smartphone" && row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label) && (
@@ -1013,6 +1014,7 @@ function FinderResult({
   }, [device.id, repair.id, initialOption]);
 
   const option = rows && chosen !== null ? rows[chosen] : undefined;
+  const duration = repairDuration(device, option ?? { repairId: repair.id, label: "" });
   const priceLabel = (r: PriceOption) =>
     r.amount !== null
       ? formatEuro(r.amount, locale)
@@ -1144,9 +1146,8 @@ function FinderResult({
               <p className="text-3xl font-semibold tracking-tight text-ink">{t("Prijs op aanvraag", "Price on request")}</p>
             )}
             <p className="mt-1 text-sm text-muted">
-              {isFoldableScreen(device, repair.id, option?.label)
-                ? t("Inclusief montage en btw · klaar binnen 60 minuten", "Including fitting and VAT · ready within 60 minutes")
-                : device.brandId === "apple" && device.categoryId === "tablet" ? t("Inclusief montage en btw", "Including fitting and VAT") : t("Inclusief montage en btw · klaar binnen 30 minuten", "Including fitting and VAT · ready within 30 minutes")}
+              {t("Inclusief montage en btw", "Including fitting and VAT")}
+              {duration && ` · ${t(`klaar binnen ${duration.nl}`, `ready within ${duration.en}`)}`}
             </p>
             {option?.amount === null || (!option && fromPrice === undefined) ? (
               <p className="mt-3 flex gap-2 text-sm leading-relaxed text-muted">
