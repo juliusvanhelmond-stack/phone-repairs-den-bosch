@@ -963,8 +963,8 @@ function optionRank(r: PriceOption) {
   return 2;
 }
 function orderOptions(rows: PriceOption[]) {
-  // Camera rows cover different parts (lens, back, front): keep the price-list order (client request 2026-12-15).
-  if (rows[0]?.repairId === "camera-repareren") return rows;
+  // Camera and "overige" rows cover different parts (lens, back, speaker, ...): keep the price-list order (client request 2026-12-15).
+  if (/^(camera-repareren|overige-reparaties)$/.test(rows[0]?.repairId ?? "")) return rows;
   return rows.map((r, i) => ({ r, i })).sort((a, b) => optionRank(a.r) - optionRank(b.r) || a.i - b.i).map(({ r }) => r);
 }
 
