@@ -1,0 +1,30 @@
+import { Link } from "@/components/i18n/link";
+import { ArrowUpRight } from "lucide-react";
+import type { Translate } from "@/lib/i18n";
+import type { badgeLinks } from "@/lib/utils";
+
+/**
+ * "Waterschade", "Origineel" and "soft OLED" badges of a price row, each linking to its explanation page
+ * (client requests 2026-11-03, 2026-12-02, 2026-12-09), on the device page and in the search (2026-12-15).
+ */
+export function RowBadges({ links, t, small }: { links: Partial<ReturnType<typeof badgeLinks>>; t: Translate; small?: boolean }) {
+  return (
+    <>
+      {links.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={links.waterschade} small={small} />}
+      {links.original && <OriginalBadge label={t("Origineel", "Original")} href={links.original} small={small} />}
+      {links.softOled && <OriginalBadge label="soft OLED" href={links.softOled} small={small} />}
+    </>
+  );
+}
+
+function OriginalBadge({ label, href, small }: { label: string; href: string; small?: boolean }) {
+  return (
+    <Link
+      href={href}
+      className={`${small ? "ml-1.5 px-1.5 text-[0.6875rem]" : "ml-2 px-2 text-xs"} relative z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle font-semibold text-white transition-colors hover:bg-accent`}
+    >
+      {label}
+      <ArrowUpRight className="size-3" aria-hidden />
+    </Link>
+  );
+}

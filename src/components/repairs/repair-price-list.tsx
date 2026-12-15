@@ -1,16 +1,14 @@
 import { Link } from "@/components/i18n/link";
-import { ArrowUpRight, MessageCircle, Package, Phone } from "lucide-react";
+import { MessageCircle, Package, Phone } from "lucide-react";
 import { ContentIcon } from "@/components/repairs/icon";
 import { fromPrice, getBrand, getPriceList, repairPath } from "@/lib/catalog";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
-import { QUALITY_LINK, SOFT_OLED_PAGE, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
+import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
-
-/** Explanation page for water damage repairs (kept on its original URL). */
-const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
+import { RowBadges } from "@/components/repairs/row-badges";
 
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
   if (row.amount !== null) return formatEuro(row.amount, locale);
@@ -128,9 +126,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
                   text then (client request 2026-12-09). */}
               <RowLabel row={{ ...row, label: shown.label, ...(row.waterschade ? { links: [] } : {}) }} />
-              {row.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={WATER_DAMAGE_PAGE} />}
-              {shown.original && <OriginalBadge label={t("Origineel", "Original")} href={qualityHref(row, /^origineel/i) ?? originalPage(row, device)} />}
-              {row.softOled && <OriginalBadge label="soft OLED" href={qualityHref(row, /oled/i) ?? SOFT_OLED_PAGE} />}
+              <RowBadges links={badgeLinks({ ...row, original: shown.original }, device)} t={t} />
               {row.popular && (
                 <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                   {t("Meest gekozen", "Most chosen")}
@@ -145,35 +141,6 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         );
       })}
     </ul>
-  );
-}
-
-/** Every "Origineel" badge in the price list links to an explanation (client request 2026-12-14). */
-function originalPage(row: PriceRow, device: DeviceModel) {
-  if (device.brandId !== "apple") return "/originele-onderdelen-phone-repairs";
-  return row.repairId === "batterij-vervangen" && device.categoryId === "smartphone"
-    ? "/iphone-batterij-vervanging"
-    : "/iphone-onderdelen-kalibreren";
-}
-
-/** Explanation page of the row's part quality (the link the old label carried), if any. */
-function qualityHref(row: PriceRow, which: RegExp) {
-  return row.links?.find((l) => QUALITY_LINK.test(l.text) && which.test(l.text))?.href.replace(/^https:\/\/www\.phonerepairs\.nl/, "");
-}
-
-/**
- * "Origineel" next to rows with original parts (client request 2026-11-03), like "Meest gekozen"; also
- * "Soft OLED". With a link to the explanation page when the row has one (client request 2026-12-02).
- */
-export function OriginalBadge({ label, href }: { label: string; href?: string }) {
-  const className =
-    "ml-2 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong px-2 py-0.5 align-middle text-xs font-semibold text-white";
-  if (!href) return <span className={className}>{label}</span>;
-  return (
-    <Link href={href} className={`${className} transition-colors hover:bg-accent`}>
-      {label}
-      <ArrowUpRight className="size-3" aria-hidden />
-    </Link>
   );
 }
 
