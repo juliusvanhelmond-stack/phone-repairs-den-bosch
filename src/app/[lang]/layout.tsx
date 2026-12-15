@@ -11,6 +11,7 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { ThemeScript } from "@/components/theme/theme-script";
 import { TopBar } from "@/components/layout/top-bar";
 import { WhatsAppWidget } from "@/components/contact/whatsapp-widget";
+import { Squircles } from "@/components/theme/squircles";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { JsonLd } from "@/components/ui/json-ld";
 import { locales, translator } from "@/lib/i18n";
@@ -80,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <BackToTop />
           <ScrollToTop />
           <WhatsAppWidget />
+          <Squircles />
           <JsonLd data={localBusinessJsonLd()} />
         </LocaleProvider>
       </body>
