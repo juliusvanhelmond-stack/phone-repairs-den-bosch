@@ -8,7 +8,7 @@ import { WHATSAPP_NOTIFY_EVENT, WhatsAppNotifyDot } from "@/components/contact/w
 import { parsePublicPath } from "@/lib/i18n";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { martijnAvatar } from "@/assets/photos/martijn-avatar";
+import { MartijnAvatar, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
 
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
@@ -86,9 +86,7 @@ export function WhatsAppWidget() {
   }, [open, close, panelId]);
 
   if (!wa || !href) return null;
-  // Green while WhatsApp is answered (7 days, 10:00-20:00 Dutch time), orange outside those hours (client request 2026-12-15).
-  const hour = open ? Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Amsterdam" }).format(new Date())) : 10;
-  const online = hour >= 10 && hour < 20;
+  const online = open && isWhatsAppOnline();
 
   return (
     // On mobile the action bar holds the WhatsApp button; the prompt opens just above it.
@@ -106,10 +104,7 @@ export function WhatsAppWidget() {
       >
         <div className="flex items-center justify-between gap-4 bg-accent px-6 py-5 text-white">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="relative shrink-0">
-              <img src={martijnAvatar} alt="" width={52} height={52} className="size-13 rounded-full object-cover ring-2 ring-white" />
-              <span aria-hidden className={cn("absolute right-0 bottom-0 size-3.5 rounded-full ring-2 ring-white", online ? "bg-[#25d366]" : "bg-orange-500")} />
-            </span>
+            <MartijnAvatar size={52} />
             <div className="min-w-0">
               <h2 id={titleId} className="text-lg leading-tight font-semibold tracking-tight">
                 Martijn
