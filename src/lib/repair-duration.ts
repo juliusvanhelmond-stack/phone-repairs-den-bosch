@@ -1,7 +1,7 @@
 /**
  * How long a price row's repair takes, shown above its description (client rules 2026-12-15):
  * water damage 2 to 4 working days; MacBooks and tablets 2-4 hours; a full iPhone back 2-4
- * hours; the inner screen of a foldable, Face ID / front camera and original rear cameras 60
+ * hours; the inner screen of a foldable, Face ID / front camera, original rear cameras and the iPhone charging port (Apple service pack) 60
  * minutes; the rest 30.
  * Game consoles 1-3 hours, their motherboard repairs 2 to 7 working days. Accessories and
  * other motherboard work get no time.
@@ -34,7 +34,7 @@ export function repairDuration(device: Device, row: Row): RepairDuration | null 
   if (device.categoryId === "console") return { nl: "1-3 uur", en: "1-3 hours" };
   if (device.categoryId === "laptop" || device.categoryId === "tablet") return HOURS;
   if (/volledige achterkant|volledig midframe/i.test(row.label)) return HOURS;
-  if (/face id true depth camera|camera's aan de achterkant origineel (pulled|apple service pack)/i.test(row.label))
+  if (/face id true depth camera|camera's aan de achterkant origineel (pulled|apple service pack)|^oplaadpoort vervangen (origineel )?apple service pack/i.test(row.label))
     return { nl: "60 minuten", en: "60 minutes" };
   if (
     row.repairId === "scherm-vervangen" &&
