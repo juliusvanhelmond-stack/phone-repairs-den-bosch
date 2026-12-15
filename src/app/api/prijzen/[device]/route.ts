@@ -1,5 +1,5 @@
 import { devices, getPriceList } from "@/lib/catalog";
-import { priceRowsDisplay } from "@/lib/utils";
+import { badgeLinks, priceRowsDisplay } from "@/lib/utils";
 
 /**
  * Price rows of one device, for the device finder's part options (client request 2026-10-19:
@@ -20,14 +20,17 @@ export type FinderPriceRow = {
   original: boolean;
   /** "Soft OLED" badge (CMS switch, client request 2026-12-04). */
   softOled: boolean;
+  /** Links of the row's badges, as on the device page (client request 2026-12-15). */
+  badges: ReturnType<typeof badgeLinks>;
 };
 
 export async function GET(_request: Request, { params }: { params: Promise<{ device: string }> }) {
   const { device } = await params;
   const list = getPriceList(device);
-  if (!list) return Response.json([], { status: 404 });
+  const model = devices.find((d) => d.id === device);
+  if (!list || !model) return Response.json([], { status: 404 });
   const rows: FinderPriceRow[] = priceRowsDisplay(list.rows).flatMap((r) =>
-    r.repairId ? [{ repairId: r.repairId, label: r.label, original: r.original, softOled: !!r.softOled, amount: r.amount, status: r.status, popular: !!r.popular }] : [],
+    r.repairId ? [{ repairId: r.repairId, label: r.label, original: r.original, softOled: !!r.softOled, amount: r.amount, status: r.status, popular: !!r.popular, badges: badgeLinks(r, model) }] : [],
   );
   return Response.json(rows);
 }
