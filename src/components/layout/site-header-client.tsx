@@ -161,7 +161,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
         type="button"
         className="flex h-10 items-center gap-1 rounded-full px-2.5 text-[0.9375rem] whitespace-nowrap text-ink-soft transition-colors 2xl:px-4 group-hover/more:bg-accent group-hover/more:text-white group-focus-within/more:bg-accent group-focus-within/more:text-white"
       >
-        {t("Overig", "More")}
+        {t("Meer", "More")}
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />
       </button>
       <div className="invisible absolute top-full right-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/more:visible group-hover/more:opacity-100 group-focus-within/more:visible group-focus-within/more:opacity-100">
@@ -352,7 +352,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                 <Fragment key={item.href}>
                   {item.href === "/contact" && nav.more.length > 0 && (
                     <AccordionItem value="overig">
-                      <AccordionTrigger className="py-4 text-lg">{t("Overig", "More")}</AccordionTrigger>
+                      <AccordionTrigger className="py-4 text-lg">{t("Meer", "More")}</AccordionTrigger>
                       <AccordionContent className="pb-4">
                         <MobileSubLinks links={nav.more} onNavigate={close} />
                       </AccordionContent>
