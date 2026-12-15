@@ -1178,7 +1178,12 @@ function FinderResult({
             <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
             <ul className="space-y-1">
               {repair.advice.map((a) => (
-                <li key={a}>{a}</li>
+                <li key={a}>
+                  {/* iPhone-specific swollen-battery text (client request 2026-12-15). */}
+                  {device.brandId === "apple" && device.categoryId === "smartphone" && a.startsWith("Bij een opgezwollen batterij")
+                    ? "Bij een opgezwollen batterij. Dit is vaak zo als het scherm of de achterkant van je iPhone als vanzelf omhoog komt uit het frame. iPhone niet meer opladen en niet meer gebruiken. Neem direct contact met ons op."
+                    : a}
+                </li>
               ))}
             </ul>
           </div>
