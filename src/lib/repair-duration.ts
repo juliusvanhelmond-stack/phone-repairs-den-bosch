@@ -32,7 +32,7 @@ export function repairDuration(device: Device, row: Row): RepairDuration | null 
       : null;
   if (device.categoryId === "console") return { nl: "1-3 uur", en: "1-3 hours" };
   if (device.categoryId === "laptop" || device.categoryId === "tablet") return HOURS;
-  if (/volledige achterkant/i.test(row.label)) return HOURS;
+  if (/volledige achterkant|volledig midframe/i.test(row.label)) return HOURS;
   if (
     row.repairId === "scherm-vervangen" &&
     !/buiten/i.test(row.label) &&
