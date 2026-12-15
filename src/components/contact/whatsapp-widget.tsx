@@ -150,7 +150,8 @@ export function WhatsAppWidget() {
         </div>
         <div
           aria-live="polite"
-          className="bg-[#E7EFE9] bg-[radial-gradient(circle,#D5E2D9_1.5px,transparent_2px)] bg-[length:22px_22px] px-5 pt-5 pb-2 dark:bg-[#17251D] dark:bg-[radial-gradient(circle,#22362A_1.5px,transparent_2px)]"
+          // Soft green haze with a few faint dots (client request 2026-12-15).
+          className="bg-[#E7EFE9] bg-[radial-gradient(circle,#D5E2D9_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(46,110,52,0.14),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(134,209,158,0.24),transparent_65%)] bg-[length:36px_36px,100%_100%,100%_100%] px-5 pt-5 pb-2 dark:bg-[#17251D] dark:bg-[radial-gradient(circle,#22362A_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(134,209,158,0.10),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(46,110,52,0.30),transparent_65%)]"
         >
           {typed ? (
             <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm dark:bg-[#29352E] dark:text-[#F2F4F3]">
