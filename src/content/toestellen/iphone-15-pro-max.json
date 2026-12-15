@@ -136,6 +136,16 @@
       ]
     },
     {
+      "label": "Camera lens aan de achterkant vervangen (per lens)",
+      "price": "€70,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
       "label": "Camera's aan de achterkant origineel pulled vervangen",
       "price": "€150,-",
       "repairId": "camera-repareren",
