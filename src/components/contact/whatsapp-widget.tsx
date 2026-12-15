@@ -169,7 +169,7 @@ export function WhatsAppWidget() {
             </div>
           )}
           <p className="mt-3 mb-1 text-xs text-[#52645A] dark:text-[#AABBB0]">
-            {t("Meestal antwoord binnen 10 minuten · 7 dagen per week 10–20 uur", "Usually replies within 10 minutes · 7 days a week 10:00–20:00")}
+            {t("Meestal binnen 10 minuten reactie · Dagelijks bereikbaar van 10:00 tot 20:00 uur.", "Usually a reply within 10 minutes · Available daily from 10:00 to 20:00.")}
           </p>
         </div>
         <div className="px-4 pt-4 pb-3">
