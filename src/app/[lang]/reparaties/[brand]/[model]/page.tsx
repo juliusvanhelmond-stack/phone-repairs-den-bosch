@@ -58,8 +58,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
     description:
       (locale === "nl" && device.seo?.description) ||
       t(
-        `${fullName} kapot? Scherm, batterij en meer laten repareren bij Phone Repairs in Den Bosch. Op afspraak, binnen 30 minuten terwijl je meekijkt.`,
-        `${fullName} broken? Have the screen, battery and more repaired at Phone Repairs in Den Bosch. By appointment, within 30 minutes while you watch.`,
+        `${fullName} kapot? Scherm, batterij en meer laten repareren bij Phone Repairs in Den Bosch. Op afspraak, meestal binnen 30 minuten terwijl je meekijkt.`,
+        `${fullName} broken? Have the screen, battery and more repaired at Phone Repairs in Den Bosch. By appointment, usually within 30 minutes while you watch.`,
       ),
     path: devicePath(device),
     locale,
@@ -69,8 +69,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
 const factsFor = (t: Translate) => [
   {
     icon: Timer,
-    title: t("Binnen 30 minuten", "Within 30 minutes"),
-    body: t("De meeste reparaties zijn klaar terwijl je meekijkt met de reparatie.", "Most repairs are done while you watch the repair."),
+    title: t("Meestal binnen 30 minuten", "Usually within 30 minutes"),
+    body: t("De meeste reparaties zijn klaar terwijl je meekijkt. Sommige reparaties duren langer, de duur staat bij de prijs.", "Most repairs are done while you watch. Some repairs take longer, the time is shown with the price."),
   },
   {
     icon: Eye,
