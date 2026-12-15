@@ -826,7 +826,7 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
           {q.part.replace(/\.$/, "")}
           {packInline && ` ${q.info.replace(/^Origineel/, "origineel")}`}
           {device.brandId === "apple" && device.categoryId === "laptop" && row.repairId === "scherm-vervangen" && /\bpulled\b/i.test(row.label) &&
-            `. ${t("Origineel scherm afkomstig uit een andere MacBook", "Original screen taken from another MacBook")}`}
+            `. ${t("Origineel scherm afkomstig van een andere MacBook", "Original screen taken from another MacBook")}`}
         </span>
       )}
       {q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
