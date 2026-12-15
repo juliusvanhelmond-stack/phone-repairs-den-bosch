@@ -85,6 +85,31 @@ export function WhatsAppWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close, panelId]);
 
+  // The mobile bar's WhatsApp button opens this window too (client request 2026-12-15, as on ntrepair.nl).
+  useEffect(() => {
+    if (!wa) return;
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target instanceof Element) || !e.target.closest("[data-whatsapp-open]")) return;
+      e.preventDefault();
+      markSeen();
+      setOpen((v) => !v);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [wa]);
+
+  // "Martijn is typing" for a moment after opening, like WhatsApp itself; at once for reduced motion.
+  const [typed, setTyped] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1500;
+    const timer = window.setTimeout(() => setTyped(true), delay);
+    return () => {
+      window.clearTimeout(timer);
+      setTyped(false);
+    };
+  }, [open]);
+
   if (!wa || !href) return null;
   const online = open && isWhatsAppOnline();
 
@@ -110,7 +135,7 @@ export function WhatsAppWidget() {
                 Martijn
               </h2>
               <p className="text-sm text-white/80">
-                Phone Repairs · WhatsApp<span className="sr-only">{online ? t(", nu bereikbaar", ", available now") : t(", nu niet bereikbaar", ", not available now")}</span>
+                Mobile Device Engineer<span className="sr-only">{online ? t(", nu bereikbaar", ", available now") : t(", nu niet bereikbaar", ", not available now")}</span>
               </p>
             </div>
           </div>
@@ -123,35 +148,45 @@ export function WhatsAppWidget() {
             <X className="size-5" aria-hidden />
           </button>
         </div>
-        <div className="px-5 pt-5 pb-5">
-          <p className="relative rounded-3xl rounded-bl-md bg-surface px-5 py-4 text-[0.9375rem] leading-relaxed text-ink-soft shadow-[var(--shadow-soft)]">
-            {/* In Martijn's own words, under his photo (client request 2026-12-15); the contact page card keeps wa.intro. */}
-            {t(
-              "Ik ben het snelst bereikbaar via WhatsApp! Start een gesprek met mij via de onderstaande knop. Ook kun je dan het gesprek gemakkelijk op een ander apparaat voortzetten. Ik ben 7 dagen per week bereikbaar van 10 tot 20 uur. Gemiddelde reactietijd: 10 minuten.",
-              "WhatsApp is the fastest way to reach me! Start a conversation with me using the button below. You can also easily continue the conversation on another device. I am available 7 days a week from 10:00 to 20:00. Average response time: 10 minutes.",
-            )}
+        <div
+          aria-live="polite"
+          className="tone-light bg-[#e8e2d8] bg-[radial-gradient(circle,rgba(255,255,255,0.35)_2px,transparent_3px)] bg-[length:22px_22px] px-5 pt-5 pb-2"
+        >
+          {typed ? (
+            <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-ink shadow-sm">
+              <p className="text-sm font-semibold text-accent-strong">Martijn</p>
+              <p className="mt-0.5 text-[0.9375rem] leading-snug">{t("Hoi! 👋 Waarmee kan ik je helpen vandaag?", "Hi! 👋 How can I help you today?")}</p>
+              <p className="mt-1 text-right text-[0.6875rem] text-muted">
+                {new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }).format(new Date())}
+              </p>
+            </div>
+          ) : (
+            <div className="inline-flex gap-1.5 rounded-2xl rounded-tl-sm bg-white px-4 py-3.5 shadow-sm" aria-label={t("Martijn is aan het typen", "Martijn is typing")}>
+              {[0, 150, 300].map((d) => (
+                <span key={d} className="size-2 animate-bounce rounded-full bg-muted motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />
+              ))}
+            </div>
+          )}
+          <p className="mt-3 mb-1 text-xs text-ink-soft">
+            {t("Meestal antwoord binnen 10 minuten · 7 dagen per week 10–20 uur", "Usually replies within 10 minutes · 7 days a week 10:00–20:00")}
           </p>
-          <div className="mt-5 flex justify-end">
-            <a
-              ref={ctaRef}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => close(false)}
-              className="inline-flex h-13 items-center gap-3 rounded-full bg-accent pr-4 pl-6 font-semibold text-white transition-colors hover:bg-white hover:text-accent hover:ring-1 hover:ring-accent hover:ring-inset"
-            >
-              Open WhatsApp
-              <MessageCircle className="size-6" aria-hidden />
-            </a>
-          </div>
-          <p className="mt-4 text-right text-sm text-muted">
+        </div>
+        <div className="px-4 pt-4 pb-3">
+          <a
+            ref={ctaRef}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => close(false)}
+            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-accent-strong"
+          >
+            <MessageCircle className="size-5" aria-hidden />
+            {t("Stuur mij een WhatsApp", "Send me a WhatsApp")}
+          </a>
+          <p className="mt-3 text-center text-sm text-muted">
             {t("Of bel", "Or call")}{" "}
             <a href={site.phone.href} className="font-medium text-accent-strong hover:underline">
               {site.phone.display}
-            </a>{" "}
-            ·{" "}
-            <a href={`mailto:${site.email}`} className="font-medium text-accent-strong hover:underline">
-              {t("mail ons", "e-mail us")}
             </a>
           </p>
         </div>
