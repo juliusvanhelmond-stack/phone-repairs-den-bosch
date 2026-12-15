@@ -102,7 +102,7 @@ export function WhatsAppWidget() {
   const [typed, setTyped] = useState(false);
   useEffect(() => {
     if (!open) return;
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000;
     const timer = window.setTimeout(() => setTyped(true), delay);
     return () => {
       window.clearTimeout(timer);
@@ -168,8 +168,8 @@ export function WhatsAppWidget() {
               ))}
             </div>
           )}
-          <p className="mt-3 mb-1 text-xs text-[#52645A] dark:text-[#AABBB0]">
-            {t("Ik reageer meestal binnen 10 minuten (soms iets langer, ik ben een mens geen AI-bot) op je bericht en ben dagelijks bereikbaar van 10:00 tot 20:00 uur.", "I usually reply to your message within 10 minutes (sometimes a little longer, I'm a human, not an AI bot) and I'm available daily from 10:00 to 20:00.")}
+          <p className="mt-3 mb-1 text-xs text-accent-strong dark:text-accent-light">
+            {t("Ik reageer meestal binnen 10 minuten (soms kan het iets langer zijn, ik ben een mens geen AI-bot) op je bericht en ben dagelijks bereikbaar van 10:00 tot 20:00 uur.", "I usually reply to your message within 10 minutes (sometimes a little longer, I'm a human, not an AI bot) and I'm available daily from 10:00 to 20:00.")}
           </p>
         </div>
         <div className="px-4 pt-4 pb-3">
