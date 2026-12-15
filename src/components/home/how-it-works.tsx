@@ -27,8 +27,8 @@ const stepsFor = (t: Translate) => [
     n: "3",
     title: t("Laat je toestel repareren", "Have your device repaired"),
     body: t(
-      "Je kijkt mee terwijl je toestel wordt gerepareerd. De meeste reparaties zijn binnen 30 minuten klaar.",
-      "You watch while your device is repaired. Most repairs are done within 30 minutes.",
+      "Je kijkt mee terwijl je toestel wordt gerepareerd. De meeste reparaties zijn binnen 30 minuten klaar, sommige duren langer.",
+      "You watch while your device is repaired. Most repairs are done within 30 minutes, some take longer.",
     ),
   },
 ];
