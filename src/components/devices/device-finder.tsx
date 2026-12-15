@@ -24,6 +24,7 @@ import { DeviceArt } from "@/components/devices/device-art";
 import { categoryPhoto, DevicePhoto } from "@/components/devices/device-photo";
 import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-quick-start";
 import { ContentIcon } from "@/components/repairs/icon";
+import { RowBadges } from "@/components/repairs/row-badges";
 import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -797,7 +798,7 @@ function partQuality(row: PriceOption) {
 }
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
-function QualityText({ row, device, children }: { row: PriceOption; device: FinderDevice; children?: ReactNode }) {
+function QualityText({ row, device, small, children }: { row: PriceOption; device: FinderDevice; small?: boolean; children?: ReactNode }) {
   const q = qualityOption(row);
   const { t } = useI18n();
   const dur = repairDuration(device, row);
@@ -807,6 +808,8 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
     <>
       <span className="block text-base font-semibold text-ink">
         {q.title}
+        {/* Same badges and links as on the device page (client request 2026-12-15). */}
+        {row.badges && <RowBadges links={row.badges} t={t} small={small} />}
         {children}
       </span>
       {/* Repair time per row (client rules 2026-12-15, see repairDuration). */}
@@ -914,33 +917,37 @@ function QualityPicker({
               {rows.map((r, i) => {
                 const note = priceRowNote(r);
                 return (
-                  <li key={`${r.label}-${i}`}>
+                  // Badge links can't sit inside a button: the button covers the row, the badges lie above it.
+                  <li
+                    key={`${r.label}-${i}`}
+                    className="relative flex items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-mist has-[>button:focus-visible]:bg-mist"
+                  >
                     <button
                       type="button"
+                      aria-label={`${qualityOption(r).title}: ${price(r)}`}
                       onClick={() => {
                         setOpen(false);
                         onPick(i);
                       }}
-                      className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-mist focus-visible:bg-mist focus-visible:outline-none"
-                    >
-                      <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                        <QualityText row={r} device={device}>
-                          {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
-                        </QualityText>
-                        {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
-                      </span>
-                      <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
-                        {/* Small raised euro sign, as on ntrepair.nl (client request 2026-12-13). */}
-                        {r.amount !== null ? (
-                          <>
-                            <span className="mr-px align-top text-[0.65em]">€</span>
-                            {price(r).replace(/€\s?/, "")}
-                          </>
-                        ) : (
-                          price(r)
-                        )}
-                      </span>
-                    </button>
+                      className="absolute inset-0 focus-visible:outline-none"
+                    />
+                    <span className="flex-1 text-sm text-ink-soft" lang="nl">
+                      <QualityText row={r} device={device} small>
+                        {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
+                      </QualityText>
+                      {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
+                    </span>
+                    <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
+                      {/* Small raised euro sign, as on ntrepair.nl (client request 2026-12-13). */}
+                      {r.amount !== null ? (
+                        <>
+                          <span className="mr-px align-top text-[0.65em]">€</span>
+                          {price(r).replace(/€\s?/, "")}
+                        </>
+                      ) : (
+                        price(r)
+                      )}
+                    </span>
                   </li>
                 );
               })}
@@ -968,7 +975,16 @@ function orderOptions(rows: PriceOption[]) {
   return rows.map((r, i) => ({ r, i })).sort((a, b) => optionRank(a.r) - optionRank(b.r) || a.i - b.i).map(({ r }) => r);
 }
 
-type PriceOption = { repairId: string; label: string; amount: number | null; status: string; popular: boolean; original?: boolean; softOled?: boolean };
+type PriceOption = {
+  repairId: string;
+  label: string;
+  amount: number | null;
+  status: string;
+  popular: boolean;
+  original?: boolean;
+  softOled?: boolean;
+  badges?: { waterschade?: string; original?: string; softOled?: string };
+};
 
 /** Price rows per device, fetched once from the prerendered /api/prijzen/[device]. */
 const priceCache = new Map<string, Promise<PriceOption[]>>();
