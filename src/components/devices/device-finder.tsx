@@ -801,7 +801,7 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
         {children}
       </span>
       {/* Client request 2026-12-13; not on MacBooks or on rows that take days. */}
-      {device.art !== "laptop" && !/werkdag|moederbord|waterschade/i.test(row.label) && (
+      {device.art !== "laptop" && !(device.brandId === "apple" && device.categoryId === "tablet") && !/werkdag|moederbord|waterschade/i.test(row.label) && (
         <span className="block text-xs font-medium uppercase text-accent-strong">{isFoldableScreen(device, row.repairId) ? t("60 minuten", "60 minutes") : t("30 minuten", "30 minutes")}</span>
       )}
       {/* Client request 2026-12-14: iPhones only; the capacity line follows below this. */}
@@ -1146,7 +1146,7 @@ function FinderResult({
             <p className="mt-1 text-sm text-muted">
               {isFoldableScreen(device, repair.id)
                 ? t("Inclusief montage en btw · klaar binnen 60 minuten", "Including fitting and VAT · ready within 60 minutes")
-                : t("Inclusief montage en btw · klaar binnen 30 minuten", "Including fitting and VAT · ready within 30 minutes")}
+                : device.brandId === "apple" && device.categoryId === "tablet" ? t("Inclusief montage en btw", "Including fitting and VAT") : t("Inclusief montage en btw · klaar binnen 30 minuten", "Including fitting and VAT · ready within 30 minutes")}
             </p>
             {option?.amount === null || (!option && fromPrice === undefined) ? (
               <p className="mt-3 flex gap-2 text-sm leading-relaxed text-muted">
