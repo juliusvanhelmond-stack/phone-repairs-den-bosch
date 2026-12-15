@@ -792,6 +792,8 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
   const q = qualityOption(row);
   const { t } = useI18n();
   const dur = repairDuration(device, row);
+  // Client request 2026-12-15: back-glass, full-back and midframe rows keep "origineel Apple Service pack" on the same line, as in the price list.
+  const packInline = !!q.part && !!q.info && /^(achterkant glas|volledige achterkant|volledig midframe)/i.test(row.label);
   return (
     <>
       <span className="block text-base font-semibold text-ink">
@@ -813,11 +815,12 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
       {q.part && (
         <span className="block text-xs text-muted">
           {q.part.replace(/\.$/, "")}
+          {packInline && ` ${q.info.replace(/^Origineel/, "origineel")}`}
           {device.brandId === "apple" && device.categoryId === "laptop" && row.repairId === "scherm-vervangen" && /\bpulled\b/i.test(row.label) &&
             `. ${t("Origineel scherm afkomstig uit een andere MacBook", "Original screen taken from another MacBook")}`}
         </span>
       )}
-      {q.info && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
+      {q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
     </>
   );
 }
