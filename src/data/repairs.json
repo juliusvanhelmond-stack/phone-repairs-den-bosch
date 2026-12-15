@@ -88,8 +88,8 @@
     "order": 6,
     "popular": true,
     "advice": [
-      "Zet je toestel niet aan en laad het niet op.",
-      "Neem direct contact op, zodat het toestel zo snel mogelijk onderzocht kan worden."
+      "Zet je toestel niet aan en laad het toestel zeker niet op!",
+      "Neem direct contact op, zodat het toestel zo snel mogelijk chemisch gereinigd kan worden en daarna onderzocht kan worden."
     ],
     "sources": [
       { "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/", "verification": "search-index", "capturedAt": "2026-10-08", "note": "Advice: do not switch on or charge, call right away." }
