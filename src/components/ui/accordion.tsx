@@ -26,8 +26,8 @@ export function AccordionTrigger({
         {...props}
       >
         {children}
-        <span className="grid size-8 shrink-0 place-items-center rounded-full [corner-shape:round] bg-mist ring-1 ring-line transition-transform duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:bg-accent group-data-[state=open]:text-white group-data-[state=open]:ring-accent">
-          <Plus className="size-4" aria-hidden />
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-mist ring-1 ring-line transition-colors group-data-[state=open]:bg-accent group-data-[state=open]:text-white group-data-[state=open]:ring-accent">
+          <Plus className="size-4 transition-transform duration-300 group-data-[state=open]:rotate-45" aria-hidden />
         </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
