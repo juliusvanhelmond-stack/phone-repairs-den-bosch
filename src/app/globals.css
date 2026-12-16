@@ -239,6 +239,19 @@
   }
 }
 
+/* Stage behind device photos (client request 2026-12-16): a soft light studio, dark with a green glow in the dark theme. */
+@layer components {
+  .photo-stage {
+    background: radial-gradient(120% 90% at 50% 35%, #ffffff 0%, #f1f3f2 60%, #e6eae8 100%);
+  }
+  :root[data-theme="dark"] .photo-stage {
+    background:
+      radial-gradient(60% 55% at 50% 50%, rgb(16 111 49 / 0.42) 0%, rgb(16 111 49 / 0) 75%),
+      radial-gradient(110% 85% at 50% 40%, #2a2e2c 0%, #1e2120 60%, #171918 100%);
+    --color-line: rgb(255 255 255 / 0.1);
+  }
+}
+
 @utility container-page {
   width: 100%;
   max-width: 80rem;
