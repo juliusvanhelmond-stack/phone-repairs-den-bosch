@@ -182,7 +182,7 @@ export function WhatsAppWidget() {
             className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-accent-strong"
           >
             <MessageCircle className="size-5" aria-hidden />
-            {t("Stuur ons een WhatsApp", "Send us a WhatsApp")}
+            {t("Stuur Martijn een WhatsApp", "Send Martijn a WhatsApp")}
           </a>
           <p className="mt-3 text-center text-sm text-muted">
             {t("Of bel", "Or call")}{" "}
