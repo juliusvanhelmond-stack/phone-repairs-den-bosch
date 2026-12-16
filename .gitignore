@@ -50,3 +50,7 @@ next-env.d.ts
 !/docs/screenshots/reparaties_apple_iphone-15-pro-1440.png
 !/docs/screenshots/reparaties_apple_iphone-15-pro-375.png
 src/data/generated/
+
+# device photos without their white background, made by scripts/content/cutout-photos.ts
+/public/images/toestellen/**/*.cut.webp
+/src/assets/devices/*-cut.webp
