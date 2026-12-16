@@ -8,7 +8,7 @@ import {
   Keyboard,
   Layers,
   PlugZap,
-  Receipt,
+  ReceiptEuro,
   ShieldCheck,
   Smartphone,
   Timer,
@@ -30,7 +30,7 @@ const icons: Record<string, LucideIcon> = {
   "badge-check": BadgeCheck,
   "shield-check": ShieldCheck,
   "calendar-check": CalendarCheck,
-  receipt: Receipt,
+  receipt: ReceiptEuro,
 };
 
 export function ContentIcon({ name, className }: { name: string; className?: string }) {
