@@ -8,7 +8,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, Search, X } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import type { NavData } from "@/components/layout/nav-data";
-import { mainNav } from "@/components/layout/nav-data";
+
 import { ContentIcon } from "@/components/repairs/icon";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -63,7 +63,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                 <MegaMenu nav={nav} />
               </NavigationMenu.Content>
             </NavigationMenu.Item>
-            {mainNav.map((item) =>
+            {nav.main.map((item) =>
               "children" in item ? (
                 // A plain CSS dropdown (hover and keyboard focus): Werkwijze itself stays a link to its page.
                 <NavigationMenu.Item key={item.href} className="group/sub relative">
@@ -348,7 +348,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                 </AccordionContent>
               </AccordionItem>
               {/* Same order and dropdowns as the desktop menu (client request 2026-10-29). */}
-              {mainNav.map((item) => (
+              {nav.main.map((item) => (
                 <Fragment key={item.href}>
                   {item.href === "/contact" && nav.more.length > 0 && (
                     <AccordionItem value="overig">
