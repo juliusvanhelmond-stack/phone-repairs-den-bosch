@@ -98,7 +98,7 @@ export function WhatsAppWidget() {
         aria-labelledby={titleId}
         hidden={!open}
         className={cn(
-          "pointer-events-auto w-[calc(100vw-1.5rem)] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-t-[1.75rem] md:rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
+          "pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-t-[1.75rem] md:rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
           "animate-[fade-up_0.2s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none",
         )}
       >
