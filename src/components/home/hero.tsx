@@ -33,7 +33,7 @@ export async function Hero() {
     <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:pt-[4.5rem]">
       <Aura variant="hero" />
       <div className="container-page grid grid-cols-1 items-center gap-6 pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6">
-        <div className="relative min-w-0 max-w-2xl animate-fade-up">
+        <div className="relative min-w-0 max-w-2xl">
           {/* The page's H1 carries the keyword the current homepage ranks on (SEO audit HV Media). */}
           {/* Phones: title and subline in one column beside the devices image, so no text runs behind the image at any
               width (client mail 2026-12-11). From md both wrappers are `contents`: the layout there is unchanged. */}
