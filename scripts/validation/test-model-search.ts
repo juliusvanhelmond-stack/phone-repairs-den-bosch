@@ -84,6 +84,31 @@ for (const q of `Iphone iphone IPHONE IPhone i-phone i~phone Iphon Iphoen Ipone 
 expect("misspelling glued to the number", ids("ifoon13"), ids("iphone 13"));
 expect("'ipad' is not an iPhone", ids("ipad"), []);
 
+// Typos and spaces (client request 2026-12-16).
+const typos = [
+  ...list,
+  dev("f8", "Samsung Galaxy Z Fold 8", "Galaxy Z Fold", samsung),
+  dev("f8u", "Samsung Galaxy Z Fold 8 Ultra", "Galaxy Z Fold", samsung),
+  dev("fl7", "Samsung Galaxy Z Flip 7", "Galaxy Z Flip", samsung),
+  dev("op", "OnePlus 13", "OnePlus", ["OnePlus"]),
+  dev("x15", "Xiaomi 15", "Xiaomi", ["Xiaomi"]),
+];
+const t = (q: string) => searchDevices(typos, q).map((d) => d.id);
+for (const q of ["fold8", "fold 8", "Fold8", "flod 8", "fodl8", "z fold8", "zfold 8", "samsung fold8", "galaxy zfold8", "samsng fold 8"]) expect(`'${q}'`, t(q), ["f8", "f8u"]);
+expect("'fold8ultra'", t("fold8ultra"), ["f8u"]);
+expect("'fold 8 ulta'", t("fold 8 ulta"), ["f8u"]);
+expect("'flip7'", t("flip7"), ["fl7"]);
+expect("'filp 7'", t("filp 7"), ["fl7"]);
+expect("'s25ultra'", t("s25ultra"), ["s25u"]);
+expect("'galaxi s25 ultar'", t("galaxi s25 ultar"), ["s25u"]);
+expect("'galaxie s25 ultra'", t("galaxie s25 ultra"), ["s25u"]);
+expect("'one plus 13'", t("one plus 13"), ["op"]);
+expect("'oneplus13'", t("oneplus13"), ["op"]);
+expect("'shaomi 15'", t("shaomi 15"), ["x15"]);
+expect("'xiomi 15'", t("xiomi 15"), ["x15"]);
+expect("'iphone13promax'", t("iphone13promax"), ["13pm"]);
+expect("a word that starts a name stays as typed", t("galax s25 u"), ["s25u"]);
+
 const option = (label: string, extra = {}) => Object.values(qualityOption({ label, ...extra })).join("|");
 expect("Apple service pack", option("Scherm vervangen origineel Apple service pack"), "Origineel||Origineel Apple service pack");
 expect("Samsung service pack", option("Scherm incl. frame vervangen origineel Samsung service pack, zoals Samsung vereist"), "Origineel|Scherm incl. frame vervangen|Origineel Samsung service pack, zoals Samsung vereist");
