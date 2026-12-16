@@ -239,10 +239,14 @@
   }
 }
 
-/* Stage behind device photos (client requests 2026-12-16): white in the light theme, dark with a green glow in the dark theme. */
+/* Stage behind device photos (client requests 2026-12-16): dark grey with a green glow, darker in the dark theme. */
 @layer components {
   .photo-stage {
-    background: #ffffff;
+    background:
+      radial-gradient(60% 55% at 50% 50%, rgb(16 111 49 / 0.38) 0%, rgb(16 111 49 / 0) 75%),
+      radial-gradient(110% 85% at 50% 40%, #4a4f4d 0%, #3a3e3c 60%, #2e3230 100%);
+    --color-line: rgb(255 255 255 / 0.12);
+    --color-muted: #d4d8d6;
   }
   :root[data-theme="dark"] .photo-stage {
     background:
