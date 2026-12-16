@@ -21,7 +21,7 @@ function OriginalBadge({ label, href, small }: { label: string; href: string; sm
   return (
     <Link
       href={href}
-      className={`${small ? "ml-1.5 px-1.5 text-[0.6875rem]" : "ml-2 px-2 text-xs"} relative z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle font-semibold text-white transition-colors hover:bg-accent`}
+      className={`${small ? "ml-1.5 px-1.5 text-[0.6875rem]" : "ml-2 px-2 text-xs"} relative z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle font-semibold text-white transition-colors hover:bg-accent dark:bg-[#106f31] dark:hover:bg-[#0c5a27]`}
     >
       {label}
       <ArrowUpRight className="size-3" aria-hidden />
