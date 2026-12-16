@@ -34,7 +34,7 @@ export function BackToTop() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={cn(
-        "hide-while-typing fixed right-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 grid size-10 place-items-center rounded-full bg-surface text-ink shadow-[var(--shadow-soft)] ring-1 ring-line transition-[opacity,transform] hover:text-accent-strong md:right-[1.875rem] md:bottom-[8.5rem] motion-reduce:transition-none",
+        "hide-while-typing fixed right-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 grid size-10 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-soft)] ring-1 ring-transparent transition-[opacity,transform] hover:bg-accent-strong dark:bg-surface dark:text-accent-strong dark:ring-line dark:hover:bg-surface dark:hover:text-ink md:right-[1.875rem] md:bottom-[8.5rem] motion-reduce:transition-none",
         visible ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0",
       )}
     >
