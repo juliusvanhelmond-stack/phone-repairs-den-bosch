@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const places = areasByPlace()
     .filter((g) => g.placeKind === "plaats")
     .map((g) => g.place);
-  const list = (and: string) => `${places.slice(0, 7).join(", ")} ${and} ${t("meer", "more")}`;
+  const list = (and: string) => `${places.slice(0, 5).join(", ")} ${and} ${t("meer", "more")}`;
   return pageMetadata({
     title: t("Telefoonreparatie in Den Bosch en omgeving", "Phone repair in Den Bosch and surroundings"),
     description: t(
