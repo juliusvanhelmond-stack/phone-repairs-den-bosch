@@ -37,10 +37,7 @@ export async function MobileActionBar() {
           >
             {/* WhatsApp logo here; Martijn's face only shows once the window opens (client request 2026-12-16). */}
             <WhatsAppLogo className="size-6" />
-            <span className="flex flex-col items-start leading-tight">
-              WhatsApp
-              <span className="text-xs font-bold text-white/90">Martijn</span>
-            </span>
+            WhatsApp
             <WhatsAppNotifyDot />
           </a>
         )}
