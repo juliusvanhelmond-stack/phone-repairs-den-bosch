@@ -17,7 +17,7 @@ export function DeviceCard({ device, compact, className }: { device: DeviceModel
         className,
       )}
     >
-      <div className={cn("relative flex items-center justify-center tone-light overflow-hidden border-b border-line bg-white", compact ? "h-20 px-3 py-2 sm:h-28 lg:h-32" : "h-44 px-5 py-3")}>
+      <div className={cn("relative flex items-center justify-center tone-light photo-stage overflow-hidden border-b border-line", compact ? "h-20 px-3 py-2 sm:h-28 lg:h-32" : "h-44 px-5 py-3")}>
         <DevicePhoto
           device={device}
           decorative
@@ -54,7 +54,7 @@ export function DeviceTile({ device, className }: { device: DeviceModel; classNa
       href={devicePath(device)}
       className={cn("group flex h-full flex-col items-center gap-2 bg-surface px-2 pt-3 pb-3 text-center transition-colors hover:bg-mist", className)}
     >
-      <span className="tone-light flex h-20 w-full items-center justify-center overflow-hidden rounded-xl bg-white sm:h-24">
+      <span className="tone-light photo-stage flex h-20 w-full items-center justify-center overflow-hidden rounded-xl sm:h-24">
         <DevicePhoto
           device={device}
           decorative

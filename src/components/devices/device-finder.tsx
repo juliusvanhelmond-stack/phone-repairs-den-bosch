@@ -1080,7 +1080,7 @@ function FinderResult({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-      <div className="relative flex min-h-64 items-center justify-center tone-light overflow-hidden rounded-[var(--radius-card)] bg-white px-8 pt-14 pb-8 ring-1 ring-line lg:self-start">
+      <div className="relative flex min-h-64 items-center justify-center tone-light photo-stage overflow-hidden rounded-[var(--radius-card)] px-8 pt-14 pb-8 ring-1 ring-line lg:self-start">
         <div className="relative h-52 w-full">
           <DevicePhoto
             device={device}

@@ -36,7 +36,7 @@ const photos = {
 
 export type DevicePhotoKey = keyof typeof photos;
 
-type PhotoDevice = Pick<DeviceModel, "brandId" | "name" | "art" | "photo">;
+type PhotoDevice = Pick<DeviceModel, "brandId" | "name" | "art" | "photo" | "photoCredit">;
 
 export function devicePhotoKey(device: PhotoDevice): DevicePhotoKey | null {
   const apple = device.brandId === "apple";
@@ -94,7 +94,8 @@ export function DevicePhoto({
         alt={decorative ? "" : device.name}
         sizes={sizes}
         priority={priority}
-        className={cn("h-full w-full object-contain", className)}
+        // Icecat photos keep their white background (licence: no edits): shown as a rounded white tile on the stage.
+        className={cn(device.photoCredit === "icecat" ? "h-auto max-h-full w-auto max-w-full rounded-xl" : "h-full w-full object-contain", className)}
       />
     );
   }
