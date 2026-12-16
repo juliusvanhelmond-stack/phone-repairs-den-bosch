@@ -1,3 +1,4 @@
+import Image from "next/image";
 import clientsJson from "@/data/clients.json";
 import { getI18n } from "@/lib/i18n-server";
 
@@ -16,14 +17,12 @@ export async function Clients() {
     >
       {clients.map((c) => (
         <li key={c.src} className="tone-light grid h-24 w-48 shrink-0 place-items-center rounded-2xl bg-white px-4 py-3 ring-1 ring-line">
-          {/* eslint-disable-next-line @next/next/no-img-element -- small static logos on their original paths */}
-          <img
+          <Image
             src={c.src}
             alt={hidden ? "" : c.name}
             width={c.width}
             height={c.height}
-            loading="lazy"
-            decoding="async"
+            sizes="192px"
             className="h-auto max-h-16 w-auto max-w-full object-contain"
           />
         </li>
