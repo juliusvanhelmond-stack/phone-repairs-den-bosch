@@ -382,7 +382,7 @@ export function DeviceFinder({
                         onClick={() => update({ category: c.id })}
                         className="flex-row p-0 sm:flex-col"
                       >
-                        <div className="relative flex h-auto w-24 shrink-0 items-center justify-center tone-light overflow-hidden border-line bg-white p-2 max-sm:border-r sm:h-36 sm:w-auto sm:border-b sm:p-4">
+                        <div className="relative flex h-auto w-24 shrink-0 items-center justify-center tone-light photo-stage overflow-hidden border-line p-2 max-sm:border-r sm:h-36 sm:w-auto sm:border-b sm:p-4">
                           {c.id === "console" ? (
                             <DeviceArt art="console" className="w-full max-w-36 transition-transform duration-500 group-hover:scale-[1.04]" />
                           ) : (

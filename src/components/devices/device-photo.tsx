@@ -6,7 +6,6 @@ import type { DeviceModel } from "@/types/content";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 import android from "@/assets/devices/android.jpg";
-import categoryPhone from "@/assets/devices/category-phone.jpg";
 import galaxyTab from "@/assets/devices/galaxy-tab.jpg";
 import ipad from "@/assets/devices/ipad.jpg";
 import ipadHome from "@/assets/devices/ipad-home.jpg";
@@ -15,6 +14,11 @@ import iphoneHome from "@/assets/devices/iphone-home.jpg";
 import iphoneNotch from "@/assets/devices/iphone-notch.jpg";
 import iphonePro from "@/assets/devices/iphone-pro.jpg";
 import macbook from "@/assets/devices/macbook.jpg";
+// The category tiles without their white background (client request 2026-12-16), on the photo stage.
+import categoryPhoneCut from "@/assets/devices/category-phone-cut.webp";
+import ipadCut from "@/assets/devices/ipad-cut.webp";
+import iphoneCut from "@/assets/devices/iphone-cut.webp";
+import macbookCut from "@/assets/devices/macbook-cut.webp";
 
 /**
  * Product-style photos on white, one per device type. They are licensed, unbranded
@@ -36,7 +40,7 @@ const photos = {
 
 export type DevicePhotoKey = keyof typeof photos;
 
-type PhotoDevice = Pick<DeviceModel, "brandId" | "name" | "art" | "photo" | "photoCredit">;
+type PhotoDevice = Pick<DeviceModel, "brandId" | "name" | "art" | "photo">;
 
 export function devicePhotoKey(device: PhotoDevice): DevicePhotoKey | null {
   const apple = device.brandId === "apple";
@@ -62,7 +66,7 @@ export function devicePhotoKey(device: PhotoDevice): DevicePhotoKey | null {
 
 /** Photo of a device category in the finder; the phone tile uses the client's own visual (2026-11-03). */
 export function categoryPhoto(categoryId: string): StaticImageData {
-  return categoryId === "laptop" ? macbook : categoryId === "tablet" ? ipad : categoryId === "smartphone" ? categoryPhone : iphone;
+  return categoryId === "laptop" ? macbookCut : categoryId === "tablet" ? ipadCut : categoryId === "smartphone" ? categoryPhoneCut : iphoneCut;
 }
 
 /** Photo of the device type on white; falls back to the SVG render when there is no photo. */
@@ -94,8 +98,7 @@ export function DevicePhoto({
         alt={decorative ? "" : device.name}
         sizes={sizes}
         priority={priority}
-        // Icecat photos keep their white background (licence: no edits): shown as a rounded white tile on the stage.
-        className={cn(device.photoCredit === "icecat" ? "h-auto max-h-full w-auto max-w-full rounded-xl" : "h-full w-full object-contain", className)}
+        className={cn("h-full w-full object-contain", className)}
       />
     );
   }
