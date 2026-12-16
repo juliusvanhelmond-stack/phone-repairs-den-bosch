@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return pageMetadata({
-    title: "Contact",
+    title: t("Contact en route Den Bosch", "Contact and directions Den Bosch"),
     description: t(
       `Neem contact op met Phone Repairs in Den Bosch: WhatsApp of bel ${site.phone.display}, of mail ${site.email}.`,
       `Contact Phone Repairs in Den Bosch: WhatsApp or call ${site.phone.display}, or e-mail ${site.email}.`,
