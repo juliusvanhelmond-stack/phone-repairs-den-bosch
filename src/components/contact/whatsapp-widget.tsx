@@ -189,10 +189,10 @@ export function WhatsAppWidget() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => close(false)}
-            className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-accent text-[clamp(10.5px,3.4vw,13px)] font-bold whitespace-nowrap text-white transition-colors hover:bg-accent-strong"
+            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-bold tracking-wide text-white transition-colors hover:bg-accent-strong"
           >
             <MessageCircle className="size-5" aria-hidden />
-            {t("Stuur Martijn van Phone Repairs een WhatsApp", "Send Martijn from Phone Repairs a WhatsApp")}
+            {t("Stuur Phone Repairs een WhatsApp", "Send Phone Repairs a WhatsApp")}
           </a>
           <p className="mt-3 text-center text-sm text-muted">
             {t("Of bel", "Or call")}{" "}
