@@ -244,6 +244,10 @@
   .photo-stage {
     background: #ffffff;
   }
+  /* Soft shadow so white and light-coloured devices stand out on the white stage (light theme only). */
+  :root:not([data-theme="dark"]) .photo-stage img {
+    filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28)) drop-shadow(0 8px 16px rgb(0 0 0 / 0.12));
+  }
   :root[data-theme="dark"] .photo-stage {
     background:
       radial-gradient(60% 55% at 50% 50%, rgb(16 111 49 / 0.42) 0%, rgb(16 111 49 / 0) 75%),
