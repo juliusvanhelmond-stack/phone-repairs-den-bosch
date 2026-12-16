@@ -102,7 +102,7 @@ export function WhatsAppWidget() {
               <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                 <span
                   aria-hidden
-                  className={cn("size-2 rounded-full", online ? "bg-[#50ff78] shadow-[0_0_6px_1px_rgba(80,255,120,0.7)]" : "bg-orange-500")}
+                  className={cn("size-2 rounded-full", online ? "bg-[#50ff78] shadow-[0_0_6px_1px_rgba(80,255,120,0.7)]" : "bg-red-500")}
                 />
                 {online ? "Online" : "Offline"}
               </p>
@@ -141,7 +141,7 @@ export function WhatsAppWidget() {
             </div>
           )}
           <p className="mt-3 mb-1 whitespace-pre-line text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
-            {t("Ik reageer meestal binnen 10 minuten.\nJe chat live met mij, niet met een AI-chatbot.\nDagelijks ben ik bereikbaar van 10:00 tot 20:00 uur.", "I usually reply within 10 minutes.\nYou're chatting with a real person, not an AI.\nAvailable daily from 10:00 to 21:00.")}
+            {t("Ik reageer meestal binnen 10 minuten.\nJe chat live met mij, niet met een AI-chatbot.\nDagelijks ben ik bereikbaar van 10:00 tot 20:00 uur.", "I usually reply within 10 minutes.\nYou're chatting with a real person, not an AI.\nAvailable daily from 10:00 to 20:00.")}
           </p>
         </div>
         <div className="px-4 pt-4 pb-3">
