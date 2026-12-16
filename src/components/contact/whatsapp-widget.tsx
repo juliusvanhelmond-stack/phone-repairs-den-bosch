@@ -103,7 +103,7 @@ export function WhatsAppWidget() {
   const [typed, setTyped] = useState(false);
   useEffect(() => {
     if (!open) return;
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1300;
     const timer = window.setTimeout(() => setTyped(true), delay);
     return () => {
       window.clearTimeout(timer);
