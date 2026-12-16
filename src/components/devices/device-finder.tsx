@@ -24,7 +24,6 @@ import { DeviceArt } from "@/components/devices/device-art";
 import { categoryPhoto, DevicePhoto } from "@/components/devices/device-photo";
 import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-quick-start";
 import { ContentIcon } from "@/components/repairs/icon";
-import { RowBadges } from "@/components/repairs/row-badges";
 import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -798,7 +797,7 @@ function partQuality(row: PriceOption) {
 }
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
-function QualityText({ row, device, small, children }: { row: PriceOption; device: FinderDevice; small?: boolean; children?: ReactNode }) {
+function QualityText({ row, device, children }: { row: PriceOption; device: FinderDevice; children?: ReactNode }) {
   const q = qualityOption(row);
   const { t } = useI18n();
   const dur = repairDuration(device, row);
@@ -808,8 +807,6 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
     <>
       <span className="block text-base font-semibold text-ink">
         {q.title}
-        {/* Same badges and links as on the device page (client request 2026-12-15). */}
-        {row.badges && <RowBadges links={row.badges} t={t} small={small} />}
         {children}
       </span>
       {/* Repair time per row (client rules 2026-12-15, see repairDuration). */}
@@ -932,7 +929,7 @@ function QualityPicker({
                       className="absolute inset-0 focus-visible:outline-none"
                     />
                     <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                      <QualityText row={r} device={device} small>
+                      <QualityText row={r} device={device}>
                         {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
                       {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
