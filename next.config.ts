@@ -71,7 +71,7 @@ const nextConfig: NextConfig = {
         destination: "/keystatic/branch/claude%2Fvigilant-archimedes-gadg6d/:path*",
         permanent: false,
       },
-      ...legacyRedirects(),
+      { source: "/oppporeparatiedenbosch", destination: "/oppo-reparatie-den-bosch", permanent: true },{ source: "/en/oppporeparatiedenbosch", destination: "/en/oppo-reparatie-den-bosch", permanent: true },...legacyRedirects(),
     ];
   },
   async headers() {
