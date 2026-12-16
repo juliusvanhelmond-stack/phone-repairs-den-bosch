@@ -4,10 +4,10 @@ import { useSyncExternalStore } from "react";
 import { martijnAvatar } from "@/assets/photos/martijn-avatar";
 import { cn } from "@/lib/utils";
 
-/** WhatsApp is answered 7 days a week, 10:00-20:00 Dutch time (client request 2026-12-15). */
+/** WhatsApp is answered 7 days a week, 10:00-21:00 Dutch time (client request 2026-12-15). */
 export function isWhatsAppOnline(now = new Date()) {
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Amsterdam" }).format(now));
-  return hour >= 10 && hour < 20;
+  return hour >= 10 && hour < 21;
 }
 
 const subscribe = () => () => {};
