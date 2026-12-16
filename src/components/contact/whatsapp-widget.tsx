@@ -135,8 +135,14 @@ export function WhatsAppWidget() {
               <h2 id={titleId} className="text-lg leading-tight font-semibold tracking-tight">
                 Martijn
               </h2>
-              <p className="text-sm text-white/80">
-                Mobile Device Engineer<span className="sr-only">{online ? t(", nu bereikbaar", ", available now") : t(", nu niet bereikbaar", ", not available now")}</span>
+              <p className="text-sm text-white/80">Mobile Device Engineer</p>
+              {/* Status under name and title, in the colour of the photo's dot (client request 2026-12-16). */}
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+                <span
+                  aria-hidden
+                  className={cn("size-2 rounded-full", online ? "bg-[#50ff78] shadow-[0_0_6px_1px_rgba(80,255,120,0.7)]" : "bg-orange-500")}
+                />
+                {online ? "Online" : "Offline"}
               </p>
             </div>
           </div>
