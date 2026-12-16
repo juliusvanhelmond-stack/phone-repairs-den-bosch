@@ -58,8 +58,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
     description:
       (locale === "nl" && device.seo?.description) ||
       t(
-        `${fullName} kapot? Scherm, batterij en meer laten repareren bij Phone Repairs in Den Bosch. Op afspraak, meestal binnen 30 minuten terwijl je meekijkt.`,
-        `${fullName} broken? Have the screen, battery and more repaired at Phone Repairs in Den Bosch. By appointment, usually within 30 minutes while you watch.`,
+        `${fullName} kapot? Scherm, batterij en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
+        `${fullName} broken? Screen, battery and more repaired at Phone Repairs Den Bosch. By appointment, and you can watch.`,
       ),
     path: devicePath(device),
     locale,
