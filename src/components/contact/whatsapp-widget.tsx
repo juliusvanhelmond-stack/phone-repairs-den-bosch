@@ -182,7 +182,7 @@ export function WhatsAppWidget() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => close(false)}
-            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-accent-strong"
+            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-bold tracking-wide text-white transition-colors hover:bg-accent-strong"
           >
             <MessageCircle className="size-5" aria-hidden />
             {t("Stuur Phone Repairs een WhatsApp", "Send Phone Repairs a WhatsApp")}
