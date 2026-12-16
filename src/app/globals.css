@@ -362,7 +362,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .wa-nudge {
-    animation: wa-nudge 1.6s ease-out 4s 2 forwards;
+    animation: wa-nudge 1.6s ease-out 4s 2;
   }
 }
 
@@ -374,7 +374,7 @@
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .wa-nudge {
-    animation: wa-nudge-desktop 1.6s ease-out 4s 3 forwards;
+    animation: wa-nudge-desktop 1.6s ease-out 4s 3;
   }
 }
 
