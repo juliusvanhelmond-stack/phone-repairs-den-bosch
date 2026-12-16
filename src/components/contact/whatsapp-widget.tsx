@@ -212,7 +212,7 @@ export function WhatsAppWidget() {
       >
         {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open. */}
         {!open && (
-          <span className="rounded-full bg-surface px-4 py-2 text-sm font-semibold text-ink shadow-[var(--shadow-lift)] ring-1 ring-line transition-colors group-hover:text-accent-strong">
+          <span className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
             {t("Hulp nodig?", "Need help?")}
           </span>
         )}
