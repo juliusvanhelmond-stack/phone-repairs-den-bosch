@@ -101,7 +101,8 @@
       "price": "€295,-",
       "repairId": "camera-repareren",
       "popular": false,
-      "original": true,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "waterschade": false,
       "links": [
