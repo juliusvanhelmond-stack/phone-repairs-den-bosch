@@ -27,7 +27,7 @@ export function MartijnAvatar({ size, className }: { size: number; className?: s
         <span
           aria-hidden
           className={cn(
-            "absolute -right-0.5 -bottom-0.5 size-3.5 rounded-full ring-2 ring-white",
+            "absolute -top-0.5 -left-0.5 size-3.5 rounded-full ring-2 ring-white",
             online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-red-500",
           )}
         />
