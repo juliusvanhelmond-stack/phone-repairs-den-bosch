@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
-import { WhatsAppNotifyDot } from "@/components/contact/whatsapp-notify";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
@@ -189,7 +188,6 @@ export function WhatsAppWidget() {
         )}
         <span className="wa-nudge relative grid size-14 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-lift)] ring-4 ring-white/70 transition-[transform,background-color] group-hover:scale-105 group-hover:bg-accent-strong motion-reduce:transition-none motion-reduce:group-hover:scale-100">
           {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-7" aria-hidden />}
-          <WhatsAppNotifyDot className="-top-1 -right-1" />
           {!open && <OpeningDot className="right-0 bottom-0" />}
         </span>
       </button>
