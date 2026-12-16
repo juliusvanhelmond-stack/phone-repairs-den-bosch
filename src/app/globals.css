@@ -239,14 +239,13 @@
   }
 }
 
-/* Stage behind device photos (client requests 2026-12-16): grey-green in the light theme, dark with a green glow in the dark theme. */
+/* Stage behind device photos (client requests 2026-12-16): white in the light theme, dark with a green glow in the dark theme. */
 @layer components {
   .photo-stage {
-    background: #d9dddc;
+    background: #ffffff;
   }
   /* Soft shadow so white and light-coloured devices stand out on the white stage (light theme only). */
   :root:not([data-theme="dark"]) .photo-stage img {
-    mix-blend-mode: multiply;
     filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28)) drop-shadow(0 8px 16px rgb(0 0 0 / 0.12));
   }
   :root[data-theme="dark"] .photo-stage {
