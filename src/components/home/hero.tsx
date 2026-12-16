@@ -37,10 +37,10 @@ export async function Hero() {
           {/* The page's H1 carries the keyword the current homepage ranks on (SEO audit HV Media). */}
           {/* Phones: title and subline in one column beside the devices image, so no text runs behind the image at any
               width (client mail 2026-12-11). From md both wrappers are `contents`: the layout there is unchanged. */}
-          <div className="max-md:flex max-md:items-center max-md:gap-3 md:contents">
+          <div className="max-md:relative md:contents">
           <div className="min-w-0 flex-1 md:contents">
           {/* On phones the H1 is the big title of the compact hero (client request 2026-12-06); from md it is the chip. */}
-          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:block max-md:py-0 max-md:pr-0 max-md:pl-0">
+          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:flex max-md:min-h-[5.9rem] max-md:items-center max-md:py-0 max-md:pr-[10.5rem] max-md:pl-0 min-[480px]:max-md:min-h-[6.9rem] min-[480px]:max-md:pr-[12.25rem]">
             {/* White icon in the dark theme, like the photo cards (client request 2026-10-29). */}
             <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent dark:bg-white/10 dark:text-white max-md:hidden">
               <MapPin className="size-4" aria-hidden />
@@ -61,9 +61,9 @@ export async function Hero() {
           <Image
             src={heroDevices}
             alt=""
-            sizes="9rem"
+            sizes="12rem"
             priority
-            className="pointer-events-none w-[8.5rem] shrink-0 drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] min-[480px]:w-40 md:hidden"
+            className="pointer-events-none absolute top-0 right-0 w-[9.775rem] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] min-[480px]:w-[11.5rem] md:hidden"
           />
           </div>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
