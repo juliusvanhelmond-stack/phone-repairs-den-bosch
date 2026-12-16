@@ -14,10 +14,10 @@ import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return pageMetadata({
-    title: t("Afspraak maken", "Make an appointment"),
+    title: t("Afspraak maken voor je reparatie", "Book your repair appointment"),
     description: t(
-      "Maak een afspraak via WhatsApp of telefoon voor de reparatie van je telefoon, tablet of MacBook bij Phone Repairs in Den Bosch.",
-      "Make an appointment via WhatsApp or phone to have your smartphone, tablet or MacBook repaired at Phone Repairs in Den Bosch.",
+      "Plan je reparatie in Den Bosch via WhatsApp, telefoon of het formulier. Op afspraak ligt je onderdeel klaar als je binnenkomt.",
+      "Book your repair in Den Bosch via WhatsApp, phone or the form. By appointment, your part is ready when you walk in.",
     ),
     path: "/afspraak",
     locale,
