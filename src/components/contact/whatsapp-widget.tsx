@@ -50,7 +50,8 @@ export function WhatsAppWidget() {
   const close = useCallback((restoreFocus: boolean) => {
     setOpen(false);
     markSeen();
-    if (restoreFocus) launcherRef.current?.focus();
+    // The launcher is hidden while the window is open: focus it once it is back.
+    if (restoreFocus) requestAnimationFrame(() => launcherRef.current?.focus());
   }, []);
 
   useEffect(() => {
@@ -208,7 +209,8 @@ export function WhatsAppWidget() {
           setOpen(true);
           requestAnimationFrame(() => ctaRef.current?.focus());
         }}
-        className="group pointer-events-auto hidden items-center gap-3 md:flex"
+        // Hidden while the window is open: its own ✕ closes it (client request 2026-12-16).
+        className={`group pointer-events-auto hidden items-center gap-3 ${open ? "" : "md:flex"}`}
       >
         {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open. */}
         {!open && (
