@@ -39,7 +39,7 @@ export async function MobileActionBar() {
             <WhatsAppLogo className="size-6" />
             WhatsApp
             {/* Green during opening hours, orange outside them; bottom-right corner of the button (client request 2026-12-16). */}
-            <OpeningDot className="right-2 bottom-2" />
+            <OpeningDot className="top-2 right-2" />
           </a>
         )}
       </nav>
