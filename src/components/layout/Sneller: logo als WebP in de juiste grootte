@@ -79,7 +79,7 @@ export function Logo({
             width={site.logo.width}
             height={site.logo.height}
             priority
-            unoptimized
+            sizes="(min-width: 1280px) 198px, 161px"
             className={cn(
               "h-9 w-auto max-w-none shrink-0 xl:h-11",
               tone === "dark" && site.logo.light && "dark:hidden",
@@ -92,7 +92,7 @@ export function Logo({
               alt={site.name}
               width={site.logo.width}
               height={site.logo.height}
-              unoptimized
+              sizes="(min-width: 1280px) 198px, 161px"
               className="hidden h-9 w-auto max-w-none shrink-0 xl:h-11 dark:block"
             />
           )}
