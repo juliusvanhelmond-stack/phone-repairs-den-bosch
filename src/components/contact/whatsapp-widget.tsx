@@ -163,10 +163,10 @@ export function WhatsAppWidget() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => close(false)}
-            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-bold tracking-wide text-white transition-colors hover:bg-accent-strong"
+            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-extrabold tracking-wide text-white transition-colors hover:bg-accent-strong"
           >
             <MessageCircle className="size-5" aria-hidden />
-            {t("App Phone Repairs", "WhatsApp Phone Repairs")}
+            {t("STUUR ONS EEN WHATSAPP", "SEND US A WHATSAPP")}
           </a>
           <p className="mt-3 text-center text-sm text-muted">
             {t("Of bel", "Or call")}{" "}
