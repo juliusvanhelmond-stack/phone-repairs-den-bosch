@@ -42,12 +42,6 @@ export function WhatsAppWidget() {
   const href = whatsappHref(locale === "en" ? whatsappMessage({ locale }) : undefined);
   const pathname = parsePublicPath(usePathname()).nlPath;
   const [open, setOpen] = useState(false);
-  // The launcher (with its nudge animation) only appears after 6 seconds (client request 2026-12-16).
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 6000);
-    return () => window.clearTimeout(timer);
-  }, []);
   const panelId = useId();
   const titleId = useId();
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -209,7 +203,6 @@ export function WhatsAppWidget() {
         </div>
       </div>
 
-      {(ready || open) && (
       <button
         ref={launcherRef}
         type="button"
@@ -237,7 +230,6 @@ export function WhatsAppWidget() {
           {!open && <OpeningDot className="right-0 bottom-0" />}
         </span>
       </button>
-      )}
     </div>
   );
 }
