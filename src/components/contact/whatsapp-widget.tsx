@@ -88,7 +88,7 @@ export function WhatsAppWidget() {
 
   return (
     // On mobile the action bar holds the WhatsApp button; the prompt opens just above it.
-    <div className="pointer-events-none fixed right-0 bottom-[calc(65px+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-11">
+    <div className="pointer-events-none fixed right-3 bottom-[calc(65px+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-11">
       {/* Mobile: dim the page behind the open window; it sits flush on the action bar. */}
       {open && <div aria-hidden onClick={() => close(false)} className="pointer-events-auto fixed inset-x-0 top-0 bottom-[calc(65px+env(safe-area-inset-bottom))] -z-10 bg-black/55 md:hidden" />}
       <div
@@ -98,7 +98,7 @@ export function WhatsAppWidget() {
         aria-labelledby={titleId}
         hidden={!open}
         className={cn(
-          "pointer-events-auto w-screen md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-t-[1.75rem] md:rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
+          "pointer-events-auto w-[calc(100vw-1.5rem)] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-t-[1.75rem] md:rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
           "animate-[fade-up_0.2s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none",
         )}
       >
