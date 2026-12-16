@@ -29,10 +29,10 @@ function aboutText(locale: Locale): AboutText & { paragraphs: string[] } {
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return pageMetadata({
-    title: t("Over ons", "About us"),
+    title: t("Over Martijn en Phone Repairs", "About Martijn and Phone Repairs"),
     description: t(
-      "Phone Repairs repareert telefoons, tablets en MacBooks in Den Bosch. Op afspraak, persoonlijk en meestal binnen 30 minuten.",
-      "Phone Repairs repairs smartphones, tablets and MacBooks in Den Bosch. By appointment, personal and usually within 30 minutes.",
+      "Maak kennis met Martijn, mobile device engineer in Den Bosch met meer dan 20 jaar ervaring. Persoonlijk advies en reparatie op afspraak.",
+      "Meet Martijn, mobile device engineer in Den Bosch with over 20 years of experience. Personal advice and repairs by appointment.",
     ),
     path: "/over-ons",
     locale,
