@@ -35,3 +35,19 @@ export function MartijnAvatar({ size, className }: { size: number; className?: s
     </span>
   );
 }
+
+/** Green (open) or orange (closed) status dot for the WhatsApp buttons, following the same opening hours; browser only. */
+export function OpeningDot({ className }: { className?: string }) {
+  const online = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
+  if (online === null) return null;
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "absolute size-3 rounded-full ring-2 ring-white",
+        online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-orange-500",
+        className,
+      )}
+    />
+  );
+}

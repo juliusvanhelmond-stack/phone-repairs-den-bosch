@@ -8,7 +8,7 @@ import { WHATSAPP_NOTIFY_EVENT, WhatsAppNotifyDot } from "@/components/contact/w
 import { parsePublicPath } from "@/lib/i18n";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { MartijnAvatar, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
+import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
 
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
@@ -227,6 +227,7 @@ export function WhatsAppWidget() {
         <span className="relative grid size-14 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-lift)] ring-4 ring-white/70 transition-[transform,background-color] group-hover:scale-105 group-hover:bg-accent-strong motion-reduce:transition-none motion-reduce:group-hover:scale-100">
           {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-7" aria-hidden />}
           <WhatsAppNotifyDot className="-top-1 -right-1" />
+          {!open && <OpeningDot className="right-0 bottom-0" />}
         </span>
       </button>
     </div>

@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import { OpeningDot } from "@/components/contact/martijn-avatar";
 import { WhatsAppLogo } from "@/components/contact/whatsapp-logo";
 import { WhatsAppNotifyDot } from "@/components/contact/whatsapp-notify";
 import { getI18n } from "@/lib/i18n-server";
@@ -36,7 +37,11 @@ export async function MobileActionBar() {
             className="relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold text-white shadow-sm [--corner-shape:squircle] active:bg-accent-strong"
           >
             {/* WhatsApp logo here; Martijn's face only shows once the window opens (client request 2026-12-16). */}
-            <WhatsAppLogo className="size-6" />
+            <span className="relative">
+              <WhatsAppLogo className="size-6" />
+              {/* Green during opening hours, orange outside them (client request 2026-12-16). */}
+              <OpeningDot className="-right-1 -bottom-1" />
+            </span>
             WhatsApp
             <WhatsAppNotifyDot />
           </a>
