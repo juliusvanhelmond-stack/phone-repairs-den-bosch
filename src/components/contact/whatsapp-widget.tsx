@@ -73,12 +73,24 @@ export function WhatsAppWidget() {
     };
   }, [open]);
 
+  // On mobile the page behind the open window stays put.
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width: 767px)").matches) return;
+    const { overflow } = document.documentElement.style;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = overflow;
+    };
+  }, [open]);
+
   if (!wa || !href) return null;
   const online = open && isWhatsAppOnline();
 
   return (
     // On mobile the action bar holds the WhatsApp button; the prompt opens just above it.
-    <div className="pointer-events-none fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-11">
+    <div className="pointer-events-none fixed right-0 bottom-[calc(65px+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-11">
+      {/* Mobile: dim the page behind the open window; it sits flush on the action bar. */}
+      {open && <div aria-hidden onClick={() => close(false)} className="pointer-events-auto fixed inset-x-0 top-0 bottom-[calc(65px+env(safe-area-inset-bottom))] -z-10 bg-black/55 md:hidden" />}
       <div
         id={panelId}
         role="dialog"
@@ -86,7 +98,7 @@ export function WhatsAppWidget() {
         aria-labelledby={titleId}
         hidden={!open}
         className={cn(
-          "pointer-events-auto w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
+          "pointer-events-auto w-screen md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-t-[1.75rem] md:rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
           "animate-[fade-up_0.2s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none",
         )}
       >
