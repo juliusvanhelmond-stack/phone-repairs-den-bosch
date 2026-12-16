@@ -623,8 +623,8 @@ function ModelSearch({
       loop
       // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
       shouldFilter={false}
-      // One white card in both themes, sized like the search on ntrepair.nl (client request 2026-12-13).
-      className="tone-light relative overflow-hidden rounded-[1.25rem] bg-white text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50"
+      // Sized like the search on ntrepair.nl (client request 2026-12-13); dark in the dark theme (client request 2026-12-16).
+      className="relative overflow-hidden rounded-[1.25rem] bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50"
     >
       <div className="relative">
         <Command.Input
@@ -632,14 +632,14 @@ function ModelSearch({
           onValueChange={setQuery}
           placeholder={placeholder}
           autoFocus={autoFocus}
-          className="h-[3.25rem] w-full bg-white pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676]"
+          className="h-[3.25rem] w-full bg-transparent pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] dark:text-ink dark:placeholder:text-[#a3a3a3]"
         />
         {query && <ClearSearch onClear={() => setQuery("")} />}
       </div>
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
           hidden={!showList}
-          className="max-h-[32rem] overflow-y-auto overscroll-contain border-t border-[#eee] [scrollbar-width:thin]"
+          className="max-h-[32rem] overflow-y-auto overscroll-contain border-t border-[#eee] [scrollbar-width:thin] dark:border-line"
         >
           <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
             <SearchX className="size-8 text-line-strong" aria-hidden />
@@ -683,13 +683,13 @@ function ModelSearch({
             results.length > 0 && (
               <>
                 {/* "Tik op je model · 4 modellen", as on telefoonmaken.nl (client request 2026-12-07). */}
-                <div className="flex items-center justify-between gap-3 border-b border-[#eee] px-4 py-3 text-sm text-muted">
+                <div className="flex items-center justify-between gap-3 border-b border-[#eee] px-4 py-3 text-sm text-muted dark:border-line">
                   <span>{t("Tik op je model", "Tap your model")}</span>
                   <span className="font-medium text-ink tabular-nums" aria-live="polite">
                     {results.length === 1 ? t("1 model", "1 model") : t(`${results.length} modellen`, `${results.length} models`)}
                   </span>
                 </div>
-                <div className="divide-y divide-[#eee]">{results.map(row)}</div>
+                <div className="divide-y divide-[#eee] dark:divide-line">{results.map(row)}</div>
               </>
             )
           ) : (
@@ -699,7 +699,7 @@ function ModelSearch({
               <Command.Group
                 key={group}
                 heading={group}
-                className="[&_[cmdk-group-items]]:divide-y [&_[cmdk-group-items]]:divide-[#eee] [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
+                className="[&_[cmdk-group-items]]:divide-y [&_[cmdk-group-items]]:divide-[#eee] dark:[&_[cmdk-group-items]]:divide-line [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
               >
                 {items.map(row)}
               </Command.Group>
@@ -730,7 +730,7 @@ function ModelRow({
   const shown = new Set<string>(quick.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
   return (
-    <div className="py-1.5 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6]">
+    <div className="py-1.5 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6] dark:has-[[data-selected=true]]:bg-white/5">
       <Command.Item value={d.id} onSelect={onSelect} className="group flex cursor-pointer items-center gap-2.5 px-3">
         <span className="grid h-[3.5625rem] w-[2.6875rem] shrink-0 place-items-center">
           {/* The model's own photo, for every brand (client request 2026-11-06). */}
@@ -743,8 +743,8 @@ function ModelRow({
           )}
         </span>
         <span className="min-w-0 flex-1 leading-[1.45]">
-          <span className="mr-2.5 text-[0.8125rem] text-accent">{brand}</span>
-          <span className="text-[0.9375rem] font-bold text-[#404040]">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
+          <span className="mr-2.5 text-[0.8125rem] text-accent dark:text-accent-light">{brand}</span>
+          <span className="text-[0.9375rem] font-bold text-[#404040] dark:text-ink">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
         <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">
@@ -777,7 +777,7 @@ function ModelRow({
               type="button"
               onClick={onSelect}
               aria-label={t(`Nog ${more} reparaties voor ${name}`, `${more} more repairs for ${name}`)}
-              className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-bold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent"
+              className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-bold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent dark:bg-white/10 dark:text-accent-light"
             >
               +{more}
             </button>
@@ -887,9 +887,9 @@ function QualityPicker({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         aria-label={ariaLabel}
-        className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
+        className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
-        {label} <span className="font-bold text-accent">{formatEuro(device.prices[repairId])}</span>
+        {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(device.prices[repairId])}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
