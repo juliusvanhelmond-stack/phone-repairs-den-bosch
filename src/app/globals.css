@@ -354,6 +354,19 @@
   }
 }
 
+/* Light nudge on the WhatsApp buttons: one gentle pulse 4 s after the page loads (client request 2026-12-16). */
+@keyframes wa-nudge {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.07); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wa-nudge {
+    animation: wa-nudge 1.4s ease-in-out 4s 1 both;
+  }
+}
+
 /* Logo marquee ("Wij repareren o.a. voor"): the track holds the list twice and slides one copy. */
 @keyframes marquee {
   to {
