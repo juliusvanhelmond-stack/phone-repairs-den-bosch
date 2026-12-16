@@ -74,15 +74,15 @@ async function cutout(sharp: Sharp, publicPath: string): Promise<string | null> 
 }
 
 async function main() {
-  // sharp comes with Next.js; without it the site keeps the original photos instead of failing the build.
+  // sharp comes with Next.js (it also optimises the images); the category tiles need its output.
   const sharp = await import("sharp").then((m) => m.default).catch(() => null);
-  if (!sharp) return console.warn("! sharp ontbreekt: foto's houden hun witte achtergrond");
+  if (!sharp) throw new Error("sharp ontbreekt: nodig voor de foto's zonder witte achtergrond");
   const file = join(process.cwd(), GENERATED_DIR, "devices.json");
-  const devices = JSON.parse(readFileSync(file, "utf8")) as { photo?: string; photoCredit?: string }[];
+  const devices = JSON.parse(readFileSync(file, "utf8")) as { photo?: string }[];
   let done = 0;
   for (const d of devices) {
-    // Icecat photos may only be scaled, never edited (licence): they keep their white background.
-    if (!d.photo || d.photo.endsWith(".cut.webp") || d.photoCredit === "icecat") continue;
+    // Icecat photos too, on the shop's instruction (2026-12-16).
+    if (!d.photo || d.photo.endsWith(".cut.webp")) continue;
     try {
       const cut = await cutout(sharp, d.photo);
       if (cut) {
@@ -94,6 +94,15 @@ async function main() {
     }
   }
   writeFileSync(file, JSON.stringify(devices, null, 2) + "\n");
+  // The finder's category tiles (src/assets, imported as `<name>-cut.webp` in device-photo.tsx).
+  for (const name of ["category-phone", "ipad", "iphone", "macbook"]) {
+    const src = join(process.cwd(), "src/assets/devices", `${name}.jpg`);
+    const out = join(process.cwd(), "src/assets/devices", `${name}-cut.webp`);
+    if (existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs) continue;
+    const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const alpha = backgroundAlpha(data, info.width, info.height, info.channels);
+    await sharp(data, { raw: info }).joinChannel(Buffer.from(alpha), { raw: { width: info.width, height: info.height, channels: 1 } }).webp({ quality: 90, alphaQuality: 100 }).toFile(out);
+  }
   console.log(`Foto's zonder witte achtergrond: ${done} van ${devices.length}`);
 }
 
