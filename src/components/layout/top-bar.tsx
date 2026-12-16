@@ -1,8 +1,7 @@
 import { Link } from "@/components/i18n/link";
-import { Clock } from "lucide-react";
 import { GoogleMark } from "@/components/contact/google-mark";
 import { KiyohCompact } from "@/components/contact/kiyoh";
-import { OpeningToday } from "@/components/contact/opening-hours";
+import { OpeningClock, OpeningToday } from "@/components/contact/opening-hours";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { TrustindexBadge } from "@/components/contact/trustindex-badge";
@@ -25,7 +24,7 @@ export async function TopBar() {
           className="hidden items-center gap-2 text-ink md:inline-flex"
           aria-label={t("Openingstijden bekijken", "View opening hours")}
         >
-          <Clock className="size-4 text-accent-strong" aria-hidden />
+          <OpeningClock className="size-4" />
           <OpeningToday />
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -53,7 +52,7 @@ export async function TopBar() {
         href="/contact#openingstijden"
         className="flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-[0.8125rem] text-ink md:hidden"
       >
-        <Clock className="size-3.5 text-accent-strong" aria-hidden />
+        <OpeningClock className="size-3.5" />
         <OpeningToday />
       </Link>
     </div>
