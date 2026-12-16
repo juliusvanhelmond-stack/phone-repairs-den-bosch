@@ -161,11 +161,11 @@ export function WhatsAppWidget() {
           className="bg-[#E7EFE9] bg-[radial-gradient(circle,#D5E2D9_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(46,110,52,0.14),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(134,209,158,0.24),transparent_65%)] bg-[length:36px_36px,100%_100%,100%_100%] px-5 pt-5 pb-2 dark:bg-[#17251D] dark:bg-[radial-gradient(circle,#22362A_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(134,209,158,0.10),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(46,110,52,0.30),transparent_65%)]"
         >
           {typed ? (
-            <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm dark:bg-[#29352E] dark:text-[#F2F4F3]">
+            <div className="max-w-full w-fit rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm dark:bg-[#29352E] dark:text-[#F2F4F3]">
               <p className="text-sm font-semibold text-accent-strong">Martijn</p>
               {/* The time on the last line of the message, as in WhatsApp (client request 2026-12-16). */}
               <p className="mt-0.5 flex items-end justify-between gap-3 text-[0.9375rem] leading-snug">
-                <span>{t("Hey, waarmee kan ik je helpen?", "Hey, how can I help you?")}</span>
+                <span className="whitespace-nowrap">{t("Hey, waarmee kan ik je helpen?", "Hey, how can I help you?")}</span>
                 <span className="shrink-0 text-[0.6875rem] text-[#52645A] dark:text-[#AABBB0]">
                   {new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }).format(new Date())}
                 </span>
@@ -179,7 +179,7 @@ export function WhatsAppWidget() {
             </div>
           )}
           <p className="mt-3 mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
-            {t("Ik reageer meestal binnen 10 minuten op je bericht (soms kan het iets langer zijn, ik ben een mens geen AI-bot) Ik ben 7 dagen per week bereikbaar van 10:00 tot 20:00 uur.", "I usually reply to your message within 10 minutes (sometimes it can take a little longer, I'm a human, not an AI bot) I'm available 7 days a week from 10:00 to 20:00.")}
+            {t("Ik reageer meestal binnen 10 minuten. Soms duurt het iets langer, want je chat met een echt persoon, geen AI. Ik ben dagelijks bereikbaar van 10:00 tot 20:00 uur.", "I usually reply within 10 minutes. Sometimes it takes a little longer, because you're chatting with a real person, not an AI. I'm available daily from 10:00 to 20:00.")}
           </p>
         </div>
         <div className="px-4 pt-4 pb-3">
