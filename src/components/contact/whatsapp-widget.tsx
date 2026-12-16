@@ -103,7 +103,7 @@ export function WhatsAppWidget() {
   const [typed, setTyped] = useState(false);
   useEffect(() => {
     if (!open) return;
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1000;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300;
     const timer = window.setTimeout(() => setTyped(true), delay);
     return () => {
       window.clearTimeout(timer);
@@ -125,7 +125,7 @@ export function WhatsAppWidget() {
         hidden={!open}
         className={cn(
           "pointer-events-auto w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
-          "animate-fade-up motion-reduce:animate-none",
+          "animate-[fade-up_0.2s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none",
         )}
       >
         <div className="flex items-center justify-between gap-4 bg-accent px-6 py-5 text-white">
