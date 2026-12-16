@@ -18,9 +18,17 @@ import { whatsappHref } from "@/lib/site";
  */
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { locale } = await getI18n();
-  const text = accessoriesPageText(locale);
-  return pageMetadata({ title: text.title, description: text.intro.slice(0, 170), path: ACCESSORIES_PATH, locale });
+  const { locale, t } = await getI18n();
+
+  return pageMetadata({
+    title: t("Accessoires: kabels, laders en headsets", "Accessories: cables, chargers and headsets"),
+    description: t(
+      "Oplaadkabels, snelladers, headsets en handige gadgets bij Phone Repairs in Den Bosch. Vraag via WhatsApp of iets op voorraad is.",
+      "Charging cables, fast chargers, headsets and handy gadgets at Phone Repairs in Den Bosch. Ask on WhatsApp if something is in stock.",
+    ),
+    path: ACCESSORIES_PATH,
+    locale,
+  });
 }
 
 export default async function AccessoriesPage() {
