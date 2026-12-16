@@ -45,6 +45,22 @@
       "prices": [],
       "body": [],
       "image": {}
+    },
+    {
+      "heading": "Welke onderdelen worden herkend?",
+      "intro": [
+        "Een overzicht over onderdeelherkenning vind je hieronder."
+      ],
+      "body": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "image": {
+        "src": "/wp-content/uploads/2026/12/iphone-onderdelen-herkenning.webp",
+        "alt": "Overzicht van iPhone-onderdelen en hun onderdeelherkenning: achterkant, batterij, camera achterkant, Face ID en midframe worden als Apple origineel herkend, pulled onderdelen als gebruikt.",
+        "width": 800,
+        "height": 533
+      }
     }
   ],
   "unconfirmed": [],
