@@ -16,9 +16,9 @@ export function ClearSearch({ onClear }: { onClear: () => void }) {
       }}
       className="absolute top-1/2 right-1.5 grid size-11 -translate-y-1/2 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-accent"
     >
-      {/* Grey dot with a white cross (client request 2026-12-13); the button around it stays 44px to tap. */}
-      <span className="grid size-7 place-items-center rounded-full bg-[#a8a8a8] text-white [corner-shape:round]">
-        <X className="size-5" strokeWidth={3.5} aria-hidden />
+      {/* Same look as the chat close button (client request 2026-12-16); the button around it stays 44px to tap. */}
+      <span className="grid size-10 place-items-center rounded-full bg-black/25 text-white transition-colors hover:bg-black/40">
+        <X className="size-5" aria-hidden />
       </span>
     </button>
   );
