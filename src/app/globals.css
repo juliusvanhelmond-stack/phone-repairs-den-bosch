@@ -354,7 +354,7 @@
   }
 }
 
-/* Nudge on the WhatsApp buttons: two clear pulses (grow + fading green ring) 4 s after the page loads (client request 2026-12-16). */
+/* Nudge on the WhatsApp buttons: two clear pulses (grow + fading green ring) 6 s after the page loads (client request 2026-12-16). */
 @keyframes wa-nudge {
   0% { transform: scale(1); outline: 3px solid rgb(80 255 120 / 0.85); outline-offset: 0; }
   35% { transform: scale(1.12); }
@@ -362,7 +362,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .wa-nudge {
-    animation: wa-nudge 1.6s ease-out 4s 2;
+    animation: wa-nudge 1.6s ease-out 6s 2;
   }
 }
 
@@ -374,7 +374,7 @@
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .wa-nudge {
-    animation: wa-nudge-desktop 1.6s ease-out 4s 3;
+    animation: wa-nudge-desktop 1.6s ease-out 6s 3;
   }
 }
 
