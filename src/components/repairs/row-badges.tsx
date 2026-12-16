@@ -12,6 +12,7 @@ export function RowBadges({ links, t, small }: { links: Partial<ReturnType<typeo
     <>
       {links.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={links.waterschade} small={small} />}
       {links.original && <OriginalBadge label={t("Origineel", "Original")} href={links.original} small={small} />}
+      {links.originalPulled && <OriginalBadge label={t("Origineel pulled", "Original pulled")} href={links.originalPulled} small={small} />}
       {links.softOled && <OriginalBadge label="Soft OLED" href={links.softOled} small={small} />}
     </>
   );
