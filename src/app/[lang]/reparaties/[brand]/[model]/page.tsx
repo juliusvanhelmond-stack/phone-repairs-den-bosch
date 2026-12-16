@@ -131,7 +131,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
           `Is your ${device.name} broken? At Phone Repairs in Den Bosch it is repaired by appointment. ${quick ? "Most repairs are done within 30 minutes while you watch. " : ""}Device or problem not listed? Not sure what's wrong? Get in touch and we'll gladly help you figure it out.`,
         )}
         aside={
-          <figure className="relative flex h-44 flex-col sm:h-auto sm:aspect-[4/3.4] tone-light overflow-hidden rounded-[var(--radius-panel)] bg-white ring-1 ring-line">
+          <figure className="relative flex h-44 flex-col sm:h-auto sm:aspect-[4/3.4] tone-light photo-stage overflow-hidden rounded-[var(--radius-panel)] ring-1 ring-line">
             <div className="relative flex min-h-0 flex-1 items-center justify-center p-4 sm:p-[8%]">
               <DevicePhoto
                 device={device}
@@ -142,7 +142,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
             </div>
             {/* Open Icecat licence: copyright notice on each page with the photo; full text in the footer. */}
             {device.photoCredit === "icecat" && (
-              <figcaption className="absolute right-3 bottom-2 text-[0.6875rem] text-muted">
+              <figcaption className="absolute right-3 bottom-2 text-[0.6875rem] text-muted dark:text-white/60">
                 {t("Productfoto: Icecat", "Product photo: Icecat")}
               </figcaption>
             )}
