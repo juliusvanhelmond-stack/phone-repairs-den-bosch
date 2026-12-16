@@ -64,6 +64,7 @@ export type NavData = ReturnType<typeof getNavData>;
 /** Serialisable menu data built on the server and passed to the client header. */
 export function getNavData(locale: Locale) {
   return {
+    main: mainNav,
     categories: categories.map((c) => localizeCategory(c, locale)).map((c) => ({
       id: c.id,
       name: c.plural,
