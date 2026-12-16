@@ -10,10 +10,10 @@ import { pageMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return pageMetadata({
-    title: t("Werkwijze", "How it works"),
+    title: t("Zo werkt een reparatie", "How a repair works"),
     description: t(
-      "Zo werkt een reparatie bij Phone Repairs: kies je toestel, maak een afspraak en kijk mee terwijl je toestel wordt gerepareerd.",
-      "How a repair at Phone Repairs works: choose your device, make an appointment and watch while your device is repaired.",
+      "Toestel kiezen, afspraak maken en meekijken: zo werkt een reparatie bij Phone Repairs in Den Bosch, met de prijs vooraf en originele onderdelen.",
+      "Choose your device, book an appointment and watch: how a repair works at Phone Repairs in Den Bosch, with the price upfront and original parts.",
     ),
     path: "/werkwijze",
     locale,
