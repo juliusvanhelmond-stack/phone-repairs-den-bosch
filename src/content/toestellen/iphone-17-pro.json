@@ -16,16 +16,17 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen Phone Repairs Soft OLED",
+      "label": "Scherm vervangen Phone Repairs soft OLED",
       "price": "€225,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": true,
       "waterschade": false,
       "links": [
         {
-          "text": "Phone Repairs Soft OLED",
+          "text": "Phone Repairs soft OLED",
           "href": "/iphone-premium-oled-scherm"
         }
       ]
@@ -35,8 +36,8 @@
       "price": "€350,-",
       "repairId": "scherm-vervangen",
       "popular": true,
-      "original": false,
-      "originalPulled": true,
+      "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -48,10 +49,11 @@
     },
     {
       "label": "Scherm vervangen origineel Apple service pack",
-      "price": "€475,-",
+      "price": "€435,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -66,8 +68,8 @@
       "price": "€100,-",
       "repairId": "batterij-vervangen",
       "popular": false,
-      "original": false,
-      "originalPulled": true,
+      "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -83,6 +85,7 @@
       "repairId": "batterij-vervangen",
       "popular": true,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -94,10 +97,11 @@
     },
     {
       "label": "Oplaadpoort vervangen origineel Apple Service pack",
-      "price": "€150,-",
+      "price": "€140,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -113,6 +117,7 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -128,6 +133,7 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -143,48 +149,18 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
-    },
-    {
-      "label": "Camera's aan de achterkant origineel pulled vervangen",
-      "price": "€170,-",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": false,
-      "originalPulled": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": [
-        {
-          "text": "origineel pulled",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
-    },
-    {
-      "label": "Camera's aan de achterkant origineel Apple service pack vervangen",
-      "price": "€345,-",
-      "repairId": "camera-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": [
-        {
-          "text": "origineel Apple service pack",
-          "href": "/iphone-onderdelen-kalibreren"
-        }
-      ]
     },
     {
       "label": "Face ID true depth camera / front camera module origineel pulled vervangen",
       "price": "€275,-",
       "repairId": "camera-repareren",
       "popular": false,
-      "original": false,
-      "originalPulled": true,
+      "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -195,6 +171,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -210,19 +187,53 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
     },
     {
       "label": "Taptic Engine vervangen",
-      "price": "€110,-",
+      "price": "€150,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
+    },
+    {
+      "label": "Camera's aan de achterkant origineel pulled vervangen",
+      "price": "€170,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
+      "label": "Camera's aan de achterkant origineel Apple service pack vervangen",
+      "price": "€375,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "origineel Apple service pack",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
     },
     {
       "label": "Gesprekspartner hoort mij niet, microfoon origineel Apple service pack vervangen",
@@ -230,6 +241,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -241,10 +253,11 @@
     },
     {
       "label": "Ik hoor mijn gesprekspartner niet, oorluidspreker origineel Apple service pack vervangen",
-      "price": "€125,-",
+      "price": "€150,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -255,11 +268,12 @@
       ]
     },
     {
-      "label": "Handsfree/muziek luidspreker defect vervangen. Origineel Apple service pack",
-      "price": "€125,-",
+      "label": "Handsfree/muziek luidspreker defect origineel Apple service pack vervangen",
+      "price": "€150,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -275,6 +289,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -285,6 +300,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": []
@@ -295,6 +311,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
