@@ -16,10 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
     .map((g) => g.place);
   const list = (and: string) => `${places.slice(0, 7).join(", ")} ${and} ${t("meer", "more")}`;
   return pageMetadata({
-    title: t("Werkgebied", "Service area"),
+    title: t("Telefoonreparatie in Den Bosch en omgeving", "Phone repair in Den Bosch and surroundings"),
     description: t(
-      `Phone Repairs zit in Den Bosch en helpt ook klanten uit ${list("en")}.`,
-      `Phone Repairs is based in Den Bosch and also helps customers from ${list("and")}.`,
+      `Phone Repairs zit in Den Bosch en repareert ook voor klanten uit ${list("en")}. Altijd op afspraak.`,
+      `Phone Repairs is in Den Bosch and also repairs for customers from ${list("and")}. Always by appointment.`,
     ),
     path: "/werkgebied",
     locale,
