@@ -168,7 +168,7 @@ export function WhatsAppWidget() {
               ))}
             </div>
           )}
-          <p className="mt-3 mb-1 text-xs text-[#171717] dark:text-[#F2F4F3]">
+          <p className="mt-3 mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
             {t("Ik reageer meestal binnen 10 minuten op je bericht (soms kan het iets langer zijn, ik ben een mens geen AI-bot) Ik ben dagelijks bereikbaar van 10:00 tot 20:00 uur.", "I usually reply to your message within 10 minutes (sometimes it can take a little longer, I'm a human, not an AI bot) I'm available daily from 10:00 to 20:00.")}
           </p>
         </div>
