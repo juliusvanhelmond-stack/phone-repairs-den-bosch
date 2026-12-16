@@ -15,10 +15,10 @@ import blogIcon from "@/assets/page-icons/blog-overzicht.png";
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return pageMetadata({
-    title: "Blog",
+    title: t("Blog: tips over je telefoon en batterij", "Blog: tips for your phone and battery"),
     description: t(
-      "Tips en uitleg van Phone Repairs over waterschade, batterijen, schermen en het beschermen van je telefoon.",
-      "Tips and explanations from Phone Repairs about water damage, batteries, screens and protecting your smartphone.",
+      "Praktische tips van Phone Repairs in Den Bosch over waterschade, batterijen, schermen en het beschermen van je telefoon.",
+      "Practical tips from Phone Repairs in Den Bosch on water damage, batteries, screens and protecting your smartphone.",
     ),
     path: "/blog-post",
     locale,
