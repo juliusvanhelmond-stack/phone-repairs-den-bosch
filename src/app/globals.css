@@ -239,7 +239,7 @@
   }
 }
 
-/* Stage behind device photos (client requests 2026-12-16): white in the light theme, dark with a green glow in the dark theme. */
+/* Stage behind device photos (client request 2026-12-16): white in the light theme, dark with a green glow in the dark theme. */
 @layer components {
   .photo-stage {
     background: #ffffff;
