@@ -6,7 +6,7 @@
   "order": 90020,
   "releaseYear": "2024",
   "art": "phone-punch-hole",
-  "photo": "/images/toestellen/motorola-moto-g85/photo.webp",
+  "photo": "/images/toestellen/motorola-moto-g85/photo.jpg",
   "popular": false,
   "aliases": [
     "XT2427"
@@ -18,7 +18,9 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -27,7 +29,9 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -36,7 +40,9 @@
       "repairId": "auto",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -45,7 +51,9 @@
       "repairId": "auto",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -54,6 +62,7 @@
       "repairId": "auto",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": []
