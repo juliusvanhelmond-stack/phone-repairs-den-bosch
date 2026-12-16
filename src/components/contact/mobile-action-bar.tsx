@@ -1,7 +1,6 @@
 import { Phone } from "lucide-react";
 import { OpeningDot } from "@/components/contact/martijn-avatar";
 import { WhatsAppLogo } from "@/components/contact/whatsapp-logo";
-import { WhatsAppNotifyDot } from "@/components/contact/whatsapp-notify";
 import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 
@@ -41,7 +40,6 @@ export async function MobileActionBar() {
             WhatsApp
             {/* Green during opening hours, orange outside them; bottom-right corner of the button (client request 2026-12-16). */}
             <OpeningDot className="right-2 bottom-2" />
-            <WhatsAppNotifyDot />
           </a>
         )}
       </nav>
