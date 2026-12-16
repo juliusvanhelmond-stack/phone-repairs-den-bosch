@@ -263,13 +263,15 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
           />
         </a>
   );
+  // Alleen een korte tekst boven een afbeelding wordt gecentreerd; secties met lijsten of veel tekst blijven links.
+  const center = !!section.image && section.intro.length < 2 && !section.body.length && !section.bullets.length && !section.steps.length;
   const mentionsTerms = [...section.intro, ...section.body, ...section.bullets, ...section.steps].some((x) => TERMS.test(x));
   return (
     <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9">
-      <h2 className="text-title font-semibold text-ink">{section.heading}</h2>
+      <h2 className={`text-title font-semibold text-ink ${center ? "text-center" : ""}`}>{section.heading}</h2>
       {section.intro.map((p, i) => (
         <Fragment key={p}>
-          <p className="mt-4 leading-relaxed text-muted">{linkTerms(p)}</p>
+          <p className={`mt-4 leading-relaxed text-muted ${center ? "text-center" : ""}`}>{linkTerms(p)}</p>
           {/* The image can sit between the paragraphs (CMS "Plek: na alinea nummer", client request 2026-12-06). */}
           {after === i + 1 && image}
         </Fragment>
