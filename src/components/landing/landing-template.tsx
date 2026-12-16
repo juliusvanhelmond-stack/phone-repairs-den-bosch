@@ -252,7 +252,7 @@ const linkTerms = (text: string) =>
 function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
   const after = section.image?.after && section.image.after <= section.intro.length ? section.image.after : undefined;
   const image = section.image && (
-        <a href={section.image.src} target="_blank" rel="noopener" className={`mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
+        <a href={section.image.src} target="_blank" rel="noopener" className={`mx-auto mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
           <Image
             src={section.image.src}
             alt={section.image.alt}
