@@ -36,7 +36,8 @@
       "price": "€155,-",
       "repairId": "scherm-vervangen",
       "popular": false,
-      "original": true,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -66,7 +67,8 @@
       "price": "€75,-",
       "repairId": "batterij-vervangen",
       "popular": true,
-      "original": true,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -136,7 +138,8 @@
       "price": "€100,-",
       "repairId": "camera-repareren",
       "popular": false,
-      "original": true,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "waterschade": false,
       "links": [

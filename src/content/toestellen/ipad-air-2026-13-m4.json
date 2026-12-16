@@ -20,7 +20,8 @@
       "price": "€365,-",
       "repairId": "auto",
       "popular": false,
-      "original": true,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "waterschade": false,
       "links": []

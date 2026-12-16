@@ -36,7 +36,8 @@
       "price": "€395,-",
       "repairId": "scherm-vervangen",
       "popular": true,
-      "original": true,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "waterschade": false,
       "links": [

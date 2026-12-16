@@ -98,7 +98,7 @@ export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
 /** Explanation page for water damage repairs (kept on its original URL). */
 export const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
 
-type BadgeRow = { repairId: string | null; original: boolean; softOled?: boolean; waterschade?: boolean; links?: { text: string; href: string }[] };
+type BadgeRow = { repairId: string | null; original: boolean; originalPulled?: boolean; softOled?: boolean; waterschade?: boolean; links?: { text: string; href: string }[] };
 /**
  * Link of each badge a price row shows ("Waterschade", "Origineel", "Soft OLED"), the same on the device page
  * and in the search (client requests 2026-12-14/15): the row's own quality link first, else the explanation page.
@@ -115,6 +115,7 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
   return {
     waterschade: row.waterschade ? WATER_DAMAGE_PAGE : undefined,
     original: row.original ? (quality(/^origineel/i) ?? originalPage) : undefined,
+    originalPulled: row.originalPulled ? (quality(/^origineel/i) ?? originalPage) : undefined,
     softOled: row.softOled ? (quality(/oled/i) ?? SOFT_OLED_PAGE) : undefined,
   };
 }

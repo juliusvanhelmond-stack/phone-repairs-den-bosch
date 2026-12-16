@@ -980,7 +980,7 @@ type PriceOption = {
   popular: boolean;
   original?: boolean;
   softOled?: boolean;
-  badges?: { waterschade?: string; original?: string; softOled?: string };
+  badges?: { waterschade?: string; original?: string; originalPulled?: string; softOled?: string };
 };
 
 /** Price rows per device, fetched once from the prerendered /api/prijzen/[device]. */

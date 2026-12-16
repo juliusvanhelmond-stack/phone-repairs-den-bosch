@@ -271,6 +271,11 @@ export default config({
               description: "Toont het label 'Origineel' bij deze reparatie (niet bij accessoires).",
               defaultValue: true,
             }),
+            originalPulled: fields.checkbox({
+              label: "Origineel pulled",
+              description: "Toont het label 'Origineel pulled' (met link naar de uitlegpagina) bij deze reparatie.",
+              defaultValue: false,
+            }),
             softOled: fields.checkbox({
               label: "Soft OLED",
               description: "Toont het label 'Soft OLED' (met link naar de uitlegpagina) bij deze reparatie.",

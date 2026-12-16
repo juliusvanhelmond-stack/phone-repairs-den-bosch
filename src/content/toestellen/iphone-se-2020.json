@@ -30,7 +30,8 @@
       "price": "€60,-",
       "repairId": "batterij-vervangen",
       "popular": false,
-      "original": true,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "waterschade": false,
       "links": [
