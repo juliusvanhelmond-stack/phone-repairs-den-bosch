@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Clock } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,23 @@ function useToday() {
     setToday(amsterdamDay());
   }, []);
   return today;
+}
+
+/** Clock icon: green while the shop is open, red after closing time (Den Bosch time, re-checked every minute). */
+export function OpeningClock({ className }: { className?: string }) {
+  const [open, setOpen] = useState(true);
+  useEffect(() => {
+    const check = () => {
+      const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+      const d = site.openingHours.days.find((x) => x.day === amsterdamDay());
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the time is only known in the browser
+      setOpen(!!d && !d.closed && p >= d.opens && p < d.closes);
+    };
+    check();
+    const id = setInterval(check, 60_000);
+    return () => clearInterval(id);
+  }, []);
+  return <Clock className={cn(className, open ? "text-accent-strong" : "text-red-400")} aria-hidden />;
 }
 
 const HOLIDAY_NOTE = "Op feestdagen gelden de openingstijden van zondag.";
