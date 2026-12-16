@@ -23,6 +23,58 @@ const IPHONE_TYPOS =
 const IPHONE_TYPO = new RegExp(`\\b(?:(?:aai|ai|i)[\\s-]+(?:phone|fone|foon)|${IPHONE_TYPOS.replaceAll(" ", "|")})(?![a-z])`, "gi");
 export const fixSpelling = (query: string) => query.replace(IPHONE_TYPO, "iphone ").trim();
 
+/** Restricted Damerau-Levenshtein distance (a swap of two letters counts as one), stopping early above `max`. */
+function distance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/** Sounds the client hears often that are too far from the right word for the typo check below. */
+const SOUNDS: Record<string, string> = {
+  shaomi: "xiaomi", shiaomi: "xiaomi", chaomi: "xiaomi", sjaomi: "xiaomi", hoeawei: "huawei", wawei: "huawei", sumsung: "samsung",
+  opo: "oppo", mx: "max", maks: "max", pls: "plus", ulr: "ultra",
+};
+
+/**
+ * Typos in the words of a query (client request 2026-12-16: "zoek alle misspellingen"): a run of 4 or more letters
+ * that starts no word of the catalogue becomes the closest catalogue word, one letter off ("samsng", "ultar",
+ * "flod8"), two for long words ("galaxie"). Words that do start a catalogue word ("galax") stay as typed.
+ */
+export function fixTypos(query: string, vocabulary: Set<string>): string {
+  const known = [...vocabulary].filter((w) => /^[a-z]{3,}$/.test(w));
+  return normalizeSearch(query).replace(/[a-z]{2,}/g, (run) => {
+    if (known.some((w) => w.startsWith(run))) return run;
+    if (SOUNDS[run]) return SOUNDS[run];
+    if (run.length < 4) return run;
+    const max = run.length >= 7 ? 2 : 1;
+    let best = run;
+    let bestDistance = max + 1;
+    for (const w of known) {
+      const dist = distance(run, w, max);
+      if (dist < bestDistance) [best, bestDistance] = [w, dist];
+    }
+    return best;
+  });
+}
+
+/**
+ * Spaces typed in other places than in the name (client request 2026-12-16): "fold8" is the Fold 8, "s25ultra" the
+ * S25 Ultra, "one plus" OnePlus. The query without spaces must start at the start of a word of the name.
+ */
+export function matchesCompact(terms: string[], hay: string[]): boolean {
+  const q = terms.join("");
+  return q.length > 0 && hay.some((_, i) => hay.slice(i).join("").startsWith(q));
+}
+
 /**
  * The ways a visitor writes the model numbers in an alias: without dashes, without the letters in front ("a2161" →
  * 2161) or before the dash ("XQ-CT54" → ct54), and for Samsung also s721b and sm721b (letter skipped).
@@ -88,12 +140,13 @@ export function matchesDevice(query: string, device: SearchableDevice, withAlias
   const brandWords = new Set(device.brandNames.flatMap(words));
   const names = [device.name, ...(withAliases ? device.aliases : [])].map(words);
   const candidates = names.flatMap((n) => device.brandNames.map((b) => [...words(b), ...n]).concat([n]));
-  if (candidates.some((hay) => matchesInOrder(terms, hay))) return true;
+  const fits = (t: string[], hay: string[]) => matchesInOrder(t, hay) || matchesCompact(t, hay);
+  if (candidates.some((hay) => fits(terms, hay))) return true;
   if (withAliases && matchesModelNumber(query, device.aliases, device.brandNames)) return true;
   // "samsung s25": drop complete brand words typed in front of the model name.
   let i = 0;
   while (i < terms.length - 1 && brandWords.has(terms[i])) i++;
-  return i > 0 && names.some((hay) => matchesInOrder(terms.slice(i), hay));
+  return i > 0 && names.some((hay) => fits(terms.slice(i), hay));
 }
 
 /**
@@ -189,11 +242,23 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
   });
 }
 
+const vocabularies = new WeakMap<SearchableDevice[], Set<string>>();
+function vocabularyOf(devices: SearchableDevice[]) {
+  let v = vocabularies.get(devices);
+  if (!v) {
+    v = new Set(devices.flatMap((d) => [d.name, d.series, ...d.brandNames, ...d.aliases].flatMap(words)));
+    vocabularies.set(devices, v);
+  }
+  return v;
+}
+
 /** Matching devices for a query, ranked. */
 export function searchDevices<T extends SearchableDevice>(devices: T[], query: string): T[] {
-  const fixed = fixSpelling(query);
+  const spelled = fixSpelling(query);
+  const fixed = fixTypos(spelled, vocabularyOf(devices));
   return rankDevices(
-    devices.filter((d) => matchesDevice(fixed, d)),
+    // The query as typed still counts, so a model number is never "corrected".
+    devices.filter((d) => matchesDevice(fixed, d) || matchesDevice(spelled, d)),
     fixed,
   );
 }
