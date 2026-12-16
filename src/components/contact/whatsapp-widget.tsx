@@ -1,25 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import { MessageCircle, X } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
-import { WHATSAPP_NOTIFY_EVENT, WhatsAppNotifyDot } from "@/components/contact/whatsapp-notify";
-import { parsePublicPath } from "@/lib/i18n";
+import { WhatsAppNotifyDot } from "@/components/contact/whatsapp-notify";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
 
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
-
-function readSeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 function markSeen() {
   try {
@@ -31,16 +21,12 @@ function markSeen() {
 
 /**
  * Floating WhatsApp button with the chat prompt from the current site.
- * The panel never opens by itself: once per session, after the visitor has read part of a page
- * (scroll depth) or stayed a while, a notification bullet appears on the WhatsApp button (the
- * launcher on desktop, the bottom bar on mobile; client requests 2026-10-14 and 2026-10-16).
- * Not on the appointment and contact pages, where the options are already on screen.
+ * The panel never opens by itself and no notification bullet is shown (removed on client request 2026-12-16).
  */
 export function WhatsAppWidget() {
   const { locale, t } = useI18n();
   const wa = whatsappCopy(locale);
   const href = whatsappHref(locale === "en" ? whatsappMessage({ locale }) : undefined);
-  const pathname = parsePublicPath(usePathname()).nlPath;
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const titleId = useId();
@@ -53,29 +39,6 @@ export function WhatsAppWidget() {
     // The launcher is hidden while the window is open: focus it once it is back.
     if (restoreFocus) requestAnimationFrame(() => launcherRef.current?.focus());
   }, []);
-
-  useEffect(() => {
-    if (!wa || pathname === "/afspraak" || pathname === "/contact" || readSeen()) return;
-    const depth = pathname === "/" ? 0.55 : 0.4;
-    let done = false;
-    const show = () => {
-      if (done || readSeen()) return;
-      done = true;
-      markSeen();
-      // A notification bullet on the WhatsApp button instead of a panel over the page (mobile and desktop).
-      window.dispatchEvent(new Event(WHATSAPP_NOTIFY_EVENT));
-    };
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max >= depth) show();
-    };
-    const timer = window.setTimeout(show, 25_000);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [wa, pathname]);
 
   useEffect(() => {
     if (!open) return;
