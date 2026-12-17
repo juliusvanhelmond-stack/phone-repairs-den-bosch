@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { KiyohFloat } from "@/components/contact/kiyoh";
 import { MobileActionBar } from "@/components/contact/mobile-action-bar";
+import { LiquidGlassFilter } from "@/components/theme/liquid-glass-filter";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
@@ -81,6 +82,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <BackToTop />
           <ScrollToTop />
           <WhatsAppWidget />
+          <LiquidGlassFilter />
           <Squircles />
           <JsonLd data={localBusinessJsonLd()} />
         </LocaleProvider>
