@@ -118,10 +118,10 @@ if (!wa || !href) return null;
               </h2>
               <p className="text-sm text-black">Mobile Device Engineer</p>
               {/* Status under name and title, in the colour of the photo's dot (client request 2026-12-16). */}
-              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white py-0.5 pr-2.5 pl-2 text-accent-strong text-xs font-semibold tracking-wide uppercase">
+              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white py-1 pr-3 pl-2.5 text-black text-xs font-semibold tracking-wide uppercase">
                 <span
                   aria-hidden
-                  className={cn("size-2 rounded-full", online ? "bg-[#16a34a]" : "bg-red-500")}
+                  className={cn("size-2.5 rounded-full ring-2 ring-black", online ? "bg-[#16a34a]" : "bg-red-500")}
                 />
                 {online ? "Online" : "Offline"}
               </p>
