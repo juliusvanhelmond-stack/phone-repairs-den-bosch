@@ -17,13 +17,13 @@ const subscribe = () => () => {};
  * WhatsApp hours and a red one outside them. The dot only appears in the browser, so the
  * prerendered page never shows a stale status.
  */
-export function MartijnAvatar({ size, className }: { size: number; className?: string }) {
+export function MartijnAvatar({ size, className, showDot = true }: { size: number; className?: string; showDot?: boolean }) {
   const online = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
   return (
     <span className={cn("relative shrink-0", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny inline photo */}
       <img src={martijnAvatar} alt="" width={size} height={size} style={{ width: size, height: size }} className="rounded-full object-cover ring-2 ring-white" />
-      {online !== null && (
+      {showDot && online !== null && (
         <span
           aria-hidden
           className={cn(
