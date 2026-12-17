@@ -47,7 +47,7 @@
       "links": []
     },
     {
-      "label": "batterij vervangen",
+      "label": "Batterij vervangen",
       "price": "€65,-",
       "repairId": "batterij-vervangen",
       "popular": false,
@@ -81,7 +81,7 @@
     },
     {
       "label": "Camera main achterkant vervangen",
-      "price": "€85,-",
+      "price": "€125,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
