@@ -580,6 +580,9 @@ function ModelSearch({
 }) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
+const [dismissed, setDismissed] = useState(false);
+const boxRef = useRef<HTMLDivElement>(null);
+useEffect(() => { const out = (e: Event) => { if (!boxRef.current?.contains(e.target as Node)) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
   const brandById = useMemo(() => new Map(brands.map((b) => [b.id, b])), [brands]);
   const labelOf = useCallback(
     (d: FinderDevice) => {
@@ -596,7 +599,7 @@ function ModelSearch({
       })),
     [devices, brandById, labelOf],
   );
-  const results = useMemo(() => (query.trim() ? searchDevices(searchable, query) : null), [searchable, query]);
+  const results = useMemo(() => (query.trim() && !dismissed ? searchDevices(searchable, query) : null), [searchable, query, dismissed]);
   const showList = !dropdown || results !== null;
 
   const groups = useMemo(() => {
@@ -618,7 +621,7 @@ function ModelSearch({
 
   return (
     <Command
-      label={t("Zoek je model", "Find your model")}
+      label={t("Zoek je model", "Find your model")} ref={boxRef}
       loop
       // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
       shouldFilter={false}
@@ -628,9 +631,9 @@ function ModelSearch({
       <div className="relative">
         <Command.Input
           value={query}
-          onValueChange={setQuery}
+          onValueChange={(v) => { setQuery(v); setDismissed(false); }}
           placeholder={placeholder}
-          autoFocus={autoFocus}
+          autoFocus={autoFocus} onFocus={() => setDismissed(false)}
           className="h-[3.25rem] w-full bg-transparent pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] dark:text-ink dark:placeholder:text-[#a3a3a3]"
         />
         {query && <ClearSearch onClear={() => setQuery("")} />}
