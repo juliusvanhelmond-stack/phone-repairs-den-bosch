@@ -54,8 +54,8 @@ export const mainNav = [
       { label: "Bekijk jouw reparatieprijs", labelEn: "See your repair price", href: "/werkwijze#toestel-zoeken" },
     ],
   },
-  { label: "Over ons", labelEn: "About", href: "/over-ons" },
   { label: "Veelgestelde vragen", labelEn: "FAQ", href: "/veelgestelde-vragen" },
+  { label: "Over ons", labelEn: "About", href: "/over-ons" },
   { label: "Contact", labelEn: "Contact", href: "/contact" },
 ] as const;
 
