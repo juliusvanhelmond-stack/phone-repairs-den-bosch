@@ -41,7 +41,7 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
   const current = (
     <span aria-current="true" className={cn(chip, "bg-mist text-ink ring-1 ring-line")}>
       <Flag code={locale === "nl" ? "nl" : "en"} />
-      {locale === "nl" ? "NL" : "EN"}
+      <span className="sr-only md:not-sr-only">{locale === "nl" ? "NL" : "EN"}</span>
     </span>
   );
   const other = (
@@ -54,7 +54,7 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
       className={cn(chip, "text-ink-soft transition-colors hover:bg-mist hover:text-ink")}
     >
       <Flag code={target} />
-      {target === "en" ? "EN" : "NL"}
+      <span className="sr-only md:not-sr-only">{target === "en" ? "EN" : "NL"}</span>
     </a>
   );
   return (
