@@ -39,7 +39,7 @@ export async function MobileActionBar() {
             <WhatsAppLogo className="size-6" />
             WhatsApp
             {/* Green during opening hours, red outside them; badge on the top-right corner of the button, like an iPhone notification badge (client request 2026-12-16). */}
-            <OpeningDot className="top-1.5 right-2" />
+            <OpeningDot className="-top-1 -right-1" />
           </a>
         )}
       </nav>
