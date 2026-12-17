@@ -300,10 +300,11 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
           </VisuallyHidden.Root>
           <div className="flex h-16 items-center justify-between px-4">
             <Logo onClick={close} />
-            <Dialog.Close asChild>
-              <Button variant="secondary" size="icon" aria-label={t("Menu sluiten", "Close menu")}>
-                <X className="size-5" />
-              </Button>
+            {/* The same grey chip as the menu's + buttons (client request 2026-12-17); the button around it keeps a 40px tap target. */}
+            <Dialog.Close aria-label={t("Menu sluiten", "Close menu")} className="group -mr-1 grid size-10 shrink-0 place-items-center">
+              <span className="grid size-8 place-items-center rounded-full bg-mist text-ink ring-1 ring-line transition-colors group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
+                <X className="size-4" aria-hidden />
+              </span>
             </Dialog.Close>
           </div>
           <nav className="flex-1 overflow-y-auto px-4 pb-6" aria-label={t("Mobiel menu", "Mobile menu")}>
