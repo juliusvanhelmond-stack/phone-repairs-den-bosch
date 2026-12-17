@@ -18,6 +18,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -28,16 +29,18 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "€95,-",
+      "price": "€105,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -48,6 +51,7 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -58,6 +62,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -68,6 +73,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -78,6 +84,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -88,7 +95,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -97,6 +106,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": []
