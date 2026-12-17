@@ -40,7 +40,7 @@ export async function Hero() {
           <div className="max-md:relative md:contents">
           <div className="min-w-0 flex-1 md:contents">
           {/* On phones the H1 is the big title of the compact hero (client request 2026-12-06); from md it is the chip. */}
-          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:flex max-md:min-h-[calc(clamp(9.775rem,34vw,17rem)*0.6)] max-md:items-center max-md:py-0 max-md:pr-[calc(clamp(9.775rem,34vw,17rem)+0.75rem)] max-md:pl-0">
+          <div className="hero-h1 liquid-glass [--lg-tint:62%] mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:flex max-md:min-h-[calc(clamp(9.775rem,34vw,17rem)*0.6)] max-md:items-center max-md:py-0 max-md:pr-[calc(clamp(9.775rem,34vw,17rem)+0.75rem)] max-md:pl-0">
             {/* White icon in the dark theme, like the photo cards (client request 2026-10-29). */}
             <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent dark:bg-white/10 dark:text-white max-md:hidden">
               <MapPin className="size-4" aria-hidden />
@@ -90,7 +90,7 @@ export async function Hero() {
               .filter((c) => !HERO_POINT_CLAIMS.includes(c.id))
               .map((c) => localizeClaim(c, locale))
               .map((c) => (
-                <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl bg-surface px-1.5 py-3 text-center ring-1 ring-line">
+                <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl liquid-glass [--lg-tint:58%] px-1.5 py-3 text-center">
                   <ContentIcon name={c.icon} className="size-6 text-accent" />
                   <span className="text-[0.75rem] leading-tight font-semibold text-ink">{c.title}</span>
                 </li>
@@ -156,7 +156,7 @@ function FloatingCard({
 }) {
   return (
     <div
-      className={`glass absolute flex animate-fade-up items-center gap-3 rounded-2xl py-2.5 pr-4 pl-2.5 ${className}`}
+      className={`liquid-glass [--lg-tint:62%] absolute flex animate-fade-up items-center gap-3 rounded-2xl py-2.5 pr-4 pl-2.5 ${className}`}
       style={{ animationDelay: delay }}
       aria-hidden
     >
