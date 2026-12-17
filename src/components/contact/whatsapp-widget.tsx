@@ -12,7 +12,7 @@ const SEEN_KEY = "pr-whatsapp-prompt";
 
 function markSeen() {
   try {
-    document.documentElement.dataset.waSeen = "1"; sessionStorage.setItem(SEEN_KEY, "1");
+    sessionStorage.setItem(SEEN_KEY, "1");
   } catch {
     // Storage blocked: the prompt may show again, which is harmless.
   }
@@ -50,7 +50,7 @@ export function WhatsAppWidget() {
 
   // The mobile bar's WhatsApp button opens this window too (client request 2026-12-15, as on ntrepair.nl).
   useEffect(() => {
-    if (!wa) return; try { if (sessionStorage.getItem(SEEN_KEY)) document.documentElement.dataset.waSeen = "1"; } catch { /* storage blocked */ }
+    if (!wa) return;
     const onClick = (e: MouseEvent) => {
       if (!(e.target instanceof Element) || !e.target.closest("[data-whatsapp-open]")) return;
       e.preventDefault();
