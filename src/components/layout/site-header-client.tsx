@@ -37,7 +37,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300",
         scrolled
-          ? "bg-surface/85 shadow-[0_1px_0_rgb(34_34_34/0.06),0_8px_24px_-16px_rgb(16_111_49/0.14)] backdrop-blur-xl backdrop-saturate-150"
+          ? "liquid-glass [--lg-tint:78%]"
           : "bg-surface/0",
       )}
     >
@@ -78,7 +78,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                     <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180" aria-hidden />
                   </Link>
                   <div className="invisible absolute top-full left-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
-                    <ul className="w-64 rounded-2xl bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line">
+                    <ul className="liquid-glass [--lg-tint:84%] w-64 rounded-2xl p-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
@@ -165,7 +165,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />
       </button>
       <div className="invisible absolute top-full right-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/more:visible group-hover/more:opacity-100 group-focus-within/more:visible group-focus-within/more:opacity-100">
-        <ul className="w-72 rounded-2xl bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line">
+        <ul className="liquid-glass [--lg-tint:84%] w-72 rounded-2xl p-2">
           {items.map((l) => (
             <li key={l.href}>
               <Link
@@ -205,7 +205,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
 function MegaMenu({ nav }: { nav: NavData }) {
   const { t } = useI18n();
   return (
-    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
+    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] liquid-glass [--lg-tint:84%] p-2 lg:grid-cols-[1.2fr_1fr_0.8fr]">
       <div className="space-y-6 p-6">
         {nav.categories.map((cat) => (
           <div key={cat.id}>
