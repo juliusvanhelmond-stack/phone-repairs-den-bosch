@@ -1,4 +1,5 @@
 import { Link } from "@/components/i18n/link";
+import { translateLabel } from "@/lib/translate-label";
 import { MessageCircle, Package, Phone } from "lucide-react";
 import { ContentIcon } from "@/components/repairs/icon";
 import { fromPrice, getBrand, getPriceList, repairPath } from "@/lib/catalog";
@@ -115,7 +116,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const dur = repairDuration(device, row);
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
-            <span className="text-ink-soft" lang="nl">
+            <span className="text-ink-soft" lang={locale}>
               {/* Repair time above the description (client rules 2026-12-15, see repairDuration). */}
               {dur && (
                 <span className="block text-xs font-medium uppercase text-accent-strong">
@@ -125,7 +126,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               )}
               {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
                   text then (client request 2026-12-09). */}
-              <RowLabel row={{ ...row, label: shown.label, ...(row.waterschade ? { links: [] } : {}) }} />
+              <RowLabel row={{ ...row, label: locale === "en" ? translateLabel(shown.label) : shown.label, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} />
               <RowBadges links={badgeLinks({ ...row, original: shown.original }, device)} t={t} />
               {row.popular && (
                 <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
