@@ -1,35 +1,71 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Globe } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { localizePath, parsePublicPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
+function Flag({ code }: { code: "nl" | "en" }) {
+  return code === "nl" ? (
+    <svg viewBox="0 0 22 22" className="size-5 shrink-0 rounded-full" aria-hidden>
+      <rect width="22" height="7.4" fill="#ae1c28" />
+      <rect y="7.3" width="22" height="7.4" fill="#fff" />
+      <rect y="14.6" width="22" height="7.4" fill="#21468b" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 22 22" className="size-5 shrink-0 rounded-full" aria-hidden>
+      <rect width="22" height="22" fill="#1f3a8a" />
+      <path d="M0 0L22 22M22 0L0 22" stroke="#fff" strokeWidth="4" />
+      <path d="M0 0L22 22M22 0L0 22" stroke="#c8102e" strokeWidth="1.5" />
+      <path d="M11 0V22M0 11H22" stroke="#fff" strokeWidth="7" />
+      <path d="M11 0V22M0 11H22" stroke="#c8102e" strokeWidth="4" />
+    </svg>
+  );
+}
+
 /**
- * Links to the same page in the other language. A plain anchor on purpose: the other
- * language has a different root layout, so the switch is a full page load, and
- * prefetching across root params makes the client router refetch in a loop.
+ * NL | EN switch with flags (client request 2026-12-18): the current language is highlighted, the other one links to
+ * the same page in that language. A plain anchor on purpose: the other language has a different root layout, so the
+ * switch is a full page load, and prefetching across root params makes the client router refetch in a loop.
  */
 export function LanguageSwitch({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   const { locale } = useI18n();
   const pathname = usePathname();
   const target = locale === "nl" ? "en" : "nl";
   const href = localizePath(parsePublicPath(pathname).nlPath, target);
-  return (
+  const chip = "inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium";
+  const current = (
+    <span aria-current="true" className={cn(chip, "bg-mist text-ink ring-1 ring-line")}>
+      <Flag code={locale === "nl" ? "nl" : "en"} />
+      {locale === "nl" ? "NL" : "EN"}
+    </span>
+  );
+  const other = (
     <a
       href={href}
       hrefLang={target}
       lang={target}
       onClick={onNavigate}
       aria-label={target === "en" ? "English version of this page" : "Nederlandse versie van deze pagina"}
-      className={cn(
-        "inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink-soft ring-1 ring-line transition-colors hover:bg-mist hover:text-ink",
-        className,
-      )}
+      className={cn(chip, "text-ink-soft transition-colors hover:bg-mist hover:text-ink")}
     >
-      <Globe className="size-4" aria-hidden />
+      <Flag code={target} />
       {target === "en" ? "EN" : "NL"}
     </a>
+  );
+  return (
+    <div className={cn("inline-flex items-center gap-1 rounded-full p-0.5 ring-1 ring-line", className)}>
+      {locale === "nl" ? (
+        <>
+          {current}
+          {other}
+        </>
+      ) : (
+        <>
+          {other}
+          {current}
+        </>
+      )}
+    </div>
   );
 }
