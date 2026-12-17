@@ -21,6 +21,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -31,11 +32,28 @@
       ]
     },
     {
+      "label": "Beeldscherm (LCD) vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "price": "€225,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "originalPulled": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
       "label": "Geen/slecht beeld LCD vervangen incl. nieuw scherm (glas) origineel Apple service pack",
       "price": "€295,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -51,6 +69,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -66,6 +85,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -76,6 +96,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": []
