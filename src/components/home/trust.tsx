@@ -27,7 +27,7 @@ export async function Trust() {
         </Reveal>
         <ul className="mt-14 grid gap-3 max-md:hidden sm:grid-cols-2 lg:grid-cols-3">
           {claims.map((claim) => localizeClaim(claim, locale)).map((c, i) => (
-            <li key={c.id} className="glass-dark rounded-[var(--radius-card)] p-7 lg:p-8">
+            <li key={c.id} className="liquid-glass-dark rounded-[var(--radius-card)] p-7 lg:p-8">
               <Reveal delay={i * 0.04}>
                 <ContentIcon name={c.icon} className="size-6 text-accent-light" />
                 <h3 className="mt-8 text-lg font-semibold tracking-tight">{c.title}</h3>
