@@ -158,7 +158,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
             <h2 className="text-title font-semibold text-ink">{t(`Reparaties en prijzen ${fullName}`, `Repairs and prices ${fullName}`)}</h2>
             <p className="mt-2 text-muted">{t("Alle prijzen zijn inclusief montage en 21% btw.", "All prices include fitting and 21% VAT.")}</p>
             {locale === "en" && (
-              <p className="mt-2 text-sm text-muted">The repair descriptions below are shown as on our Dutch price list.</p>
+              <p className="mt-2 text-sm text-muted">Repair descriptions are translated from our Dutch price list; the prices are the same.</p>
             )}
             {priceList ? (
               <DemoNote className="mt-6">
