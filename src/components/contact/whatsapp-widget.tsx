@@ -111,17 +111,17 @@ if (!wa || !href) return null;
       >
         <div className="flex items-center justify-between gap-4 bg-accent px-6 py-5 text-white">
           <div className="flex min-w-0 items-center gap-3">
-            <MartijnAvatar size={52} />
+            <MartijnAvatar size={52} showDot={false} />
             <div className="min-w-0">
               <h2 id={titleId} className="text-lg leading-tight font-semibold tracking-tight">
                 Martijn
               </h2>
               <p className="text-sm text-black">Mobile Device Engineer</p>
               {/* Status under name and title, in the colour of the photo's dot (client request 2026-12-16). */}
-              <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
+              <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white py-0.5 pr-2.5 pl-2 text-accent-strong text-xs font-semibold tracking-wide uppercase">
                 <span
                   aria-hidden
-                  className={cn("size-2 rounded-full", online ? "bg-[#50ff78] shadow-[0_0_6px_1px_rgba(80,255,120,0.7)]" : "bg-red-500")}
+                  className={cn("size-2 rounded-full", online ? "bg-[#16a34a]" : "bg-red-500")}
                 />
                 {online ? "Online" : "Offline"}
               </p>
