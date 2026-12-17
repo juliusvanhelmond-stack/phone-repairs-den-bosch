@@ -378,9 +378,6 @@
   }
 }
 
-/* No nudge once the chat has been opened (client request 2026-12-17). */
-html[data-wa-seen] .wa-nudge { animation: none; }
-
 /* Logo marquee ("Wij repareren o.a. voor"): the track holds the list twice and slides one copy. */
 @keyframes marquee {
   to {
