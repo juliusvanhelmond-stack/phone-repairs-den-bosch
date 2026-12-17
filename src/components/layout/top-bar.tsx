@@ -29,7 +29,7 @@ export async function TopBar() {
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Language left of the theme switch (client request, 2026-10-19); without the globe on small screens. */}
-          <LanguageSwitch className="max-sm:px-2.5 max-sm:[&_svg]:hidden" />
+          <LanguageSwitch />
           <ThemeToggle />
           {site.reviews?.trustindexId && (
             // Fixed box: the widget loads later and must not push the header down (layout shift).
