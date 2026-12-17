@@ -144,7 +144,7 @@ if (!wa || !href) return null;
         >
           {typed ? (
             <div className="max-w-full w-fit rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm dark:bg-[#29352E] dark:text-[#F2F4F3]">
-              <p className="text-sm font-semibold text-accent-strong">Martijn</p>
+              <p className="text-sm font-semibold text-accent-strong">Martijn:</p>
               {/* The time on the last line of the message, as in WhatsApp (client request 2026-12-16). */}
               <p className="mt-0.5 flex items-end justify-between gap-3 text-[0.9375rem] leading-snug">
                 <span className="whitespace-nowrap">{t("Hey, waarmee kan ik je helpen?", "Hey, how can I help you?")}</span>
