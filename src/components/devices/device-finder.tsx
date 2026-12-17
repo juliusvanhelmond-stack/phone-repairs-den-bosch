@@ -728,6 +728,15 @@ function ModelRow({
 }) {
   const { t } = useI18n();
   const quick = QUICK_REPAIRS.filter((r) => d.prices[r.id]);
+  // iPads: the screen as two chips, pulled and original (client request 2026-12-17).
+  const chips = quick.flatMap((r): { r: (typeof QUICK_REPAIRS)[number]; key: string; label: string; amount: number }[] =>
+    r.id === "scherm-vervangen" && d.screen
+      ? [
+          { r, key: "pulled", label: t("Scherm pulled", "Screen pulled"), amount: d.screen.pulled },
+          { r, key: "original", label: t("Scherm origineel", "Screen original"), amount: d.screen.original },
+        ]
+      : [{ r, key: r.id, label: t(r.nl, r.en), amount: d.prices[r.id] }],
+  );
   // "+N" for the other repairs, as on gefixt.nl (client mail 2026-12-08): their price rows (at least one each).
   const shown = new Set<string>(quick.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
@@ -761,15 +770,16 @@ function ModelRow({
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-3">
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
           <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>
-          {quick.map((r) => (
+          {chips.map(({ r, key, label, amount }) => (
             <QualityPicker
-              key={r.id}
+              key={key}
               device={d}
               repairId={r.id}
-              label={t(r.nl, r.en)}
+              label={label}
+              amount={amount}
               ariaLabel={t(
-                `${r.nl} ${name}: vanaf ${formatEuro(d.prices[r.id])}, bekijk de kwaliteiten`,
-                `${r.en} ${name}: from ${formatEuro(d.prices[r.id])}, see the part qualities`,
+                `${label} ${name}: vanaf ${formatEuro(amount)}, bekijk de kwaliteiten`,
+                `${label} ${name}: from ${formatEuro(amount)}, see the part qualities`,
               )}
               onPick={(option) => onSelectRepair(r.id, option)}
             />
@@ -847,12 +857,15 @@ function QualityPicker({
   repairId,
   label,
   ariaLabel,
+  amount = device.prices[repairId],
   onPick,
 }: {
   device: FinderDevice;
   repairId: string;
   label: string;
   ariaLabel: string;
+  /** The price on the chip; the lowest of the repair when left out. */
+  amount?: number;
   onPick: (option: number) => void;
 }) {
   const { locale, t } = useI18n();
@@ -889,7 +902,7 @@ function QualityPicker({
         aria-label={ariaLabel}
         className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
-        {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(device.prices[repairId])}</span>
+        {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(amount)}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
