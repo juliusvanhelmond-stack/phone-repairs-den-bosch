@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { Link } from "@/components/i18n/link";
@@ -10,6 +10,8 @@ import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contac
 
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
+
+const subscribe = () => () => {};
 
 function markSeen() {
   try {
@@ -89,6 +91,13 @@ export function WhatsAppWidget() {
   document.documentElement.toggleAttribute("data-wa-open", open);
   return () => document.documentElement.removeAttribute("data-wa-open");
   }, [open]);
+
+  // Outside WhatsApp hours no nudge and no "Hulp nodig?" (client request 2026-12-17); null until the browser knows the time.
+  const inHours = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-wa-closed", inHours === false);
+    return () => document.documentElement.removeAttribute("data-wa-closed");
+  }, [inHours]);
 
     useEffect(() => { if (!open) return; const onDown = (e: PointerEvent) => { const t = e.target; if (!(t instanceof Element) || t.closest("[data-whatsapp-open]") || document.getElementById(panelId)?.contains(t)) return; close(false); }; document.addEventListener("pointerdown", onDown); return () => document.removeEventListener("pointerdown", onDown); }, [open, close, panelId]);
 if (!wa || !href) return null;
@@ -200,8 +209,8 @@ if (!wa || !href) return null;
         // Hidden while the window is open: its own ✕ closes it (client request 2026-12-16).
         className={`group pointer-events-auto hidden items-center gap-3 ${open ? "" : "md:flex"}`}
       >
-        {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open. */}
-        {!open && (
+        {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open and outside WhatsApp hours. */}
+        {!open && inHours && (
           <span className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
             {t("Hulp nodig?", "Need help?")}
           </span>
