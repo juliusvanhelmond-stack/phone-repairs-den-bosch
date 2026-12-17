@@ -20,7 +20,9 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -29,25 +31,31 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
       "label": "Samsung Galaxy S25 batterij vervangen",
-      "price": "€90,-",
+      "price": "€85,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€75,-",
+      "price": "€65,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
-      "original": true,
+      "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -56,7 +64,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -65,7 +75,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -74,7 +86,9 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -83,7 +97,9 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -92,7 +108,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -101,7 +119,9 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -110,7 +130,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -119,7 +141,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -128,6 +152,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": [
@@ -143,7 +168,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
