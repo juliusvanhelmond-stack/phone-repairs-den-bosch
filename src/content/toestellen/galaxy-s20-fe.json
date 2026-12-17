@@ -51,7 +51,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€70,-",
+      "price": "€85,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -62,7 +62,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€60,-",
+      "price": "€65,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
