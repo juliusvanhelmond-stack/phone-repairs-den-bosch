@@ -6,20 +6,24 @@ import { localizePath, parsePublicPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 function Flag({ code }: { code: "nl" | "en" }) {
-  return code === "nl" ? (
-    <svg viewBox="0 0 22 22" className="size-5 shrink-0 rounded-full" aria-hidden>
+  return (
+    <span className="inline-flex size-5 shrink-0 overflow-hidden rounded-md shadow-sm [--corner-shape:squircle]">
+      {code === "nl" ? (
+    <svg viewBox="0 0 22 22" className="size-5" aria-hidden>
       <rect width="22" height="7.4" fill="#ae1c28" />
       <rect y="7.3" width="22" height="7.4" fill="#fff" />
       <rect y="14.6" width="22" height="7.4" fill="#21468b" />
     </svg>
   ) : (
-    <svg viewBox="0 0 22 22" className="size-5 shrink-0 rounded-full" aria-hidden>
+    <svg viewBox="0 0 22 22" className="size-5" aria-hidden>
       <rect width="22" height="22" fill="#1f3a8a" />
       <path d="M0 0L22 22M22 0L0 22" stroke="#fff" strokeWidth="4" />
       <path d="M0 0L22 22M22 0L0 22" stroke="#c8102e" strokeWidth="1.5" />
       <path d="M11 0V22M0 11H22" stroke="#fff" strokeWidth="7" />
       <path d="M11 0V22M0 11H22" stroke="#c8102e" strokeWidth="4" />
     </svg>
+      )}
+    </span>
   );
 }
 
