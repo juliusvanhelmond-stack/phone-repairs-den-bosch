@@ -59,7 +59,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                   aria-hidden
                 />
               </NavigationMenu.Trigger>
-              <NavigationMenu.Content forceMount className="absolute inset-x-0 top-full data-[state=closed]:hidden px-4 pt-2 sm:px-6 lg:px-8 data-[motion=from-start]:animate-fade-up data-[motion=from-end]:animate-fade-up">
+              <NavigationMenu.Content forceMount className="pointer-events-none absolute inset-x-0 top-full data-[state=closed]:hidden px-4 pt-2 sm:px-6 lg:px-8 data-[motion=from-start]:animate-fade-up data-[motion=from-end]:animate-fade-up">
                 <MegaMenu nav={nav} />
               </NavigationMenu.Content>
             </NavigationMenu.Item>
@@ -205,7 +205,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
 function MegaMenu({ nav }: { nav: NavData }) {
   const { t } = useI18n();
   return (
-    <div className="mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
+    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
       <div className="space-y-6 p-6">
         {nav.categories.map((cat) => (
           <div key={cat.id}>
