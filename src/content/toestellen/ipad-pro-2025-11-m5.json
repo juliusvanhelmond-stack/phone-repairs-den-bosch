@@ -16,6 +16,22 @@
   ],
   "prices": [
     {
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)",
+      "price": "€935,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "originalPulled": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "origineel pulled",
+          "href": "/iphone-onderdelen-kalibreren"
+        }
+      ]
+    },
+    {
       "label": "Scherm origineel Apple service pack vervangen",
       "price": "€995,-",
       "repairId": "scherm-vervangen",
@@ -29,6 +45,16 @@
           "href": "/iphone-onderdelen-kalibreren"
         }
       ]
+    },
+    {
+      "label": "Batterij origineel vervangen",
+      "price": "€324,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
     },
     {
       "label": "Software herstellen",
