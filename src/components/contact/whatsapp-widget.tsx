@@ -133,7 +133,7 @@ if (!wa || !href) return null;
                   aria-hidden
                   className={cn("size-2.5 rounded-full", online ? "bg-[#50ff78] dark:shadow-[0_0_6px_1px_rgba(80,255,120,0.6)]" : "bg-red-500")}
                 />
-                {online ? "Online" : "Offline"}
+                {online ? t("Nu open", "Open now") : t("Gesloten", "Closed")}
               </p>
             </div>
           </div>
