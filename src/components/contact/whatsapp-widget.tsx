@@ -115,7 +115,7 @@ export function WhatsAppWidget() {
               <h2 id={titleId} className="text-lg leading-tight font-semibold tracking-tight">
                 Martijn
               </h2>
-              <p className="text-sm text-white/80">Mobile Device Engineer</p>
+              <p className="text-sm text-black">Mobile Device Engineer</p>
               {/* Status under name and title, in the colour of the photo's dot (client request 2026-12-16). */}
               <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                 <span
