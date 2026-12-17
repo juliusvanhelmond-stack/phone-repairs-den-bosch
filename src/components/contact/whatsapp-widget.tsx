@@ -131,7 +131,7 @@ if (!wa || !href) return null;
               <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-surface py-1 pr-3 pl-2.5 text-ink text-xs font-semibold">
                 <span
                   aria-hidden
-                  className={cn("size-2.5 rounded-full ring-2 ring-ink", online ? "bg-[#50ff78]" : "bg-red-500")}
+                  className={cn("size-2.5 rounded-full dark:ring-2 dark:ring-ink", online ? "bg-[#50ff78]" : "bg-red-500")}
                 />
                 {online ? "Online" : "Offline"}
               </p>
