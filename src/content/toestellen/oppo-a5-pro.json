@@ -12,11 +12,13 @@
   "prices": [
     {
       "label": "Scherm vervangen origineel OPPO service pack, zoals OPPO vereist",
-      "price": "€120,-",
+      "price": "€145,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -25,16 +27,20 @@
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "€100,-",
+      "price": "€85,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -43,7 +49,9 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -52,7 +60,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -61,7 +71,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -70,7 +82,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -79,6 +93,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": []
