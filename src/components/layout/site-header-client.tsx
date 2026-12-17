@@ -97,7 +97,6 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                 </NavigationMenu.Item>
               ) : (
               <Fragment key={item.href}>
-              {item.href === "/contact" && nav.more.length > 0 && <MoreDropdown items={nav.more} />}
               <NavigationMenu.Item>
                 <NavigationMenu.Link asChild active={pathname === item.href}>
                   <Link
@@ -108,6 +107,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                   </Link>
                 </NavigationMenu.Link>
               </NavigationMenu.Item>
+              {item.href === "/contact" && nav.more.length > 0 && <MoreDropdown items={nav.more} />}
               </Fragment>
               ),
             )}
@@ -351,14 +351,6 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
               {/* Same order and dropdowns as the desktop menu (client request 2026-10-29). */}
               {nav.main.map((item) => (
                 <Fragment key={item.href}>
-                  {item.href === "/contact" && nav.more.length > 0 && (
-                    <AccordionItem value="overig">
-                      <AccordionTrigger className="py-4 text-lg">{t("Meer", "More")}</AccordionTrigger>
-                      <AccordionContent className="pb-4">
-                        <MobileSubLinks links={nav.more} onNavigate={close} />
-                      </AccordionContent>
-                    </AccordionItem>
-                  )}
                   {"children" in item ? (
                     <AccordionItem value={item.href}>
                       <AccordionTrigger className="py-4 text-lg">{t(item.label, item.labelEn)}</AccordionTrigger>
@@ -372,6 +364,14 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                         {t(item.label, item.labelEn)}
                       </Link>
                     </div>
+                  )}
+                  {item.href === "/contact" && nav.more.length > 0 && (
+                    <AccordionItem value="overig">
+                      <AccordionTrigger className="py-4 text-lg">{t("Meer", "More")}</AccordionTrigger>
+                      <AccordionContent className="pb-4">
+                        <MobileSubLinks links={nav.more} onNavigate={close} />
+                      </AccordionContent>
+                    </AccordionItem>
                   )}
                 </Fragment>
               ))}
