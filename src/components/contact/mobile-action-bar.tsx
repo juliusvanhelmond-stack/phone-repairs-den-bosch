@@ -38,8 +38,8 @@ export async function MobileActionBar() {
             {/* WhatsApp logo here; Martijn's face only shows once the window opens (client request 2026-12-16). */}
             <WhatsAppLogo className="size-6" />
             WhatsApp
-            {/* Green during opening hours, orange outside them; bottom-right corner of the button (client request 2026-12-16). */}
-            <OpeningDot className="top-2 right-2" />
+            {/* Green during opening hours, red outside them; badge on the top-right corner of the button, like an iPhone notification badge (client request 2026-12-16). */}
+            <OpeningDot className="-top-1.5 -right-1.5" />
           </a>
         )}
       </nav>
