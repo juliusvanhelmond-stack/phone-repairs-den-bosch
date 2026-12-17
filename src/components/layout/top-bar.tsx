@@ -38,7 +38,7 @@ export async function TopBar() {
             // bottom margin it adds is offset.
             // The widget's own Google wordmark does not show on iPhones (client report 2026-10-21), so it is hidden
             // and the Google "G" is drawn here instead.
-            <div className="relative flex h-14 w-32 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15">
+            <div className="relative flex h-14 w-28 shrink-0 sm:w-32 items-center justify-center overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15">
               <GoogleMark className="absolute top-[5px] left-1/2 size-3.5 -translate-x-1/2" />
               <TrustindexBadge
                 widgetId={site.reviews.trustindexId}
