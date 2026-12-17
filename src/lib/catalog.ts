@@ -170,17 +170,7 @@ export type FinderDevice = Pick<
   prices: Record<string, number>;
   /** Number of price rows per repair category (several part qualities). */
   options: Record<string, number>;
-  /** iPads: lowest pulled and lowest other screen price, shown as two chips (client request 2026-12-17); only when both exist. */
-  screen?: { pulled: number; original: number };
 };
-
-function screenSplit(deviceId: string): FinderDevice["screen"] {
-  const lowest = (rows: PriceRow[]) => Math.min(...rows.flatMap((r) => (r.amount === null ? [] : [r.amount])));
-  const rows = priceRows(deviceId, "scherm-vervangen");
-  const pulled = lowest(rows.filter((r) => r.originalPulled));
-  const original = lowest(rows.filter((r) => !r.originalPulled));
-  return Number.isFinite(pulled) && Number.isFinite(original) ? { pulled, original } : undefined;
-}
 
 export function finderIndex(): FinderDevice[] {
   return sortDevices(devices).map((d) => {
@@ -192,7 +182,6 @@ export function finderIndex(): FinderDevice[] {
       if (from) verified[repairId] = from;
       options[repairId] = priceRows(d.id, repairId).length;
     }
-    const screen = d.brandId === "apple" && d.categoryId === "tablet" ? screenSplit(d.id) : undefined;
     return {
       id: d.id,
       slug: d.slug,
@@ -208,7 +197,6 @@ export function finderIndex(): FinderDevice[] {
       repairs: deviceRepairs,
       prices: verified,
       options,
-      ...(screen ? { screen } : {}),
     };
   });
 }
