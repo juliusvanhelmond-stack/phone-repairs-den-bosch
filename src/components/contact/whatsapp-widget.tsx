@@ -92,7 +92,7 @@ export function WhatsAppWidget() {
   return () => document.documentElement.removeAttribute("data-wa-open");
   }, [open]);
 
-  // Outside WhatsApp hours no nudge and no "Hulp nodig?" (client request 2026-12-17); null until the browser knows the time.
+  // Outside WhatsApp hours no nudge animation (client request 2026-12-17); null until the browser knows the time.
   const inHours = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
   useEffect(() => {
     document.documentElement.toggleAttribute("data-wa-closed", inHours === false);
@@ -131,7 +131,7 @@ if (!wa || !href) return null;
               <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-surface py-1 pr-3 pl-2.5 text-ink text-xs font-semibold">
                 <span
                   aria-hidden
-                  className={cn("size-2.5 rounded-full dark:ring-2 dark:ring-ink", online ? "bg-[#50ff78]" : "bg-red-500")}
+                  className={cn("size-2.5 rounded-full", online ? "bg-[#50ff78] dark:shadow-[0_0_6px_1px_rgba(80,255,120,0.6)]" : "bg-red-500")}
                 />
                 {online ? "Online" : "Offline"}
               </p>
@@ -209,8 +209,8 @@ if (!wa || !href) return null;
         // Hidden while the window is open: its own ✕ closes it (client request 2026-12-16).
         className={`group pointer-events-auto hidden items-center gap-3 ${open ? "" : "md:flex"}`}
       >
-        {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open and outside WhatsApp hours. */}
-        {!open && inHours && (
+        {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open. */}
+        {!open && (
           <span className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
             {t("Hulp nodig?", "Need help?")}
           </span>
