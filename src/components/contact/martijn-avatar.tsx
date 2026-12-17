@@ -44,7 +44,7 @@ export function OpeningDot({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "absolute size-[1.125rem] rounded-full ring-[3px] ring-white",
+        "absolute size-[1.125rem] rounded-full ring-[3px] ring-accent",
         online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-red-500",
         className,
       )}
