@@ -38,10 +38,10 @@
     },
     {
       "label": "Achterzijde (incl.camera lenzen) vervangen",
-      "price": "€65,-",
+      "price": "€85,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
-      "original": true,
+      "original": false,
       "originalPulled": false,
       "softOled": false,
       "waterschade": false,
@@ -60,7 +60,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€75,-",
+      "price": "€65,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
