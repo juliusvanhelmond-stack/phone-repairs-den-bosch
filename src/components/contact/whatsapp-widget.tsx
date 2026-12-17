@@ -89,7 +89,8 @@ export function WhatsAppWidget() {
   return () => document.documentElement.removeAttribute("data-wa-open");
   }, [open]);
 
-    if (!wa || !href) return null;
+    useEffect(() => { if (!open) return; const onDown = (e: PointerEvent) => { const t = e.target; if (!(t instanceof Element) || t.closest("[data-whatsapp-open]") || document.getElementById(panelId)?.contains(t)) return; close(false); }; document.addEventListener("pointerdown", onDown); return () => document.removeEventListener("pointerdown", onDown); }, [open, close, panelId]);
+if (!wa || !href) return null;
   const online = open && isWhatsAppOnline();
 
   return (
