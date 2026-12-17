@@ -19,14 +19,14 @@ export async function PopularBrands() {
           )}
         </p>
         {/* Phones: three smaller buttons per row, less room (client request 2026-12-09); desktop unchanged. */}
-        <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 sm:gap-2 lg:flex lg:flex-wrap lg:justify-end">
+        <ul className="grid grid-cols-4 gap-1 sm:grid-cols-4 sm:gap-2 lg:flex lg:flex-wrap lg:justify-end">
           {brandEntries().map((b) => (
             <li key={b.key}>
               <Link
                 href={b.href}
-                className="group flex h-12 items-center justify-center gap-2.5 rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-10 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                className="group flex h-12 items-center justify-center gap-2.5 rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-8 max-sm:gap-1 max-sm:px-1 max-sm:text-xs lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
               >
-                <BrandMark brandId={b.brandId} className="size-[1.125rem] max-sm:size-3.5" />
+                <BrandMark brandId={b.brandId} className="size-[1.125rem] max-sm:size-3" />
                 {b.label}
               </Link>
             </li>
@@ -35,7 +35,7 @@ export async function PopularBrands() {
           <li className="max-sm:col-span-2">
             <Link
               href="/bijzondere-merken-reparatie"
-              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-10 max-sm:px-2 max-sm:text-sm lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-8 max-sm:px-1 max-sm:text-xs lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
             >
               {t("Overige merken", "Other brands")}
             </Link>
