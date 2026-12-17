@@ -306,6 +306,30 @@
     0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
+/*
+ * Liquid glass (client request 2026-12-18): saturation 180% behind the glass, a lit rim for the reflection and,
+ * in Chromium only, real refraction via the #liquid-glass SVG filter (see MobileActionBar). Safari and Firefox
+ * ignore url() in backdrop-filter, so they get the blur + saturation + rim. shortcut: needs the SVG filter in the
+ * page, add it wherever this utility is used.
+ */
+@utility liquid-glass {
+  background-color: color-mix(in srgb, var(--color-surface) 42%, transparent);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 -10px 30px -12px rgb(0 0 0 / 0.25);
+  @supports (-webkit-box-reflect: below) and (not (background: -webkit-named-image(i))) {
+    backdrop-filter: url(#liquid-glass) blur(4px) saturate(180%);
+    -webkit-backdrop-filter: url(#liquid-glass) blur(4px) saturate(180%);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: var(--color-surface);
+  }
+}
+
 @keyframes expand {
   from {
     height: 0;
