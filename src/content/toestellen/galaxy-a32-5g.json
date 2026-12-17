@@ -20,26 +20,29 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
     },
     {
       "label": "Achterzijde vervangen",
-      "price": "€65,-",
+      "price": "€70,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€65,-",
+      "price": "€55,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -50,6 +53,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -60,6 +64,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -70,6 +75,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -80,6 +86,7 @@
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -90,6 +97,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -100,6 +108,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -110,6 +119,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": [
@@ -125,6 +135,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
