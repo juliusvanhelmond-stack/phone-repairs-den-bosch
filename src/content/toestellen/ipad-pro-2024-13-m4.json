@@ -31,6 +31,16 @@
       ]
     },
     {
+      "label": "Batterij origineel vervangen",
+      "price": "€174,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
       "label": "Software herstellen",
       "price": "€30,--",
       "repairId": "overige-reparaties",
