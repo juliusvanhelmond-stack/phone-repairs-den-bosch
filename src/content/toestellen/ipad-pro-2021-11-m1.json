@@ -22,6 +22,7 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": [
@@ -37,6 +38,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -47,8 +49,20 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
+      "links": []
+    },
+    {
+      "label": "Scherm vervangen origineel pulled",
+      "price": "€325,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "originalPulled": true,
+      "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
