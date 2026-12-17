@@ -198,7 +198,7 @@ export function WhatsAppWidget() {
             {t("Hulp nodig?", "Need help?")}
           </span>
         )}
-        <span className="wa-nudge relative grid size-14 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-lift)] ring-4 ring-white/70 transition-[transform,background-color] group-hover:scale-105 group-hover:bg-accent-strong motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+        <span className="wa-nudge relative grid size-14 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-lift)] ring-4 ring-accent transition-[transform,background-color] group-hover:scale-105 group-hover:bg-accent-strong motion-reduce:transition-none motion-reduce:group-hover:scale-100">
           {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-7" aria-hidden />}
           {!open && <OpeningDot className="-top-1.5 -right-1.5" />}
         </span>
