@@ -20,26 +20,29 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
     },
     {
       "label": "Scherm binnendisplay incl. frame en scharnier vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€645,-",
+      "price": "€565,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
     },
     {
       "label": "Achterkant incl. camera lenzen vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€110,-",
+      "price": "€85,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -50,6 +53,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -60,6 +64,7 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
@@ -70,6 +75,7 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": true,
       "links": [
@@ -85,6 +91,7 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
