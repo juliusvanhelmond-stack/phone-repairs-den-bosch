@@ -748,7 +748,7 @@ function ModelRow({
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
         <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">
           {t("Prijzen", "Prices")}
-          <span className="grid size-8 place-items-center rounded-full bg-accent-soft transition-colors group-data-[selected=true]:bg-accent group-data-[selected=true]:text-white">
+          <span className="grid size-8 place-items-center rounded-full bg-accent-soft transition-colors group-hover:bg-accent group-hover:text-white">
             <ArrowRight className="size-4" aria-hidden />
           </span>
         </span>
