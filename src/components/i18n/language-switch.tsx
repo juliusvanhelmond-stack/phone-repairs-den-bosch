@@ -45,7 +45,7 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
   const pathname = usePathname();
   const target = locale === "nl" ? "en" : "nl";
   const href = localizePath(parsePublicPath(pathname).nlPath, target);
-  const chip = "inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium";
+  const chip = "inline-flex h-8 flex-1 items-center justify-center gap-2 rounded-full px-2 text-sm font-medium md:h-9 md:px-3";
   const current = (
     <span aria-current="true" className={cn(chip, "bg-mist text-ink ring-1 ring-line")}>
       <Flag code={locale === "nl" ? "nl" : "en"} />
@@ -66,7 +66,7 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
     </a>
   );
   return (
-    <div className={cn("inline-flex items-center gap-1 rounded-full p-0.5 ring-1 ring-line", className)}>
+    <div className={cn("inline-flex items-center gap-0.5 rounded-full p-0.5 ring-1 ring-line md:gap-1", className)}>
       {locale === "nl" ? (
         <>
           {current}
