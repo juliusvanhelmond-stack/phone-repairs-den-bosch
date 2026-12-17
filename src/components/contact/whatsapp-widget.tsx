@@ -83,7 +83,13 @@ export function WhatsAppWidget() {
     };
   }, [open]);
 
-  if (!wa || !href) return null;
+// No nudge while the window is open (see globals.css).
+  useEffect(() => {
+  document.documentElement.toggleAttribute("data-wa-open", open);
+  return () => document.documentElement.removeAttribute("data-wa-open");
+  }, [open]);
+
+    if (!wa || !href) return null;
   const online = open && isWhatsAppOnline();
 
   return (
