@@ -36,10 +36,11 @@ export function BrandLogo({
     <span
       role="img"
       aria-label={name}
-      className="inline-block shrink-0 bg-current"
+      className="inline-block min-w-0 bg-current"
       style={{
         height,
         width: Math.round(height * logo.ratio),
+        maxWidth: "100%", // a wide wordmark shrinks to fit its button instead of overflowing
         WebkitMask: `${mask} center / contain no-repeat`,
         mask: `${mask} center / contain no-repeat`,
       }}
