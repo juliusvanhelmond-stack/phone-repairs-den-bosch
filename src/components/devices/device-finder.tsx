@@ -782,7 +782,7 @@ function ModelRow({
         </span>
         <span className="flex min-w-0 flex-1 items-center gap-3 leading-[1.45]">
           {/* Brand logo above the brand name; the name is larger but not bold, same colour (client request 2026-12-18). */}
-          <span className="flex min-w-[5rem] flex-col items-start gap-0.5 text-accent dark:text-accent-light">
+          <span className="flex min-w-[5rem] shrink-0 flex-col items-start gap-0.5 text-accent dark:text-accent-light">
             {markImage ? (
               // eslint-disable-next-line @next/next/no-img-element -- 20px logo, already scaled
               <img src={markImage.src} alt="" className={cn("w-auto max-w-none shrink-0", markImage.className)} />
