@@ -15,7 +15,7 @@ import { getI18n } from "@/lib/i18n-server";
 /** Width at the 28 px height, so the browser reserves the space (no unsized images). */
 const BRAND_IMAGES: Record<string, number> = {
   samsung: 182,
-  vivo: 106,
+  vivo: 105,
   asus: 132,
   honor: 146,
   poco: 89,
