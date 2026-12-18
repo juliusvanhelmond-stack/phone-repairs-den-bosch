@@ -554,9 +554,9 @@ const QUICK_REPAIRS = [
   { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
   { id: "achterkant-vervangen", nl: "Achterkant", en: "Back" },
 ] as const;
-/** A fourth chip, only for Samsung (not iPhone, iPad or MacBook) and only for charging ports (client request 2026-12-18). */
+/** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
-const CHARGING_PORT_BRANDS = ["samsung"];
+const NO_CHARGING_PORT_CHIP_BRANDS = ["apple"]; // iPhone, iPad and MacBook
 
 function ModelSearch({
   devices,
@@ -727,7 +727,7 @@ function ModelRow({
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
   const { t } = useI18n();
-  const quick = [...QUICK_REPAIRS, ...(CHARGING_PORT_BRANDS.includes(d.brandId) ? [CHARGING_PORT] : [])].filter((r) => d.prices[r.id]);
+  const quick = [...QUICK_REPAIRS, ...(!NO_CHARGING_PORT_CHIP_BRANDS.includes(d.brandId) ? [CHARGING_PORT] : [])].filter((r) => d.prices[r.id]);
   // "+N" for the other repairs, as on gefixt.nl (client mail 2026-12-08): their price rows (at least one each).
   const shown = new Set<string>(quick.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
