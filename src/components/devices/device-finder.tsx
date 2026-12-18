@@ -1027,7 +1027,13 @@ function QualityPicker({
                       className="absolute inset-0 focus-visible:outline-none"
                     />
                     <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                      {heading && <span className="mb-0.5 block text-[0.9375rem] font-semibold uppercase tracking-wide text-ink">{heading}</span>}
+                      {heading && (
+                        <span className="mb-0.5 block text-[0.9375rem] font-semibold uppercase tracking-wide text-ink">
+                          {/* Quality in the name too: "Scherm vervangen origineel pulled" (client request 2026-12-18). */}
+                          {heading}
+                          {/^(origineel|soft oled)/i.test(qualityOption(r).title) && ` ${qualityOption(r).title.toLowerCase()}`}
+                        </span>
+                      )}
                       <QualityText row={r} device={device} small={!!heading}>
                         {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
