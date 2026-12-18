@@ -220,13 +220,13 @@ export function DeviceFinder({
   };
 
   // Search results open the model's own page (client feedback 2026-12-18); same path as `devicePath` in catalog.ts.
-  const chooseDevice = (id: string) => {
+  // A chosen repair also scrolls to its price block (`#prijs-<repairId>` on the device page).
+  const chooseDevice = (id: string, repairId?: string) => {
     const d = deviceById.get(id);
-    if (d) router.push(href(`/reparaties/${d.brandId}/${d.slug}`));
+    if (d) router.push(href(`/reparaties/${d.brandId}/${d.slug}${repairId && d.repairs.includes(repairId) ? `#prijs-${repairId}` : ""}`));
   };
 
-  /** A price or part quality in the search results also opens the model page. */
-  const chooseRepair = (id: string) => chooseDevice(id);
+  const chooseRepair = (id: string, repairId: string) => chooseDevice(id, repairId);
 
   const crumbs = [
     category && { label: category.plural, onClick: () => update({ category: sel.category }) },
@@ -361,7 +361,7 @@ export function DeviceFinder({
                   <ModelSearch
                     devices={devices}
                     brands={brands}
-                    onSelect={chooseDevice}
+                    onSelect={(id) => chooseDevice(id)}
                     onSelectRepair={chooseRepair}
                     placeholder={t("Zoek je merk, model of modelnummer", "Search your brand, model or model number")}
                     contact={contact}
@@ -432,7 +432,7 @@ export function DeviceFinder({
               <ModelSearch
                 devices={devices.filter((d) => d.brandId === brand.id && d.categoryId === category.id)}
                 brands={brands}
-                onSelect={chooseDevice}
+                onSelect={(id) => chooseDevice(id)}
                 onSelectRepair={chooseRepair}
                 placeholder={t(
                   `Zoek een ${brandName(brand, category.id)} model`,

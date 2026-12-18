@@ -52,7 +52,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                   <ContentIcon name={r.icon} className="size-5" />
                 </span>
                 <div>
-                  <h3 id={`prijs-${r.id}`} className="font-medium text-ink">
+                  <h3 id={`prijs-${r.id}`} className="scroll-mt-28 font-medium text-ink">
                     <Link href={explainer?.href ?? repairPath(r.slug)} className="hover:text-accent">
                       {r.name}
                     </Link>
