@@ -33,11 +33,11 @@ const stepsFor = (t: Translate) => [
   },
 ];
 
-export async function HowItWorks({ withHeading = true, withPhoto = true }: { withHeading?: boolean; withPhoto?: boolean }) {
+export async function HowItWorks({ withHeading = true, withPhoto = true, light = false }: { withHeading?: boolean; withPhoto?: boolean; light?: boolean }) {
   const { t } = await getI18n();
   const steps = stepsFor(t);
   return (
-    <section className="tone-grey relative isolate overflow-hidden py-10 lg:py-14">
+    <section className={cn(!light && "tone-grey", "relative isolate overflow-hidden py-10 lg:py-14")}>
       <div className="container-page">
         {withHeading && (
           <Reveal>

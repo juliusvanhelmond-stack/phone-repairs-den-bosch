@@ -7,7 +7,6 @@ import { FinderSection } from "@/components/home/finder-section";
 import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Location } from "@/components/home/location";
-import { PopularRepairs } from "@/components/home/popular-repairs";
 import { ScreenProtector } from "@/components/home/screen-protector";
 import { Trust } from "@/components/home/trust";
 import { faqs, localizeFaq } from "@/lib/catalog";
@@ -43,11 +42,10 @@ export default async function HomePage() {
       <Hero />
       <PopularBrands />
       <FinderSection />
-      <PopularRepairs />
       {/* The 3D iPhone section was removed at the client's request (mail 2026-11-02): it made scrolling feel slow. */}
       <Trust />
       <Clients />
-      <HowItWorks />
+      <HowItWorks light />
       <ScreenProtector />
       <About />
       <Faq items={faqs.slice(0, 6).map((f) => localizeFaq(f, locale))} />

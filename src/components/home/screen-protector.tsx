@@ -14,10 +14,10 @@ export async function ScreenProtector() {
   const { t } = await getI18n();
   if (!getBlogPost(SLUG)) return null;
   return (
-    <section className="py-10 lg:py-14">
+    <section className="tone-dark py-10 lg:py-14">
       <div className="container-page">
         <Reveal>
-          <div className="tone-dark grid gap-8 rounded-[var(--radius-panel)] p-7 sm:p-10 lg:grid-cols-[auto_1fr] lg:gap-12">
+          <div className="grid gap-8 rounded-[var(--radius-panel)] bg-night-soft p-7 sm:p-10 lg:grid-cols-[auto_1fr] lg:gap-12">
             <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white">
               <ShieldCheck className="size-7" aria-hidden />
             </span>
