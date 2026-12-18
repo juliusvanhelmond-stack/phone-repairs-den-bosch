@@ -1,4 +1,3 @@
-import { Snow } from "@/components/layout/top-bar-snow";
 import { Link } from "@/components/i18n/link";
 import { Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { PaymentLogos } from "@/components/ui/payment-methods";
@@ -64,7 +63,6 @@ export async function SiteFooter() {
   );
   return (
     <footer className="relative isolate overflow-hidden bg-night text-neutral-300">
-      <Snow />
       <div className="container-page relative z-10 grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_1fr] lg:py-20">
         <div className="max-w-sm">
           <Logo tone="light" />
