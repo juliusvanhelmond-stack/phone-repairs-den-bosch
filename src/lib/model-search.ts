@@ -219,9 +219,14 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
   };
   // Aliases that are plain names ("iPhone 17 Air" for the iPhone Air, client request 2026-12-18) rank as the name;
   // only model numbers rank last.
-  // Client request 2026-12-18: "x" means Xiaomi, ahead of the iPhone X; "p" and "g" mean Pixel (before Galaxy).
-  const LETTER_BRAND: Record<string, string> = { x: "xiaomi", p: "google", g: "google" };
-  const xiaomi = (d: T) => terms.length === 1 && LETTER_BRAND[terms[0]] === d.brandId;
+  // Client request 2026-12-18: "x" means Xiaomi, ahead of the iPhone X; "p" and "g" mean Pixel (before Galaxy), "m" the MacBook (before Motorola).
+  const LETTER_FIRST: Record<string, (d: T) => boolean> = {
+    x: (d) => d.brandId === "xiaomi",
+    p: (d) => d.brandId === "google",
+    g: (d) => d.brandId === "google",
+    m: (d) => d.categoryId === "laptop" && d.brandId === "apple",
+  };
+  const xiaomi = (d: T) => terms.length === 1 && !!LETTER_FIRST[terms[0]]?.(d);
   const byName = new Map(
     devices.map((d) => [d.id, matchesDevice(query, { ...d, name: d.name, aliases: d.aliases.filter((a) => !codeForms(a).length) })]),
   );
