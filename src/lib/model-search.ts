@@ -217,7 +217,11 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const rest = w.slice(w.indexOf("galaxy") + 1);
     return d.categoryId === "smartphone" && w.includes("galaxy") && terms.every((t, i) => rest[i]?.startsWith(t));
   };
-  const byName = new Map(devices.map((d) => [d.id, matchesDevice(query, d, false)]));
+  // Aliases that are plain names ("iPhone 17 Air" for the iPhone Air, client request 2026-12-18) rank as the name;
+  // only model numbers rank last.
+  const byName = new Map(
+    devices.map((d) => [d.id, matchesDevice(query, { ...d, name: d.name, aliases: d.aliases.filter((a) => !codeForms(a).length) })]),
+  );
   return [...devices].sort((a, b) => {
     const ea = exact(a) ? 0 : 1;
     const eb = exact(b) ? 0 : 1;
