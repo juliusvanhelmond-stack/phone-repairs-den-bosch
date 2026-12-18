@@ -45,10 +45,11 @@
     },
     {
       "label": "Batterij origineel vervangen",
-      "price": "€175,-",
+      "price": "€200,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
       "waterschade": false,
       "links": []
