@@ -82,7 +82,7 @@ export async function ProcessPhoto({ className }: { className?: string }) {
           sizes="(min-width: 1280px) 76rem, 100vw"
           className="object-cover object-[50%_50%]"
         />
-        <figcaption className="tone-light absolute bottom-4 left-4 rounded-full liquid-glass [--lg-tint:70%] px-4 py-2 text-sm font-medium text-ink sm:bottom-6 sm:left-6">
+        <figcaption className="tone-light absolute bottom-4 left-4 rounded-full liquid-glass [--lg-tint:70%] [--corner-shape:squircle] px-4 py-2 text-sm font-medium text-ink sm:bottom-6 sm:left-6">
           {t("Vakwerk, onderdeel voor onderdeel", "Craftsmanship, part by part")}
         </figcaption>
       </figure>
