@@ -211,7 +211,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
       href={l.href}
       {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={onNavigate}
-      className="flex items-center justify-between gap-3 py-2 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
+      className="menu-row flex items-center justify-between gap-3 py-2 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
     >
       {l.label}
       {l.external ? <ArrowUpRight className="size-4 text-muted" aria-hidden /> : <ArrowRight className="size-4 text-muted" aria-hidden />}
@@ -310,16 +310,16 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-night/30 backdrop-blur-sm data-[state=open]:animate-[fade-up_0.2s_ease-out]" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[92%] max-w-sm flex-col outline-none data-[state=open]:animate-[slide-in_0.35s_cubic-bezier(0.22,1,0.36,1)]">
+        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col outline-none data-[state=open]:animate-[slide-in_0.35s_cubic-bezier(0.22,1,0.36,1)]">
           {/* Smoky fade instead of a solid panel (client request 2026-12-18): surface colour fading out to the left, with a faint accent haze top right. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 -left-24 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-200"
+            className="pointer-events-none absolute inset-y-0 -left-48 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-200"
             style={{
               background:
                 "radial-gradient(90% 45% at 100% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%), linear-gradient(to left, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 92%, transparent) 62%, color-mix(in srgb, var(--color-surface) 45%, transparent) 88%, transparent 100%)",
-              maskImage: "linear-gradient(to left, #000 72%, transparent)",
-              WebkitMaskImage: "linear-gradient(to left, #000 72%, transparent)",
+              maskImage: "linear-gradient(to left, #000 80%, transparent)",
+              WebkitMaskImage: "linear-gradient(to left, #000 80%, transparent)",
             }}
           />
           <VisuallyHidden.Root>
@@ -337,8 +337,8 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
           </div>
           <nav className="flex-1 overflow-y-auto px-4 pb-6" aria-label={t("Mobiel menu", "Mobile menu")}>
             <Accordion type="single" collapsible>
-              <AccordionItem value="reparaties">
-                <AccordionTrigger className="py-4 text-lg"><NavLabel icon={Wrench}>{t("Reparaties", "Repairs")}</NavLabel></AccordionTrigger>
+              <AccordionItem value="reparaties" className="menu-rule border-b-0">
+                <AccordionTrigger className="menu-row py-4 text-lg"><NavLabel icon={Wrench}>{t("Reparaties", "Repairs")}</NavLabel></AccordionTrigger>
                 <AccordionContent className="pb-4">
                   <div className="space-y-5">
                     {nav.categories.map((cat) => (
@@ -380,22 +380,22 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
               {nav.main.map((item) => (
                 <Fragment key={item.href}>
                   {"children" in item ? (
-                    <AccordionItem value={item.href}>
-                      <AccordionTrigger className="py-4 text-lg"><NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel></AccordionTrigger>
+                    <AccordionItem value={item.href} className="menu-rule border-b-0">
+                      <AccordionTrigger className="menu-row py-4 text-lg"><NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel></AccordionTrigger>
                       <AccordionContent className="pb-4">
                         <MobileSubLinks links={item.children.map((c) => ({ label: t(c.label, c.labelEn), href: c.href }))} onNavigate={close} />
                       </AccordionContent>
                     </AccordionItem>
                   ) : (
-                    <div className="border-b border-line">
-                      <Link href={item.href} onClick={close} className="block py-4 text-lg font-medium text-ink transition-colors hover:text-accent-strong">
+                    <div className="menu-rule">
+                      <Link href={item.href} onClick={close} className="menu-row block py-4 text-lg font-medium text-ink transition-colors hover:text-accent-strong">
                         <NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel>
                       </Link>
                     </div>
                   )}
                   {item.href === "/contact" && nav.more.length > 0 && (
-                    <AccordionItem value="overig">
-                      <AccordionTrigger className="py-4 text-lg"><NavLabel icon={LayoutGrid}>{t("Meer", "More")}</NavLabel></AccordionTrigger>
+                    <AccordionItem value="overig" className="menu-rule border-b-0">
+                      <AccordionTrigger className="menu-row py-4 text-lg"><NavLabel icon={LayoutGrid}>{t("Meer", "More")}</NavLabel></AccordionTrigger>
                       <AccordionContent className="pb-4">
                         <MobileSubLinks links={nav.more} onNavigate={close} />
                       </AccordionContent>

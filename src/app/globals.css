@@ -309,6 +309,24 @@
     0 0 0 1px rgb(255 255 255 / 0.08);
 }
 
+/* Mobile menu rows are part of one smoky bar: a rule that fades out like the haze, and a fading accent wash on hover, focus and press. */
+@utility menu-rule {
+  background: linear-gradient(to left, color-mix(in srgb, var(--color-ink) 22%, transparent), transparent 90%) bottom / 100% 1px no-repeat;
+}
+
+@utility menu-row {
+  transition: background-color 0.2s, transform 0.15s;
+  &:hover,
+  &:focus-visible,
+  &[data-state="open"] {
+    background-image: linear-gradient(to left, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 90%);
+  }
+  &:active {
+    background-image: linear-gradient(to left, color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 90%);
+    transform: scale(0.985);
+  }
+}
+
 /* Smoky island (client request 2026-12-18): a soft, floating haze with no edge line, only a wide soft shadow. */
 @utility smoky-island {
   background-color: color-mix(in srgb, var(--color-surface) 62%, transparent);
