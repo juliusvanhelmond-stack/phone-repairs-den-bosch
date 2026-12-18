@@ -22,6 +22,7 @@ const BRAND_IMAGES: Record<string, number> = {
   nokia: 124,
   google: 87,
   sony: 156,
+  oppo: 112,
 };
 
 export async function Clients() {
@@ -65,7 +66,7 @@ export async function Clients() {
           <Link
             href={brandPath(b.id)}
             tabIndex={hidden ? -1 : undefined}
-            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white/80 transition-colors hover:text-white"
+            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
               // eslint-disable-next-line @next/next/no-img-element
