@@ -22,7 +22,7 @@ import repairPhoto from "@/assets/photos/martijn-microscope.jpg";
 function NavLabel({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (
     <span className="flex items-center gap-3">
-      <Icon className="size-6 shrink-0 text-accent-strong" aria-hidden />
+      <Icon className="size-[1.375rem] shrink-0 text-accent-strong drop-shadow-[0_2px_6px_color-mix(in_srgb,var(--color-accent)_45%,transparent)] transition-transform duration-300 group-hover:scale-110 group-active:scale-95" strokeWidth={1.75} aria-hidden />
       {children}
     </span>
   );
@@ -211,7 +211,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
       href={l.href}
       {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={onNavigate}
-      className="menu-row flex items-center justify-between gap-3 py-2 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
+      className="menu-row flex items-center justify-between gap-3 py-1.5 pl-9 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
     >
       {l.label}
       {l.external ? <ArrowUpRight className="size-4 text-muted" aria-hidden /> : <ArrowRight className="size-4 text-muted" aria-hidden />}
@@ -309,15 +309,15 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-night/30 backdrop-blur-sm data-[state=open]:animate-[fade-up_0.2s_ease-out]" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col outline-none data-[state=open]:animate-[slide-in_0.35s_cubic-bezier(0.22,1,0.36,1)]">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-night/10 backdrop-blur-[2px] data-[state=open]:animate-[fade-up_0.2s_ease-out]" />
+        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[78%] max-w-[19rem] flex-col outline-none data-[state=open]:animate-[slide-in_0.45s_cubic-bezier(0.16,1,0.3,1)]">
           {/* Smoky fade instead of a solid panel (client request 2026-12-18): surface colour fading out to the left, with a faint accent haze top right. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 -left-48 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-200"
+            className="pointer-events-none absolute inset-y-0 -left-16 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-200"
             style={{
               background:
-                "radial-gradient(90% 45% at 100% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%), linear-gradient(to left, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 92%, transparent) 62%, color-mix(in srgb, var(--color-surface) 45%, transparent) 88%, transparent 100%)",
+                "radial-gradient(90% 45% at 100% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%), linear-gradient(to left, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 78%, transparent) 62%, color-mix(in srgb, var(--color-surface) 40%, transparent) 88%, transparent 100%)",
               maskImage: "linear-gradient(to left, #000 80%, transparent)",
               WebkitMaskImage: "linear-gradient(to left, #000 80%, transparent)",
             }}
@@ -326,7 +326,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
             <Dialog.Title>Menu</Dialog.Title>
             <Dialog.Description>{t("Navigatie van Phone Repairs", "Phone Repairs navigation")}</Dialog.Description>
           </VisuallyHidden.Root>
-          <div className="flex h-16 items-center justify-between px-4">
+          <div className="flex h-14 items-center justify-between px-4">
             <Logo onClick={close} />
             {/* The same grey chip as the menu's + buttons (client request 2026-12-17); the button around it keeps a 40px tap target. */}
             <Dialog.Close aria-label={t("Menu sluiten", "Close menu")} className="group -mr-1 grid size-10 shrink-0 place-items-center">
@@ -335,10 +335,10 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
               </span>
             </Dialog.Close>
           </div>
-          <nav className="flex-1 overflow-y-auto px-4 pb-6" aria-label={t("Mobiel menu", "Mobile menu")}>
-            <Accordion type="single" collapsible>
+          <nav className="flex-1 overflow-y-auto px-3 pb-3" aria-label={t("Mobiel menu", "Mobile menu")}>
+            <Accordion type="single" collapsible className="menu-list">
               <AccordionItem value="reparaties" className="menu-rule border-b-0">
-                <AccordionTrigger className="menu-row py-4 text-lg"><NavLabel icon={Wrench}>{t("Reparaties", "Repairs")}</NavLabel></AccordionTrigger>
+                <AccordionTrigger className="menu-row py-2.5 text-base"><NavLabel icon={Wrench}>{t("Reparaties", "Repairs")}</NavLabel></AccordionTrigger>
                 <AccordionContent className="pb-4">
                   <div className="space-y-5">
                     {nav.categories.map((cat) => (
@@ -366,7 +366,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                           key={r.href}
                           href={r.href}
                           onClick={close}
-                          className="flex items-center gap-3 py-2 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
+                          className="flex items-center gap-3 py-1.5 pl-9 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
                         >
                           <ContentIcon name={r.icon} className="size-4 text-muted" />
                           {r.name}
@@ -381,21 +381,21 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                 <Fragment key={item.href}>
                   {"children" in item ? (
                     <AccordionItem value={item.href} className="menu-rule border-b-0">
-                      <AccordionTrigger className="menu-row py-4 text-lg"><NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel></AccordionTrigger>
+                      <AccordionTrigger className="menu-row py-2.5 text-base"><NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel></AccordionTrigger>
                       <AccordionContent className="pb-4">
                         <MobileSubLinks links={item.children.map((c) => ({ label: t(c.label, c.labelEn), href: c.href }))} onNavigate={close} />
                       </AccordionContent>
                     </AccordionItem>
                   ) : (
                     <div className="menu-rule">
-                      <Link href={item.href} onClick={close} className="menu-row block py-4 text-lg font-medium text-ink transition-colors hover:text-accent-strong">
+                      <Link href={item.href} onClick={close} className="menu-row group block py-2.5 text-base font-medium text-ink transition-colors hover:text-accent-strong">
                         <NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel>
                       </Link>
                     </div>
                   )}
                   {item.href === "/contact" && nav.more.length > 0 && (
                     <AccordionItem value="overig" className="menu-rule border-b-0">
-                      <AccordionTrigger className="menu-row py-4 text-lg"><NavLabel icon={LayoutGrid}>{t("Meer", "More")}</NavLabel></AccordionTrigger>
+                      <AccordionTrigger className="menu-row py-2.5 text-base"><NavLabel icon={LayoutGrid}>{t("Meer", "More")}</NavLabel></AccordionTrigger>
                       <AccordionContent className="pb-4">
                         <MobileSubLinks links={nav.more} onNavigate={close} />
                       </AccordionContent>
@@ -405,7 +405,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
               ))}
             </Accordion>
           </nav>
-          <div className="space-y-2 border-t border-line p-4">
+          <div className="space-y-2 p-3">
             <LanguageSwitch className="mb-2 w-full justify-center" onNavigate={close} />
             {whatsapp && (
               <Button asChild size="lg" className="w-full">

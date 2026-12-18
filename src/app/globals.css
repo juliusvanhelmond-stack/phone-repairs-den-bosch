@@ -314,6 +314,28 @@
   background: linear-gradient(to left, color-mix(in srgb, var(--color-ink) 22%, transparent), transparent 90%) bottom / 100% 1px no-repeat;
 }
 
+/* Rows rise in one after the other when the menu opens. */
+@utility menu-list {
+  & > * {
+    animation: menu-item-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  & > :nth-child(2) { animation-delay: 0.05s; }
+  & > :nth-child(3) { animation-delay: 0.1s; }
+  & > :nth-child(4) { animation-delay: 0.15s; }
+  & > :nth-child(5) { animation-delay: 0.2s; }
+  & > :nth-child(n + 6) { animation-delay: 0.25s; }
+  @media (prefers-reduced-motion: reduce) {
+    & > * { animation: none; }
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
 @utility menu-row {
   transition: background-color 0.2s, transform 0.15s;
   &:hover,
