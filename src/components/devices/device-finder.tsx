@@ -566,7 +566,10 @@ const BRAND_LOGO_COLORS: Record<string, string> = {
 };
 
 /** Brand logos supplied by the client as an image (original artwork, own colours). */
-const BRAND_LOGO_IMAGES: Record<string, string> = { motorola: "/brand/motorola-logo.png" };
+const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
+  motorola: { src: "/brand/motorola-logo.png", className: "h-5" },
+  samsung: { src: "/brand/samsung-logo.png", className: "h-4" }, // wide wordmark
+};
 
 /** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
@@ -748,7 +751,7 @@ function ModelRow({
   /** Tailwind classes giving the logo its original brand colour. */
   markColor?: string;
   /** Logo image that replaces the vector mark. */
-  markImage?: string;
+  markImage?: { src: string; className: string };
   onSelect: () => void;
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
@@ -775,7 +778,7 @@ function ModelRow({
           <span className="flex min-w-[5rem] flex-col items-start gap-0.5 text-accent dark:text-accent-light">
             {markImage ? (
               // eslint-disable-next-line @next/next/no-img-element -- 20px logo, already scaled
-              <img src={markImage} alt="" width={20} height={20} className="size-5 shrink-0" />
+              <img src={markImage.src} alt="" className={cn("w-auto max-w-none shrink-0", markImage.className)} />
             ) : mark && (
               <svg viewBox="0 0 24 24" aria-hidden className={cn("size-5 shrink-0 fill-current", markColor)}>
                 <path d={mark} />
