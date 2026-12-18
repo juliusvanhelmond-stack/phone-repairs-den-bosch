@@ -567,7 +567,6 @@ const BRAND_LOGO_COLORS: Record<string, string> = {
 
 /** Brand logos supplied by the client as an image (original artwork, own colours). */
 const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
-  motorola: { src: "/brand/motorola-logo.png", className: "h-5" },
   samsung: { src: "/brand/samsung-logo.png", className: "h-4 dark:invert" }, // wide black wordmark, white in the dark theme
   vivo: { src: "/brand/vivo-logo-v2.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
   asus: { src: "/brand/asus-logo-v2.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
