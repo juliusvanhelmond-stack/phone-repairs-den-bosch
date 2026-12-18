@@ -62,7 +62,7 @@ export default async function RepairsOverviewPage() {
                   <li key={b.key}>
                     <Link href={b.href} className="group flex items-center justify-between py-3.5 text-ink hover:text-accent">
                       <span className="flex items-center gap-2.5">
-                        <BrandLogo brandId={b.brandId} name={b.label} height={b.brandId === "google" ? 22 : 16}>
+                        <BrandLogo brandId={b.brandId} name={b.label} height={b.brandId === "google" ? 20 : 14}>
                           <BrandMark brandId={b.brandId} className="size-4 text-ink-soft" />
                           {b.label}
                         </BrandLogo>
