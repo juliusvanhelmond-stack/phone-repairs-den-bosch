@@ -34,15 +34,15 @@ export async function TopBar() {
           {site.reviews?.trustindexId && (
             // Fixed box: the widget loads later and must not push the header down (layout shift).
             // Dark like the Kiyoh badge, content centred (client request, 2026-10-16). The widget's own styles cannot be
-            // overridden from here, so its colours are inverted (hue turned back, so Google's colours stay) and the
-            // bottom margin it adds is offset.
+            // overridden from here, so its text is forced to white (an inverting filter failed the Lighthouse contrast check: it
+            // measures the unfiltered dark text on the dark bar) and the bottom margin it adds is offset.
             // The widget's own Google wordmark does not show on iPhones (client report 2026-10-21), so it is hidden
             // and the Google "G" is drawn here instead.
             <div className="relative flex h-14 w-28 shrink-0 sm:w-32 items-center justify-center overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/15">
               <GoogleMark className="absolute top-[5px] left-1/2 size-3.5 -translate-x-1/2" />
               <TrustindexBadge
                 widgetId={site.reviews.trustindexId}
-                className="flex translate-y-[13px] items-center justify-center [filter:invert(1)_hue-rotate(180deg)] [zoom:0.64] [&_.ti-large-logo]:!hidden [&_.ti-star]:[filter:invert(1)_hue-rotate(180deg)] [&_.ti-widget]:!m-0"
+                className="flex translate-y-[13px] items-center justify-center [zoom:0.64] [&_.ti-large-logo]:!hidden [&_.ti-widget]:!m-0 [&_.ti-rating-text]:!text-white [&_.ti-rating-text_*]:!text-white [&_.nowrap]:!text-white [&_.ti-text]:!text-white"
               />
             </div>
           )}
