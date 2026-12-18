@@ -1031,7 +1031,7 @@ function QualityPicker({
                         <span className="mb-0.5 block text-[0.9375rem] font-semibold uppercase tracking-wide text-ink">
                           {/* Quality in the name too: "Scherm vervangen origineel pulled" (client request 2026-12-18). */}
                           {heading}
-                          {/^(origineel|soft oled)/i.test(qualityOption(r).title) && ` ${qualityOption(r).title.toLowerCase()}`}
+                          {/^(origineel .|soft oled)/i.test(qualityOption(r).title) && ` ${qualityOption(r).title.replace(/^origineel /i, "").toLowerCase()}`}
                         </span>
                       )}
                       <QualityText row={r} device={device} small={!!heading}>
