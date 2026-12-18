@@ -554,9 +554,9 @@ const QUICK_REPAIRS = [
   { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
   { id: "achterkant-vervangen", nl: "Achterkant", en: "Back" },
 ] as const;
-/** A fourth chip, only for these brands and only for charging ports (client request 2026-12-18). */
+/** A fourth chip, only for Samsung (not iPhone, iPad or MacBook) and only for charging ports (client request 2026-12-18). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
-const CHARGING_PORT_BRANDS = ["apple", "samsung"];
+const CHARGING_PORT_BRANDS = ["samsung"];
 
 function ModelSearch({
   devices,
