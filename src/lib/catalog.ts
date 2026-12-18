@@ -171,6 +171,8 @@ export type FinderDevice = Pick<
   prices: Record<string, number>;
   /** Number of price rows per repair category (several part qualities). */
   options: Record<string, number>;
+  /** Per repair: more than one distinct price, so "vanaf" is true (client request 2026-12-18). */
+  multi: Record<string, boolean>;
   /** Foldables only: separate price chips (outer screen, inner screen, ...), each a lowest price over some rows of one repair. */
   chips?: FinderChip[];
 };
@@ -182,6 +184,7 @@ export type FinderChip = {
   include?: string;
   exclude?: string;
   from: number;
+  multi: boolean;
 };
 
 const OUTER = "buiten";
@@ -189,7 +192,7 @@ const OUTER = "buiten";
 /** Foldables (client request 2026-12-18): outer screen, inner screen, battery, then back and the rest, each with its own price. */
 function foldChips(d: DeviceModel): FinderChip[] | undefined {
   if (d.art !== "phone-foldable" && d.art !== "phone-flip") return;
-  const specs: Omit<FinderChip, "from">[] = [
+  const specs: Omit<FinderChip, "from" | "multi">[] = [
     { id: "buiten", repairId: "scherm-vervangen", include: OUTER },
     { id: "buiten", repairId: "achterkant-vervangen", include: OUTER },
     { id: "binnen", repairId: "scherm-vervangen", include: "binnen" },
@@ -201,7 +204,7 @@ function foldChips(d: DeviceModel): FinderChip[] | undefined {
     const amounts = priceRows(d.id, c.repairId)
       .filter((r) => (!c.include || new RegExp(c.include, "i").test(r.label)) && (!c.exclude || !new RegExp(c.exclude, "i").test(r.label)))
       .flatMap((r) => (r.amount === null ? [] : [r.amount]));
-    return amounts.length ? [{ ...c, from: Math.min(...amounts) }] : [];
+    return amounts.length ? [{ ...c, from: Math.min(...amounts), multi: new Set(amounts).size > 1 }] : [];
   });
 }
 
@@ -210,10 +213,12 @@ export function finderIndex(): FinderDevice[] {
     const deviceRepairs = repairsForDevice(d).map((r) => r.id);
     const verified: Record<string, number> = {};
     const options: Record<string, number> = {};
+    const multi: Record<string, boolean> = {};
     for (const repairId of deviceRepairs) {
       const from = fromPrice(d.id, repairId);
       if (from) verified[repairId] = from;
       options[repairId] = priceRows(d.id, repairId).length;
+      multi[repairId] = new Set(priceRows(d.id, repairId).flatMap((r) => (r.amount === null ? [] : [r.amount]))).size > 1;
     }
     return {
       id: d.id,
@@ -230,6 +235,7 @@ export function finderIndex(): FinderDevice[] {
       repairs: deviceRepairs,
       prices: verified,
       options,
+      multi,
       ...(foldChips(d) ? { chips: foldChips(d) } : {}),
     };
   });

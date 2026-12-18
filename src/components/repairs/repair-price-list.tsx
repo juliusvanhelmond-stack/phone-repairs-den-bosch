@@ -34,6 +34,8 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
     <div className="space-y-4">
       {groups.map(({ repair: r, rows }) => {
         const from = fromPrice(device.id, r.id);
+        // "vanaf" only when the repair has more than one price (client request 2026-12-18).
+        const several = new Set(rows.flatMap((row) => (row.amount === null ? [] : [row.amount]))).size > 1;
         const wa = whatsappHref(whatsappMessage({ device: name, repair: r.name, locale }));
         // iPhone battery rows explain the battery replacement on its own page (mail 2026-10-19).
         const explainer =
@@ -59,7 +61,9 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                   </h3>
                   <p className="text-sm text-muted">
                     {from
-                      ? t(`vanaf ${formatEuro(from, locale)}`, `from ${formatEuro(from, locale)}`)
+                      ? several
+                        ? t(`vanaf ${formatEuro(from, locale)}`, `from ${formatEuro(from, locale)}`)
+                        : formatEuro(from, locale)
                       : t("prijs op aanvraag", "price on request")}
                     {rows.length > 1 && ` · ${t(`${rows.length} opties`, `${rows.length} options`)}`}
                   </p>

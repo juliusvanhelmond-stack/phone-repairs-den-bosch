@@ -773,11 +773,13 @@ function ModelRow({
   const { t } = useI18n();
   const base = [...QUICK_REPAIRS, ...(!NO_CHARGING_PORT_CHIP_BRANDS.includes(d.brandId) ? [CHARGING_PORT] : [])];
   // Foldables: outer screen, inner screen, battery, back (client request 2026-12-18); the rest as before.
-  const quick: { id: string; nl: string; en: string; chip?: FinderChip }[] = d.chips
+  const quick: { id: string; nl: string; en: string; chip?: FinderChip; multi: boolean }[] = d.chips
     ? d.chips
         .filter((c) => c.id !== "oplaadpoort" || base.includes(CHARGING_PORT))
-        .map((c) => ({ id: c.repairId, ...FOLD_LABELS(d)[c.id], chip: c }))
-    : base.filter((r) => d.prices[r.id]);
+        .map((c) => ({ id: c.repairId, ...FOLD_LABELS(d)[c.id], chip: c, multi: c.multi }))
+    : base.filter((r) => d.prices[r.id]).map((r) => ({ ...r, multi: !!d.multi[r.id] }));
+  // One shared "Vanaf" only when every price is a lowest price; otherwise each chip says it itself (client request 2026-12-18).
+  const allMulti = quick.every((r) => r.multi);
   // "+N" for the other repairs, as on gefixt.nl (client mail 2026-12-08): their price rows (at least one each).
   const shown = new Set<string>(base.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
@@ -823,17 +825,17 @@ function ModelRow({
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-3">
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
-          <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>
+          {allMulti && <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>}
           {quick.map((r) => (
             <QualityPicker
               key={r.chip?.id ?? r.id}
               device={d}
               repairId={r.id}
               chip={r.chip}
-              label={t(r.nl, r.en)}
+              label={allMulti || !r.multi ? t(r.nl, r.en) : t(`${r.nl} vanaf`, `${r.en} from`)}
               ariaLabel={t(
-                `${r.nl} ${name}: vanaf ${formatEuro(r.chip?.from ?? d.prices[r.id])}, bekijk de kwaliteiten`,
-                `${r.en} ${name}: from ${formatEuro(r.chip?.from ?? d.prices[r.id])}, see the part qualities`,
+                `${r.nl} ${name}: ${r.multi ? "vanaf " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, bekijk de kwaliteiten`,
+                `${r.en} ${name}: ${r.multi ? "from " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, see the part qualities`,
               )}
               onPick={(option) => onSelectRepair(r.id, option)}
             />
@@ -1248,7 +1250,7 @@ function FinderResult({
               <p className="text-4xl font-semibold tracking-tight text-ink tabular-nums">{priceLabel(option)}</p>
             ) : fromPrice !== undefined ? (
               <p className="text-4xl font-semibold tracking-tight text-ink tabular-nums">
-                {(device.options[repair.id] ?? 0) > 1 && <span className="mr-2 text-xl font-medium text-muted">{t("vanaf", "from")}</span>}
+                {device.multi[repair.id] && <span className="mr-2 text-xl font-medium text-muted">{t("vanaf", "from")}</span>}
                 {formatEuro(fromPrice, locale)}
               </p>
             ) : (
