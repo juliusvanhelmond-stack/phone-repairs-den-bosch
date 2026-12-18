@@ -5,8 +5,9 @@ import { ArrowLeft } from "lucide-react";
 import { DemoNote } from "@/components/devices/demo-note";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
-import { blogPath, blogPosts, getBlogPost, localizeBlog } from "@/lib/catalog";
+import { blogPath, blogPosts, getBlogPost, hasEnglishBody, localizeBlog } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
+import { localizePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { embedVideos } from "@/lib/video-embed";
 import { BlogPriceList } from "@/components/blog/blog-price-list";
@@ -31,12 +32,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog-post/
   if (!found) return {};
   const post = localizeBlog(found, locale);
   return pageMetadata({
-    title: (locale === "nl" && post.seo?.title) || post.title,
-    description: (locale === "nl" && post.seo?.description) || post.excerpt || post.title,
+    title: ((locale === "nl" || hasEnglishBody(post.slug)) && post.seo?.title) || post.title,
+    description: ((locale === "nl" || hasEnglishBody(post.slug)) && post.seo?.description) || post.excerpt || post.title,
     path: blogPath(post.slug),
     locale,
   });
 }
+
+/** English bodies are written with Dutch internal paths (as in the data); point those links at the /en URLs. */
+const localizeLinks = (html: string) =>
+  html.replace(/href="(\/(?!images\/|wp-content\/|en\/)[^"]*)"/g, (_, path: string) => `href="${localizePath(path, "en")}"`);
 
 export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-post/[slug]">) {
   const { locale, t } = await getI18n();
@@ -65,8 +70,8 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
       <article className="py-10 lg:py-14">
         <div className="container-page max-w-3xl">
           {/* bodyHtml was sanitised at import (scripts/migration/wordpress/content.ts): text, headings, lists and links only. */}
-          {post.bodyHtml && locale === "nl" ? (
-            <div className="article" dangerouslySetInnerHTML={{ __html: embedVideos(post.bodyHtml).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
+          {post.bodyHtml && (locale === "nl" || hasEnglishBody(post.slug)) ? (
+            <div className="article" dangerouslySetInnerHTML={{ __html: embedVideos(locale === "nl" ? post.bodyHtml : localizeLinks(post.bodyHtml)).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
           ) : (
             <>
               <div className="space-y-5 text-lg leading-relaxed text-muted">

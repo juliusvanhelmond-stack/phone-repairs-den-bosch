@@ -552,7 +552,7 @@ function ChoiceCard({
 const QUICK_REPAIRS = [
   { id: "scherm-vervangen", nl: "Scherm", en: "Screen" },
   { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
-  { id: "achterkant-vervangen", nl: "Achterkant", en: "Back" },
+  { id: "achterkant-vervangen", nl: "Achterkant", en: "Back cover" },
 ] as const;
 /** Original logo colours (Simple Icons brand colours); Apple is black, white in the dark theme. */
 const BRAND_LOGO_COLORS: Record<string, string> = {

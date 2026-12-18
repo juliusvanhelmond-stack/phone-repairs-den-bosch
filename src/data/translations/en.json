@@ -76,11 +76,11 @@
       ]
     },
     "achterkant-vervangen": {
-      "name": "Back glass replacement",
-      "shortName": "Back glass",
-      "summary": "Cracked back glass or a damaged housing.",
+      "name": "Back cover replacement",
+      "shortName": "Back cover",
+      "summary": "Cracked back cover or a damaged housing.",
       "description": [
-        "A cracked back is more than a cosmetic problem: sharp edges and moisture getting in can cause further damage."
+        "A cracked back cover is more than a cosmetic problem: sharp edges and moisture getting in can cause further damage."
       ],
       "advice": []
     },
@@ -222,7 +222,7 @@
     "faq-de-achterkant-van-mijn-iphone-is-kan-dit": {
       "question": "The back of my iPhone is cracked. Is that a problem?",
       "answer": [
-        "Yes. The back, also called the back cover, holds important sensors that the iPhone needs to work properly. Damage to the back can damage these sensors and cause your iPhone to overheat. The battery can also be damaged, which can cause serious problems and even fire. Stop using the device and make an appointment with us soon to have the back replaced."
+        "Yes. The back cover, holds important sensors that the iPhone needs to work properly. Damage to the back cover can damage these sensors and cause your iPhone to overheat. The battery can also be damaged, which can cause serious problems and even fire. Stop using the device and make an appointment with us soon to have the back replaced."
       ]
     },
     "leentoestel": {
@@ -237,13 +237,280 @@
         "After a screen replacement we cannot guarantee that your phone is water-resistant. An iPhone is water-resistant, but not completely waterproof. Cracks in the screen, dents in the frame and worn seals can reduce this protection.",
         "When replacing the screen we also renew the screen adhesive and seal where needed. This lets us fit the screen carefully to the housing. However, it does not guarantee that the original water resistance is restored.",
         "That is why we give no warranty on water resistance after a repair. Our advice: keep your phone away from water and don't submerge it, especially after it has been damaged or opened.",
-        "The above also applies to back glass replacement, battery replacement and all other repairs in which the device is opened."
+        "The above also applies to back cover replacement, battery replacement and all other repairs in which the device is opened."
       ]
     },
     "garantie-schermreparatie": {
       "question": "What does the screen repair warranty cover?",
       "answer": [
         "If your screen stops working, we replace it free of charge. If your screen has drop, impact, water or visible user damage, it is no longer covered by our warranty. Your screen may also show black spots or lines while the glass is not broken. This too is caused by drop or impact damage and is unfortunately not covered by the warranty terms."
+      ]
+    },
+    "kan-ik-op-mijn-reparatie-wachten": {
+      "question": "Can I wait while my device is repaired?",
+      "answer": [
+        "Most repairs are done while you watch, within 30 minutes. Some repairs take longer; the duration is stated with each repair."
+      ]
+    },
+    "zijn-jullie-door-apple-gecertificeerd-apple-independent-repair-provider": {
+      "question": "Are you Apple certified?",
+      "answer": [
+        "No, Phone Repairs is deliberately not an Apple Authorised Service Provider (AASP) or Apple Independent Repair Provider (IRP). We value our independence, so we can decide for ourselves which repairs we offer, without the bizarre restrictions Apple imposes.",
+        "As an independent repair service provider, we of course have access to original Apple service pack parts, professional Apple tools and diagnostic software.",
+        "That lets us repair your iPhone, iPad or Mac with original Apple parts and to Apple's quality standards, while keeping the freedom to also carry out repairs that Apple itself does not offer. Or that, according to Apple, are not even possible, such as motherboard repair, water damage repair and data recovery."
+      ]
+    },
+    "welke-betaalmethoden-accepteren-jullie": {
+      "question": "Which payment methods do you accept?",
+      "answer": [
+        "We try to make paying as easy as possible for you. With us you can pay by debit card, but also contactless with your phone (e.g. Apple Pay or Google Pay). Direct bank transfer, a payment request or cash is of course possible too, although we prefer digital.",
+        "We do not accept other payment methods such as gift vouchers, payment in instalments or giro payment slips."
+      ]
+    },
+    "wat-als-de-oorzaak-van-het-probleem-niet-duidelijk-is-rekenen-jullie-onderzoekskosten": {
+      "question": "What if the cause of the problem is unclear, do you charge diagnostic costs?",
+      "answer": [
+        "Clarity first, then the repair",
+        "With us you always know where you stand. We start every repair with a quick check while you wait. In many cases we can establish straight away what is wrong.",
+        "Is more extensive investigation needed? Then we always discuss it with you beforehand, including any diagnostic costs. That way you never face unexpected costs. If you choose not to have it repaired, you only pay the diagnostic fee agreed in advance for the investigation carried out.",
+        "Transparent, honest and without surprises afterwards."
+      ]
+    },
+    "blijven-mijn-foto-s-contacten-en-whats-app-berichten-behouden-tijdens-de-reparatie": {
+      "question": "Will my photos, contacts and WhatsApp messages be kept during the repair?",
+      "answer": [
+        "With many standard repairs, such as replacing a screen or battery, your data is normally kept. Still, there is always a risk of data loss, for example because of a serious fault or a necessary software restore. So always make a backup beforehand, if possible."
+      ]
+    },
+    "zijn-jullie-goed-per-openbaar-vervoer-bereikbaar": {
+      "question": "Are you easy to reach by public transport?",
+      "answer": [
+        "Yes, Arriva bus lines 3 and 4 stop within walking distance of Ploossche Hof 13 in Den Bosch. 's-Hertogenbosch Oost station is a 20-minute walk away."
+      ]
+    },
+    "hoe-lang-duurt-een-telefoonreparatie": {
+      "question": "How long does a phone repair take?",
+      "answer": [
+        "Most repairs take no longer than 30 minutes. Some repairs take longer; the duration is stated with each repair. During most repairs you can simply watch your device being expertly repaired. You see what we do with your phone and your privacy is safeguarded that way."
+      ]
+    },
+    "is-mijn-telefoon-nog-waterdicht-na-een-reparatie-1": {
+      "question": "Is my phone still waterproof after a repair?",
+      "answer": [
+        "After a repair we cannot guarantee your phone's water resistance. A phone is water resistant, but not completely waterproof. Cracks in the screen, dents in the frame and wear of the seals can reduce this protection.",
+        "When repairing your phone we also renew the screen adhesive and seal where necessary. This closes the device carefully against the casing. It does not guarantee, however, that the original water resistance is restored.",
+        "That is why we give no warranty on water resistance after a repair. Our advice: keep your phone away from water and do not submerge it, especially after it has been damaged."
+      ]
+    },
+    "repareren-jullie-ook-air-pods": {
+      "question": "Do you repair AirPods?",
+      "answer": [
+        "Unfortunately AirPods cannot be repaired; you can have them replaced at Apple for €75 per AirPod."
+      ]
+    },
+    "helpt-het-om-mijn-nat-geworden-telefoon-in-rijst-te-leggen": {
+      "question": "Does it help to put my wet phone in rice?",
+      "answer": [
+        "No. Rice is not a reliable solution for water damage. Small grains of rice can even end up in the connectors. Switch the phone off, disconnect any cables and let the device dry in a well-ventilated place. If internal water damage is suspected, a professional check is wise."
+      ]
+    },
+    "is-het-voordeliger-om-mijn-telefoon-te-repareren-of-een-nieuwe-te-kopen": {
+      "question": "Is it cheaper to repair my phone or buy a new one?",
+      "answer": [
+        "That depends on the repair costs, the age and the condition of your phone. A screen or battery replacement is often cheaper than buying a new device. With several serious faults, replacing it can be more attractive. We are happy to help you make this choice for your situation, by giving you the right information."
+      ]
+    },
+    "kan-de-camera-van-mijn-telefoon-worden-gerepareerd": {
+      "question": "Can my phone's camera be repaired?",
+      "answer": [
+        "Yes, faulty camera parts can be replaced. Think of a camera that no longer focuses, shows a black image or was damaged by a drop. Sometimes only the camera glass is broken and the whole camera does not need to be replaced."
+      ]
+    },
+    "kan-de-glazen-achterkant-van-mijn-telefoon-worden-vervangen": {
+      "question": "Can my phone's glass back cover be replaced?",
+      "answer": [
+        "Yes, it is possible to replace a cracked glass back cover. This not only improves the appearance, but also helps protect the internal parts better against dirt and moisture. The repair method differs per model."
+      ]
+    },
+    "kan-een-kapotte-oplaadpoort-worden-gerepareerd": {
+      "question": "Can a broken charging port be repaired?",
+      "answer": [
+        "Yes, on phones a faulty charging port can be cleaned or replaced. When the charging cable does not make good contact, the phone only charges at a certain angle or does not respond at all, the charging connector may be damaged."
+      ]
+    },
+    "kan-een-telefoon-worden-gerepareerd-als-het-moederbord-kapot-is": {
+      "question": "Can a phone be repaired if the motherboard is broken?",
+      "answer": [
+        "With motherboard faults, repair at component level is possible. Think of damaged connectors or faulty electronic components. This requires specialised equipment and technical knowledge. Not every motherboard problem can be fixed, and the repair costs depend on the damage, the equipment needed and the time involved."
+      ]
+    },
+    "kan-een-verbogen-telefoon-nog-worden-gerepareerd": {
+      "question": "Can a bent phone still be repaired?",
+      "answer": [
+        "A bent phone can sometimes still be repaired, depending on the severity of the damage. A bent frame can put stress on the screen, the battery and the motherboard. Sometimes replacing the frame is necessary. A technical inspection determines whether repair is possible safely and responsibly."
+      ]
+    },
+    "kan-ik-bij-jullie-ook-oude-apparaten-inleveren": {
+      "question": "Can I also hand in old devices with you?",
+      "answer": [
+        "We only accept telecommunications equipment. By that we mean phones, tablets, laptops, smartwatches, satnavs etc. You can have these recycled with us free of charge."
+      ]
+    },
+    "kan-ik-mijn-telefoon-laten-repareren-als-deze-al-eerder-ergens-anders-is-gerepareerd": {
+      "question": "Can I have my phone repaired if it has been repaired elsewhere before?",
+      "answer": [
+        "In many cases, yes. It is important to check beforehand which repairs were carried out earlier and whether there is any damage or incompatible parts. After an inspection it can be determined whether a new repair is technically sound."
+      ]
+    },
+    "kan-ik-mijn-telefoon-laten-repareren-als-deze-helemaal-niet-meer-aangaat": {
+      "question": "Can I have my phone repaired if it will not turn on at all?",
+      "answer": [
+        "Yes, even a phone that no longer starts up can in many cases be repaired. Possible causes are a faulty battery, charging connector, screen or damage to the motherboard. By examining the device, it can be established what is causing the problem and whether repair is possible."
+      ]
+    },
+    "kan-mijn-telefoon-worden-gerepareerd-als-de-simkaart-niet-meer-wordt-herkend": {
+      "question": "Can my phone be repaired if the SIM card is no longer recognised?",
+      "answer": [
+        "Yes, in many cases this is possible. When your phone does not recognise a SIM card, it can be down to a damaged SIM card, a faulty SIM card reader or a software problem. First try another working SIM card. If the problem persists, a technical diagnosis may be needed."
+      ]
+    },
+    "kunnen-jullie-mijn-gegevens-terughalen-als-mijn-telefoon-niet-meer-aangaat": {
+      "question": "Can you recover my data if my phone will not turn on?",
+      "answer": [
+        "In some cases data can be recovered by repairing the original device so it can start up again. The possibilities depend on the damage, the storage and the phone's security. Data recovery is not always possible, especially when essential parts are seriously damaged."
+      ]
+    },
+    "mijn-luidspreker-of-microfoon-werkt-niet-goed-wat-kan-de-oorzaak-zijn": {
+      "question": "My speaker or microphone is not working properly. What could be the cause?",
+      "answer": [
+        "Poor sound can be caused by dust, dirt, moisture or a faulty part. Sometimes professional cleaning is enough. When the speaker or microphone is damaged, replacement may be needed."
+      ]
+    },
+    "mijn-scherm-is-gebarsten-maar-werkt-nog-moet-ik-het-laten-repareren": {
+      "question": "My screen is cracked but still works. Should I have it repaired?",
+      "answer": [
+        "It is wise to have a cracked screen repaired. Cracks can get bigger and glass splinters can cause injuries. The damage can also reduce protection against dust and moisture."
+      ]
+    },
+    "mijn-telefoon-blijft-hangen-op-het-apple-of-samsung-logo-wat-is-er-mis": {
+      "question": "My phone gets stuck on the Apple or Samsung logo. What is wrong?",
+      "answer": [
+        "When a phone gets stuck while starting up, it can point to a software problem, a failed update or a hardware fault. Further investigation is often needed. Sometimes the problem can be solved in software, but with certain restore procedures data can be lost."
+      ]
+    },
+    "mijn-telefoon-gaat-steeds-vanzelf-uit-of-start-opnieuw-op-wat-is-er-mis": {
+      "question": "My phone keeps switching off or restarting by itself. What is wrong?",
+      "answer": [
+        "When a phone shuts down unexpectedly or keeps restarting, it can be caused by a worn-out battery, a software error, overheating or a fault on the motherboard. By investigating the cause, it can be determined which repair is necessary."
+      ]
+    },
+    "mijn-telefoon-heeft-een-zwart-scherm-maar-trilt-nog-wel-is-dit-te-repareren": {
+      "question": "My phone has a black screen but still vibrates. Can this be repaired?",
+      "answer": [
+        "Often, yes. When your phone still makes sounds or vibrates but shows no image, the screen or the connector may be faulty. Sometimes there is another hardware or software problem. A diagnosis can establish the cause."
+      ]
+    },
+    "mijn-telefoon-laadt-niet-meer-op-wat-kan-ik-doen": {
+      "question": "My phone no longer charges. What can I do?",
+      "answer": [
+        "First check that the charging cable, adapter and power outlet are working properly. Sometimes there is dust or dirt in the charging port. If the phone still does not charge after that, the charging connector, battery or internal electronics may be faulty."
+      ]
+    },
+    "moet-ik-een-back-up-maken-voordat-ik-mijn-telefoon-laat-repareren": {
+      "question": "Do I need to make a backup before having my phone repaired?",
+      "answer": [
+        "Yes, we always recommend it. A backup protects your photos, contacts, messages and other important files if something unexpectedly goes wrong. On iPhones this can be done via iCloud or a computer. Android users can use, among other things, Google's backup options."
+      ]
+    },
+    "repareren-jullie-ook-apple-watch": {
+      "question": "Do you also repair Apple Watch?",
+      "answer": [
+        "Unfortunately we have stopped doing so, because repair with original parts costs more than the Apple Watch is worth."
+      ]
+    },
+    "vervalt-mijn-fabrieksgarantie-als-ik-mijn-telefoon-laat-repareren": {
+      "question": "Does my manufacturer's warranty lapse if I have my phone repaired?",
+      "answer": [
+        "A repair by an independent repair company (Independent Repair Provider) such as Phone Repairs can affect the manufacturer's warranty, depending on the manufacturer and the repair. Your legal rights against the seller do not lapse automatically."
+      ]
+    },
+    "voeren-jullie-ook-reparaties-onder-fabrieksgarantie-uit": {
+      "question": "Do you also carry out repairs under manufacturer's warranty?",
+      "answer": [
+        "No, we do not repair under the manufacturer's warranty. You always have to pay for a repair with us yourself."
+      ]
+    },
+    "waar-kan-ik-phone-repairs-nl-vinden": {
+      "question": "Where can I find PhoneRepairs.nl?",
+      "answer": [
+        "Our address is: Ploossche Hof 13, 5233 HA Den Bosch. Always make an appointment so you can be sure we have all the time for your repair. That way you never have to wait."
+      ]
+    },
+    "waarom-geeft-mijn-i-phone-een-melding-over-een-onbekend-onderdeel-na-reparatie": {
+      "question": "Why does my iPhone show a message about an unknown part after repair?",
+      "answer": [
+        "After a repair, an iPhone can indicate that a part has not been verified. This can happen with non-original parts, incomplete calibration or parts that are not recognised correctly. The message does not automatically mean the part is not working correctly. At Phone Repairs this will only happen if you choose a repair with a Phone Repairs Soft OLED screen."
+      ]
+    },
+    "waarom-heeft-mijn-telefoon-geen-bereik-of-werkt-wifi-niet": {
+      "question": "Why does my phone have no signal or Wi-Fi not work?",
+      "answer": [
+        "Problems with mobile coverage or Wi-Fi can have various causes, such as network outages, wrong settings, software errors or faulty antenna parts. When the problem persists after network and software problems have been ruled out, a hardware diagnosis may be needed."
+      ]
+    },
+    "waarom-loopt-mijn-telefoon-zo-snel-leeg": {
+      "question": "Why does my phone drain so fast?",
+      "answer": [
+        "A fast-draining battery can be caused by wear, intensive app use, high screen brightness, poor network reception or software problems. When the battery is worn out, replacement can considerably improve battery life."
+      ]
+    },
+    "waarom-reageert-het-touchscreen-van-mijn-telefoon-niet-meer": {
+      "question": "Why does my phone's touchscreen no longer respond?",
+      "answer": [
+        "A touchscreen that responds poorly or not at all can be caused by a damaged screen, software problems or a fault in the internal electronics. Sometimes only part of the screen stops responding. A diagnosis can establish whether a screen replacement is needed or whether the problem has another cause."
+      ]
+    },
+    "waarom-werkt-de-gezichtsherkenning-of-vingerafdrukscanner-niet-meer": {
+      "question": "Why do face recognition or the fingerprint scanner no longer work?",
+      "answer": [
+        "Face recognition and fingerprint scanners can stop working because of damage, software problems or faulty sensors. An earlier repair can also affect these functions. The repair options depend on the brand, model and the cause of the fault."
+      ]
+    },
+    "waarom-werkt-draadloos-opladen-niet-meer-op-mijn-telefoon": {
+      "question": "Why does wireless charging no longer work on my phone?",
+      "answer": [
+        "When wireless charging no longer works, it can be because the device is placed wrongly, a phone case that is too thick, a faulty wireless charger or damaged internal parts. If wireless charging also fails without the case and with another suitable charger, a technical check may be needed."
+      ]
+    },
+    "waarom-werkt-mijn-telefoon-alleen-nog-met-een-oplader-aangesloten": {
+      "question": "Why does my phone only work with a charger connected?",
+      "answer": [
+        "When your phone cuts out as soon as the charger is disconnected, the battery can be seriously worn out or faulty. A problem with the battery connector or the power supply can also cause this. In many cases a battery replacement can solve the problem, but a diagnosis is needed to establish the cause."
+      ]
+    },
+    "waarom-werkt-mijn-telefoon-niet-meer-goed-na-een-software-update": {
+      "question": "Why does my phone no longer work properly after a software update?",
+      "answer": [
+        "After a software update, problems can sometimes arise, such as shorter battery life, freezing apps or a phone that does not start up properly. This can be due to temporary background processes, incompatible apps or an error during the update. Software problems can often be solved without replacing parts, but sometimes more extensive investigation is needed."
+      ]
+    },
+    "waarom-wordt-mijn-telefoon-zo-warm-tijdens-het-opladen": {
+      "question": "Why does my phone get so hot while charging?",
+      "answer": [
+        "Some heat build-up while charging is normal. Excessive heat can, however, be caused by a faulty battery, an unsuitable charger, intensive use or an internal problem. If the device gets exceptionally hot, stop charging and have it checked."
+      ]
+    },
+    "wanneer-moet-ik-de-batterij-van-mijn-telefoon-vervangen": {
+      "question": "When should I replace my phone's battery?",
+      "answer": [
+        "When your phone drains fast, shuts down unexpectedly or lasts noticeably shorter than before, the battery may be worn out. On iPhones you can usually check battery health via Settings, Battery and Battery Health. A greatly reduced capacity can be a reason to replace the battery."
+      ]
+    },
+    "welke-telefoonmerken-en-modellen-repareren-jullie": {
+      "question": "Which phone brands and models do you repair?",
+      "answer": [
+        "We repair: iPhone, iPad, MacBook, Samsung, Google Pixel, OPPO, OnePlus, Xiaomi, Poco, Motorola, Vivo, Huawei, Honor, Nokia, Sony, Realme and ASUS.",
+        "But if your brand or device is not on the list, get in touch. We can probably still help you."
       ]
     }
   },
@@ -273,7 +540,7 @@
       "body": "Listed prices include fitting and 21% VAT."
     }
   },
-  "landingPages": {"oppo-reparatie-den-bosch": {"title": "OPPO repair Den Bosch", "eyebrow": "OPPO", "intro": "Cracked screen, battery draining fast or your OPPO no longer charging? We repair it with original parts, usually within 30 minutes while you watch. We work by appointment, so your part is already waiting when you walk in. All prices include the part, labour and 21% VAT. No diagnostic fee, and you always hear the price before we start.\n\nWhat OPPO repairs do we do?\n\nFrom a cracked screen to a stuck pop-up camera: these are the repairs we do most often on OPPO phones.\n\nScreen replacement\n\nA crack, black spots, lines on the display or a touchscreen that no longer responds.\n\nBattery replacement\n\nDraining fast, shutting down suddenly or the back lifting up? Time for a new battery.\n\nCharging port\n\nThe cable falls out, fast charging stops working or your phone does not charge at all.\n\nBack panel and camera lens\n\nA cracked glass back or a broken lens over the cameras.\n\nRear and front camera\n\nBlurry photos, a black image or a pop-up camera that keeps getting stuck.\n\nSpeaker and earpiece\n\nCrackling, quiet sound or you can no longer hear the person on the line.\n\nVibration motor and SIM tray\n\nSmall parts, quickly replaced. SIM tray from €30.\n\nWater damage\n\nSwitch your phone off, do not charge it and contact us right away.\n\nCommon OPPO problems\n\nNot every problem needs a repair straight away. Here is what you can check yourself first.\nMy OPPO charges slowly or not at all\n\nSuperVOOC fast charging only works well with a suitable charger and cable. First try an original cable and check for lint in the USB-C port; you can carefully remove it with a wooden toothpick. If that does not help, we replace the charging port.\n\nThere is a line or black spot on the screen\n\nUsually the result of a drop or pressure on the AMOLED screen. If the touchscreen still works it may seem minor, but this kind of defect often gets worse. Have the screen replaced in time.\n\nThe pop-up camera gets stuck\n\nOlder models with a retractable selfie camera, such as the Reno, Reno 10x Zoom and Find X, can suffer from a jammed camera mechanism. We replace the front camera or the motor separately.\n\nThe back is lifting up\n\nThat usually points to a swelling battery. Stop using and charging the phone immediately, and have the battery replaced before more damage is done.", "seo": {"title": "OPPO repair Den Bosch · by appointment", "description": "OPPO screen, battery or charging port broken? Phone Repairs in Den Bosch repairs your OPPO by appointment with original parts."}, "sections": [], "unconfirmed": []},
+  "landingPages": {"oppo-reparatie-den-bosch": {"title": "OPPO repair Den Bosch", "eyebrow": "OPPO", "intro": "Cracked screen, battery draining fast or your OPPO no longer charging? We repair it with original parts, usually within 30 minutes while you watch. We work by appointment, so your part is already waiting when you walk in. All prices include the part, labour and 21% VAT. No diagnostic fee, and you always hear the price before we start.\n\nWhat OPPO repairs do we do?\n\nFrom a cracked screen to a stuck pop-up camera: these are the repairs we do most often on OPPO phones.\n\nScreen replacement\n\nA crack, black spots, lines on the display or a touchscreen that no longer responds.\n\nBattery replacement\n\nDraining fast, shutting down suddenly or the back cover lifting up? Time for a new battery.\n\nCharging port\n\nThe cable falls out, fast charging stops working or your phone does not charge at all.\n\nBack cover and camera lens\n\nA cracked back cover or a broken lens over the cameras.\n\nRear and front camera\n\nBlurry photos, a black image or a pop-up camera that keeps getting stuck.\n\nSpeaker and earpiece\n\nCrackling, quiet sound or you can no longer hear the person on the line.\n\nVibration motor and SIM tray\n\nSmall parts, quickly replaced. SIM tray from €30.\n\nWater damage\n\nSwitch your phone off, do not charge it and contact us right away.\n\nCommon OPPO problems\n\nNot every problem needs a repair straight away. Here is what you can check yourself first.\nMy OPPO charges slowly or not at all\n\nSuperVOOC fast charging only works well with a suitable charger and cable. First try an original cable and check for lint in the USB-C port; you can carefully remove it with a wooden toothpick. If that does not help, we replace the charging port.\n\nThere is a line or black spot on the screen\n\nUsually the result of a drop or pressure on the AMOLED screen. If the touchscreen still works it may seem minor, but this kind of defect often gets worse. Have the screen replaced in time.\n\nThe pop-up camera gets stuck\n\nOlder models with a retractable selfie camera, such as the Reno, Reno 10x Zoom and Find X, can suffer from a jammed camera mechanism. We replace the front camera or the motor separately.\n\nThe back cover is lifting up\n\nThat usually points to a swelling battery. Stop using and charging the phone immediately, and have the battery replaced before more damage is done.", "seo": {"title": "OPPO repair Den Bosch · by appointment", "description": "OPPO screen, battery or charging port broken? Phone Repairs in Den Bosch repairs your OPPO by appointment with original parts."}, "sections": [], "unconfirmed": []},
     "telefoon-reparatie-rosmalen": {
       "title": "Phone repair Rosmalen",
       "eyebrow": "For Rosmalen",
@@ -1853,7 +2120,14 @@
         }
       ],
       "unconfirmed": []
-    }
+    },
+    "telefoon-reparatie-drunen": {"title": "Phone repair Drunen", "eyebrow": "For Drunen", "intro": "Living or working in Drunen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Drunen · by appointment in Den Bosch", "description": "Phone broken? From Drunen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
+    "telefoon-reparatie-geldermalsen": {"title": "Phone repair Geldermalsen", "eyebrow": "For Geldermalsen", "intro": "Living or working in Geldermalsen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Geldermalsen · by appointment in Den Bosch", "description": "Phone broken? From Geldermalsen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
+    "telefoon-reparatie-oisterwijk": {"title": "Phone repair Oisterwijk", "eyebrow": "For Oisterwijk", "intro": "Living or working in Oisterwijk? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Oisterwijk · by appointment in Den Bosch", "description": "Phone broken? From Oisterwijk, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
+    "telefoon-reparatie-oss": {"title": "Phone repair Oss", "eyebrow": "For Oss", "intro": "Living or working in Oss? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Oss · by appointment in Den Bosch", "description": "Phone broken? From Oss, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
+    "telefoon-reparatie-schijndel": {"title": "Phone repair Schijndel", "eyebrow": "For Schijndel", "intro": "Living or working in Schijndel? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Schijndel · by appointment in Den Bosch", "description": "Phone broken? From Schijndel, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
+    "telefoon-reparatie-vlijmen": {"title": "Phone repair Vlijmen", "eyebrow": "For Vlijmen", "intro": "Living or working in Vlijmen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Vlijmen · by appointment in Den Bosch", "description": "Phone broken? From Vlijmen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
+    "telefoon-reparatie-waalwijk": {"title": "Phone repair Waalwijk", "eyebrow": "For Waalwijk", "intro": "Living or working in Waalwijk? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Waalwijk · by appointment in Den Bosch", "description": "Phone broken? From Waalwijk, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []}
   },
   "blog": {
     "ios-27-batterijproblemen": {

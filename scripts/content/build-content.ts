@@ -11,10 +11,10 @@
  * - faq/*.json → faqs.json: the FAQ (client request 2026-10-27), answers split into paragraphs on
  *   blank lines. A question added in the CMS gets the FAQ page as its (owner-confirmed) source.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DEVICES_DIR, fromEntry, type DeviceEntry } from "./devices";
-import { ACCESSORIES_DIR, BLOG_DIR, FAQ_DIR, GENERATED_DIR, PAGES_DIR, SEO_DIR, readEntries } from "./files";
+import { ACCESSORIES_DIR, BLOG_DIR, BLOG_EN_DIR, FAQ_DIR, GENERATED_DIR, PAGES_DIR, SEO_DIR, readEntries } from "./files";
 import Markdoc from "@markdoc/markdoc";
 import yaml from "js-yaml";
 
@@ -195,6 +195,28 @@ const blogPosts = readdirSync(join(ROOT, BLOG_DIR))
   // Newest first, as on the original blog.
   .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") || a.slug.localeCompare(b.slug));
 
+// English blog posts (src/content/blog-en/<slug>.md: front matter title, excerpt, seoTitle, seoDescription + markdown body).
+const blogEn: Record<string, { title: string; excerpt: string; bodyHtml: string; seo?: { title?: string; description?: string }; priceList?: Raw }> = {};
+if (existsSync(join(ROOT, BLOG_EN_DIR))) {
+  for (const f of readdirSync(join(ROOT, BLOG_EN_DIR)).filter((n) => n.endsWith(".md"))) {
+    const file = readFileSync(join(ROOT, BLOG_EN_DIR, f), "utf8");
+    const match = file.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!match) throw new Error(`${BLOG_EN_DIR}/${f}: front matter missing`);
+    const front = yaml.load(match[1]) as Raw;
+    const bodyHtml = Markdoc.renderers.html(Markdoc.transform(Markdoc.parse(match[2]))).replace(/^<article>|<\/article>$/g, "");
+    blogEn[f.slice(0, -3)] = {
+      title: str(front.title),
+      excerpt: str(front.excerpt),
+      bodyHtml,
+      // Optional English texts for the rate list under the post: heading, subheading and per item group/name (same order).
+      ...(front.priceList ? { priceList: front.priceList as Raw } : {}),
+      ...(opt(front.seoTitle) || opt(front.seoDescription)
+        ? { seo: { ...(opt(front.seoTitle) ? { title: str(front.seoTitle) } : {}), ...(opt(front.seoDescription) ? { description: str(front.seoDescription) } : {}) } }
+        : {}),
+    };
+  }
+}
+
 // FAQ (CMS collection src/content/faq, one file per question).
 const faqs = readEntries<Raw>(ROOT, FAQ_DIR)
   .map((e) => ({
@@ -228,6 +250,7 @@ mkdirSync(join(ROOT, GENERATED_DIR), { recursive: true });
 writeFileSync(join(ROOT, GENERATED_DIR, "accessories.json"), JSON.stringify(accessories, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "faqs.json"), JSON.stringify(faqs, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "blog.json"), JSON.stringify(blogPosts, null, 2) + "\n");
+writeFileSync(join(ROOT, GENERATED_DIR, "blog-en.json"), JSON.stringify(blogEn, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "devices.json"), JSON.stringify(devices, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "price-lists.json"), JSON.stringify(priceLists, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "announcement.json"), JSON.stringify(announcement, null, 2) + "\n");

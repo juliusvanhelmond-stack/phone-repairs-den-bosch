@@ -40,6 +40,12 @@ export function OpeningClock({ className }: { className?: string }) {
 }
 
 const HOLIDAY_NOTE = "Op feestdagen gelden de openingstijden van zondag.";
+/** Notes the shop has typed in the CMS, with their English text; any other note is shown as typed. */
+const NOTES_EN: Record<string, string> = {
+  [HOLIDAY_NOTE]: "On public holidays the Sunday hours apply.",
+  "Bel of WhatsApp ons om een afspraak te maken. Wij zijn 7 dagen per week open op afspraak. Op zon- en feestdagen gelden de openingstijden van zondag.":
+    "Call or WhatsApp us to make an appointment. We are open 7 days a week by appointment. On Sundays and public holidays the Sunday hours apply.",
+};
 
 type Day = { closed: boolean; opens: string; closes: string };
 const range = (d: Day, closed: string) => (d.closed ? closed : `${d.opens} – ${d.closes}`);
@@ -84,7 +90,7 @@ export function OpeningHoursList({ className }: { className?: string }) {
       {/* Note edited in the CMS; first text by the owner (e-mail 2026-10-16). */}
       {site.openingHours.note && (
         <p className="mt-3 text-sm text-muted">
-          {site.openingHours.note === HOLIDAY_NOTE ? t(HOLIDAY_NOTE, "On public holidays the Sunday hours apply.") : site.openingHours.note}
+          {t(site.openingHours.note, NOTES_EN[site.openingHours.note] ?? site.openingHours.note)}
         </p>
       )}
     </div>

@@ -10,10 +10,10 @@ export async function BlogPriceList({ list, className }: { list: NonNullable<Blo
   const { locale, t } = await getI18n();
   return (
     <section className={cn("rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9", className)} aria-labelledby="blog-prijzen">
-      <h2 id="blog-prijzen" lang="nl" className="text-title font-semibold text-ink">
+      <h2 id="blog-prijzen" lang={locale} className="text-title font-semibold text-ink">
         {list.heading}
       </h2>
-      {list.subheading && <p lang="nl" className="mt-1 text-muted">{list.subheading}</p>}
+      {list.subheading && <p lang={locale} className="mt-1 text-muted">{list.subheading}</p>}
       <ul className="mt-6 divide-y divide-line border-y border-line">
         {list.items.map((item, i) => {
           const text = locale === "en" && item.textEn ? item.textEn : item.text;

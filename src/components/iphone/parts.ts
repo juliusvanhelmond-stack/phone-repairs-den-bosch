@@ -123,7 +123,7 @@ export const REPAIR_LABELS: Record<
   display: { label: "Scherm reparatie", shortLabel: "Scherm", labelEn: "Screen repair", shortLabelEn: "Screen", anchorPart: "display", anchor: [0.36, 0.3, 0.02], side: "right" },
   battery: { label: "Batterij vervangen", shortLabel: "Batterij", labelEn: "Battery replacement", shortLabelEn: "Battery", anchorPart: "battery", anchor: [-0.3, -0.1, 0], side: "left" },
   camera: { label: "Camera reparatie", shortLabel: "Camera", labelEn: "Camera repair", shortLabelEn: "Camera", anchorPart: "camera", anchor: [-0.1, 0.06, -0.02], side: "left" },
-  backGlass: { label: "Achterkant reparatie", shortLabel: "Achterkant", labelEn: "Back glass repair", shortLabelEn: "Back glass", anchorPart: "backGlass", anchor: [-0.3, -0.3, 0], side: "left" },
+  backGlass: { label: "Achterkant reparatie", shortLabel: "Achterkant", labelEn: "Back cover repair", shortLabelEn: "Back cover", anchorPart: "backGlass", anchor: [-0.3, -0.3, 0], side: "left" },
   chargingPort: { label: "Oplaadpoort reparatie", shortLabel: "Oplaadpoort", labelEn: "Charging port repair", shortLabelEn: "Charging port", anchorPart: "chargingPort", anchor: [0.06, -0.02, 0], side: "right" },
 };
 

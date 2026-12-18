@@ -1,0 +1,37 @@
+---
+title: "Phone Repairs Soft OLED screen"
+excerpt: "Phone Repairs' Soft OLED screens offer deep colours and a sharp picture at an affordable price, with a 60 or 120 Hz refresh rate depending on your iPhone model. With our Soft OLED screen you get a top-quality alternative (non-original) screen."
+seoTitle: "Phone Repairs Soft OLED screen"
+seoDescription: "Phone Repairs' Soft OLED screens offer deep colours and a sharp picture at an affordable price."
+---
+![](/images/blog/iphone-soft-oled-scherm/Naamloos.png)
+
+**Give your iPhone a new lease of life with a high-quality Soft OLED screen from Phone Repairs. An affordable alternative to an original Apple screen.**
+
+Fed up with the cracked screen or the spots and stripes in the picture, but unwilling to pay top price? A Soft OLED screen costs less and looks good. Our Soft OLED screen delivers almost the same deep colours and razor-sharp picture you are used to, while keeping things far more affordable.
+
+Of course, the Phone Repairs Soft OLED screen also supports the 60 Hz or 120 Hz refresh rate, depending on the model.
+
+Our Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by technical specialist Martijn and enjoy a brand-new iPhone experience straight away!
+
+A Soft OLED screen is an alternative screen and does not come from Apple. That is why [calibration](/iphone-onderdelen-kalibreren) is not possible. In the settings you will see it as an *'unknown' part*. Go to: Settings > General > About > Parts and Service History.
+
+Looking for a reliable address for your phone repair in Den Bosch? With us, transparency and quality come first. You are also welcome to watch during the repair.
+
+✔ **Ready in 30 minutes:** We carry out most repairs (such as a screen or battery replacement) straight away.
+
+✔ **Transparent way of working:** No secrets. You simply watch while our expert repairs your device.
+
+✔ **Your data stays safe:** Your photos, messages and apps stay safely on your device.
+
+✔ We stand behind our quality: you get a 12-month [warranty](/garantie) on the replaced part.
+
+✔ **Generous opening hours:** Also available in the evening, at weekends and on public holidays (by appointment).
+
+### **Quick repair without the hassle, while you watch**
+
+Choosing Phone Repairs for your repairs means an efficient experience: we offer a **"done-while-you-watch"** service where most repairs are finished within 30 minutes, and you can simply watch the whole time. A big plus is that your privacy and convenience come first: you do not have to erase your device and 'Find My iPhone' can simply stay switched on. Because no software resets are needed, there is also no risk of data loss, so after the repair you can get straight back to it without the hassle of backups or reinstalls.
+
+#### Always by appointment, whenever it suits you
+
+Phone Repairs Den Bosch has very generous opening hours: on weekdays, in the evening, at weekends and even on public holidays. You walk in at your scheduled time, and we start repairing your device immediately. You can be present while we do. With our [appointment system](/afspraak) you get our full attention and care during your repair.

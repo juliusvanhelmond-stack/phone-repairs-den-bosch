@@ -8,6 +8,8 @@ import { join } from "node:path";
 export const PAGES_DIR = "src/content/pages";
 export const SEO_DIR = "src/content/seo";
 export const BLOG_DIR = "src/content/blog";
+// English versions of the blog posts (hand-translated markdown, same file name as the Dutch post).
+export const BLOG_EN_DIR = "src/content/blog-en";
 export const FAQ_DIR = "src/content/faq";
 export const ACCESSORIES_DIR = "src/content/accessoires";
 export const GENERATED_DIR = "src/data/generated";
