@@ -579,7 +579,7 @@ function ModelSearch({
   const [query, setQuery] = useState("");
 const [dismissed, setDismissed] = useState(false);
 const boxRef = useRef<HTMLDivElement>(null);
-useEffect(() => { const out = (e: Event) => { if (!boxRef.current?.contains(e.target as Node)) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
+useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* the quality menu is portalled outside the box */ if (!boxRef.current?.contains(t) && !t.closest("[data-radix-popper-content-wrapper]")) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
   const brandById = useMemo(() => new Map(brands.map((b) => [b.id, b])), [brands]);
   const labelOf = useCallback(
     (d: FinderDevice) => {
