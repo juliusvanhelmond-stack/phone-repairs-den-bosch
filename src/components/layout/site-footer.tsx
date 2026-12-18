@@ -81,20 +81,20 @@ export async function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 font-medium text-white transition-colors hover:text-accent-light"
                 >
-                  <MessageCircle className="size-4 text-white" aria-hidden />
+                  <MessageCircle className="size-4 text-accent" aria-hidden />
                   WhatsApp {site.whatsapp?.display}
                 </a>
               </li>
             )}
             <li>
               <a href={site.phone.href} className="inline-flex items-center gap-3 transition-colors hover:text-accent-light">
-                <Phone className="size-4 text-white" aria-hidden />
+                <Phone className="size-4 text-accent" aria-hidden />
                 {site.phone.display}
               </a>
             </li>
             <li>
               <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 transition-colors hover:text-accent-light">
-                <Mail className="size-4 text-white" aria-hidden />
+                <Mail className="size-4 text-accent" aria-hidden />
                 {site.email}
               </a>
             </li>
@@ -105,7 +105,7 @@ export async function SiteFooter() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
               >
-                <MapPin className="size-4 text-white" aria-hidden />
+                <MapPin className="size-4 text-accent" aria-hidden />
                 {fullAddress}
               </a>
             </li>
@@ -117,7 +117,7 @@ export async function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
                 >
-                  <Star className="size-4 text-white" aria-hidden />
+                  <Star className="size-4 text-accent" aria-hidden />
                   {t("Reviews op", "Reviews on")} {site.reviews.platform}
                 </a>
               </li>
@@ -131,7 +131,7 @@ export async function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
                 >
-                  <Star className="size-4 text-white" aria-hidden />
+                  <Star className="size-4 text-accent" aria-hidden />
                   {t("Reviews op Kiyoh", "Reviews on Kiyoh")}
                 </a>
               </li>
