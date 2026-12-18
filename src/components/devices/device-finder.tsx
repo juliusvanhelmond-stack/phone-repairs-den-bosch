@@ -886,7 +886,7 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
   const packInline = !!q.part && !!q.info && /^(achterkant glas|volledige achterkant|volledig midframe)/i.test(row.label);
   return (
     <>
-      <span className={cn("block font-semibold text-ink", small ? "text-[0.9375rem]" : "text-base")}>
+      <span className={cn("block font-semibold text-ink", small ? "text-sm" : "text-base")}>
         {q.title}
         {children}
       </span>
@@ -1027,7 +1027,7 @@ function QualityPicker({
                       className="absolute inset-0 focus-visible:outline-none"
                     />
                     <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                      {heading && <span className="mb-0.5 block text-sm font-semibold uppercase tracking-wide text-muted">{heading}</span>}
+                      {heading && <span className="mb-0.5 block text-base font-semibold uppercase tracking-wide text-ink">{heading}</span>}
                       <QualityText row={r} device={device} small={!!heading}>
                         {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
