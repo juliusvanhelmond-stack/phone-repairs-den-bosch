@@ -52,8 +52,6 @@ const nextConfig: NextConfig = {
   // Copyright year in the footer, fixed at build time (pages are prerendered).
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
   partialPrefetching: true,
-  // The two CSS files block the first paint (Lighthouse: 80 ms); inlined in the HTML instead.
-  experimental: { inlineCss: true },
   // Optimised images keep a year in the CDN/browser cache (the file name carries the source hash).
   images: { minimumCacheTTL: 31536000 },
   poweredByHeader: false,

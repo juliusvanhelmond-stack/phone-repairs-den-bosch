@@ -110,7 +110,7 @@ export async function Hero() {
                 "Martijn of Phone Repairs at his workbench with repair tools",
               )}
               fill
-              priority
+              fetchPriority="high"
               placeholder="blur"
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover object-[42%_40%]"
