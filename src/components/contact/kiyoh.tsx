@@ -142,7 +142,7 @@ export async function KiyohCompact({ className }: { className?: string }) {
           : t("Bekijk onze reviews op Kiyoh", "See our reviews on Kiyoh")
       }
       // Always dark in the (dark) top bar, also in the light theme (client request, 2026-10-16).
-      className={cn("inline-flex h-11 items-center gap-2 rounded-full bg-white/10 pr-3 pl-2 text-white ring-1 ring-white/15", className)}
+      className={cn("inline-flex h-11 items-center gap-2 rounded-full [background:linear-gradient(rgb(255_255_255/0.1),rgb(255_255_255/0.1)),var(--color-night)] pr-3 pl-2 text-white ring-1 ring-white/15", className)}
     >
       <KiyohMark className="size-6" />
       <span className="flex flex-col leading-none">
