@@ -13,8 +13,8 @@ export function TrustindexBadge({ widgetId, className }: { widgetId: string; cla
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    // Only after the page has loaded: the Trustindex scripts (about 50 KiB) otherwise compete with the hero image and
-    // hydration (PageSpeed 2026-12-16: LCP 4.4 s, TBT 440 ms). The box around the widget has a fixed size, so no layout shift.
+    // Late on purpose: the Trustindex scripts (about 50 KiB) otherwise compete with the hero image and hydration
+    // (PageSpeed 2026-12-16: LCP 4.4 s, TBT 440 ms). The box around the widget has a fixed size, so no layout shift.
     const insert = () => {
       if (el.querySelector("script")) return;
       const script = document.createElement("script");
@@ -23,15 +23,21 @@ export function TrustindexBadge({ widgetId, className }: { widgetId: string; cla
       script.async = true;
       el.appendChild(script);
     };
-    let timer: number | undefined;
-    const start = () => {
-      timer = window.setTimeout(insert, 1000);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => {
+    // Wait for the first touch/scroll/key or 6 s, whichever comes first: the widget repaints the bar while PageSpeed is
+    // still measuring (Speed Index 4.7 s on mobile, 2026-12-18). The "G" and the box are already in place.
+    const events = ["pointerdown", "scroll", "keydown", "touchstart"] as const;
+    function run() {
+      cleanup();
+      insert();
+    }
+    function cleanup() {
       window.clearTimeout(timer);
-      window.removeEventListener("load", start);
+      events.forEach((e) => window.removeEventListener(e, run));
+    }
+    const timer = window.setTimeout(run, 6000);
+    events.forEach((e) => window.addEventListener(e, run, { once: true, passive: true }));
+    return () => {
+      cleanup();
       el.replaceChildren();
     };
   }, [widgetId]);
