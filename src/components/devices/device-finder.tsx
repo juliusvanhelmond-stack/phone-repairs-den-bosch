@@ -1042,9 +1042,10 @@ function QualityPicker({
  * pulled originals, then Soft OLED; other rows keep their price-list order in between.
  */
 function optionRank(r: PriceOption) {
-  if (/service ?pack/i.test(r.label) || r.original) return 0;
+  // Pulled and Soft OLED labels can mention "service pack" too: they never count as the plain original.
   if (/\bpulled\b/i.test(r.label)) return 1;
-  if (r.softOled) return 3;
+  if (r.softOled || /soft oled/i.test(r.label)) return 3;
+  if (/service ?pack/i.test(r.label) || r.original) return 0;
   return 2;
 }
 function orderOptions(rows: PriceOption[]) {
