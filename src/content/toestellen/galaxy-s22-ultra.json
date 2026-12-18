@@ -17,7 +17,7 @@
   "prices": [
     {
       "label": "Scherm incl. frame vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€295,-",
+      "price": "€300,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -28,7 +28,7 @@
     },
     {
       "label": "Achterzijde (incl.camera lenzen) vervangen",
-      "price": "€85,-",
+      "price": "€90,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -39,7 +39,7 @@
     },
     {
       "label": "Achterzijde (incl.camera lenzen) Burgundy vervangen",
-      "price": "€85,-",
+      "price": "€90,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -50,7 +50,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€85,-",
+      "price": "€90,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -61,7 +61,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€65,-",
+      "price": "€70,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -72,7 +72,7 @@
     },
     {
       "label": "Oorluidspreker vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -83,7 +83,7 @@
     },
     {
       "label": "Luidspreker vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -94,7 +94,7 @@
     },
     {
       "label": "Hoofd camera achterzijde vervangen",
-      "price": "€175,-",
+      "price": "€180,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -105,7 +105,7 @@
     },
     {
       "label": "Ultra wide camera achterzijde vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -116,7 +116,7 @@
     },
     {
       "label": "Telephoto achterzijde vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -127,7 +127,7 @@
     },
     {
       "label": "Camera voorzijde vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -138,7 +138,7 @@
     },
     {
       "label": "Trilmotor vervangen",
-      "price": "€65,-",
+      "price": "€70,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -149,7 +149,7 @@
     },
     {
       "label": "SIM kaart houder",
-      "price": "€15,-",
+      "price": "€20,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -160,7 +160,7 @@
     },
     {
       "label": "Aan/uit knop vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -171,7 +171,7 @@
     },
     {
       "label": "Volume knoppen vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -182,7 +182,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€60,-",
+      "price": "€65,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -198,7 +198,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€30,--",
+      "price": "€35,--",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,

@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "(SM-G980F) scherm, Dynamic AMOLED, frame / zijkanten en ultrasonic vingerafdruklezer vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€270,-",
+      "price": "€275,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -29,7 +29,7 @@
     },
     {
       "label": "5G (G981F) scherm, Dynamic AMOLED, frame / zijkanten en ultrasonic vingerafdruklezer vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€270,-",
+      "price": "€275,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -40,7 +40,7 @@
     },
     {
       "label": "Achterzijde vervangen",
-      "price": "€85,-",
+      "price": "€90,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -51,7 +51,7 @@
     },
     {
       "label": "Camera lenzen achterzijde vervangen",
-      "price": "€50,-",
+      "price": "€55,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -62,7 +62,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€85,-",
+      "price": "€90,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -73,7 +73,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€65,-",
+      "price": "€70,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -84,17 +84,6 @@
     },
     {
       "label": "Oorluidspreker vervangen",
-      "price": "€65,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
-      "label": "Luidspreker vervangen",
       "price": "€70,-",
       "repairId": "overige-reparaties",
       "popular": false,
@@ -105,8 +94,19 @@
       "links": []
     },
     {
+      "label": "Luidspreker vervangen",
+      "price": "€75,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
       "label": "Camera's achterzijde 64MP + 12MP vervangen",
-      "price": "€150,-",
+      "price": "€155,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -117,7 +117,7 @@
     },
     {
       "label": "Camera achterzijde 12MP vervangen",
-      "price": "€80,-",
+      "price": "€85,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -128,7 +128,7 @@
     },
     {
       "label": "Camera voorzijde vervangen",
-      "price": "€75,-",
+      "price": "€80,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -139,7 +139,7 @@
     },
     {
       "label": "Trilmotor vervangen",
-      "price": "€50,-",
+      "price": "€55,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -150,7 +150,7 @@
     },
     {
       "label": "SIM kaart houder",
-      "price": "€15,-",
+      "price": "€20,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -161,7 +161,7 @@
     },
     {
       "label": "Aan/uit knop vervangen",
-      "price": "€55,-",
+      "price": "€60,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -172,7 +172,7 @@
     },
     {
       "label": "Volume knoppen vervangen",
-      "price": "€55,-",
+      "price": "€60,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -183,7 +183,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€60,-",
+      "price": "€65,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -199,7 +199,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€30,--",
+      "price": "€35,--",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,

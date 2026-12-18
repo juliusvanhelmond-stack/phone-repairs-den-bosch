@@ -15,7 +15,7 @@
   "prices": [
     {
       "label": "Scherm buitendisplay vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€235,-",
+      "price": "€240,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -26,7 +26,7 @@
     },
     {
       "label": "Scherm binnendisplay incl. frame en scharnier vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€705,-",
+      "price": "€710,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -37,7 +37,7 @@
     },
     {
       "label": "Achterkant incl. camera lenzen vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€95,-",
+      "price": "€100,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -48,7 +48,7 @@
     },
     {
       "label": "Batterijen vervangen (main én sub) origineel Samsung service pack, zoals Samsung vereist – beide worden altijd samen vervangen, want ze werken als één pakket en met één nieuwe naast een oude batterij laden ze ongelijk op, slijt de oude sneller en kan het toestel onverwacht uitvallen",
-      "price": "€200,-",
+      "price": "€205,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -59,7 +59,7 @@
     },
     {
       "label": "Oplaadpoort vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€125,-",
+      "price": "€130,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -70,7 +70,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€140,-",
+      "price": "€145,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -86,7 +86,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€50,-",
+      "price": "€55,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
