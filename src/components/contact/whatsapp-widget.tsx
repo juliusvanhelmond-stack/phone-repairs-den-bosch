@@ -152,7 +152,7 @@ if (!wa || !href) return null;
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-line bg-mist px-2.5 py-1 text-xs font-medium text-ink">
                 <span
                   aria-hidden
-                  className={cn("size-2.5 rounded-full", online ? "bg-[#50ff78] dark:shadow-[0_0_6px_1px_rgba(80,255,120,0.6)]" : "bg-red-500")}
+                  className={cn("size-2.5 rounded-full", online ? "bg-[#50ff78] dark:shadow-[0_0_6px_1px_rgba(80,255,120,0.6)]" : "bg-[#ff3b3b] dark:shadow-[0_0_6px_1px_rgba(255,59,59,0.6)]")}
                 />
                 {online ? t("Nu open", "Open now") : t("Gesloten", "Closed")}
               </p>

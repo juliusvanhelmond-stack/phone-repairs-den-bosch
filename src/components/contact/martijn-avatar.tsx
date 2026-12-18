@@ -36,7 +36,7 @@ export function MartijnAvatar({ size, className, showDot = true }: { size: numbe
           aria-hidden
           className={cn(
             "absolute top-0 right-0 size-3 rounded-full ring-2 ring-accent-strong",
-            online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-red-500",
+            online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-[#ff3b3b] shadow-[0_0_8px_2px_rgba(255,59,59,0.75)]",
           )}
         />
       )}
@@ -53,7 +53,7 @@ export function OpeningDot({ className }: { className?: string }) {
       aria-hidden
       className={cn(
         "absolute size-3 rounded-full",
-        online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-red-500",
+        online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-[#ff3b3b] shadow-[0_0_8px_2px_rgba(255,59,59,0.75)]",
         className,
       )}
     />
