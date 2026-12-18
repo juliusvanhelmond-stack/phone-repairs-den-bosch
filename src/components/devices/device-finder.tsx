@@ -554,6 +554,17 @@ const QUICK_REPAIRS = [
   { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
   { id: "achterkant-vervangen", nl: "Achterkant", en: "Back" },
 ] as const;
+/** Original logo colours (Simple Icons brand colours); Apple is black, white in the dark theme. */
+const BRAND_LOGO_COLORS: Record<string, string> = {
+  apple: "text-black dark:text-white",
+  google: "text-[#4285F4]",
+  oneplus: "text-[#F5010C]",
+  huawei: "text-[#FF0000]",
+  xiaomi: "text-[#FF6900]",
+  motorola: "text-[#E1140A]",
+  nintendo: "text-[#E60012]",
+};
+
 /** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
 const NO_CHARGING_PORT_CHIP_BRANDS = ["apple"]; // iPhone, iPad and MacBook
@@ -615,6 +626,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       name={dropdown ? fullName(d, labelOf(d)) : d.name}
       brand={brandById.get(d.brandId)?.name ?? ""}
       mark={brandById.get(d.brandId)?.mark ?? null}
+      markColor={BRAND_LOGO_COLORS[d.brandId]}
       onSelect={() => onSelect(d.id)}
       onSelectRepair={(repairId, option) => onSelectRepair(d.id, repairId, option)}
     />
@@ -719,6 +731,7 @@ function ModelRow({
   name,
   brand,
   mark,
+  markColor,
   onSelect,
   onSelectRepair,
 }: {
@@ -727,6 +740,8 @@ function ModelRow({
   brand: string;
   /** Brand logo path (24×24), null for brands without one. */
   mark: string | null;
+  /** Tailwind classes giving the logo its original brand colour. */
+  markColor?: string;
   onSelect: () => void;
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
@@ -752,7 +767,7 @@ function ModelRow({
           {/* Brand logo above the brand name; the name is larger but not bold, same colour (client request 2026-12-18). */}
           <span className="flex min-w-[5rem] flex-col items-start gap-0.5 text-accent dark:text-accent-light">
             {mark && (
-              <svg viewBox="0 0 24 24" aria-hidden className="size-5 shrink-0 fill-current">
+              <svg viewBox="0 0 24 24" aria-hidden className={cn("size-5 shrink-0 fill-current", markColor)}>
                 <path d={mark} />
               </svg>
             )}
