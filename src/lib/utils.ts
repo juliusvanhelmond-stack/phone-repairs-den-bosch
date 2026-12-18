@@ -93,7 +93,7 @@ export function priceRowsDisplay<T extends { label: string; original?: boolean }
  * OLED"): since the client request of 2026-12-02 they are not underlined in the label; the "Origineel" and
  * "Soft OLED" badges link to the explanation page instead.
  */
-export const QUALITY_LINK = /^(origineel (pulled|apple service pack)|phone repairs soft oled|premium oled)$/i;
+export const QUALITY_LINK = /^(origineel (pulled|apple service pack)|(phone repairs )?soft oled|premium oled)$/i;
 export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
 /** Explanation page for water damage repairs (kept on its original URL). */
 export const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
@@ -143,10 +143,10 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
   const rest = label
     .replace(/\(origineel scherm[^)]*\)/i, "")
     .replace(pack ?? "", "")
-    .replace(/phone repairs soft oled|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
+    .replace(/(phone repairs )?soft oled|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim();
-  const info = title === "Soft OLED" ? "Het beste alternatieve scherm.\nPhone Repairs Soft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs" : (note ?? pack ?? "");
+  const info = title === "Soft OLED" ? "Het beste alternatieve scherm.\nSoft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs" : (note ?? pack ?? "");
   return {
     title,
     part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,

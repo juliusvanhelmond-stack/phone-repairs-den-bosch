@@ -1,8 +1,8 @@
 ---
-title: "Phone Repairs Soft OLED screen"
-excerpt: "Phone Repairs' Soft OLED screens offer deep colours and a sharp picture at an affordable price, with a 60 or 120 Hz refresh rate depending on your iPhone model. With our Soft OLED screen you get a top-quality alternative (non-original) screen."
-seoTitle: "Phone Repairs Soft OLED screen"
-seoDescription: "Phone Repairs' Soft OLED screens offer deep colours and a sharp picture at an affordable price."
+title: "Soft OLED screen"
+excerpt: "Soft OLED screens offer deep colours and a sharp picture at an affordable price, with a 60 or 120 Hz refresh rate depending on your iPhone model. With our Soft OLED screen you get a top-quality alternative (non-original) screen."
+seoTitle: "Soft OLED screen"
+seoDescription: "Soft OLED screens offer deep colours and a sharp picture at an affordable price."
 ---
 ![](/images/blog/iphone-soft-oled-scherm/Naamloos.png)
 
@@ -10,7 +10,7 @@ seoDescription: "Phone Repairs' Soft OLED screens offer deep colours and a sharp
 
 Fed up with the cracked screen or the spots and stripes in the picture, but unwilling to pay top price? A Soft OLED screen costs less and looks good. Our Soft OLED screen delivers almost the same deep colours and razor-sharp picture you are used to, while keeping things far more affordable.
 
-Of course, the Phone Repairs Soft OLED screen also supports the 60 Hz or 120 Hz refresh rate, depending on the model.
+Of course, the Soft OLED screen also supports the 60 Hz or 120 Hz refresh rate, depending on the model.
 
 Our Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by technical specialist Martijn and enjoy a brand-new iPhone experience straight away!
 

@@ -16,7 +16,7 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen Phone Repairs soft OLED",
+      "label": "Scherm vervangen Soft OLED",
       "price": "€220,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -26,7 +26,7 @@
       "waterschade": false,
       "links": [
         {
-          "text": "Phone Repairs soft OLED",
+          "text": "Soft OLED",
           "href": "/iphone-premium-oled-scherm"
         }
       ]
