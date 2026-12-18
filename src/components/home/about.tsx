@@ -52,10 +52,10 @@ export async function About({ withLink = true }: { withLink?: boolean }) {
           <Reveal>
             <SectionHeading
               eyebrow={t("Over Phone Repairs", "About Phone Repairs")}
-              title={t("Een reparatiezaak aan de Ploossche Hof", "A repair shop on the Ploossche Hof")}
+              title={t("Jouw specialist in mobile device reparaties in Den Bosch", "Your specialist in mobile device repairs in Den Bosch")}
               intro={t(
-                "Phone Repairs repareert telefoons, tablets en MacBooks. Er wordt altijd op afspraak gewerkt, zodat er tijd en aandacht is voor jou en je toestel. Je kijkt mee terwijl er gewerkt wordt en je gegevens blijven op je toestel.",
-                "Phone Repairs repairs smartphones, tablets and MacBooks. We work always by appointment, so there is time and attention for you and your device. You watch while we work, and your data stays on your device.",
+                "Phone Repairs is gespecialiseerd in het repareren van smartphones, tablets, MacBooks en Nintendo Switch-consoles. Wij werken uitsluitend op afspraak, zodat we alle tijd en aandacht hebben voor jou en je toestel. Tijdens de reparatie mag je meekijken en blijven je gegevens behouden.",
+                "Phone Repairs specialises in repairing smartphones, tablets, MacBooks and Nintendo Switch consoles. We work by appointment only, so we have all the time and attention for you and your device. You are welcome to watch during the repair, and your data stays intact.",
               )}
             />
           </Reveal>
