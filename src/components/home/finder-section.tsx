@@ -23,10 +23,13 @@ export async function FinderSection() {
               <>
                 {t("Kies je toestel, merk, model en reparatie en zie meteen de prijs.", "Choose your device, brand, model and repair and see the price right away.")}
                 <br />
-                {t(
-                  "Daarna vraag je direct een afspraak aan, of bel of app ons direct voor een afspraak.",
-                  "Then request an appointment, or call or message us directly for an appointment.",
-                )}
+                {/* The heading column is max-w-2xl; from lg the second sentence may run wider than it so it stays on one line. */}
+                <span className="lg:whitespace-nowrap">
+                  {t(
+                    "Daarna vraag je direct een afspraak aan, of bel of app ons direct voor een afspraak.",
+                    "Then request an appointment, or call or message us directly for an appointment.",
+                  )}
+                </span>
               </>
             }
             className="mb-10 lg:mb-12"
