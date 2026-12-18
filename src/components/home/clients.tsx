@@ -99,10 +99,7 @@ export async function Clients() {
   return (
     <>
       <MarqueeSpeed />
-      <section
-        className="py-10 [contain-intrinsic-size:auto_14rem] [content-visibility:auto] lg:py-14"
-        aria-labelledby="klanten-titel"
-      >
+      <section className="py-10 lg:py-14" aria-labelledby="klanten-titel">
         <div className="container-page">
           <h2
             id="klanten-titel"
@@ -129,7 +126,7 @@ export async function Clients() {
         {t("Wij repareren alle gangbare merken", "We repair all major brands")}
       </h2>
       <section
-        className="tone-dark border-y border-white/10 bg-night [contain-intrinsic-size:auto_5rem] [content-visibility:auto]"
+        className="tone-dark border-y border-white/10 bg-night"
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
         <div
