@@ -493,14 +493,26 @@ html[data-wa-nudged] .wa-nudge {
 
 /* Logo marquee ("Wij repareren o.a. voor"): the track holds the list twice and slides one copy. */
 @keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Own compositor layer + eager images: no repaint or lazy-load pop-in while sliding. */
   .marquee-track {
     animation: marquee 80s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+  .marquee-track li {
+    contain: paint;
   }
   .marquee:hover .marquee-track,
   .marquee:focus-within .marquee-track {
