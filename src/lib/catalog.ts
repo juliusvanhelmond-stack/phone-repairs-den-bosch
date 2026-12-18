@@ -171,7 +171,39 @@ export type FinderDevice = Pick<
   prices: Record<string, number>;
   /** Number of price rows per repair category (several part qualities). */
   options: Record<string, number>;
+  /** Foldables only: separate price chips (outer screen, inner screen, ...), each a lowest price over some rows of one repair. */
+  chips?: FinderChip[];
 };
+
+export type FinderChip = {
+  id: "buiten" | "binnen" | "batterij" | "achterkant" | "oplaadpoort";
+  repairId: string;
+  /** Row labels must match / must not match these regular expressions (sources, case-insensitive). */
+  include?: string;
+  exclude?: string;
+  from: number;
+};
+
+const OUTER = "buiten";
+
+/** Foldables (client request 2026-12-18): outer screen, inner screen, battery, then back and the rest, each with its own price. */
+function foldChips(d: DeviceModel): FinderChip[] | undefined {
+  if (d.art !== "phone-foldable" && d.art !== "phone-flip") return;
+  const specs: Omit<FinderChip, "from">[] = [
+    { id: "buiten", repairId: "scherm-vervangen", include: OUTER },
+    { id: "buiten", repairId: "achterkant-vervangen", include: OUTER },
+    { id: "binnen", repairId: "scherm-vervangen", include: "binnen" },
+    { id: "batterij", repairId: "batterij-vervangen" },
+    { id: "achterkant", repairId: "achterkant-vervangen", exclude: OUTER },
+    { id: "oplaadpoort", repairId: "oplaadpoort-repareren" },
+  ];
+  return specs.flatMap((c) => {
+    const amounts = priceRows(d.id, c.repairId)
+      .filter((r) => (!c.include || new RegExp(c.include, "i").test(r.label)) && (!c.exclude || !new RegExp(c.exclude, "i").test(r.label)))
+      .flatMap((r) => (r.amount === null ? [] : [r.amount]));
+    return amounts.length ? [{ ...c, from: Math.min(...amounts) }] : [];
+  });
+}
 
 export function finderIndex(): FinderDevice[] {
   return sortDevices(devices).map((d) => {
@@ -198,6 +230,7 @@ export function finderIndex(): FinderDevice[] {
       repairs: deviceRepairs,
       prices: verified,
       options,
+      ...(foldChips(d) ? { chips: foldChips(d) } : {}),
     };
   });
 }

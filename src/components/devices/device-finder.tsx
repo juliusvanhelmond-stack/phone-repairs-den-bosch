@@ -28,7 +28,7 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
 import { useI18n } from "@/components/i18n/locale-provider";
-import type { FinderDevice } from "@/lib/catalog";
+import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
 import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices } from "@/lib/model-search";
@@ -580,6 +580,14 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
 
 /** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
+/** Chip names for foldables: a book-style fold has a front screen, a flip a cover screen. */
+const FOLD_LABELS = (d: FinderDevice): Record<FinderChip["id"], { nl: string; en: string }> => ({
+  buiten: d.art === "phone-flip" ? { nl: "Buitenscherm", en: "Cover screen" } : { nl: "Voorscherm", en: "Front screen" },
+  binnen: { nl: "Binnenscherm", en: "Inner screen" },
+  batterij: { nl: "Batterij", en: "Battery" },
+  achterkant: { nl: "Achterkant", en: "Back cover" },
+  oplaadpoort: { nl: "Oplaadpoort", en: "Charging port" },
+});
 const NO_CHARGING_PORT_CHIP_BRANDS = ["apple"]; // iPhone, iPad and MacBook
 
 function ModelSearch({
@@ -763,9 +771,15 @@ function ModelRow({
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
   const { t } = useI18n();
-  const quick = [...QUICK_REPAIRS, ...(!NO_CHARGING_PORT_CHIP_BRANDS.includes(d.brandId) ? [CHARGING_PORT] : [])].filter((r) => d.prices[r.id]);
+  const base = [...QUICK_REPAIRS, ...(!NO_CHARGING_PORT_CHIP_BRANDS.includes(d.brandId) ? [CHARGING_PORT] : [])];
+  // Foldables: outer screen, inner screen, battery, back (client request 2026-12-18); the rest as before.
+  const quick: { id: string; nl: string; en: string; chip?: FinderChip }[] = d.chips
+    ? d.chips
+        .filter((c) => c.id !== "oplaadpoort" || base.includes(CHARGING_PORT))
+        .map((c) => ({ id: c.repairId, ...FOLD_LABELS(d)[c.id], chip: c }))
+    : base.filter((r) => d.prices[r.id]);
   // "+N" for the other repairs, as on gefixt.nl (client mail 2026-12-08): their price rows (at least one each).
-  const shown = new Set<string>(quick.map((r) => r.id));
+  const shown = new Set<string>(base.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
   return (
     <div className="py-1.5 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6] dark:has-[[data-selected=true]]:bg-white/5">
@@ -812,13 +826,14 @@ function ModelRow({
           <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>
           {quick.map((r) => (
             <QualityPicker
-              key={r.id}
+              key={r.chip?.id ?? r.id}
               device={d}
               repairId={r.id}
+              chip={r.chip}
               label={t(r.nl, r.en)}
               ariaLabel={t(
-                `${r.nl} ${name}: vanaf ${formatEuro(d.prices[r.id])}, bekijk de kwaliteiten`,
-                `${r.en} ${name}: from ${formatEuro(d.prices[r.id])}, see the part qualities`,
+                `${r.nl} ${name}: vanaf ${formatEuro(r.chip?.from ?? d.prices[r.id])}, bekijk de kwaliteiten`,
+                `${r.en} ${name}: from ${formatEuro(r.chip?.from ?? d.prices[r.id])}, see the part qualities`,
               )}
               onPick={(option) => onSelectRepair(r.id, option)}
             />
@@ -891,15 +906,22 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
  * ntrepair.nl (client request 2026-12-09). The rows and badges are the shop's own (never written here); a choice
  * opens the price step on that option.
  */
+function matchesChip(r: PriceOption, chip?: FinderChip) {
+  return !chip || ((!chip.include || new RegExp(chip.include, "i").test(r.label)) && (!chip.exclude || !new RegExp(chip.exclude, "i").test(r.label)));
+}
+
 function QualityPicker({
   device,
   repairId,
+  chip,
   label,
   ariaLabel,
   onPick,
 }: {
   device: FinderDevice;
   repairId: string;
+  /** Foldable chip: only the rows it covers, with their own lowest price. */
+  chip?: FinderChip;
   label: string;
   ariaLabel: string;
   onPick: (option: number) => void;
@@ -907,17 +929,24 @@ function QualityPicker({
   const { locale, t } = useI18n();
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<PriceOption[] | null>(null);
+  const [index, setIndex] = useState<PriceOption[]>([]);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!open || rows) return;
     let live = true;
     loadPrices(device.id)
-      .then((all) => live && setRows(orderOptions(all.filter((r) => r.repairId === repairId))))
+      .then((all) => {
+        if (!live) return;
+        const ordered = orderOptions(all.filter((r) => r.repairId === repairId));
+        setRows(ordered.filter((r) => matchesChip(r, chip)));
+        // The price step counts options over all rows of the repair.
+        setIndex(ordered);
+      })
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
-  }, [open, rows, device.id, repairId]);
+  }, [open, rows, device.id, repairId, chip]);
   // The menu always opens downwards (client request 2026-12-14), so scroll the page when it would end below the screen.
   const menu = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -938,7 +967,7 @@ function QualityPicker({
         aria-label={ariaLabel}
         className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
-        {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(device.prices[repairId])}</span>
+        {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(chip?.from ?? device.prices[repairId])}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
@@ -976,7 +1005,7 @@ function QualityPicker({
                       aria-label={`${qualityOption(r).title}: ${price(r)}`}
                       onClick={() => {
                         setOpen(false);
-                        onPick(i);
+                        onPick(index.indexOf(r));
                       }}
                       className="absolute inset-0 focus-visible:outline-none"
                     />
