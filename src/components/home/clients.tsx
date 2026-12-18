@@ -42,7 +42,8 @@ export async function Clients() {
             width={c.width}
             height={c.height}
             sizes="192px"
-            loading="eager"
+            loading="lazy"
+            fetchPriority="low"
             decoding="async"
             draggable={false}
             className="h-auto max-h-16 w-auto max-w-full object-contain"
@@ -69,6 +70,8 @@ export async function Clients() {
                 src={`/brand/${b.id}-logo.png`}
                 alt={b.name}
                 height={28}
+                loading="lazy"
+                decoding="async"
                 className="h-7 w-auto max-w-40 object-contain brightness-0 invert"
                 draggable={false}
               />
@@ -93,7 +96,7 @@ export async function Clients() {
   );
   return (
     <>
-      <section className="py-10 lg:py-14" aria-labelledby="klanten-titel">
+      <section className="py-10 [contain-intrinsic-size:auto_14rem] [content-visibility:auto] lg:py-14" aria-labelledby="klanten-titel">
         <div className="container-page">
           <h2
             id="klanten-titel"
@@ -117,7 +120,7 @@ export async function Clients() {
       </section>
       {/* Brands we repair: white marks on a dark band, running the other way. */}
       <section
-        className="tone-dark border-y border-white/10 bg-night"
+        className="tone-dark border-y border-white/10 bg-night [contain-intrinsic-size:auto_5rem] [content-visibility:auto]"
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
         <div

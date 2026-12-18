@@ -502,7 +502,7 @@ html[data-wa-nudged] .wa-nudge {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Own compositor layer + eager images: no repaint or lazy-load pop-in while sliding. */
+  /* Own compositor layer while sliding; the bands are content-visibility:auto, so nothing is rastered until they scroll near. */
   .marquee-track {
     animation: marquee 80s linear infinite;
     will-change: transform;
