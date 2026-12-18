@@ -174,11 +174,13 @@
     "faq-gebruiken-jullie-originele-onderdelen": {
       "question": "Do you use original parts?",
       "answer": [
-        "Yes. Wherever possible we repair with original parts. Depending on the brand, model and availability, we offer several high-quality options for screen repairs:",
-        "– Original Service Pack – a new original part, supplied by the manufacturer or an authorised supplier.",
-        "– Original pulled – an original part taken from another device and carefully checked for quality and function.",
-        "– Premium OLED – a high-quality alternative to the original screen. Premium OLED does not come from the original manufacturer and offers excellent image quality and performance at a more attractive price.",
-        "Which option is available differs per device. We discuss beforehand which part is used and what it costs, so you know exactly what you are choosing."
+        "We use original service pack parts, for all brands. Supplied to us directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
+        "For iPhone screen repairs we offer two original quality options in two price ranges:",
+        "✔ Apple Service Pack screen: brand-new, original Apple parts that we buy directly from Apple. New from the factory packaging, with the quality you may expect from Apple.",
+        "✔ Original pulled screen: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price.",
+        "For iPhone battery replacements we offer two original quality options in two price ranges:",
+        "✔ Original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
+        "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 94% to 100%."
       ]
     },
     "faq-krijg-ik-garantie-op-de-reparatie": {
@@ -540,7 +542,18 @@
       "body": "Listed prices include fitting and 21% VAT."
     }
   },
-  "landingPages": {"oppo-reparatie-den-bosch": {"title": "OPPO repair Den Bosch", "eyebrow": "OPPO", "intro": "Cracked screen, battery draining fast or your OPPO no longer charging? We repair it with original parts, usually within 30 minutes while you watch. We work by appointment, so your part is already waiting when you walk in. All prices include the part, labour and 21% VAT. No diagnostic fee, and you always hear the price before we start.\n\nWhat OPPO repairs do we do?\n\nFrom a cracked screen to a stuck pop-up camera: these are the repairs we do most often on OPPO phones.\n\nScreen replacement\n\nA crack, black spots, lines on the display or a touchscreen that no longer responds.\n\nBattery replacement\n\nDraining fast, shutting down suddenly or the back cover lifting up? Time for a new battery.\n\nCharging port\n\nThe cable falls out, fast charging stops working or your phone does not charge at all.\n\nBack cover and camera lens\n\nA cracked back cover or a broken lens over the cameras.\n\nRear and front camera\n\nBlurry photos, a black image or a pop-up camera that keeps getting stuck.\n\nSpeaker and earpiece\n\nCrackling, quiet sound or you can no longer hear the person on the line.\n\nVibration motor and SIM tray\n\nSmall parts, quickly replaced. SIM tray from €30.\n\nWater damage\n\nSwitch your phone off, do not charge it and contact us right away.\n\nCommon OPPO problems\n\nNot every problem needs a repair straight away. Here is what you can check yourself first.\nMy OPPO charges slowly or not at all\n\nSuperVOOC fast charging only works well with a suitable charger and cable. First try an original cable and check for lint in the USB-C port; you can carefully remove it with a wooden toothpick. If that does not help, we replace the charging port.\n\nThere is a line or black spot on the screen\n\nUsually the result of a drop or pressure on the AMOLED screen. If the touchscreen still works it may seem minor, but this kind of defect often gets worse. Have the screen replaced in time.\n\nThe pop-up camera gets stuck\n\nOlder models with a retractable selfie camera, such as the Reno, Reno 10x Zoom and Find X, can suffer from a jammed camera mechanism. We replace the front camera or the motor separately.\n\nThe back cover is lifting up\n\nThat usually points to a swelling battery. Stop using and charging the phone immediately, and have the battery replaced before more damage is done.", "seo": {"title": "OPPO repair Den Bosch · by appointment", "description": "OPPO screen, battery or charging port broken? Phone Repairs in Den Bosch repairs your OPPO by appointment with original parts."}, "sections": [], "unconfirmed": []},
+  "landingPages": {
+    "oppo-reparatie-den-bosch": {
+      "title": "OPPO repair Den Bosch",
+      "eyebrow": "OPPO",
+      "intro": "Cracked screen, battery draining fast or your OPPO no longer charging? We repair it with original parts, usually within 30 minutes while you watch. We work by appointment, so your part is already waiting when you walk in. All prices include the part, labour and 21% VAT. No diagnostic fee, and you always hear the price before we start.\n\nWhat OPPO repairs do we do?\n\nFrom a cracked screen to a stuck pop-up camera: these are the repairs we do most often on OPPO phones.\n\nScreen replacement\n\nA crack, black spots, lines on the display or a touchscreen that no longer responds.\n\nBattery replacement\n\nDraining fast, shutting down suddenly or the back cover lifting up? Time for a new battery.\n\nCharging port\n\nThe cable falls out, fast charging stops working or your phone does not charge at all.\n\nBack cover and camera lens\n\nA cracked back cover or a broken lens over the cameras.\n\nRear and front camera\n\nBlurry photos, a black image or a pop-up camera that keeps getting stuck.\n\nSpeaker and earpiece\n\nCrackling, quiet sound or you can no longer hear the person on the line.\n\nVibration motor and SIM tray\n\nSmall parts, quickly replaced. SIM tray from €30.\n\nWater damage\n\nSwitch your phone off, do not charge it and contact us right away.\n\nCommon OPPO problems\n\nNot every problem needs a repair straight away. Here is what you can check yourself first.\nMy OPPO charges slowly or not at all\n\nSuperVOOC fast charging only works well with a suitable charger and cable. First try an original cable and check for lint in the USB-C port; you can carefully remove it with a wooden toothpick. If that does not help, we replace the charging port.\n\nThere is a line or black spot on the screen\n\nUsually the result of a drop or pressure on the AMOLED screen. If the touchscreen still works it may seem minor, but this kind of defect often gets worse. Have the screen replaced in time.\n\nThe pop-up camera gets stuck\n\nOlder models with a retractable selfie camera, such as the Reno, Reno 10x Zoom and Find X, can suffer from a jammed camera mechanism. We replace the front camera or the motor separately.\n\nThe back cover is lifting up\n\nThat usually points to a swelling battery. Stop using and charging the phone immediately, and have the battery replaced before more damage is done.",
+      "seo": {
+        "title": "OPPO repair Den Bosch · by appointment",
+        "description": "OPPO screen, battery or charging port broken? Phone Repairs in Den Bosch repairs your OPPO by appointment with original parts."
+      },
+      "sections": [],
+      "unconfirmed": []
+    },
     "telefoon-reparatie-rosmalen": {
       "title": "Phone repair Rosmalen",
       "eyebrow": "For Rosmalen",
@@ -1108,7 +1121,7 @@
           "bullets": [
             "Original Service Pack",
             "Original pulled",
-            "Premium OLED"
+            "Soft OLED"
           ],
           "steps": []
         },
@@ -1449,27 +1462,29 @@
       "unconfirmed": []
     },
     "iphone-premium-oled-scherm": {
-      "title": "iPhone premium OLED screen",
-      "eyebrow": "iPhone screens",
-      "intro": "Tired of a damaged or dull screen, but not willing to pay top price? Our premium OLED screens deliver almost exactly the deep colours and razor-sharp image you are used to, at a more affordable price.",
+      "title": "Soft OLED screen",
+      "eyebrow": "Premium picture, premium experience",
+      "intro": "Fed up with the cracked screen or the spots and stripes in the picture, but unwilling to pay top price? Discover the smartest deal right now. Our Soft OLED screen delivers almost exactly the deep colours and razor-sharp picture you are used to, but keeps it far more affordable.",
       "seo": {
-        "title": "iPhone premium OLED screen: top quality for less",
-        "description": "A premium OLED (non-original) replacement screen for your iPhone: sharp image quality without the Apple price tag."
+        "title": "Soft OLED screen: top quality for less",
+        "description": "Discover the Soft OLED screen, an alternative (non-original) for razor-sharp performance without the high cost."
       },
       "sections": [
         {
-          "heading": "Give your iPhone a premium OLED (non-original) screen – without the Apple price tag",
+          "heading": "Give your iPhone a Soft OLED screen (non-original) – without the Apple price tag",
           "intro": [
-            "Why pay more when it can be this good?",
-            "With our premium OLED screens you get a top-quality alternative (non-original) screen, without the Apple price tag. Have your screen replaced professionally by our specialists today and enjoy a brand-new iPhone experience straight away! Calibration of a premium OLED screen is not possible, because it is an alternative rather than an original Apple screen. In Settings it shows as an 'unknown' part.",
-            "Looking for a reliable place for your phone repair in Den Bosch? We put transparency and quality first, and you can watch while your device is repaired."
+            "With our Soft OLED screen you get an absolute top-quality alternative (non-original) iPhone screen. Much cheaper than an official Apple screen or an original Apple pulled screen.",
+            "A Soft OLED screen is an alternative screen and does not come from Apple. That is why calibration is not possible. In Settings it shows as an 'unknown' part. Go to: Settings > General > About > Parts and Service History.",
+            "The Soft OLED screen from Phone Repairs of course also supports the 60 Hz or 120 Hz refresh rate, depending on the model.",
+            "Our Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by Mobile Device Engineer Martijn and enjoy a brand-new iPhone experience straight away!",
+            "Looking for a reliable place for your phone repair in Den Bosch? Transparency and quality come first with us. Because we resolutely choose very high-quality or original parts, the quality of your screen, camera and battery is guaranteed. You can also watch while your device is repaired."
           ],
           "body": [],
           "bullets": [
             "Ready in 30 minutes: most repairs (such as a screen or battery replacement) are done straight away.",
             "Transparent way of working: no secrets, you simply watch while our expert repairs your device.",
             "Your data stays: your photos, messages and apps stay safely on your device.",
-            "12 months warranty: we stand behind our quality and give 12 months warranty on the replaced part.",
+            "12 months warranty: we stand behind our quality. You get 12 months warranty on the replaced part.",
             "Generous opening hours: also in the evenings, at weekends and on public holidays (by appointment)."
           ],
           "steps": []
@@ -2121,13 +2136,83 @@
       ],
       "unconfirmed": []
     },
-    "telefoon-reparatie-drunen": {"title": "Phone repair Drunen", "eyebrow": "For Drunen", "intro": "Living or working in Drunen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Drunen · by appointment in Den Bosch", "description": "Phone broken? From Drunen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
-    "telefoon-reparatie-geldermalsen": {"title": "Phone repair Geldermalsen", "eyebrow": "For Geldermalsen", "intro": "Living or working in Geldermalsen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Geldermalsen · by appointment in Den Bosch", "description": "Phone broken? From Geldermalsen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
-    "telefoon-reparatie-oisterwijk": {"title": "Phone repair Oisterwijk", "eyebrow": "For Oisterwijk", "intro": "Living or working in Oisterwijk? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Oisterwijk · by appointment in Den Bosch", "description": "Phone broken? From Oisterwijk, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
-    "telefoon-reparatie-oss": {"title": "Phone repair Oss", "eyebrow": "For Oss", "intro": "Living or working in Oss? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Oss · by appointment in Den Bosch", "description": "Phone broken? From Oss, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
-    "telefoon-reparatie-schijndel": {"title": "Phone repair Schijndel", "eyebrow": "For Schijndel", "intro": "Living or working in Schijndel? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Schijndel · by appointment in Den Bosch", "description": "Phone broken? From Schijndel, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
-    "telefoon-reparatie-vlijmen": {"title": "Phone repair Vlijmen", "eyebrow": "For Vlijmen", "intro": "Living or working in Vlijmen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Vlijmen · by appointment in Den Bosch", "description": "Phone broken? From Vlijmen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []},
-    "telefoon-reparatie-waalwijk": {"title": "Phone repair Waalwijk", "eyebrow": "For Waalwijk", "intro": "Living or working in Waalwijk? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.", "seo": {"title": "Phone repair Waalwijk · by appointment in Den Bosch", "description": "Phone broken? From Waalwijk, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."}, "sections": [], "unconfirmed": []}
+    "telefoon-reparatie-drunen": {
+      "title": "Phone repair Drunen",
+      "eyebrow": "For Drunen",
+      "intro": "Living or working in Drunen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.",
+      "seo": {
+        "title": "Phone repair Drunen · by appointment in Den Bosch",
+        "description": "Phone broken? From Drunen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."
+      },
+      "sections": [],
+      "unconfirmed": []
+    },
+    "telefoon-reparatie-geldermalsen": {
+      "title": "Phone repair Geldermalsen",
+      "eyebrow": "For Geldermalsen",
+      "intro": "Living or working in Geldermalsen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.",
+      "seo": {
+        "title": "Phone repair Geldermalsen · by appointment in Den Bosch",
+        "description": "Phone broken? From Geldermalsen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."
+      },
+      "sections": [],
+      "unconfirmed": []
+    },
+    "telefoon-reparatie-oisterwijk": {
+      "title": "Phone repair Oisterwijk",
+      "eyebrow": "For Oisterwijk",
+      "intro": "Living or working in Oisterwijk? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.",
+      "seo": {
+        "title": "Phone repair Oisterwijk · by appointment in Den Bosch",
+        "description": "Phone broken? From Oisterwijk, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."
+      },
+      "sections": [],
+      "unconfirmed": []
+    },
+    "telefoon-reparatie-oss": {
+      "title": "Phone repair Oss",
+      "eyebrow": "For Oss",
+      "intro": "Living or working in Oss? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.",
+      "seo": {
+        "title": "Phone repair Oss · by appointment in Den Bosch",
+        "description": "Phone broken? From Oss, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."
+      },
+      "sections": [],
+      "unconfirmed": []
+    },
+    "telefoon-reparatie-schijndel": {
+      "title": "Phone repair Schijndel",
+      "eyebrow": "For Schijndel",
+      "intro": "Living or working in Schijndel? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.",
+      "seo": {
+        "title": "Phone repair Schijndel · by appointment in Den Bosch",
+        "description": "Phone broken? From Schijndel, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."
+      },
+      "sections": [],
+      "unconfirmed": []
+    },
+    "telefoon-reparatie-vlijmen": {
+      "title": "Phone repair Vlijmen",
+      "eyebrow": "For Vlijmen",
+      "intro": "Living or working in Vlijmen? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.",
+      "seo": {
+        "title": "Phone repair Vlijmen · by appointment in Den Bosch",
+        "description": "Phone broken? From Vlijmen, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."
+      },
+      "sections": [],
+      "unconfirmed": []
+    },
+    "telefoon-reparatie-waalwijk": {
+      "title": "Phone repair Waalwijk",
+      "eyebrow": "For Waalwijk",
+      "intro": "Living or working in Waalwijk? At Phone Repairs at Ploossche Hof in Den Bosch your phone is repaired by appointment. Most repairs are done within 30 minutes while you watch.",
+      "seo": {
+        "title": "Phone repair Waalwijk · by appointment in Den Bosch",
+        "description": "Phone broken? From Waalwijk, have your phone repaired at Phone Repairs in Den Bosch. By appointment, ready within 30 minutes."
+      },
+      "sections": [],
+      "unconfirmed": []
+    }
   },
   "blog": {
     "ios-27-batterijproblemen": {
