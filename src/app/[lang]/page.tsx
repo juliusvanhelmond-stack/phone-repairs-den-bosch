@@ -1,6 +1,6 @@
 import { About } from "@/components/home/about";
 import { Clients } from "@/components/home/clients";
-import { PopularBrands, PopularModels } from "@/components/home/brands-and-models";
+import { PopularBrands } from "@/components/home/brands-and-models";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { FinderSection } from "@/components/home/finder-section";
@@ -48,7 +48,6 @@ export default async function HomePage() {
       <Trust />
       <Clients />
       <HowItWorks />
-      <PopularModels />
       <ScreenProtector />
       <About />
       <Faq items={faqs.slice(0, 6).map((f) => localizeFaq(f, locale))} />
