@@ -4,7 +4,7 @@ excerpt: "Problems with your Samsung, such as a fast-draining battery, a phone t
 seoTitle: "Fixing Samsung problems? 12 common problems"
 seoDescription: "Fixing Samsung problems? Find out what you can do about battery problems, charging problems, a black screen, water damage and more."
 ---
-![](/images/blog/samsung-problemen-oplossen/9fa882cb-1bff-403f-bcc5-ec4a14621611.png)
+![](/images/blog/samsung-problemen-oplossen/header-en.png)
 
 ## Fixing Samsung problems: 12 common problems and their solutions
 
