@@ -219,6 +219,8 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
   };
   // Aliases that are plain names ("iPhone 17 Air" for the iPhone Air, client request 2026-12-18) rank as the name;
   // only model numbers rank last.
+  // Client request 2026-12-18: "x" means Xiaomi, ahead of the iPhone X.
+  const xiaomi = (d: T) => terms.length === 1 && terms[0] === "x" && d.brandId === "xiaomi";
   const byName = new Map(
     devices.map((d) => [d.id, matchesDevice(query, { ...d, name: d.name, aliases: d.aliases.filter((a) => !codeForms(a).length) })]),
   );
@@ -229,6 +231,9 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const sa = galaxy(a) ? 0 : 1;
     const sb = galaxy(b) ? 0 : 1;
     if (terms.length && sa !== sb) return sa - sb;
+    const xa = xiaomi(a) ? 0 : 1;
+    const xb = xiaomi(b) ? 0 : 1;
+    if (xa !== xb) return xa - xb;
     const na = byName.get(a.id) ? 0 : 1;
     const nb = byName.get(b.id) ? 0 : 1;
     if (na !== nb) return na - nb;
