@@ -14,7 +14,7 @@ You are about to leave and your battery is in the red. All you want to know is h
 
 For fast charging via a cable you need a USB-C adapter that supports USB Power Delivery, often abbreviated to USB-PD. Also look at the power rating and the connector of your phone.
 
-![](/images/blog/iphone-sneller-opladen-begin-bij-je-kabel-en-oplader/1c5cb27c-bb85-4b0f-ba46-5c57f6d74a95.png)
+![](/images/blog/iphone-sneller-opladen-begin-bij-je-kabel-en-oplader/overview-en.png)
 
 *Selection of models. For many iPhones Apple quotes about 50% in 30 minutes; for the iPhone 17 models mentioned, around 20 minutes with 40 W or more. These are test results starting from an empty battery, not guaranteed times. [Source: Apple](https://support.apple.com/en-us/102574).*
 
@@ -34,6 +34,6 @@ Does the percentage stay around 80% for a while? Then 'Optimised Battery Chargin
 
 ### Slow charging: what can you check yourself?
 
-![](/images/blog/iphone-sneller-opladen-begin-bij-je-kabel-en-oplader/6d6508d3-56ac-469f-8af9-faf79cd2319e.png)
+![](/images/blog/iphone-sneller-opladen-begin-bij-je-kabel-en-oplader/slow-charging-en.png)
 
 Do not use damaged cables or adapters. If the problem persists with other accessories, the charging port or the device may need to be examined. [Apple's steps for charging problems](https://support.apple.com/en-us/108805).

@@ -4,7 +4,7 @@ excerpt: "How to check your iPhone for hardware problems. Is the touchscreen not
 seoTitle: "iPhone Diagnostic Mode: Step-by-Step Guide"
 seoDescription: "Find out how to activate iPhone Diagnostic Mode and check your screen, battery, camera and Face ID yourself. Includes step-by-step guide, tips and explanation."
 ---
-![](/images/blog/iphone-diagnostic-mode/bade5fd0-95b7-44ed-82ec-6d5549383702.png)
+![](/images/blog/iphone-diagnostic-mode/header-en.png)
 
 ## **iPhone Diagnostic Mode: how to check your iPhone for hardware problems**
 
