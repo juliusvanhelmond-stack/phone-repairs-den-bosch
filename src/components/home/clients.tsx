@@ -23,6 +23,15 @@ const BRAND_IMAGES = [
   "sony",
 ];
 
+/** Preview: brand colours (Simple Icons) for marks and text; image logos keep their own colours. */
+const BRAND_COLORS: Record<string, string> = {
+  apple: "#ffffff", samsung: "#4a6cf7", google: "#4285F4", oppo: "#2ec27e", oneplus: "#F5010C", xiaomi: "#FF6900",
+  poco: "#FFD00A", redmi: "#FF6900", motorola: "#E1140A", huawei: "#FF0000", honor: "#00A0E9", nokia: "#5b8def",
+  sony: "#ffffff", realme: "#FFC915", asus: "#4aa3ff", vivo: "#6f86ff", nintendo: "#E60012",
+};
+/** Black wordmark images that would vanish on the dark band. */
+const BLACK_IMAGES = ["poco", "sony"];
+
 export async function Clients() {
   const { t } = await getI18n();
   const clients = clientsJson.clients;
@@ -64,7 +73,8 @@ export async function Clients() {
           <Link
             href={brandPath(b.id)}
             tabIndex={hidden ? -1 : undefined}
-            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white/80 transition-colors hover:text-white"
+            style={{ color: BRAND_COLORS[b.id] }}
+            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight"
           >
             {BRAND_IMAGES.includes(b.id) ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -74,7 +84,7 @@ export async function Clients() {
                 height={28}
                 loading="lazy"
                 decoding="async"
-                className="h-7 w-auto max-w-40 object-contain brightness-0 invert"
+                className={`h-7 w-auto max-w-40 object-contain ${BLACK_IMAGES.includes(b.id) ? "brightness-0 invert" : ""}`}
                 draggable={false}
               />
             ) : (
