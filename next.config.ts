@@ -76,7 +76,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // Belt and braces next to the robots meta tag: keep the demo out of search engines.
-    return allowIndexing ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    // Files in public/ have no hash in their name: a week of caching (Lighthouse "cache lifetime"), then revalidate in the background.
+    const cache = ["/brand", "/partners", "/images", "/wp-content/uploads"].map((dir) => ({
+      source: `${dir}/:path*`,
+      headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+    }));
+    return [
+      ...cache,
+      ...(allowIndexing ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
+    ];
   },
 };
 

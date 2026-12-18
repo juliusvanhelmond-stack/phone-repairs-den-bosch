@@ -61,7 +61,8 @@ export async function Hero() {
           <Image
             src={heroDevices}
             alt=""
-            sizes="17rem"
+            sizes="clamp(9.775rem,34vw,17rem)"
+            quality={70}
             priority
             className="pointer-events-none absolute top-0 right-0 w-[clamp(9.775rem,34vw,17rem)] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
