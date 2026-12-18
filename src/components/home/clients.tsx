@@ -119,12 +119,6 @@ export async function Clients() {
         className="tone-dark border-y border-white/10 bg-night"
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
-        <h2 className="pt-8 pb-1 text-center text-sm font-semibold tracking-wide text-white uppercase">
-          {t(
-            "Wij repareren alle gangbare merken",
-            "We repair all major brands",
-          )}
-        </h2>
         <div
           className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
           tabIndex={0}
