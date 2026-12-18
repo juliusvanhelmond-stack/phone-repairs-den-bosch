@@ -2116,11 +2116,18 @@
           "heading": "Calibrating the iPhone battery",
           "intro": [],
           "body": [
-            "Original Apple Service Pack batteries are supplied to us directly by Apple. From iOS 18 on the iPhone 12 and newer, the new battery can be calibrated (paired) with your iPhone after the replacement.",
-            "Once the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the replacement was done with original Apple parts and processes, 'Genuine' is shown next to the part. For pulled batteries it says 'Used', because the battery was taken from another iPhone."
+            "From iOS 18 and the iPhone 12 and newer, the new battery can be calibrated (paired) with your iPhone after the replacement.\n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the replacement was done with original Apple service pack parts and processes, 'Genuine' is shown next to the part.",
+            "The original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
+            "With original pulled batteries it says 'Used', because the battery was taken from another iPhone. These pulled batteries have a battery capacity of 94% to 100%."
           ],
           "bullets": [],
-          "steps": []
+          "steps": [],
+          "image": {
+            "src": "/wp-content/uploads/2026/12/iphone-battery-pulled-vs-service-pack-en.webp",
+            "alt": "Comparison of iPhone batteries: original pulled (used, battery health 94–100%) and Apple original Service Pack (new, battery health 100%)",
+            "width": 1847,
+            "height": 732
+          }
         },
         {
           "heading": "iPhone parts and service history",
