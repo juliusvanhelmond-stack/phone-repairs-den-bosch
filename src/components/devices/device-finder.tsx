@@ -557,7 +557,6 @@ const QUICK_REPAIRS = [
 /** Original logo colours (Simple Icons brand colours); Apple is black, white in the dark theme. */
 const BRAND_LOGO_COLORS: Record<string, string> = {
   apple: "text-black dark:text-white",
-  google: "text-[#4285F4]",
   oneplus: "text-[#F5010C]",
   huawei: "text-[#FF0000]",
   xiaomi: "text-[#FF6900]",
@@ -575,6 +574,7 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   honor: { src: "/brand/honor-logo.png", className: "h-3.5" },
   poco: { src: "/brand/poco-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
   nokia: { src: "/brand/nokia-logo.png", className: "h-3.5" },
+  google: { src: "/brand/google-logo.png", className: "h-5" },
   sony: { src: "/brand/sony-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
 };
 
