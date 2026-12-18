@@ -1,5 +1,6 @@
 import Image from "next/image";
 import clientsJson from "@/data/clients.json";
+import { MarqueeSpeed } from "@/components/home/marquee-speed";
 import { BrandMark } from "@/components/devices/brand-mark";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { Link } from "@/components/i18n/link";
@@ -57,8 +58,9 @@ export async function Clients() {
       className="flex shrink-0 items-center pr-0 motion-reduce:pl-4"
       aria-hidden={hidden || undefined}
     >
-      {brands.map((b) => (
-        <li key={b.id} className="shrink-0">
+      {/* Twice per copy so one copy is wider than a large screen. */}
+      {[...brands, ...brands].map((b, i) => (
+        <li key={`${b.id}-${i}`} className="shrink-0">
           <Link
             href={brandPath(b.id)}
             tabIndex={hidden ? -1 : undefined}
@@ -96,7 +98,11 @@ export async function Clients() {
   );
   return (
     <>
-      <section className="py-10 [contain-intrinsic-size:auto_14rem] [content-visibility:auto] lg:py-14" aria-labelledby="klanten-titel">
+      <MarqueeSpeed />
+      <section
+        className="py-10 [contain-intrinsic-size:auto_14rem] [content-visibility:auto] lg:py-14"
+        aria-labelledby="klanten-titel"
+      >
         <div className="container-page">
           <h2
             id="klanten-titel"
@@ -119,6 +125,9 @@ export async function Clients() {
         </div>
       </section>
       {/* Brands we repair: white marks on a dark band, running the other way. */}
+      <h2 className="pb-6 text-center text-sm font-semibold tracking-wide text-muted uppercase">
+        {t("Wij repareren alle gangbare merken", "We repair all major brands")}
+      </h2>
       <section
         className="tone-dark border-y border-white/10 bg-night [contain-intrinsic-size:auto_5rem] [content-visibility:auto]"
         aria-label={t("Merken die we repareren", "Brands we repair")}
