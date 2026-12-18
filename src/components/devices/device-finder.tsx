@@ -791,13 +791,15 @@ function ModelRow({
                 <path d={mark} />
               </svg>
             )}
-            <span className="text-[1rem] font-medium tracking-wide">{brand}</span>
+            {/* The logo already shows the name for these brands (client request 2026-12-18). */}
+            {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className="text-[1rem] font-medium tracking-wide">{brand}</span>}
           </span>
-          <span className="text-[0.9375rem] font-bold text-[#404040] dark:text-ink">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
+          <span className="min-w-0 text-[0.9375rem] font-bold text-[#404040] dark:text-ink">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
         <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">
-          {t("Prijzen", "Prices")}
+          {/* Arrow only on narrow phones: the label no longer fits next to a wide logo (iPhone Duo, 2026-12-18). */}
+          <span className="hidden min-[26rem]:inline">{t("Prijzen", "Prices")}</span>
           <span className="grid size-8 place-items-center rounded-full bg-accent-soft transition-colors group-hover:bg-accent group-hover:text-white">
             <ArrowRight className="size-4" aria-hidden />
           </span>
