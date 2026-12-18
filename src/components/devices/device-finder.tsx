@@ -1008,7 +1008,7 @@ function QualityPicker({
             <p className="px-4 py-4 text-sm text-muted">{t("De prijzen konden niet worden geladen.", "The prices could not be loaded.")}</p>
           )}
           {rows && (
-            <ul className="max-h-[min(22rem,60vh)] divide-y divide-line overflow-y-auto">
+            <ul className="max-h-[min(36rem,calc(100dvh-9rem))] divide-y divide-line overflow-y-auto">
               {rows.map((r, i) => {
                 const note = priceRowNote(r);
                 return (
