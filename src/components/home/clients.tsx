@@ -4,7 +4,7 @@ import { MarqueeSpeed } from "@/components/home/marquee-speed";
 import { BrandMark } from "@/components/devices/brand-mark";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { Link } from "@/components/i18n/link";
-import { brandPath, brands } from "@/lib/catalog";
+import { brandLabel, brandPath, brands } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 
 /**
@@ -25,6 +25,14 @@ const BRAND_IMAGES: Record<string, number> = {
   sony: 156,
   oppo: 112,
 };
+
+/** /brand is cached for a year (immutable): replaced logos get a new file name (-v2) so browsers fetch them. */
+const REPLACED_LOGOS = ["poco", "realme", "vivo", "asus", "oppo", "pixel"];
+/** Google shows the Pixel logo (client, 2026-12-18). */
+function brandLogoSrc(id: string) {
+  const name = id === "google" ? "pixel" : id;
+  return `/brand/${name}-logo${REPLACED_LOGOS.includes(name) ? "-v2" : ""}.png`;
+}
 
 export async function Clients() {
   const { t } = await getI18n();
@@ -56,23 +64,39 @@ export async function Clients() {
       ))}
     </ul>
   );
+  // Apple is followed by its iPad and MacBook lines (client request 2026-12-18).
+  const bandBrands = brands.flatMap((b) => {
+    const base = { key: b.id, id: b.id, name: b.name, href: brandPath(b.id) };
+    if (b.id !== "apple") return [base];
+    return [
+      base,
+      ...(["tablet", "laptop"] as const)
+        .filter((c) => b.categories.includes(c))
+        .map((c) => ({
+          key: `apple-${c}`,
+          id: b.id,
+          name: brandLabel(b.id, c),
+          href: `${brandPath(b.id)}#${c}`,
+        })),
+    ];
+  });
   const brandList = (hidden: boolean) => (
     <ul
       className="flex shrink-0 items-center pr-0 motion-reduce:pl-4"
       aria-hidden={hidden || undefined}
     >
       {/* Twice per copy so one copy is wider than a large screen. */}
-      {[...brands, ...brands].map((b, i) => (
-        <li key={`${b.id}-${i}`} className="shrink-0">
+      {[...bandBrands, ...bandBrands].map((b, i) => (
+        <li key={`${b.key}-${i}`} className="shrink-0">
           <Link
-            href={brandPath(b.id)}
+            href={b.href}
             tabIndex={hidden ? -1 : undefined}
             className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={`/brand/${b.id === "google" ? "pixel" : b.id}-logo.png`} /* Google shows the Pixel logo (client, 2026-12-18) */
+                src={brandLogoSrc(b.id)}
                 alt={b.name}
                 width={BRAND_IMAGES[b.id]}
                 height={b.id === "google" ? 32 : 28}
