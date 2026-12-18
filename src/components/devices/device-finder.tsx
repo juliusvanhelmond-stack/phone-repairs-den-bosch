@@ -573,6 +573,7 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   asus: { src: "/brand/asus-logo.png", className: "h-3.5" },
   realme: { src: "/brand/realme-logo.png", className: "h-4" },
   honor: { src: "/brand/honor-logo.png", className: "h-3.5" },
+  poco: { src: "/brand/poco-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
   sony: { src: "/brand/sony-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
 };
 
