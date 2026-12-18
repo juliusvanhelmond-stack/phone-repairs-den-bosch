@@ -1500,59 +1500,58 @@
       "unconfirmed": []
     },
     "iphone-onderdelen-kalibreren": {
-      "title": "Calibrating iPhone parts after a repair",
+      "title": "Calibrating iPhone parts after a repair explained",
       "eyebrow": "iPhone parts",
-      "intro": "Need a new battery, a fresh screen or another repair? Since iOS 26 (for iPhone 12 and newer) the process has become much more transparent: you can now check yourself that your new part is properly paired with your device through calibration.",
+      "intro": "Has your iPhone, iPad or MacBook had a new battery, a new screen or another repair? With iOS 27 on an iPhone 12 or newer you get more insight into the replaced parts. You can check for yourself whether calibration is complete and the part is correctly paired with your device. You also see whether it is a new original part, a previously used original part ('pulled') or a non-original part (unknown).",
       "seo": {
         "title": "Calibrating iPhone parts after a repair explained",
-        "description": "How iPhone parts are calibrated after a repair and how to check the parts and service history on your iPhone."
+        "description": "Had your iPhone repaired? Find out how to check the calibration and origin of replaced parts in iOS 27, so you know what is inside your device."
       },
       "sections": [
         {
           "heading": "Why calibrate?",
           "intro": [
-            "After a screen, battery, camera or back cover repair, the new part has to 'learn' to talk to your iPhone. This is called calibration."
+            "After replacing your screen, battery, camera or back cover, the new part has to be properly matched to your iPhone, iPad and Mac. This process is called calibration and makes sure your device and the part can work together correctly."
           ],
           "body": [],
           "bullets": [
-            "The condition: your iPhone must be up to date with the latest iOS version.",
-            "The result: full certainty about the quality and origin of the part. Think of it as a digital service book for your iPhone, iPad or MacBook."
+            "The condition is that the latest iOS version is installed on your iPhone.",
+            "The condition is that the latest iPadOS version is installed on your iPad.",
+            "The condition is that the latest macOS version is installed on your Mac.",
+            "The result: more insight into the origin and status of the replaced part. Think of it as a digital service book for your iPhone, iPad and MacBook.",
+            "After the repair you can easily check the status of your parts yourself via Settings > General > About > Parts and Service History.",
+            "The Parts and Service History menu only becomes visible on your device once it has had a repair. Without a repair you will not see this menu on your iPhone."
           ],
           "steps": []
         },
         {
-          "heading": "Check your service history",
-          "intro": [],
-          "body": [
-            "After the repair you can easily check the status of your parts yourself. Go to: Settings > General > About > Parts and Service History"
-          ],
-          "bullets": [],
-          "steps": []
-        },
-        {
-          "heading": "Your iPhone, your choice",
+          "heading": "Your iPhone, you choose the quality of the parts",
           "intro": [
-            "For screen, battery, camera or back cover repairs we only work with the very best parts. You can choose between two high-quality original options:"
+            "For all iPhone repairs we work with original parts. After the repair these parts have to be paired with your device. You can choose between two original options:"
           ],
-          "body": [
-            "Why we choose this? By working with original screens and components, we ensure the best performance and the longest life for your iPhone."
-          ],
+          "body": [],
           "bullets": [
-            "Apple Service Pack: brand-new original parts that we buy directly from Apple or an authorised wholesaler. The highest standard, straight out of the box.",
-            "Original pulled: original parts that we carefully remove from new iPhones ourselves or buy from specialist dismantling companies. So you get an original Apple part for a sharper price.",
-            "Apple Service Pack screens appear in the repair history in your Settings app (from iOS 18) as a 'genuine Apple part'.",
-            "Original pulled screens appear in the repair history in your Settings app (from iOS 18) as a 'used' part, because the screen comes (pulled) from another new iPhone."
+            "Apple Service Pack: brand-new, original Apple parts that we buy directly from Apple or an authorised wholesaler. New from the factory packaging, with the quality you may expect from Apple.",
+            "From iOS 27, original Apple service pack parts are shown in the Parts and Service History in the Settings app as 'Genuine Apple Part'.",
+            "Original pulled: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a sharper price.",
+            "Why choose Apple service packs or original pulled parts? With original screens and components you keep the best performance and an optimal lifespan for your iPhone."
           ],
           "steps": []
         },
         {
-          "heading": "Official invoice in your name for your insurer or business",
-          "intro": [],
-          "body": [
-            "You always receive an invoice in your name with a VAT specification. We stand behind our work and service and give 12 months warranty on it."
+          "heading": "Which parts are recognised?",
+          "intro": [
+            "You will find an overview of part recognition below."
           ],
+          "body": [],
           "bullets": [],
-          "steps": []
+          "steps": [],
+          "image": {
+            "src": "/wp-content/uploads/2026/12/iphone-parts-recognition-en.webp",
+            "alt": "Overview of iPhone parts and their part recognition: battery, back cover, midframe, rear camera and Face ID / TrueDepth camera are recognised as Apple original, pulled parts as used.",
+            "width": 800,
+            "height": 533
+          }
         }
       ],
       "unconfirmed": []
