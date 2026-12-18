@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "(SM-G781) scherm, Dynamic AMOLED, frame / zijkanten vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€175,-",
+      "price": "€170,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -29,7 +29,7 @@
     },
     {
       "label": "4G (SM-G780) scherm, Dynamic AMOLED, frame / zijkanten vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€175,-",
+      "price": "€170,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -51,7 +51,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€90,-",
+      "price": "€85,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -62,7 +62,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -73,7 +73,7 @@
     },
     {
       "label": "Oorluidspreker vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -84,7 +84,7 @@
     },
     {
       "label": "Luidspreker vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -95,7 +95,7 @@
     },
     {
       "label": "Camera 8 MP achterzijde vervangen",
-      "price": "€80,-",
+      "price": "€75,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -106,7 +106,7 @@
     },
     {
       "label": "Camera 12 MP achterzijde vervangen",
-      "price": "€94,-",
+      "price": "€89,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -117,7 +117,7 @@
     },
     {
       "label": "Camera wide angle achterzijde vervangen",
-      "price": "€90,-",
+      "price": "€85,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -128,7 +128,7 @@
     },
     {
       "label": "Camera voorzijde vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -139,7 +139,7 @@
     },
     {
       "label": "Samsung Galaxy S20 FEtTrilmotor vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -150,7 +150,7 @@
     },
     {
       "label": "SIM kaart houder",
-      "price": "€20,-",
+      "price": "€15,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -161,7 +161,7 @@
     },
     {
       "label": "Aan/uit knop vervangen",
-      "price": "€70,-",
+      "price": "€65,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -172,7 +172,7 @@
     },
     {
       "label": "Volume knoppen vervangen",
-      "price": "€70.-",
+      "price": "€65.-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -183,7 +183,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
-      "price": "€65,-",
+      "price": "€60,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -199,7 +199,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€35,--",
+      "price": "€30,--",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
