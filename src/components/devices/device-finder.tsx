@@ -588,6 +588,13 @@ const FOLD_LABELS = (d: FinderDevice): Record<FinderChip["id"], { nl: string; en
   achterkant: { nl: "Achterkant", en: "Back cover" },
   oplaadpoort: { nl: "Oplaadpoort", en: "Charging port" },
 });
+/** The repair's name as on the price list the chip links to (client request 2026-12-18). */
+const REPAIR_HEADINGS: Record<string, { nl: string; en: string }> = {
+  "scherm-vervangen": { nl: "Scherm vervangen", en: "Screen replacement" },
+  "batterij-vervangen": { nl: "Batterij vervangen", en: "Battery replacement" },
+  "achterkant-vervangen": { nl: "Achterkant vervangen", en: "Back cover replacement" },
+  "oplaadpoort-repareren": { nl: "Oplaadpoort vervangen", en: "Charging port replacement" },
+};
 const NO_CHARGING_PORT_CHIP_BRANDS = ["apple"]; // iPhone, iPad and MacBook
 
 function ModelSearch({
@@ -832,6 +839,11 @@ function ModelRow({
               device={d}
               repairId={r.id}
               chip={r.chip}
+              heading={
+                r.chip && (r.chip.id === "buiten" || r.chip.id === "binnen")
+                  ? t(`${r.nl} vervangen`, `${r.en} replacement`)
+                  : t(REPAIR_HEADINGS[r.id]?.nl ?? r.nl, REPAIR_HEADINGS[r.id]?.en ?? r.en)
+              }
               label={allMulti || !r.multi ? t(r.nl, r.en) : t(`${r.nl} vanaf`, `${r.en} from`)}
               ariaLabel={t(
                 `${r.nl} ${name}: ${r.multi ? "vanaf " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, bekijk de kwaliteiten`,
@@ -916,6 +928,7 @@ function QualityPicker({
   device,
   repairId,
   chip,
+  heading,
   label,
   ariaLabel,
   onPick,
@@ -924,6 +937,8 @@ function QualityPicker({
   repairId: string;
   /** Foldable chip: only the rows it covers, with their own lowest price. */
   chip?: FinderChip;
+  /** Repair name shown above the part quality. */
+  heading?: string;
   label: string;
   ariaLabel: string;
   onPick: (option: number) => void;
@@ -1012,6 +1027,7 @@ function QualityPicker({
                       className="absolute inset-0 focus-visible:outline-none"
                     />
                     <span className="flex-1 text-sm text-ink-soft" lang="nl">
+                      {heading && <span className="mb-0.5 block text-xs font-semibold uppercase tracking-wide text-muted">{heading}</span>}
                       <QualityText row={r} device={device}>
                         {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
