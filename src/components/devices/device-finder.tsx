@@ -565,6 +565,9 @@ const BRAND_LOGO_COLORS: Record<string, string> = {
   nintendo: "text-[#E60012]",
 };
 
+/** Brand logos supplied by the client as an image (original artwork, own colours). */
+const BRAND_LOGO_IMAGES: Record<string, string> = { motorola: "/brand/motorola-logo.png" };
+
 /** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
 const NO_CHARGING_PORT_CHIP_BRANDS = ["apple"]; // iPhone, iPad and MacBook
@@ -627,6 +630,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       brand={brandById.get(d.brandId)?.name ?? ""}
       mark={brandById.get(d.brandId)?.mark ?? null}
       markColor={BRAND_LOGO_COLORS[d.brandId]}
+      markImage={BRAND_LOGO_IMAGES[d.brandId]}
       onSelect={() => onSelect(d.id)}
       onSelectRepair={(repairId, option) => onSelectRepair(d.id, repairId, option)}
     />
@@ -732,6 +736,7 @@ function ModelRow({
   brand,
   mark,
   markColor,
+  markImage,
   onSelect,
   onSelectRepair,
 }: {
@@ -742,6 +747,8 @@ function ModelRow({
   mark: string | null;
   /** Tailwind classes giving the logo its original brand colour. */
   markColor?: string;
+  /** Logo image that replaces the vector mark. */
+  markImage?: string;
   onSelect: () => void;
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
@@ -766,7 +773,10 @@ function ModelRow({
         <span className="flex min-w-0 flex-1 items-center gap-3 leading-[1.45]">
           {/* Brand logo above the brand name; the name is larger but not bold, same colour (client request 2026-12-18). */}
           <span className="flex min-w-[5rem] flex-col items-start gap-0.5 text-accent dark:text-accent-light">
-            {mark && (
+            {markImage ? (
+              // eslint-disable-next-line @next/next/no-img-element -- 20px logo, already scaled
+              <img src={markImage} alt="" width={20} height={20} className="size-5 shrink-0" />
+            ) : mark && (
               <svg viewBox="0 0 24 24" aria-hidden className={cn("size-5 shrink-0 fill-current", markColor)}>
                 <path d={mark} />
               </svg>
