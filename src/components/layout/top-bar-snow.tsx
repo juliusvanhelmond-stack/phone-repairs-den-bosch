@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-/** Calm falling ice crystals behind the top bar's content. Decorative: no pointer events, hidden from screen readers, off with reduced motion. */
-export function TopBarSnow() {
+/** Calm falling ice crystals behind the content of the top bar and the footer. Decorative: no pointer events, hidden from screen readers, off with reduced motion. */
+export function Snow() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function TopBarSnow() {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.max(7, Math.min(22, Math.round(w / 90)));
+      const n = Math.max(7, Math.min(30, Math.round((w * h) / 5000)));
       while (flakes.length < n)
         flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 4 + Math.random() * 5, v: 7 + Math.random() * 9, ph: Math.random() * 6.28, a: 0.55 + Math.random() * 0.4, rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.6 });
       flakes.length = n;

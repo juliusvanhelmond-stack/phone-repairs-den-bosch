@@ -1,3 +1,4 @@
+import { Snow } from "@/components/layout/top-bar-snow";
 import { Link } from "@/components/i18n/link";
 import { Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { PaymentLogos } from "@/components/ui/payment-methods";
@@ -62,8 +63,9 @@ export async function SiteFooter() {
     ),
   );
   return (
-    <footer className="bg-night text-neutral-300">
-      <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_1fr] lg:py-20">
+    <footer className="relative isolate overflow-hidden bg-night text-neutral-300">
+      <Snow />
+      <div className="container-page relative z-10 grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_1fr] lg:py-20">
         <div className="max-w-sm">
           <Logo tone="light" />
           <p className="mt-5 text-[0.9375rem] leading-relaxed text-white">
@@ -171,7 +173,7 @@ export async function SiteFooter() {
         <FooterColumn title={t("Meer", "More")} links={byLength(moreLinks)} />
         <FooterColumn title="Phone Repairs" links={byLength(companyLinks)} />
       </div>
-      <div className="border-t border-white/10">
+      <div className="relative z-10 border-t border-white/10">
         <div className="container-page py-6 text-sm leading-relaxed text-neutral-400 md:pb-24">
           {/* One running paragraph and no blank lines, all the same size (client request 2026-12-02). */}
           {/* Disclaimer as in the footer of the current site (client request). */}

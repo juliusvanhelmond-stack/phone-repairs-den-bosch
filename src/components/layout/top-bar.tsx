@@ -1,4 +1,4 @@
-import { TopBarSnow } from "@/components/layout/top-bar-snow";
+import { Snow } from "@/components/layout/top-bar-snow";
 import { Link } from "@/components/i18n/link";
 import { GoogleMark } from "@/components/contact/google-mark";
 import { KiyohCompact } from "@/components/contact/kiyoh";
@@ -18,7 +18,7 @@ export async function TopBar() {
   const { t } = await getI18n();
   return (
     <div className="tone-dark relative isolate overflow-hidden text-sm">
-      <TopBarSnow />
+      <Snow />
       <div className="container-page relative z-10 flex min-h-14 items-center justify-between gap-2 py-2 sm:gap-3">
         <KiyohCompact className="md:hidden" />
         <Link
