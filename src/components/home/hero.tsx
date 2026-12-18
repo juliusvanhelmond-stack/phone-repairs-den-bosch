@@ -64,6 +64,7 @@ export async function Hero() {
             sizes="clamp(9.775rem,34vw,17rem)"
             quality={70}
             priority
+            fetchPriority="high"
             className="pointer-events-none absolute top-0 right-0 w-[clamp(9.775rem,34vw,17rem)] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           </div>
