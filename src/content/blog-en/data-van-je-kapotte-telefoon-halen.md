@@ -8,7 +8,7 @@ seoDescription: "Rescue photos or files from a faulty device? Read how temporary
 
 ## Getting data off your broken device?
 
-## At Phone Repairs from €85.
+## At Phone Repairs from €85
 
 Is your phone, iPad, MacBook, etc. faulty, but are there still important photos, videos, contacts or other files on it? Then of course you do not want to lose them. Perhaps your screen is completely broken, your phone no longer turns on or the device has suffered water damage. Fortunately, a broken phone does not automatically mean that all your data is lost.
 
