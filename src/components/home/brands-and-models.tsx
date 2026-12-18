@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { DeviceCard } from "@/components/devices/device-card";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { BrandLogo } from "@/components/devices/brand-logo";
 import { BrandMark } from "@/components/devices/brand-mark";
 import { brandEntries, getDevice, popularDevices } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
@@ -26,8 +27,10 @@ export async function PopularBrands() {
                 href={b.href}
                 className="group flex h-12 items-center justify-center gap-2.5 rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-10 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
               >
-                <BrandMark brandId={b.brandId} className="size-[1.125rem] max-sm:size-3.5" />
-                {b.label}
+                <BrandLogo brandId={b.brandId} name={b.label} height={18}>
+                  <BrandMark brandId={b.brandId} className="size-[1.125rem] max-sm:size-3.5" />
+                  {b.label}
+                </BrandLogo>
               </Link>
             </li>
           ))}
