@@ -131,6 +131,11 @@
 
 /* Imported article text (blog posts): plain HTML without classes. */
 @layer components {
+  .check-glyph {
+    color: var(--color-accent);
+    font-variant-emoji: text;
+  }
+
   .article {
     color: var(--color-muted);
     font-size: 1.0625rem;

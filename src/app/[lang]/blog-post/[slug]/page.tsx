@@ -66,7 +66,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
         <div className="container-page max-w-3xl">
           {/* bodyHtml was sanitised at import (scripts/migration/wordpress/content.ts): text, headings, lists and links only. */}
           {post.bodyHtml && locale === "nl" ? (
-            <div className="article" dangerouslySetInnerHTML={{ __html: embedVideos(post.bodyHtml) }} />
+            <div className="article" dangerouslySetInnerHTML={{ __html: embedVideos(post.bodyHtml).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
           ) : (
             <>
               <div className="space-y-5 text-lg leading-relaxed text-muted">
@@ -78,7 +78,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
                 <section className="mt-12 border-t border-line pt-10">
                   <h2 className="text-title font-semibold text-ink">Full article (in Dutch)</h2>
                   <p className="mt-2 text-sm text-muted">The summary above is our translation; the full post is available in Dutch only.</p>
-                  <div lang="nl" className="article mt-6" dangerouslySetInnerHTML={{ __html: embedVideos(post.bodyHtml) }} />
+                  <div lang="nl" className="article mt-6" dangerouslySetInnerHTML={{ __html: embedVideos(post.bodyHtml).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
                 </section>
               ) : (
                 <DemoNote className="mt-10">

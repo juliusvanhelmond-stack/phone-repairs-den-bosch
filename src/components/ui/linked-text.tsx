@@ -1,6 +1,19 @@
 import { Fragment, type ReactNode } from "react";
 import { site, whatsappHref } from "@/lib/site";
 
+/** Typed checkmarks (✔ ✓) in CMS text are shown in the house green instead of the text colour. */
+export function checkmarks(text: string): ReactNode {
+  return text.split(/([✔✓])/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="check-glyph">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 const LINK = "font-medium text-accent-strong underline underline-offset-4 hover:text-accent";
 
 /**
@@ -25,10 +38,10 @@ export function LinkedText({ text }: { text: string }) {
       if (m && (!best || m.index < best.index)) best = { index: m.index, length: m[0].length, href: r.href, external: r.external };
     }
     if (!best) {
-      parts.push(rest);
+      parts.push(checkmarks(rest));
       break;
     }
-    parts.push(rest.slice(0, best.index));
+    parts.push(checkmarks(rest.slice(0, best.index)));
     const label = rest.slice(best.index, best.index + best.length);
     parts.push(
       <a key={key++} href={best.href} className={LINK} {...(best.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

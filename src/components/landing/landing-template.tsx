@@ -11,6 +11,7 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { Reveal } from "@/components/motion/reveal";
 import { ContactActions } from "@/components/contact/contact-actions";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
+import { checkmarks } from "@/components/ui/linked-text";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Crumb } from "@/components/ui/breadcrumbs";
 import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath } from "@/lib/catalog";
@@ -244,10 +245,10 @@ const linkTerms = (text: string) =>
             {part}
           </a>
         ) : (
-          part
+          checkmarks(part)
         ),
       )
-    : text;
+    : checkmarks(text);
 
 function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
   const after = section.image?.after && section.image.after <= section.intro.length ? section.image.after : undefined;
