@@ -571,6 +571,8 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   samsung: { src: "/brand/samsung-logo.png", className: "h-4" }, // wide wordmark
   vivo: { src: "/brand/vivo-logo.png", className: "h-4" },
   asus: { src: "/brand/asus-logo.png", className: "h-3.5" },
+  realme: { src: "/brand/realme-logo.png", className: "h-4" },
+  honor: { src: "/brand/honor-logo.png", className: "h-3.5" },
   sony: { src: "/brand/sony-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
 };
 
