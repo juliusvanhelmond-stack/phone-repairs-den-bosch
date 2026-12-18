@@ -569,6 +569,7 @@ const BRAND_LOGO_COLORS: Record<string, string> = {
 const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   motorola: { src: "/brand/motorola-logo.png", className: "h-5" },
   samsung: { src: "/brand/samsung-logo.png", className: "h-4" }, // wide wordmark
+  sony: { src: "/brand/sony-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
 };
 
 /** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
