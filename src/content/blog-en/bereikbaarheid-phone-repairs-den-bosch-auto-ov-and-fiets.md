@@ -1,7 +1,7 @@
 ---
 title: "Getting to Phone Repairs Den Bosch – by car, public transport & bike"
 excerpt: "Phone Repairs Den Bosch is easy to reach by car, bike, bus and train. There is always free parking right in front of the door. There are also charging points for your electric car (EV). Check the public transport connections and the 2027 timetable."
-seoTitle: "Getting to Phone Repairs Den Bosch – Car, Public Transport & Bike"
+seoTitle: "Getting to Phone Repairs: Car, Public Transport & Bike"
 seoDescription: "Phone Repairs Den Bosch is easy to reach by car, bike, bus and train. Free parking at the door. Check the public transport connections and the 2027 timetable."
 ---
 ![](/images/blog/bereikbaarheid-phone-repairs-den-bosch-auto-ov-and-fiets/a0b8548f-8f2b-4738-91e6-e69faf4b906f.png)

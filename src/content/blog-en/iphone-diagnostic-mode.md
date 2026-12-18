@@ -1,7 +1,7 @@
 ---
 title: "iPhone Diagnostic Mode"
 excerpt: "How to check your iPhone for hardware problems. Is the touchscreen not working properly, is Face ID stuttering or do you doubt whether your iPhone's camera is faulty? With Apple Diagnostic Mode you can check various parts of your iPhone without opening the device."
-seoTitle: "iPhone Diagnostic Mode: Explanation & Step-by-Step Guide | Phone Repairs"
+seoTitle: "iPhone Diagnostic Mode: Step-by-Step Guide"
 seoDescription: "Find out how to activate iPhone Diagnostic Mode and check your screen, battery, camera and Face ID yourself. Includes step-by-step guide, tips and explanation."
 ---
 ![](/images/blog/iphone-diagnostic-mode/bade5fd0-95b7-44ed-82ec-6d5549383702.png)

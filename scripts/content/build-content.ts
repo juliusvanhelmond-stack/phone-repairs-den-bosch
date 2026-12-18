@@ -130,6 +130,10 @@ if (deviceErrors.length) {
 const devices = deviceRecords.map((r) => r.device).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
 const priceLists = deviceRecords.flatMap((r) => (r.priceList ? [r.priceList] : []));
 
+// Images without alt text get the post title (SEO/accessibility); the shop can still set a real alt in the CMS.
+const fillAlt = (html: string, title: string) =>
+  html.replace(/<img ([^>]*?)alt=""([^>]*)>/g, (_m, a, b) => `<img ${a}alt="${title.replace(/"/g, "&quot;")}"${b}>`);
+
 // Blog posts (CMS collection src/content/blog: Markdoc with frontmatter), rendered to HTML.
 const blogPosts = readdirSync(join(ROOT, BLOG_DIR))
   .filter((f) => f.endsWith(".mdoc"))
@@ -143,6 +147,7 @@ const blogPosts = readdirSync(join(ROOT, BLOG_DIR))
     const html = Markdoc.renderers
       .html(Markdoc.transform(Markdoc.parse(body)))
       .replace(/^<article>|<\/article>$/g, "");
+    const htmlAlt = fillAlt(html, str(front.title));
     const seo = (front.seo ?? {}) as Raw;
     const date = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : opt(v));
     const pl = (front.priceList ?? {}) as Raw;
@@ -184,7 +189,7 @@ const blogPosts = readdirSync(join(ROOT, BLOG_DIR))
           return text.length > 200 ? `${text.slice(0, 199).replace(/\s+\S*$/, "")}…` : text;
         })(),
       summary: list(front.summary),
-      bodyHtml: html,
+      bodyHtml: htmlAlt,
       ...(priceList ? { priceList } : {}),
       legacyUrls: list(front.legacyUrls),
       sources,
@@ -203,7 +208,7 @@ if (existsSync(join(ROOT, BLOG_EN_DIR))) {
     const match = file.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
     if (!match) throw new Error(`${BLOG_EN_DIR}/${f}: front matter missing`);
     const front = yaml.load(match[1]) as Raw;
-    const bodyHtml = Markdoc.renderers.html(Markdoc.transform(Markdoc.parse(match[2]))).replace(/^<article>|<\/article>$/g, "");
+    const bodyHtml = fillAlt(Markdoc.renderers.html(Markdoc.transform(Markdoc.parse(match[2]))).replace(/^<article>|<\/article>$/g, ""), str(front.title));
     blogEn[f.slice(0, -3)] = {
       title: str(front.title),
       excerpt: str(front.excerpt),

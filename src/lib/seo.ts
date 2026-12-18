@@ -12,6 +12,9 @@ const seoOverrides = new Map((seoOverridesJson as SeoOverride[]).map((o) => [o.p
 /** The CMS override for a Dutch path, if any (Dutch pages only; English keeps its own text). */
 export const seoOverride = (path: string, locale: Locale) => (locale === "nl" ? seoOverrides.get(path) : undefined);
 
+/** Default share image (1200x630) for Open Graph and Twitter cards. */
+const OG_IMAGE = "/brand/og-image.jpg";
+
 export const absoluteUrl = (path: string) => new URL(path, site.url).toString();
 
 /**
@@ -63,7 +66,9 @@ export function pageMetadata({
       siteName: site.name,
       locale: localeTag[locale].replace("-", "_"),
       type: "website",
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: site.name }],
     },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
     robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   };
 }

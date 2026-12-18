@@ -2,7 +2,7 @@
 title: "Chip shortage makes smartphones and laptops more expensive: what you need to know"
 excerpt: "Because of growing demand for memory chips from AI data centres, smartphones and laptops are getting ever more expensive, and the shortage is expected to last until at least 2028."
 seoTitle: "Chip shortage makes smartphones and laptops more expensive"
-seoDescription: "The chip shortage caused by AI data centres is making smartphones and laptops more expensive, until at least 2028. Read why repairing is often smarter than buying new."
+seoDescription: "The chip shortage caused by AI data centres is making smartphones and laptops more expensive, until 2028 at least. Repairing is often smarter than buying new."
 ---
 ![](/images/blog/chiptekort-maakt-smartphones-en-laptops-duurder-dit-moet-je-weten/8UVAs_4O3tuHtIdsB8OBHNO-aZEnEnT25A1_2_yxWdXN357I493oLRWRp0RC1SnFB5gTCjxEvAkBMbIo03jY0KHxNWJ5i0WimFNpI3IA__PKf4itFnMPkE7XfaL2x91mbjf5MeVnlCfA-iZ4w6tPA8bVoqeeZ9tUdkbWaxeEk8ahyjm1UgRx0-HvQcp0G4Yk.jpeg)
 
