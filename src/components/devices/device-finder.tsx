@@ -2,6 +2,7 @@
 
 import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
+import { useRouter } from "next/navigation";
 import { Popover } from "radix-ui";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -107,7 +108,8 @@ export function DeviceFinder({
   devices: FinderDevice[];
   contact: FinderContact;
 }) {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
+  const router = useRouter();
   const [sel, setSel] = useState<Selection>({});
   /** Part option picked in the search's quality list; the price step starts on it. */
   const [preferredOption, setPreferredOption] = useState<number | undefined>();
@@ -217,19 +219,14 @@ export function DeviceFinder({
     else if (target === "repair") update({ ...sel, repair: undefined });
   };
 
+  // Search results open the model's own page (client feedback 2026-12-18); same path as `devicePath` in catalog.ts.
   const chooseDevice = (id: string) => {
     const d = deviceById.get(id);
-    if (d) update({ category: d.categoryId, brand: d.brandId, device: d.id });
+    if (d) router.push(href(`/reparaties/${d.brandId}/${d.slug}`));
   };
 
-  /** A price in the search results: straight to that repair's price step (client request 2026-12-07). */
-  const chooseRepair = (id: string, repairId: string, option?: number) => {
-    const d = deviceById.get(id);
-    if (!d || !d.repairs.includes(repairId)) return chooseDevice(id);
-    update({ category: d.categoryId, brand: d.brandId, device: d.id, repair: repairId });
-    setPreferredOption(option);
-    rootRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
+  /** A price or part quality in the search results also opens the model page. */
+  const chooseRepair = (id: string) => chooseDevice(id);
 
   const crumbs = [
     category && { label: category.plural, onClick: () => update({ category: sel.category }) },
