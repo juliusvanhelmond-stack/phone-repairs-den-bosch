@@ -2,10 +2,10 @@
 
 import { Link } from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Dialog, NavigationMenu, VisuallyHidden } from "radix-ui";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, Search, X, LayoutGrid, ListChecks, MessageCircleQuestion, Users, Wrench, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import type { NavData } from "@/components/layout/nav-data";
 
@@ -17,6 +17,25 @@ import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { parsePublicPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import repairPhoto from "@/assets/photos/martijn-microscope.jpg";
+
+/** Clear pictogram in an accent chip in front of a mobile menu item (client request 2026-12-18). */
+function NavLabel({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+  return (
+    <span className="flex items-center gap-3">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-strong [--corner-shape:squircle]">
+        <Icon className="size-5" aria-hidden />
+      </span>
+      {children}
+    </span>
+  );
+}
+
+const NAV_ICONS: Record<string, LucideIcon> = {
+  "/werkwijze": ListChecks,
+  "/veelgestelde-vragen": MessageCircleQuestion,
+  "/over-ons": Users,
+  "/contact": Phone,
+};
 
 type Props = { nav: NavData; phone: { display: string; href: string }; whatsapp: string | null; email: string };
 
@@ -78,7 +97,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                     <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180" aria-hidden />
                   </Link>
                   <div className="invisible absolute top-full left-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
-                    <ul className="liquid-glass [--lg-tint:84%] w-64 rounded-2xl p-2">
+                    <ul className="liquid-glass [--lg-tint:84%] [--corner-shape:squircle] w-64 rounded-2xl p-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
@@ -165,7 +184,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />
       </button>
       <div className="invisible absolute top-full right-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/more:visible group-hover/more:opacity-100 group-focus-within/more:visible group-focus-within/more:opacity-100">
-        <ul className="liquid-glass [--lg-tint:84%] w-72 rounded-2xl p-2">
+        <ul className="liquid-glass [--lg-tint:84%] [--corner-shape:squircle] w-72 rounded-2xl p-2">
           {items.map((l) => (
             <li key={l.href}>
               <Link
@@ -205,7 +224,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
 function MegaMenu({ nav }: { nav: NavData }) {
   const { t } = useI18n();
   return (
-    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] liquid-glass [--lg-tint:84%] p-2 lg:grid-cols-[1.2fr_1fr_0.8fr]">
+    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
       <div className="space-y-6 p-6">
         {nav.categories.map((cat) => (
           <div key={cat.id}>
@@ -293,7 +312,18 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-night/30 backdrop-blur-sm data-[state=open]:animate-[fade-up_0.2s_ease-out]" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-surface shadow-2xl outline-none data-[state=open]:animate-[slide-in_0.35s_cubic-bezier(0.22,1,0.36,1)]">
+        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[92%] max-w-sm flex-col outline-none data-[state=open]:animate-[slide-in_0.35s_cubic-bezier(0.22,1,0.36,1)]">
+          {/* Smoky fade instead of a solid panel (client request 2026-12-18): surface colour fading out to the left, with a faint accent haze top right. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 -left-24 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-200"
+            style={{
+              background:
+                "radial-gradient(90% 45% at 100% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%), linear-gradient(to left, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 92%, transparent) 62%, color-mix(in srgb, var(--color-surface) 45%, transparent) 88%, transparent 100%)",
+              maskImage: "linear-gradient(to left, #000 72%, transparent)",
+              WebkitMaskImage: "linear-gradient(to left, #000 72%, transparent)",
+            }}
+          />
           <VisuallyHidden.Root>
             <Dialog.Title>Menu</Dialog.Title>
             <Dialog.Description>{t("Navigatie van Phone Repairs", "Phone Repairs navigation")}</Dialog.Description>
@@ -310,7 +340,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
           <nav className="flex-1 overflow-y-auto px-4 pb-6" aria-label={t("Mobiel menu", "Mobile menu")}>
             <Accordion type="single" collapsible>
               <AccordionItem value="reparaties">
-                <AccordionTrigger className="py-4 text-lg">{t("Reparaties", "Repairs")}</AccordionTrigger>
+                <AccordionTrigger className="py-4 text-lg"><NavLabel icon={Wrench}>{t("Reparaties", "Repairs")}</NavLabel></AccordionTrigger>
                 <AccordionContent className="pb-4">
                   <div className="space-y-5">
                     {nav.categories.map((cat) => (
@@ -353,7 +383,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                 <Fragment key={item.href}>
                   {"children" in item ? (
                     <AccordionItem value={item.href}>
-                      <AccordionTrigger className="py-4 text-lg">{t(item.label, item.labelEn)}</AccordionTrigger>
+                      <AccordionTrigger className="py-4 text-lg"><NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel></AccordionTrigger>
                       <AccordionContent className="pb-4">
                         <MobileSubLinks links={item.children.map((c) => ({ label: t(c.label, c.labelEn), href: c.href }))} onNavigate={close} />
                       </AccordionContent>
@@ -361,13 +391,13 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                   ) : (
                     <div className="border-b border-line">
                       <Link href={item.href} onClick={close} className="block py-4 text-lg font-medium text-ink transition-colors hover:text-accent-strong">
-                        {t(item.label, item.labelEn)}
+                        <NavLabel icon={NAV_ICONS[item.href] ?? LayoutGrid}>{t(item.label, item.labelEn)}</NavLabel>
                       </Link>
                     </div>
                   )}
                   {item.href === "/contact" && nav.more.length > 0 && (
                     <AccordionItem value="overig">
-                      <AccordionTrigger className="py-4 text-lg">{t("Meer", "More")}</AccordionTrigger>
+                      <AccordionTrigger className="py-4 text-lg"><NavLabel icon={LayoutGrid}>{t("Meer", "More")}</NavLabel></AccordionTrigger>
                       <AccordionContent className="pb-4">
                         <MobileSubLinks links={nav.more} onNavigate={close} />
                       </AccordionContent>
