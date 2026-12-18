@@ -878,7 +878,7 @@ function partQuality(row: PriceOption) {
 }
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
-function QualityText({ row, device, children }: { row: PriceOption; device: FinderDevice; children?: ReactNode }) {
+function QualityText({ row, device, small, children }: { row: PriceOption; device: FinderDevice; small?: boolean; children?: ReactNode }) {
   const q = qualityOption(row);
   const { t } = useI18n();
   const dur = repairDuration(device, row);
@@ -886,7 +886,7 @@ function QualityText({ row, device, children }: { row: PriceOption; device: Find
   const packInline = !!q.part && !!q.info && /^(achterkant glas|volledige achterkant|volledig midframe)/i.test(row.label);
   return (
     <>
-      <span className="block text-base font-semibold text-ink">
+      <span className={cn("block font-semibold text-ink", small ? "text-[0.9375rem]" : "text-base")}>
         {q.title}
         {children}
       </span>
@@ -1027,8 +1027,8 @@ function QualityPicker({
                       className="absolute inset-0 focus-visible:outline-none"
                     />
                     <span className="flex-1 text-sm text-ink-soft" lang="nl">
-                      {heading && <span className="mb-0.5 block text-xs font-semibold uppercase tracking-wide text-muted">{heading}</span>}
-                      <QualityText row={r} device={device}>
+                      {heading && <span className="mb-0.5 block text-sm font-semibold uppercase tracking-wide text-muted">{heading}</span>}
+                      <QualityText row={r} device={device} small={!!heading}>
                         {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
                       {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
