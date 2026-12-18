@@ -154,6 +154,10 @@
   .article h2 {
     font-size: 1.5rem;
   }
+  /* Two headings in a row read as one heading on two lines (client request 2026-12-18). */
+  .article h2 + h2 {
+    margin-top: 0.1em;
+  }
   .article h3 {
     font-size: 1.25rem;
   }
