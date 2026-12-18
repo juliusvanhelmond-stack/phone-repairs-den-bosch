@@ -614,6 +614,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       device={d}
       name={dropdown ? fullName(d, labelOf(d)) : d.name}
       brand={brandById.get(d.brandId)?.name ?? ""}
+      mark={brandById.get(d.brandId)?.mark ?? null}
       onSelect={() => onSelect(d.id)}
       onSelectRepair={(repairId, option) => onSelectRepair(d.id, repairId, option)}
     />
@@ -717,12 +718,15 @@ function ModelRow({
   device: d,
   name,
   brand,
+  mark,
   onSelect,
   onSelectRepair,
 }: {
   device: FinderDevice;
   name: string;
   brand: string;
+  /** Brand logo path (24×24), null for brands without one. */
+  mark: string | null;
   onSelect: () => void;
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
@@ -744,8 +748,16 @@ function ModelRow({
             <DeviceArt art={d.art} className={d.art === "laptop" ? "w-[2.6875rem]" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-9" : "w-6"} />
           )}
         </span>
-        <span className="min-w-0 flex-1 leading-[1.45]">
-          <span className="mr-2.5 text-[0.8125rem] text-accent dark:text-accent-light">{brand}</span>
+        <span className="flex min-w-0 flex-1 items-center gap-3 leading-[1.45]">
+          {/* Brand logo above the brand name; the name is larger but not bold, same colour (client request 2026-12-18). */}
+          <span className="flex min-w-[5rem] flex-col items-start gap-0.5 text-accent dark:text-accent-light">
+            {mark && (
+              <svg viewBox="0 0 24 24" aria-hidden className="size-5 shrink-0 fill-current">
+                <path d={mark} />
+              </svg>
+            )}
+            <span className="text-[1rem] font-medium tracking-wide">{brand}</span>
+          </span>
           <span className="text-[0.9375rem] font-bold text-[#404040] dark:text-ink">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
