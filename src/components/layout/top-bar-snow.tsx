@@ -12,6 +12,9 @@ export function TopBarSnow() {
     if (!canvas || !ctx) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (media.matches) return;
+    // Shown until 26 Dec 2026 23:59 (Amsterdam time), then it stays off by itself; the component can be deleted afterwards.
+    const now = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Amsterdam" });
+    if (now > "2026-12-26 23:59:59") return;
 
     let w = 0;
     let h = 0;
