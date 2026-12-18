@@ -11,6 +11,8 @@ import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contac
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
 
+const NUDGED_KEY = "pr-whatsapp-nudged";
+
 const subscribe = () => () => {};
 
 function markSeen() {
@@ -91,6 +93,24 @@ export function WhatsAppWidget() {
   document.documentElement.toggleAttribute("data-wa-open", open);
   return () => document.documentElement.removeAttribute("data-wa-open");
   }, [open]);
+
+  // The nudge plays once per visit (client request 2026-12-18): remembered in sessionStorage once it has started (6 s delay), skipped on later page loads.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(NUDGED_KEY)) {
+        document.documentElement.setAttribute("data-wa-nudged", "");
+        return;
+      }
+    } catch {
+      return;
+    }
+    const id = setTimeout(() => {
+      try {
+        sessionStorage.setItem(NUDGED_KEY, "1");
+      } catch {}
+    }, 6000);
+    return () => clearTimeout(id);
+  }, []);
 
   // Outside WhatsApp hours no nudge animation (client request 2026-12-17); null until the browser knows the time.
   const inHours = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
