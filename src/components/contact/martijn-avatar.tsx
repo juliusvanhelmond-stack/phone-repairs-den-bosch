@@ -2,15 +2,23 @@
 
 import { useSyncExternalStore } from "react";
 import { martijnAvatar } from "@/assets/photos/martijn-avatar";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** WhatsApp is answered 7 days a week, 10:00-20:00 Dutch time (client request 2026-12-15). */
+/** Open per the shop's opening hours (CMS, per weekday), Dutch time: Friday closes at 17:00. */
 export function isWhatsAppOnline(now = new Date()) {
-  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Europe/Amsterdam" }).format(now));
-  return hour >= 10 && hour < 20;
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hourCycle: "h23", ...o }).format(now);
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(now));
+  const d = site.openingHours.days.find((x) => x.day === day);
+  const time = f({ hour: "2-digit", minute: "2-digit" });
+  return !!d && !d.closed && time >= d.opens && time < d.closes;
 }
 
-const subscribe = () => () => {};
+/** Re-checks every minute so the dot turns red at closing time without a reload. */
+const subscribe = (cb: () => void) => {
+  const id = setInterval(cb, 60_000);
+  return () => clearInterval(id);
+};
 
 /**
  * Martijn's round photo with a bright green dot (brighter than the green behind it) during
