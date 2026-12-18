@@ -4,7 +4,7 @@ excerpt: "Soft OLED screens offer deep colours and a sharp picture at an afforda
 seoTitle: "Soft OLED screen"
 seoDescription: "Soft OLED screens offer deep colours and a sharp picture at an affordable price."
 ---
-![](/images/blog/iphone-soft-oled-scherm/Naamloos.png)
+![](/images/blog/iphone-soft-oled-scherm/screen-comparison-en.png)
 
 **Give your iPhone a new lease of life with a high-quality Soft OLED screen from Phone Repairs. An affordable alternative to an original Apple screen.**
 

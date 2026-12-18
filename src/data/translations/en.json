@@ -1487,7 +1487,14 @@
             "12 months warranty: we stand behind our quality. You get 12 months warranty on the replaced part.",
             "Generous opening hours: also in the evenings, at weekends and on public holidays (by appointment)."
           ],
-          "steps": []
+          "steps": [],
+          "image": {
+            "src": "/wp-content/uploads/2026/12/iphone-screen-comparison-soft-oled-en.webp",
+            "alt": "Comparison of iPhone screen repair: Soft OLED, original pulled screen and Apple original Service Pack by type, colour, touch and part recognition",
+            "width": 1382,
+            "height": 686,
+            "after": 4
+          }
         }
       ],
       "unconfirmed": []
