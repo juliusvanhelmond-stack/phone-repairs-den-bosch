@@ -653,7 +653,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       key={d.id}
       device={d}
       name={dropdown ? fullName(d, labelOf(d)) : d.name}
-      brand={brandById.get(d.brandId)?.name ?? ""}
+      brand={labelOf(d)}
       mark={brandById.get(d.brandId)?.mark ?? null}
       markColor={BRAND_LOGO_COLORS[d.brandId]}
       markImage={BRAND_LOGO_IMAGES[d.brandId]}
