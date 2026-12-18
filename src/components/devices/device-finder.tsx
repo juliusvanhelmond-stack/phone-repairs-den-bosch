@@ -805,8 +805,8 @@ function ModelRow({
           )}
         </span>
         <span className="flex min-w-0 flex-1 items-center gap-3 leading-[1.45]">
-          {/* Brand logo above the brand name; the name is larger but not bold, same colour (client request 2026-12-18). */}
-          <span className="flex min-w-[5rem] shrink-0 flex-col items-start gap-0.5 text-accent dark:text-accent-light">
+          {/* Icon marks sit left of the name on one line, wordmarks stand alone; the name is larger but not bold, same colour as the icon (client request 2026-12-18). */}
+          <span className={cn("flex shrink-0 gap-0.5 text-accent dark:text-accent-light", markImage ? "min-w-[5rem] flex-col items-start" : "min-w-[6.5rem] flex-row items-center gap-1.5")}>
             {markImage ? (
               <span className="text-ink">
                 <BrandLogo brandId={d.brandId} name={brand} height={d.brandId === "google" ? 20 : d.brandId === "samsung" || d.brandId === "oppo" || d.brandId === "vivo" || d.brandId === "asus" || d.brandId === "realme" ? 16 : 14}>
@@ -820,7 +820,7 @@ function ModelRow({
               </svg>
             )}
             {/* The logo already shows the name for these brands (client request 2026-12-18). */}
-            {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className="text-[1rem] font-medium tracking-wide">{brand}</span>}
+            {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-[1rem] font-medium tracking-wide", !markImage && markColor)}>{brand}</span>}
           </span>
           <span className="min-w-0 text-[0.9375rem] font-bold text-[#404040] dark:text-ink">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
