@@ -1,0 +1,39 @@
+name: Translate new texts to English
+
+# When a Dutch blog post, FAQ or page changes in the CMS, translate it for /en and publish right away.
+on:
+  push:
+    branches: [claude/vigilant-archimedes-gadg6d]
+    paths:
+      - "src/content/blog/**"
+      - "src/content/faq/**"
+      - "src/content/pages/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: translate
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run translate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Commit translations
+        run: |
+          git add -A src/content/blog-en src/content/translation-state.json src/data/translations/en.json
+          git diff --cached --quiet && exit 0
+          git config user.name "translate-bot"
+          git config user.email "translate-bot@users.noreply.github.com"
+          git commit -m "Engelse vertalingen automatisch bijgewerkt [publiceer]"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
