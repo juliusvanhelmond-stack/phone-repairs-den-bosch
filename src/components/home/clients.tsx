@@ -12,16 +12,8 @@ import { getI18n } from "@/lib/i18n-server";
  * A CSS marquee; with reduced motion a still row that scrolls sideways.
  */
 /** The client's own brand artwork in public/brand (same files as the finder), shown white on the dark band. */
-const BRAND_IMAGES = [
-  "samsung",
-  "vivo",
-  "asus",
-  "honor",
-  "poco",
-  "nokia",
-  "google",
-  "sony",
-];
+/** Width at the 28 px height, so the browser reserves the space (no unsized images). */
+const BRAND_IMAGES: Record<string, number> = { samsung: 182, vivo: 106, asus: 132, honor: 146, poco: 94, nokia: 124, google: 28, sony: 156 };
 
 export async function Clients() {
   const { t } = await getI18n();
@@ -66,11 +58,12 @@ export async function Clients() {
             tabIndex={hidden ? -1 : undefined}
             className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white/80 transition-colors hover:text-white"
           >
-            {BRAND_IMAGES.includes(b.id) ? (
+            {b.id in BRAND_IMAGES ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={`/brand/${b.id}-logo.png`}
                 alt={b.name}
+                width={BRAND_IMAGES[b.id]}
                 height={28}
                 loading="lazy"
                 decoding="async"

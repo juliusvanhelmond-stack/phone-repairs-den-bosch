@@ -81,10 +81,11 @@ const nextConfig: NextConfig = {
   async headers() {
     // Belt and braces next to the robots meta tag: keep the demo out of search engines.
     // Files in public/ have no hash in their name: a week of caching (Lighthouse "cache lifetime"), then revalidate in the background.
-    const cache = ["/brand", "/partners", "/images", "/wp-content/uploads"].map((dir) => ({
-      source: `${dir}/:path*`,
-      headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
-    }));
+    // /brand and /partners hold the shop's logos and marks: a year (also feeds the /_next/image TTL of those files).
+    const cache = [
+      ...["/brand", "/partners"].map((dir) => ({ dir, ttl: "public, max-age=31536000, immutable" })),
+      ...["/images", "/wp-content/uploads"].map((dir) => ({ dir, ttl: "public, max-age=604800, stale-while-revalidate=86400" })),
+    ].map(({ dir, ttl }) => ({ source: `${dir}/:path*`, headers: [{ key: "Cache-Control", value: ttl }] }));
     return [
       ...cache,
       ...(allowIndexing ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
