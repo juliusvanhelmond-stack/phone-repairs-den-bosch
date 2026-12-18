@@ -58,19 +58,19 @@ export default async function AccessoriesPage() {
         <ContactActions />
       </PageIntro>
       <section className="py-10 lg:py-14">
-        <ul className="container-page grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="container-page grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
           {accessories.map((a) => {
             const href = ask(a.name);
             return (
               <li key={a.id} className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line">
                 <div className="tone-light relative aspect-square bg-white">
                   {a.image ? (
-                    <Image src={a.image} alt={a.name} fill sizes="(min-width: 1280px) 18rem, (min-width: 640px) 45vw, 100vw" className="object-contain p-4" />
+                    <Image src={a.image} alt={a.name} fill sizes="(min-width: 1024px) 20rem, (min-width: 768px) 30vw, 50vw" className="object-contain p-4" />
                   ) : (
                     <Package className="absolute inset-0 m-auto size-12 text-muted" aria-hidden />
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-3 sm:p-5">
                   <h2 className="font-semibold text-ink">{a.name}</h2>
                   <p className="mt-1 font-semibold text-accent-strong">{a.price ?? t("Prijs op aanvraag", "Price on request")}</p>
                   {a.description && <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-muted">{a.description}</p>}
