@@ -1,5 +1,5 @@
 /** Alpha profile of the lens edge: strongest at the rim, fading out like a convex bezel. */
-const FALLOFF = [1, 0.5625, 0.25, 0.0625, 0];
+const FALLOFF = [0.7, 0.4, 0.18, 0.05, 0];
 
 function edge(id: string, color: string, [x1, y1, x2, y2]: number[]) {
   const stops = FALLOFF.map((a, i) => `<stop offset='${i / 4}' stop-color='${color}' stop-opacity='${a}'/>`).join("");
@@ -37,9 +37,9 @@ export function LiquidGlassFilter() {
     <svg aria-hidden width="0" height="0" className="absolute">
       <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
         <feImage href={`data:image/svg+xml,${encodeURIComponent(LENS_MAP)}`} preserveAspectRatio="none" result="m" />
-        <Channel scale={26} matrix="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r" />
-        <Channel scale={32} matrix="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g" />
-        <Channel scale={38} matrix="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b" />
+        <Channel scale={18} matrix="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r" />
+        <Channel scale={22} matrix="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g" />
+        <Channel scale={26} matrix="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b" />
         <feBlend in="r" in2="g" mode="screen" result="rg" />
         <feBlend in="rg" in2="b" mode="screen" />
       </filter>
