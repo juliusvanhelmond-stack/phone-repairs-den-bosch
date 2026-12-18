@@ -13,7 +13,16 @@ import { getI18n } from "@/lib/i18n-server";
  */
 /** The client's own brand artwork in public/brand (same files as the finder), shown white on the dark band. */
 /** Width at the 28 px height, so the browser reserves the space (no unsized images). */
-const BRAND_IMAGES: Record<string, number> = { samsung: 182, vivo: 106, asus: 132, honor: 146, poco: 94, nokia: 124, google: 28, sony: 156 };
+const BRAND_IMAGES: Record<string, number> = {
+  samsung: 182,
+  vivo: 106,
+  asus: 132,
+  honor: 146,
+  poco: 94,
+  nokia: 124,
+  google: 87,
+  sony: 156,
+};
 
 export async function Clients() {
   const { t } = await getI18n();
@@ -61,13 +70,13 @@ export async function Clients() {
             {b.id in BRAND_IMAGES ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={`/brand/${b.id}-logo.png`}
+                src={`/brand/${b.id === "google" ? "pixel" : b.id}-logo.png`} /* Google shows the Pixel logo (client, 2026-12-18) */
                 alt={b.name}
                 width={BRAND_IMAGES[b.id]}
-                height={28}
+                height={b.id === "google" ? 32 : 28}
                 loading="lazy"
                 decoding="async"
-                className="h-7 w-auto max-w-40 object-contain brightness-0 invert"
+                className={`${b.id === "google" ? "h-8" : "h-7"} w-auto max-w-40 object-contain brightness-0 invert`}
                 draggable={false}
               />
             ) : (
