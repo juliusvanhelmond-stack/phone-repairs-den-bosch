@@ -70,6 +70,7 @@ export function getNavData(locale: Locale) {
       name: c.plural,
       brands: brandEntries(c.id).map((b) => ({
           name: b.label,
+          brandId: b.brandId,
           href: b.href,
           // Logo as on the homepage brand strip (client request 2026-12-02); null for wordmark-only brands.
           mark: BRAND_MARKS[b.brandId] ?? null,
