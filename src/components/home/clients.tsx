@@ -16,7 +16,7 @@ import { getI18n } from "@/lib/i18n-server";
 const BRAND_IMAGES: Record<string, number> = {
   samsung: 182,
   vivo: 105,
-  asus: 132,
+  asus: 130,
   honor: 146,
   poco: 89,
   realme: 123,

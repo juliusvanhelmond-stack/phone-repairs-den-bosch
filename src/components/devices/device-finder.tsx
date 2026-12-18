@@ -569,7 +569,7 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   motorola: { src: "/brand/motorola-logo.png", className: "h-5" },
   samsung: { src: "/brand/samsung-logo.png", className: "h-4" }, // wide wordmark
   vivo: { src: "/brand/vivo-logo.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
-  asus: { src: "/brand/asus-logo.png", className: "h-3.5" },
+  asus: { src: "/brand/asus-logo.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
   realme: { src: "/brand/realme-logo.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
   honor: { src: "/brand/honor-logo.png", className: "h-3.5" },
   poco: { src: "/brand/poco-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
