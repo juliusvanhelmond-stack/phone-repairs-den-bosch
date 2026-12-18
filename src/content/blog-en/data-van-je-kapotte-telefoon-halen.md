@@ -3,6 +3,30 @@ title: "Getting data off your broken phone?"
 excerpt: "Is your phone broken, but are there still important photos, videos, contacts or other files on it? Then of course you do not want to lose them. We can secure your data in several ways."
 seoTitle: "Getting data off a broken phone? Options & costs"
 seoDescription: "Rescue photos or files from a faulty device? Read how temporary repair, motherboard repair and data recovery work, from €85 at Phone Repairs."
+priceList:
+  heading: Getting data off your broken phone
+  subheading: The options for getting your data back.
+  items:
+    - name: Data recovery with a temporary repair
+      price: From €85
+      text: >-
+        We repair your device temporarily so the data can be secured.
+        Turnaround is 1-3 days.
+    - name: Motherboard diagnosis
+      price: From €49
+      text: >-
+        We diagnose your device to find out what is wrong. Turnaround is
+        about 7 days.
+    - name: Motherboard repair
+      price: From €120
+      text: >-
+        We repair the motherboard of your device so the data becomes
+        accessible again. Turnaround is about 7 days.
+    - name: Data recovery
+      price: €995
+      text: >-
+        Free diagnosis, and the device is collected at your home. The last
+        resort to get your data back. Turnaround is 1 day.
 ---
 ![](/images/blog/data-van-je-kapotte-telefoon-halen/header-en.png)
 
