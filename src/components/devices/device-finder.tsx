@@ -555,14 +555,14 @@ const QUICK_REPAIRS = [
   { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
   { id: "achterkant-vervangen", nl: "Achterkant", en: "Back cover" },
 ] as const;
-/** Original logo colours (Simple Icons brand colours); Apple is black, white in the dark theme. */
+/** Single-colour marks like the brand band: black, white in the dark theme (client request 2026-12-18). */
 const BRAND_LOGO_COLORS: Record<string, string> = {
   apple: "text-black dark:text-white",
-  oneplus: "text-[#F5010C]",
-  huawei: "text-[#FF0000]",
-  xiaomi: "text-[#FF6900]",
-  motorola: "text-[#E1140A]",
-  nintendo: "text-[#E60012]",
+  oneplus: "text-black dark:text-white",
+  huawei: "text-black dark:text-white",
+  xiaomi: "text-black dark:text-white",
+  motorola: "text-black dark:text-white",
+  nintendo: "text-black dark:text-white",
 };
 
 /** Brand logos supplied by the client as an image (original artwork, own colours). */
