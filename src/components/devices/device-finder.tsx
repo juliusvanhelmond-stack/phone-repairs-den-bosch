@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/devices/brand-logo";
 import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
@@ -567,15 +568,15 @@ const BRAND_LOGO_COLORS: Record<string, string> = {
 /** Brand logos supplied by the client as an image (original artwork, own colours). */
 const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   motorola: { src: "/brand/motorola-logo.png", className: "h-5" },
-  samsung: { src: "/brand/samsung-logo.png", className: "h-4" }, // wide wordmark
+  samsung: { src: "/brand/samsung-logo.png", className: "h-4 dark:invert" }, // wide black wordmark, white in the dark theme
   vivo: { src: "/brand/vivo-logo-v2.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
   asus: { src: "/brand/asus-logo-v2.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
   realme: { src: "/brand/realme-logo-v2.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
-  honor: { src: "/brand/honor-logo.png", className: "h-3.5" },
+  honor: { src: "/brand/honor-logo.png", className: "h-3.5 dark:invert" },
   poco: { src: "/brand/poco-logo-v2.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
-  nokia: { src: "/brand/nokia-logo.png", className: "h-3.5" },
+  nokia: { src: "/brand/nokia-logo.png", className: "h-3.5 dark:invert" },
   oppo: { src: "/brand/oppo-logo-v2.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
-  google: { src: "/brand/google-logo.png", className: "h-5" },
+  google: { src: "/brand/pixel-logo-v2.png", className: "h-5 dark:invert" },
   sony: { src: "/brand/sony-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
 };
 
@@ -808,8 +809,12 @@ function ModelRow({
           {/* Brand logo above the brand name; the name is larger but not bold, same colour (client request 2026-12-18). */}
           <span className="flex min-w-[5rem] shrink-0 flex-col items-start gap-0.5 text-accent dark:text-accent-light">
             {markImage ? (
-              // eslint-disable-next-line @next/next/no-img-element -- 20px logo, already scaled
-              <img src={markImage.src} alt="" className={cn("w-auto max-w-none shrink-0", markImage.className)} />
+              <span className="text-ink">
+                <BrandLogo brandId={d.brandId} name={brand} height={d.brandId === "google" ? 20 : d.brandId === "samsung" || d.brandId === "oppo" || d.brandId === "vivo" || d.brandId === "asus" || d.brandId === "realme" ? 16 : 14}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 20px logo, already scaled */}
+                  <img src={markImage.src} alt="" className={cn("w-auto max-w-none shrink-0", markImage.className)} />
+                </BrandLogo>
+              </span>
             ) : mark && (
               <svg viewBox="0 0 24 24" aria-hidden className={cn("size-5 shrink-0 fill-current", markColor)}>
                 <path d={mark} />
