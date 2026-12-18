@@ -62,7 +62,7 @@ const RULES: [RegExp, string][] = [
   rule("scherm buitendisplay", "outer display"),
   rule("scherm unit", "screen unit"),
   rule("complete bovenkant", "complete top half"),
-  rule("binnendisplay", "inner display"),
+  rule("binnendisplay|binnenscherm", "inner display"),
   rule("buitendisplay|buitenscherm", "outer display"),
   rule("beeldscherm", "display"),
   rule("andere reparaties", "Other repairs"),
