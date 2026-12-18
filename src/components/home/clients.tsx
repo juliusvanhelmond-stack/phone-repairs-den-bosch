@@ -64,22 +64,25 @@ export async function Clients() {
       ))}
     </ul>
   );
-  // Apple is followed by its iPad and MacBook lines (client request 2026-12-18).
-  const bandBrands = brands.flatMap((b) => {
-    const base = { key: b.id, id: b.id, name: b.name, href: brandPath(b.id) };
-    if (b.id !== "apple") return [base];
-    return [
-      base,
-      ...(["tablet", "laptop"] as const)
-        .filter((c) => b.categories.includes(c))
+  // Apple, iPad and MacBook are spread evenly between the other brands, not placed in a row (client request 2026-12-18).
+  const others = brands
+    .filter((b) => b.id !== "apple")
+    .map((b) => ({ key: b.id, id: b.id, name: b.name, href: brandPath(b.id) }));
+  const apple = brands.find((b) => b.id === "apple");
+  const appleLines = apple
+    ? (["smartphone", "tablet", "laptop"] as const)
+        .filter((c) => apple.categories.includes(c))
         .map((c) => ({
           key: `apple-${c}`,
-          id: b.id,
-          name: brandLabel(b.id, c),
-          href: `${brandPath(b.id)}#${c}`,
-        })),
-    ];
-  });
+          id: apple.id,
+          name: brandLabel(apple.id, c),
+          href: `${brandPath(apple.id)}#${c}`,
+        }))
+    : [];
+  const step = Math.ceil(others.length / Math.max(appleLines.length, 1));
+  const bandBrands = others.flatMap((b, i) =>
+    i % step === 0 && appleLines[i / step] ? [appleLines[i / step], b] : [b],
+  );
   const brandList = (hidden: boolean) => (
     <ul
       className="flex shrink-0 items-center pr-0 motion-reduce:pl-4"
