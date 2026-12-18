@@ -219,8 +219,8 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
   };
   // Aliases that are plain names ("iPhone 17 Air" for the iPhone Air, client request 2026-12-18) rank as the name;
   // only model numbers rank last.
-  // Client request 2026-12-18: "x" means Xiaomi, ahead of the iPhone X; "p" means Pixel.
-  const LETTER_BRAND: Record<string, string> = { x: "xiaomi", p: "google" };
+  // Client request 2026-12-18: "x" means Xiaomi, ahead of the iPhone X; "p" and "g" mean Pixel (before Galaxy).
+  const LETTER_BRAND: Record<string, string> = { x: "xiaomi", p: "google", g: "google" };
   const xiaomi = (d: T) => terms.length === 1 && LETTER_BRAND[terms[0]] === d.brandId;
   const byName = new Map(
     devices.map((d) => [d.id, matchesDevice(query, { ...d, name: d.name, aliases: d.aliases.filter((a) => !codeForms(a).length) })]),
@@ -229,12 +229,12 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const ea = exact(a) ? 0 : 1;
     const eb = exact(b) ? 0 : 1;
     if (ea !== eb) return ea - eb;
-    const sa = galaxy(a) ? 0 : 1;
-    const sb = galaxy(b) ? 0 : 1;
-    if (terms.length && sa !== sb) return sa - sb;
     const xa = xiaomi(a) ? 0 : 1;
     const xb = xiaomi(b) ? 0 : 1;
     if (xa !== xb) return xa - xb;
+    const sa = galaxy(a) ? 0 : 1;
+    const sb = galaxy(b) ? 0 : 1;
+    if (terms.length && sa !== sb) return sa - sb;
     const na = byName.get(a.id) ? 0 : 1;
     const nb = byName.get(b.id) ? 0 : 1;
     if (na !== nb) return na - nb;
