@@ -574,6 +574,7 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   honor: { src: "/brand/honor-logo.png", className: "h-3.5" },
   poco: { src: "/brand/poco-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
   nokia: { src: "/brand/nokia-logo.png", className: "h-3.5" },
+  oppo: { src: "/brand/oppo-logo.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
   google: { src: "/brand/google-logo.png", className: "h-5" },
   sony: { src: "/brand/sony-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
 };
