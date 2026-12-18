@@ -18,13 +18,11 @@ import { parsePublicPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import repairPhoto from "@/assets/photos/martijn-microscope.jpg";
 
-/** Clear pictogram in an accent chip in front of a mobile menu item (client request 2026-12-18). */
+/** Clear pictogram, no border or chip, in front of a mobile menu item (client request 2026-12-18). */
 function NavLabel({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (
     <span className="flex items-center gap-3">
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-strong [--corner-shape:squircle]">
-        <Icon className="size-5" aria-hidden />
-      </span>
+      <Icon className="size-6 shrink-0 text-accent-strong" aria-hidden />
       {children}
     </span>
   );
@@ -56,7 +54,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300",
         scrolled
-          ? "liquid-glass [--lg-tint:78%]"
+          ? "bg-surface/85 shadow-[0_1px_0_rgb(34_34_34/0.06),0_8px_24px_-16px_rgb(16_111_49/0.14)] backdrop-blur-xl backdrop-saturate-150"
           : "bg-surface/0",
       )}
     >

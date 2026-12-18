@@ -13,10 +13,10 @@ export async function MobileActionBar() {
   const wa = whatsappHref(locale === "en" ? whatsappMessage({ locale }) : undefined);
   return (
     <>
-      <div aria-hidden className="h-[calc(4.5rem+env(safe-area-inset-bottom))] md:hidden" />
+      <div aria-hidden className="h-[calc(4.5rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden" />
       <nav
         aria-label={t("Snel contact", "Quick contact")}
-        className="hide-while-typing fixed inset-x-0 bottom-0 z-40 liquid-glass grid grid-cols-2 gap-2 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden"
+        className="hide-while-typing fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-surface/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden"
       >
         {/* Squircle buttons (client request 2026-12-15); the shadow keeps the polyfill from clipping the red badge in Safari. */}
         {/* Bellen left, WhatsApp right (client request 2026-12-16). */}

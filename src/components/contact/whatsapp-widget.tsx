@@ -115,11 +115,11 @@ if (!wa || !href) return null;
         aria-labelledby={titleId}
         hidden={!open}
         className={cn(
-          "pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-t-[1.75rem] md:rounded-[1.75rem] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line",
+          "pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-t-[1.75rem] md:rounded-[1.75rem] liquid-glass [--lg-tint:55%] [--corner-shape:squircle]",
           "animate-[fade-up_0.2s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none",
         )}
       >
-        <div className="flex items-center justify-between gap-4 bg-accent px-6 py-5 text-white">
+        <div className="flex items-center justify-between gap-4 bg-accent/85 px-6 py-5 text-white">
           <div className="flex min-w-0 items-center gap-3">
             <MartijnAvatar size={52} showDot={false} />
             <div className="min-w-0">
@@ -149,7 +149,7 @@ if (!wa || !href) return null;
         <div
           aria-live="polite"
           // Soft green haze with a few faint dots (client request 2026-12-15).
-          className="bg-[#E7EFE9] bg-[radial-gradient(circle,#D5E2D9_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(46,110,52,0.14),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(134,209,158,0.24),transparent_65%)] bg-[length:36px_36px,100%_100%,100%_100%] px-5 pt-5 pb-2 dark:bg-[#17251D] dark:bg-[radial-gradient(circle,#22362A_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(134,209,158,0.10),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(46,110,52,0.30),transparent_65%)]"
+          className="bg-[#E7EFE9]/60 bg-[radial-gradient(circle,#D5E2D9_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(46,110,52,0.14),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(134,209,158,0.24),transparent_65%)] bg-[length:36px_36px,100%_100%,100%_100%] px-5 pt-5 pb-2 dark:bg-[#17251D]/60 dark:bg-[radial-gradient(circle,#22362A_1px,transparent_1.5px),radial-gradient(120%_80%_at_0%_0%,rgba(134,209,158,0.10),transparent_60%),radial-gradient(100%_90%_at_100%_100%,rgba(46,110,52,0.30),transparent_65%)]"
         >
           {typed ? (
             <div className="max-w-full w-fit rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm dark:bg-[#29352E] dark:text-[#F2F4F3]">
