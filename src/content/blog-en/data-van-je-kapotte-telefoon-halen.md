@@ -4,7 +4,7 @@ excerpt: "Is your phone broken, but are there still important photos, videos, co
 seoTitle: "Getting data off a broken phone? Options & costs"
 seoDescription: "Rescue photos or files from a faulty device? Read how temporary repair, motherboard repair and data recovery work, from €85 at Phone Repairs."
 ---
-![](/images/blog/data-van-je-kapotte-telefoon-halen/7107af4b-ea79-4e86-953c-6c0cedba3d70.png)
+![](/images/blog/data-van-je-kapotte-telefoon-halen/header-en.png)
 
 ## Getting data off your broken device? At Phone Repairs from €85.
 

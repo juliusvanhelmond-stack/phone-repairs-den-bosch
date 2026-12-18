@@ -4,7 +4,7 @@ excerpt: "A warning about low storage on an iPhone or Android smartphone is ofte
 seoTitle: "Full phone storage"
 seoDescription: "A full phone: why free storage is essential for your device's lifespan."
 ---
-![](/images/blog/een-volle-telefoon-waarom-vrije-opslagruimte-belangrijk-is-voor-de-levensduur-van-je-toestel/e92819db-9442-428f-b38f-d5002c5a9ab8.png)
+![](/images/blog/een-volle-telefoon-waarom-vrije-opslagruimte-belangrijk-is-voor-de-levensduur-van-je-toestel/header-en.png)
 
 ## **Phone storage full? Why free space matters for your device**
 
@@ -38,7 +38,7 @@ Because of the hardware-bound encryption of modern smartphones, reading out the 
 
 Google warns that Android devices can run into problems when less than 10% of the storage is available. Apple advises at least 1 GB of free space to limit performance problems. From a preventive point of view, it is wise to keep **at least 10%** and **preferably 15 to 20%** of the total storage capacity free.
 
-![](/images/blog/een-volle-telefoon-waarom-vrije-opslagruimte-belangrijk-is-voor-de-levensduur-van-je-toestel/079af6b8-caaf-47ba-9cd1-abdc7f154a3e.png)
+![](/images/blog/een-volle-telefoon-waarom-vrije-opslagruimte-belangrijk-is-voor-de-levensduur-van-je-toestel/table-en.png)
 
 #### **Prevention is better than repair**
 

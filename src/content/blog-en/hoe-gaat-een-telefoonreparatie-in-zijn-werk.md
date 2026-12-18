@@ -50,7 +50,7 @@ Opening a phone is therefore an important part of the repair, even if it may loo
 
 ### Which phone repairs are the most common?
 
-A broken screen and a worn-out battery are among the most common problems. Yet we can replace or repair many more parts of a smartphone.![](/images/blog/hoe-gaat-een-telefoonreparatie-in-zijn-werk/5247a7d4-19ae-4472-b7f0-93d3b82725e0.png)
+A broken screen and a worn-out battery are among the most common problems. Yet we can replace or repair many more parts of a smartphone.![](/images/blog/hoe-gaat-een-telefoonreparatie-in-zijn-werk/repairs-en.png)
 
 ### Why are iPhone parts calibrated?
 
@@ -62,7 +62,7 @@ A new original Apple part can be shown here as 'Genuine'. An original part that 
 
 As a result, replacing a part today is not only a mechanical repair, but software also plays an important role.
 
-![](/images/blog/hoe-gaat-een-telefoonreparatie-in-zijn-werk/7f69f628-43f3-4062-bb8c-981fb83f0a35.png)
+![](/images/blog/hoe-gaat-een-telefoonreparatie-in-zijn-werk/screens-en.png)
 
 ### When is a motherboard repair needed?
 
