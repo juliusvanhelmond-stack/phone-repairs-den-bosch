@@ -17,9 +17,9 @@ import { site } from "@/lib/site";
 export async function TopBar() {
   const { t } = await getI18n();
   return (
-    <div className="tone-dark relative overflow-hidden text-sm">
+    <div className="tone-dark relative isolate overflow-hidden text-sm">
       <TopBarSnow />
-      <div className="container-page relative flex min-h-14 items-center justify-between gap-2 py-2 sm:gap-3">
+      <div className="container-page relative z-10 flex min-h-14 items-center justify-between gap-2 py-2 sm:gap-3">
         <KiyohCompact className="md:hidden" />
         <Link
           href="/contact#openingstijden"
@@ -52,7 +52,7 @@ export async function TopBar() {
       </div>
       <Link
         href="/contact#openingstijden"
-        className="relative flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-[0.8125rem] text-ink md:hidden"
+        className="relative z-10 flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-[0.8125rem] text-ink md:hidden"
       >
         <OpeningClock className="size-3.5" />
         <OpeningToday />
