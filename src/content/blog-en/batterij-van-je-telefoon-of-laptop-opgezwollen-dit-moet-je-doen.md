@@ -4,7 +4,7 @@ excerpt: "Is the back of your phone or your screen lifting? Does your laptop no 
 seoTitle: "Swollen phone or laptop battery? Here is what to do"
 seoDescription: "Screen or back rising because of a bulging battery? Read what to do immediately, how to prevent danger and when to have it safely assessed."
 ---
-![](/images/blog/batterij-van-je-telefoon-of-laptop-opgezwollen-dit-moet-je-doen/24fc3455-c3d3-4107-b2d7-88c1af7f15e0.png)
+![](/images/blog/batterij-van-je-telefoon-of-laptop-opgezwollen-dit-moet-je-doen/header-en.png)
 
 Is the back of your phone or your screen lifting? Does your laptop no longer close properly or does your device suddenly wobble on a flat table? Those can be signs of a swollen battery. Your device does not have to be written off, but it is important to act straight away.
 
