@@ -18,7 +18,7 @@ export function AnnouncementBar() {
       <p className="container-page flex flex-wrap items-center justify-center gap-x-2 py-1.5 text-center text-[clamp(10px,calc((100vw-32px)/31),15px)] leading-snug font-medium">
         {/* Sentence one on the first line, the rest on the second (client request 2026-12-19) */}
         <span>{first}</span>
-        {rest && <span className="basis-full">{rest}</span>}
+        {rest && <span className="basis-full lg:basis-auto">{rest}</span>}
         {a.linkHref &&
           a.linkLabel &&
           (external ? (
