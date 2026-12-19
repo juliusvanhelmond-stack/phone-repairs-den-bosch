@@ -804,9 +804,9 @@ function ModelRow({
             <DeviceArt art={d.art} className={d.art === "laptop" ? "w-[2.6875rem]" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-9" : "w-6"} />
           )}
         </span>
-        <span className="flex min-w-0 flex-1 items-center gap-3 leading-[1.45]">
+        <span className={cn("flex min-w-0 flex-1 items-center leading-[1.45]", markImage ? "gap-3" : "gap-1.5")}>
           {/* Icon marks sit left of the name on one line, wordmarks stand alone; the name is larger but not bold, same colour as the icon (client request 2026-12-18). */}
-          <span className={cn("flex shrink-0 gap-0.5 text-accent dark:text-accent-light", markImage ? "min-w-[5rem] flex-col items-start" : "min-w-[6.5rem] flex-row items-center gap-1.5")}>
+          <span className={cn("flex shrink-0 gap-0.5 text-accent dark:text-accent-light", markImage ? "min-w-[5rem] flex-col items-start" : "flex-row items-center gap-1.5")}>
             {markImage ? (
               <span className="text-ink">
                 <BrandLogo brandId={d.brandId} name={brand} height={d.brandId === "google" ? 20 : d.brandId === "samsung" || d.brandId === "oppo" || d.brandId === "vivo" || d.brandId === "asus" || d.brandId === "realme" ? 16 : 14}>
@@ -822,7 +822,7 @@ function ModelRow({
             {/* The logo already shows the name for these brands (client request 2026-12-18). */}
             {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-[1rem] font-medium tracking-wide", !markImage && markColor)}>{brand}</span>}
           </span>
-          <span className="min-w-0 text-[0.9375rem] font-bold text-[#404040] dark:text-ink">{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
+          <span className={cn("min-w-0 font-bold text-[#404040] dark:text-ink", markImage ? "text-[0.9375rem]" : "text-[1rem]")}>{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
         <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">

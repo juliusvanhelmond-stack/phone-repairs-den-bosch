@@ -41,7 +41,7 @@ export async function PopularBrands() {
             </li>
           ))}
           {/* Brands without own pages: the page about rare and lesser-known brands (client request, 2026-10-16). */}
-          <li className="max-sm:col-span-2">
+          <li className="max-sm:col-span-3">
             <Link
               href="/bijzondere-merken-reparatie"
               className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-10 max-sm:px-2 max-sm:text-sm lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
