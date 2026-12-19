@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { blogPath, blogPosts, brands, devices, dutchOnlyEnglishTarget, isDutchOnly, landingPages, repairs } from "@/lib/catalog";
 import { hasUntranslatedSegment, localizePath, parsePublicPath } from "@/lib/i18n";
 import { staticPaths } from "@/lib/routes";
+import { isBlockedBot } from "@/lib/bot-guard";
 
 /**
  * Routing for both languages.
@@ -38,6 +39,15 @@ const placePageFor = (path: string) => {
 const INTERNAL_404 = "x-pr-not-found";
 
 export async function proxy(request: NextRequest) {
+  if (isBlockedBot(request.headers.get("user-agent")) && request.headers.get(INTERNAL_404) !== "1") {
+    return new NextResponse("Automatische toegang is niet toegestaan. / Automated access is not allowed.", {
+      status: 403,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
+  // The price API is not a page: only the bot check above applies.
+  if (request.nextUrl.pathname.startsWith("/api/")) return NextResponse.next();
+
   const pathname = request.nextUrl.pathname.replace(/(.)\/$/, "$1");
 
   if (request.headers.get(INTERNAL_404) === "1" && /^\/(nl|en)\/niet-gevonden$/.test(pathname)) return NextResponse.next();
@@ -89,5 +99,5 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Every page request; skips Next internals and files such as /robots.txt and images.
   // /keystatic is the CMS admin with its own layout.
-  matcher: ["/((?!_next|api|keystatic|.*\\..*).*)"],
+  matcher: ["/api/prijzen/:path*", "/((?!_next|api|keystatic|.*\\..*).*)"],
 };
