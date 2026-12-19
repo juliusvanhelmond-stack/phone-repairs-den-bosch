@@ -277,8 +277,8 @@ export default config({
               defaultValue: false,
             }),
             softOled: fields.checkbox({
-              label: "Platinum Soft OLED",
-              description: "Toont het label 'Platinum Soft OLED' (met link naar de uitlegpagina) bij deze reparatie.",
+              label: "Soft OLED+",
+              description: "Toont het label 'Soft OLED+' (met link naar de uitlegpagina) bij deze reparatie.",
               defaultValue: false,
             }),
             waterschade: fields.checkbox({
