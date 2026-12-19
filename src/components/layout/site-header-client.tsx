@@ -241,6 +241,19 @@ function MegaMenu({ nav }: { nav: NavData }) {
                   </NavigationMenu.Link>
                 </li>
               ))}
+              {/* Rare brands without their own page, same chip as on the homepage. */}
+              {cat.id === nav.categories[0]?.id && (
+                <li>
+                  <NavigationMenu.Link asChild>
+                    <Link
+                      href="/bijzondere-merken-reparatie"
+                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-[0.9375rem] whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                    >
+                      {t("Overige merken", "Other brands")}
+                    </Link>
+                  </NavigationMenu.Link>
+                </li>
+              )}
             </ul>
           </div>
         ))}
@@ -356,6 +369,15 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                                 {b.name}
                             </Link>
                           ))}
+                          {cat.id === nav.categories[0]?.id && (
+                            <Link
+                              href="/bijzondere-merken-reparatie"
+                              onClick={close}
+                              className="col-span-2 flex min-w-0 items-center justify-center rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                            >
+                              {t("Overige merken", "Other brands")}
+                            </Link>
+                          )}
                         </div>
                       </div>
                     ))}
