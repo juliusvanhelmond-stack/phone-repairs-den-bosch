@@ -31,7 +31,7 @@
       "price": "€85,-",
       "repairId": "batterij-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
@@ -40,7 +40,7 @@
       "price": "€65,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     }
