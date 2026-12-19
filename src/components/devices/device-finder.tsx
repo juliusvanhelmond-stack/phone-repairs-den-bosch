@@ -820,7 +820,7 @@ function ModelRow({
               </svg>
             )}
             {/* The logo already shows the name for these brands (client request 2026-12-18). */}
-            {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-[1rem] font-medium tracking-wide", !markImage && markColor)}>{brand}</span>}
+            {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-[1rem] tracking-wide", markImage ? "font-medium" : "font-bold", !markImage && markColor)}>{brand}</span>}
           </span>
           <span className={cn("min-w-0 font-bold text-[#404040] dark:text-ink", markImage ? "text-[0.9375rem]" : "text-[1rem]")}>{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
