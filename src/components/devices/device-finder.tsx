@@ -581,9 +581,9 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
 
 /** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
-/** Chip names for foldables: a book-style fold has a front screen, a flip a cover screen. */
+/** Chip names for foldables: a book-style fold has an outer screen, a flip a cover screen. */
 const FOLD_LABELS = (d: FinderDevice): Record<FinderChip["id"], { nl: string; en: string }> => ({
-  buiten: d.art === "phone-flip" ? { nl: "Buitenscherm", en: "Cover screen" } : { nl: "Voorscherm", en: "Front screen" },
+  buiten: d.art === "phone-flip" ? { nl: "Buitenscherm", en: "Cover screen" } : { nl: "Buitenscherm", en: "Outer screen" },
   binnen: { nl: "Binnenscherm", en: "Inner screen" },
   batterij: { nl: "Batterij", en: "Battery" },
   achterkant: { nl: "Achterkant", en: "Back cover" },
