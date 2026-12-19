@@ -54,8 +54,8 @@ export async function About({ withLink = true }: { withLink?: boolean }) {
               eyebrow={t("Over Phone Repairs", "About Phone Repairs")}
               title={t("Dé reparatiespecialist voor je telefoon, tablet en MacBook in Den Bosch", "Your repair specialist for phones, tablets and MacBooks in Den Bosch")}
               intro={t(
-                "Phone Repairs is gespecialiseerd in het repareren van telefoons, tablets, MacBooks en Nintendo Switch-consoles. Wij werken uitsluitend op afspraak, zodat we alle tijd en aandacht hebben voor jou en je toestel. Tijdens de reparatie mag je meekijken en blijven je gegevens behouden.",
-                "Phone Repairs specialises in repairing phones, tablets, MacBooks and Nintendo Switch consoles. We work by appointment only, so we have all the time and attention for you and your device. You are welcome to watch during the repair, and your data stays intact.",
+                "Phone Repairs is gespecialiseerd in het repareren van telefoons, tablets, MacBooks en Nintendo Switch-consoles. Wij werken uitsluitend op afspraak, zodat we alle tijd en aandacht hebben voor jou en je toestel. Je kijkt mee terwijl je toestel wordt gerepareerd, en al je gegevens blijven op je toestel.",
+                "Phone Repairs specialises in repairing phones, tablets, MacBooks and Nintendo Switch consoles. We work by appointment only, so we have all the time and attention for you and your device. You watch while your device is being repaired, and all your data stays on your device.",
               )}
             />
           </Reveal>
