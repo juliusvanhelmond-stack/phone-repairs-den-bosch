@@ -1,6 +1,5 @@
 "use client";
 
-import { BrandLogo } from "@/components/devices/brand-logo";
 import { Link } from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
@@ -236,10 +235,8 @@ function MegaMenu({ nav }: { nav: NavData }) {
                       href={b.href}
                       className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-[0.9375rem] whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                     >
-                      <BrandLogo brandId={b.brandId} name={b.name} height={14}>
-                        <MenuBrandMark path={b.mark} />
+                      <MenuBrandMark path={b.mark} />
                         {b.name}
-                      </BrandLogo>
                     </Link>
                   </NavigationMenu.Link>
                 </li>
@@ -355,10 +352,8 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                               onClick={close}
                               className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                             >
-                              <BrandLogo brandId={b.brandId} name={b.name} height={14}>
-                                <MenuBrandMark path={b.mark} />
+                              <MenuBrandMark path={b.mark} />
                                 {b.name}
-                              </BrandLogo>
                             </Link>
                           ))}
                         </div>
