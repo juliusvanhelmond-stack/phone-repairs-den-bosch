@@ -10,11 +10,15 @@ type Announcement = { text: string; linkLabel?: string; linkHref?: string } | nu
 export function AnnouncementBar() {
   const a = announcement as Announcement;
   if (!a) return null;
+  const [first, ...more] = a.text.split(/(?<=[.!?])\s+/);
+  const rest = more.join(" ");
   const external = a.linkHref && /^https?:\/\//.test(a.linkHref);
   return (
     <div role="status" className="bg-accent text-white">
-      <p className="container-page flex flex-wrap items-center justify-center gap-x-2 py-1.5 text-center text-[10px] leading-snug font-medium min-[360px]:text-[11px] min-[400px]:text-xs sm:text-sm">
-        <span>{a.text}</span>
+      <p className="container-page flex flex-wrap items-center justify-center gap-x-2 py-1.5 text-center text-[clamp(10px,calc((100vw-32px)/31),15px)] leading-snug font-medium">
+        {/* Sentence one on the first line, the rest on the second (client request 2026-12-19) */}
+        <span>{first}</span>
+        {rest && <span className="basis-full">{rest}</span>}
         {a.linkHref &&
           a.linkLabel &&
           (external ? (
