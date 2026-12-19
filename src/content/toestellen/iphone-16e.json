@@ -31,17 +31,6 @@
       ]
     },
     {
-      "label": "Scherm (Refurbished)",
-      "price": "€135,-",
-      "repairId": "scherm-vervangen",
-      "popular": false,
-      "original": false,
-      "originalPulled": false,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een ander toestel)",
       "price": "€215,-",
       "repairId": "scherm-vervangen",
