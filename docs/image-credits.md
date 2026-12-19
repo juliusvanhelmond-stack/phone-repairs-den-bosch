@@ -93,3 +93,5 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
 
 
 - OnePlus-modelfoto's (2026-12-19): 27 nieuwe OnePlus-modellen (`public/images/toestellen/oneplus-*/photo.jpg`) komen van GSMArena (fdn2.gsmarena.com/vv/bigpic), opgehaald op verzoek van Martijn, die aangaf toestemming te hebben.
+
+- Samsung Galaxy Tab A-modelfoto's (2026-12-19): 8 nieuwe Tab A-modellen (`public/images/toestellen/galaxy-tab-a*/photo.jpg`) komen van GSMArena (fdn2.gsmarena.com/vv/bigpic), opgehaald op verzoek van Martijn, die aangaf toestemming te hebben.

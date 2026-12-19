@@ -1,0 +1,77 @@
+{
+  "name": "Samsung Galaxy Tab A7 Lite",
+  "brandId": "samsung",
+  "categoryId": "tablet",
+  "series": "Galaxy Tab A",
+  "order": 55405,
+  "releaseYear": "2021",
+  "art": "tablet",
+  "photo": "/images/toestellen/galaxy-tab-a7-lite/photo.jpg",
+  "popular": false,
+  "aliases": [
+    "SM-T220",
+    "SM-T225",
+    "SM-T225N"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€120,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€95,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€95,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€80,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "waterschade": true,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€30,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Samsung Galaxy Tab A7 Lite reparatie Den Bosch | Op afspraak",
+    "description": "Samsung Galaxy Tab A7 Lite kapot? Phone Repairs in Den Bosch vervangt scherm, batterij en oplaadpoort op afspraak. Bekijk prijzen en plan je reparatie."
+  },
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://gefixt.nl/samsung-tab-a7-lite-t220-2020-2021-reparatie/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = Gefixt-prijs + €20, naar boven afgerond op vijftal; honderdtal €5 lager (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}
