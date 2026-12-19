@@ -32,6 +32,6 @@ Looking for a reliable address for your phone repair in Den Bosch? With us, tran
 
 Choosing Phone Repairs for your repairs means an efficient experience: we offer a **"done-while-you-watch"** service where most repairs are finished within 30 minutes, and you can simply watch the whole time. A big plus is that your privacy and convenience come first: you do not have to erase your device and 'Find My iPhone' can simply stay switched on. Because no software resets are needed, there is also no risk of data loss, so after the repair you can get straight back to it without the hassle of backups or reinstalls.
 
-#### Always by appointment, whenever it suits you
+#### By appointment, whenever it suits you
 
 Phone Repairs Den Bosch has very generous opening hours: on weekdays, in the evening, at weekends and even on public holidays. You walk in at your scheduled time, and we start repairing your device immediately. You can be present while we do. With our [appointment system](/afspraak) you get our full attention and care during your repair.

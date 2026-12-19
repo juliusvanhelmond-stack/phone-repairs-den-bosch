@@ -17,7 +17,7 @@ const ORIGIN = "https://www.phonerepairs.nl";
  */
 const ownerWording = (text: string) =>
   text
-    .replace(/\b(a)lleen op afspraak\b/gi, (_m, a: string) => (a === "A" ? "Altijd op afspraak" : "altijd op afspraak"))
+    .replace(/\b(a)lleen op afspraak\b/gi, (_m, a: string) => (a === "A" ? "Op afspraak" : "op afspraak"))
     .replace(/\bbinnen ongeveer 30 minuten\b/g, "binnen 30 minuten")
     // Return shipping costs €12 (owner, e-mail 2026-10-16; the old page says €11).
     .replace("aangetekend terug (kosten €11,-)", "aangetekend terug (kosten €12,-)")

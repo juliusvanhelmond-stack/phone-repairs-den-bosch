@@ -73,7 +73,7 @@ With the [ANWB route planner](https://www.anwb.nl/verkeer/routeplanner) (in Dutc
 
 #### Opening hours and making an appointment
 
-At Phone Repairs we always work by appointment, so we can start on your repair straight away. Most repairs are done within 30 minutes, while you watch.
+At Phone Repairs we work by appointment, so we can start on your repair straight away. Most repairs are done within 30 minutes, while you watch.
 
 - **Monday to Thursday:** 10:00 – 20:00
 - **Friday and Saturday:** 10:00 – 17:00

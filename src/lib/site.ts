@@ -84,7 +84,7 @@ export const site = {
     cityShort: "Den Bosch",
     country: "NL",
   },
-  openingNote: "7 dagen per week geopend, ook in de avond. Altijd op afspraak.",
+  openingNote: "7 dagen per week geopend, ook in de avond. Op afspraak.",
   /**
    * Opening hours, always by appointment. Edited by the shop in the CMS (src/content/openingstijden.json,
    * client request 2026-10-21); first copied from the "Openingstijden" widget on the live homepage

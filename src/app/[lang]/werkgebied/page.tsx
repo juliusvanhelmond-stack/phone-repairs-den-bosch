@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: t("Telefoonreparatie in Den Bosch en omgeving", "Phone repair in Den Bosch and surroundings"),
     description: t(
-      `Phone Repairs zit in Den Bosch en repareert ook voor klanten uit ${list("en")}. Altijd op afspraak.`,
-      `Phone Repairs is in Den Bosch and also repairs for customers from ${list("and")}. Always by appointment.`,
+      `Phone Repairs zit in Den Bosch en repareert ook voor klanten uit ${list("en")}. Op afspraak.`,
+      `Phone Repairs is in Den Bosch and also repairs for customers from ${list("and")}. By appointment.`,
     ),
     path: "/werkgebied",
     locale,

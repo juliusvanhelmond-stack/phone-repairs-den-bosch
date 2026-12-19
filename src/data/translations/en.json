@@ -108,7 +108,7 @@
     "afspraak-nodig": {
       "question": "Do I need an appointment?",
       "answer": [
-        "Yes. Phone Repairs works always by appointment, so there is enough time and attention for your repair. You make an appointment via WhatsApp, by phone or by e-mail."
+        "Yes. Phone Repairs works by appointment, so there is enough time and attention for your repair. You make an appointment via WhatsApp, by phone or by e-mail."
       ]
     },
     "prijzen-inclusief": {
@@ -445,7 +445,7 @@
     "waar-kan-ik-phone-repairs-nl-vinden": {
       "question": "Where can I find PhoneRepairs.nl?",
       "answer": [
-        "Our address is: Ploossche Hof 13, 5233 HA Den Bosch. Always make an appointment so you can be sure we have all the time for your repair. That way you never have to wait."
+        "Our address is: Ploossche Hof 13, 5233 HA Den Bosch. Make an appointment so you can be sure we have all the time for your repair. That way you never have to wait."
       ]
     },
     "waarom-geeft-mijn-i-phone-een-melding-over-een-onbekend-onderdeel-na-reparatie": {
@@ -535,7 +535,7 @@
     },
     "op-afspraak": {
       "title": "Personal, by appointment",
-      "body": "We work always by appointment, so there is full attention for you and your device."
+      "body": "We work by appointment, so there is full attention for you and your device."
     },
     "transparante-prijzen": {
       "title": "Prices include fitting and VAT",

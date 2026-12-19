@@ -182,7 +182,7 @@ async function main() {
 
   await check("layout: opening hours, review badges, disclaimer, no model counts", async () => {
     await page.goto(BASE + "/");
-    await page.getByText(/altijd op afspraak/).first().waitFor();
+    await page.getByText(/op afspraak/).first().waitFor();
     const footer = page.locator("footer");
     for (const name of ["algemene voorwaarden", "privacy policy"]) {
       const href = await footer.getByRole("link", { name }).getAttribute("href");
@@ -429,7 +429,7 @@ async function main() {
     await page.goto(BASE + "/");
     const html = await page.content();
     assert(!/alleen op afspraak/i.test(html), "'alleen op afspraak' still on the homepage");
-    assert(/altijd op afspraak/i.test(html), "'altijd op afspraak' missing");
+    assert(/op afspraak/i.test(html), "'op afspraak' missing");
     await page.getByRole("button", { name: /Reparaties/ }).first().click();
     const menu = page.locator("header").getByText("Telefoons", { exact: true }).locator("xpath=..");
     const names = (await menu.getByRole("link").allTextContents()).map((s) => s.trim());
