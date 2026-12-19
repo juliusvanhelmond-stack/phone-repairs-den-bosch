@@ -1,6 +1,6 @@
 {
   "question": "Waarom geeft mijn iPhone een melding over een onbekend onderdeel na reparatie?",
-  "answer": "Een iPhone kan na een reparatie aangeven dat een onderdeel niet is geverifieerd. Dit kan voorkomen bij niet-originele onderdelen, onvoltooide kalibratie of onderdelen die niet correct worden herkend. De melding betekent niet automatisch dat het onderdeel niet correct werkt. Bij Phone Repairs zal dit alleen voorkomen als je kiest voor een reparatie met een Soft OLED scherm.\n\n",
+  "answer": "Een iPhone kan na een reparatie aangeven dat een onderdeel niet is geverifieerd. Dit kan voorkomen bij niet-originele onderdelen, onvoltooide kalibratie of onderdelen die niet correct worden herkend. De melding betekent niet automatisch dat het onderdeel niet correct werkt. Bij een niet-origineel Soft OLED-scherm kan deze melding verschijnen. Een refurbished scherm gebruikt het oorspronkelijke OLED-paneel met vernieuwd glas. De onderdeelherkenning en kalibratie hangen af van het model, de iOS-versie en het specifieke onderdeel.\n\n",
   "order": 500,
   "repairIds": [
     "scherm-vervangen",
