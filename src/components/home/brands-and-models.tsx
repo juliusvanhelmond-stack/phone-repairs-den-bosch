@@ -19,7 +19,7 @@ export async function PopularBrands() {
           )}
         </p>
         {/* Phones: three smaller buttons per row, less room (client request 2026-12-09); desktop unchanged. */}
-        <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 sm:gap-2 lg:flex lg:flex-wrap lg:justify-end">
+        <ul className="grid grid-cols-3 gap-1.5 sm:gap-2 lg:flex lg:flex-wrap lg:justify-end">
           {brandEntries().map((b) => (
             <li key={b.key}>
               <Link
@@ -32,10 +32,10 @@ export async function PopularBrands() {
             </li>
           ))}
           {/* Brands without own pages: the page about rare and lesser-known brands (client request, 2026-10-16). */}
-          <li className="max-sm:col-span-3">
+          <li>
             <Link
               href="/bijzondere-merken-reparatie"
-              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-10 max-sm:px-2 max-sm:text-sm lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] whitespace-nowrap max-sm:h-10 max-sm:px-1 max-sm:text-[0.8125rem] max-[360px]:text-[0.6875rem] lg:h-10 lg:px-4 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
             >
               {t("Overige merken", "Other brands")}
             </Link>
