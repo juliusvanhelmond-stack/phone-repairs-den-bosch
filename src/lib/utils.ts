@@ -44,6 +44,9 @@ export function normalizeSearch(value: string): string {
  * capacity of 94% to 100%. Matched on the row so devices added in the CMS get it too.
  */
 export function priceRowNote(row: { label: string; repairId: string | null }): { nl: string; en: string } | null {
+  if (row.repairId === "scherm-vervangen" && /^(?:scherm|screen) \(refurbished\)$/i.test(row.label.trim())) {
+    return { nl: "Professioneel gereviseerd origineel OLED-scherm met vernieuwd glas: duurzaam, haarscherp en natuurgetrouw.", en: "Professionally refurbished original OLED screen with renewed glass: durable, crisp and lifelike." };
+  }
   if (row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label)) {
     return { nl: "Batterijcapaciteit 94% tot 100%", en: "Battery capacity 94% to 100%" };
   }
@@ -128,6 +131,8 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
  */
 export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean }) {
   const { label } = row;
+  // The iPhone refurbished row keeps its repair name in the price list; priceRowNote explains the quality.
+  if (/^(?:scherm|screen) \(refurbished\)$/i.test(label.trim())) return { title: "Origineel Refurbished", part: "", info: "" };
   const note = /\((origineel scherm[^)]*)\)/i.exec(label)?.[1];
   const pack = /(origineel )?([a-z]+ )?service ?pack( scherm)?(, zoals [a-z]+ vereist)?/i.exec(label)?.[0];
   const title = /\bpulled\b/i.test(label)
