@@ -373,7 +373,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                             <Link
                               href="/bijzondere-merken-reparatie"
                               onClick={close}
-                              className="col-span-2 flex min-w-0 items-center justify-center rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                              className="flex min-w-0 items-center rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                             >
                               {t("Overige merken", "Other brands")}
                             </Link>
