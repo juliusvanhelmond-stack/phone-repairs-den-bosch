@@ -16,7 +16,6 @@ function amsterdamDay(): number {
 function useToday() {
   const [today, setToday] = useState<number | null>(null);
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the current day is only known in the browser
     setToday(amsterdamDay());
   }, []);
   return today;
@@ -29,7 +28,6 @@ export function OpeningClock({ className }: { className?: string }) {
     const check = () => {
       const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
       const d = site.openingHours.days.find((x) => x.day === amsterdamDay());
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- the time is only known in the browser
       setOpen(!!d && !d.closed && p >= d.opens && p < d.closes);
     };
     check();
