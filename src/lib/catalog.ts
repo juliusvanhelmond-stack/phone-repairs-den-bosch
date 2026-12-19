@@ -123,7 +123,11 @@ export function brandsForCategory(categoryId: string): Brand[] {
 
 export function repairsForDevice(device: DeviceModel): RepairService[] {
   if (device.repairs) {
-    return device.repairs.map((slug) => repairBySlug.get(slug)).filter((r): r is RepairService => !!r);
+    // Always the global repair order (camera above "overige"), whatever order the device lists its slugs in.
+    return device.repairs
+      .map((slug) => repairBySlug.get(slug))
+      .filter((r): r is RepairService => !!r)
+      .sort(byOrder);
   }
   return repairs.filter((r) => r.categories.includes(device.categoryId));
 }
