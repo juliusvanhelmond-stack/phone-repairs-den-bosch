@@ -16,7 +16,7 @@
   ],
   "prices": [
     {
-      "label": "Scherm vervangen Soft OLED",
+      "label": "Scherm vervangen Platinum Soft OLED",
       "price": "€215,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -26,7 +26,7 @@
       "waterschade": false,
       "links": [
         {
-          "text": "Soft OLED",
+          "text": "Platinum Soft OLED",
           "href": "/iphone-premium-oled-scherm"
         }
       ]

@@ -1,20 +1,20 @@
 ---
-title: "Soft OLED screen"
-excerpt: "Soft OLED screens offer deep colours and a sharp picture at an affordable price, with a 60 or 120 Hz refresh rate depending on your iPhone model. With our Soft OLED screen you get a top-quality alternative (non-original) screen."
-seoTitle: "Soft OLED screen"
-seoDescription: "Soft OLED screens offer deep colours and a sharp picture at an affordable price."
+title: "Platinum Soft OLED screen"
+excerpt: "Platinum Soft OLED screens offer deep colours and a sharp picture at an affordable price, with a 60 or 120 Hz refresh rate depending on your iPhone model. With our Platinum Soft OLED screen you get a top-quality alternative (non-original) screen."
+seoTitle: "Platinum Soft OLED screen"
+seoDescription: "Platinum Soft OLED screens offer deep colours and a sharp picture at an affordable price."
 ---
 ![](/images/blog/iphone-soft-oled-scherm/screen-comparison-en.png)
 
-**Give your iPhone a new lease of life with a high-quality Soft OLED screen from Phone Repairs. An affordable alternative to an original Apple screen.**
+**Give your iPhone a new lease of life with a high-quality Platinum Soft OLED screen from Phone Repairs. An affordable alternative to an original Apple screen.**
 
-Fed up with the cracked screen or the spots and stripes in the picture, but unwilling to pay top price? A Soft OLED screen costs less and looks good. Our Soft OLED screen delivers almost the same deep colours and razor-sharp picture you are used to, while keeping things far more affordable.
+Fed up with the cracked screen or the spots and stripes in the picture, but unwilling to pay top price? A Platinum Soft OLED screen costs less and looks good. Our Platinum Soft OLED screen delivers almost the same deep colours and razor-sharp picture you are used to, while keeping things far more affordable.
 
-Of course, the Soft OLED screen also supports the 60 Hz or 120 Hz refresh rate, depending on the model.
+Of course, the Platinum Soft OLED screen also supports the 60 Hz or 120 Hz refresh rate, depending on the model.
 
-Our Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by technical specialist Martijn and enjoy a brand-new iPhone experience straight away!
+Our Platinum Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by technical specialist Martijn and enjoy a brand-new iPhone experience straight away!
 
-A Soft OLED screen is an alternative screen and does not come from Apple. That is why [calibration](/iphone-onderdelen-kalibreren) is not possible. In the settings you will see it as an *'unknown' part*. Go to: Settings > General > About > Parts and Service History.
+A Platinum Soft OLED screen is an alternative screen and does not come from Apple. That is why [calibration](/iphone-onderdelen-kalibreren) is not possible. In the settings you will see it as an *'unknown' part*. Go to: Settings > General > About > Parts and Service History.
 
 Looking for a reliable address for your phone repair in Den Bosch? With us, transparency and quality come first. You are also welcome to watch during the repair.
 

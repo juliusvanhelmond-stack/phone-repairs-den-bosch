@@ -451,7 +451,7 @@
     "waarom-geeft-mijn-i-phone-een-melding-over-een-onbekend-onderdeel-na-reparatie": {
       "question": "Why does my iPhone show a message about an unknown part after repair?",
       "answer": [
-        "After a repair, an iPhone can indicate that a part has not been verified. This can happen with non-original parts, incomplete calibration or parts that are not recognised correctly. The message does not automatically mean the part is not working correctly. At Phone Repairs this will only happen if you choose a repair with a Soft OLED screen."
+        "After a repair, an iPhone can indicate that a part has not been verified. This can happen with non-original parts, incomplete calibration or parts that are not recognised correctly. The message does not automatically mean the part is not working correctly. At Phone Repairs this will only happen if you choose a repair with a Platinum Soft OLED screen."
       ]
     },
     "waarom-heeft-mijn-telefoon-geen-bereik-of-werkt-wifi-niet": {
@@ -1454,21 +1454,21 @@
       "unconfirmed": []
     },
     "iphone-premium-oled-scherm": {
-      "title": "Soft OLED screen",
+      "title": "Platinum Soft OLED screen",
       "eyebrow": "Premium picture, premium experience",
-      "intro": "Fed up with the cracked screen or the spots and stripes in the picture, but unwilling to pay top price? Discover the smartest deal right now. Our Soft OLED screen delivers almost exactly the deep colours and razor-sharp picture you are used to, but keeps it far more affordable.",
+      "intro": "Fed up with the cracked screen or the spots and stripes in the picture, but unwilling to pay top price? Discover the smartest deal right now. Our Platinum Soft OLED screen delivers almost exactly the deep colours and razor-sharp picture you are used to, but keeps it far more affordable.",
       "seo": {
-        "title": "Soft OLED screen: top quality for less",
-        "description": "Discover the Soft OLED screen, an alternative (non-original) for razor-sharp performance without the high cost."
+        "title": "Platinum Soft OLED screen: top quality for less",
+        "description": "Discover the Platinum Soft OLED screen, an alternative (non-original) for razor-sharp performance without the high cost."
       },
       "sections": [
         {
-          "heading": "Give your iPhone a Soft OLED screen (non-original) – without the Apple price tag",
+          "heading": "Give your iPhone a Platinum Soft OLED screen (non-original) – without the Apple price tag",
           "intro": [
-            "With our Soft OLED screen you get an absolute top-quality alternative (non-original) iPhone screen. Much cheaper than an official Apple screen or an original Apple pulled screen.",
-            "A Soft OLED screen is an alternative screen and does not come from Apple. That is why calibration is not possible. In Settings it shows as an 'unknown' part. Go to: Settings > General > About > Parts and Service History.",
-            "The Soft OLED screen from Phone Repairs of course also supports the 60 Hz or 120 Hz refresh rate, depending on the model.",
-            "Our Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by Mobile Device Engineer Martijn and enjoy a brand-new iPhone experience straight away!",
+            "With our Platinum Soft OLED screen you get an absolute top-quality alternative (non-original) iPhone screen. Much cheaper than an official Apple screen or an original Apple pulled screen.",
+            "A Platinum Soft OLED screen is an alternative screen and does not come from Apple. That is why calibration is not possible. In Settings it shows as an 'unknown' part. Go to: Settings > General > About > Parts and Service History.",
+            "The Platinum Soft OLED screen from Phone Repairs of course also supports the 60 Hz or 120 Hz refresh rate, depending on the model.",
+            "Our Platinum Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by Mobile Device Engineer Martijn and enjoy a brand-new iPhone experience straight away!",
             "Looking for a reliable place for your phone repair in Den Bosch? Transparency and quality come first with us. Because we resolutely choose very high-quality or original parts, the quality of your screen, camera and battery is guaranteed. You can also watch while your device is repaired."
           ],
           "body": [],
@@ -1482,7 +1482,7 @@
           "steps": [],
           "image": {
             "src": "/wp-content/uploads/2026/12/iphone-screen-comparison-soft-oled-en.webp",
-            "alt": "Comparison of iPhone screen repair: Soft OLED, original pulled screen and Apple original Service Pack by type, colour, touch and part recognition",
+            "alt": "Comparison of iPhone screen repair: Platinum Soft OLED, original pulled screen and Apple original Service Pack by type, colour, touch and part recognition",
             "width": 1382,
             "height": 686,
             "after": 4
