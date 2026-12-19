@@ -804,9 +804,9 @@ function ModelRow({
             <DeviceArt art={d.art} className={d.art === "laptop" ? "w-[2.6875rem]" : d.art.startsWith("tablet") || d.art === "phone-foldable" ? "w-9" : "w-6"} />
           )}
         </span>
-        <span className={cn("flex min-w-0 flex-1 items-center leading-[1.45]", markImage ? "gap-3" : "gap-1.5")}>
+        <span className={cn("flex min-w-0 flex-1 items-center leading-[1.45]", markImage ? "gap-2" : "gap-1")}>
           {/* Icon marks sit left of the name on one line, wordmarks stand alone; the name is larger but not bold, same colour as the icon (client request 2026-12-18). */}
-          <span className={cn("flex shrink-0 gap-0.5 text-accent dark:text-accent-light", markImage ? "min-w-[5rem] flex-col items-start" : "flex-row items-center gap-1.5")}>
+          <span className={cn("flex shrink-0 gap-0.5 text-accent dark:text-accent-light", markImage ? "flex-col items-start" : "flex-row items-center gap-1")}>
             {markImage ? (
               <span className="text-ink">
                 <BrandLogo brandId={d.brandId} name={brand} height={d.brandId === "google" ? 20 : d.brandId === "samsung" || d.brandId === "oppo" || d.brandId === "vivo" || d.brandId === "asus" || d.brandId === "realme" ? 16 : 14}>
