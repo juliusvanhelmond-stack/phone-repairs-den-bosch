@@ -64,7 +64,7 @@ export function OpeningToday({ className }: { className?: string }) {
         t("7 dagen per week geopend", "Open 7 days a week")
       )}
       {" · "}
-      {t("altijd op afspraak", "always by appointment")}
+      {t("op afspraak", "by appointment")}
     </span>
   );
 }
