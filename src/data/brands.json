@@ -326,5 +326,27 @@
     "order": 17,
     "legacyUrls": [],
     "sources": []
+  },
+  {
+    "id": "lenovo",
+    "name": "Lenovo",
+    "categories": [
+      "tablet"
+    ],
+    "popular": false,
+    "order": 18,
+    "legacyUrls": [],
+    "sources": []
+  },
+  {
+    "id": "microsoft",
+    "name": "Microsoft",
+    "categories": [
+      "tablet"
+    ],
+    "popular": false,
+    "order": 19,
+    "legacyUrls": [],
+    "sources": []
   }
 ]

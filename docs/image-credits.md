@@ -95,3 +95,5 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
 - OnePlus-modelfoto's (2026-12-19): 27 nieuwe OnePlus-modellen (`public/images/toestellen/oneplus-*/photo.jpg`) komen van GSMArena (fdn2.gsmarena.com/vv/bigpic), opgehaald op verzoek van Martijn, die aangaf toestemming te hebben.
 
 - Samsung Galaxy Tab A-modelfoto's (2026-12-19): 8 nieuwe Tab A-modellen (`public/images/toestellen/galaxy-tab-a*/photo.jpg`) komen van GSMArena (fdn2.gsmarena.com/vv/bigpic), opgehaald op verzoek van Martijn, die aangaf toestemming te hebben.
+
+- Lenovo- en Microsoft Surface-toevoegingen (2026-12-19): 10 Lenovo-tabletfoto's (`public/images/toestellen/{idea-tab*,yoga-tab*,tab-m11,tab-m10-gen-3,tab-p11*}/photo.jpg`) komen van GSMArena (fdn2.gsmarena.com/vv/bigpic), opgehaald op verzoek van Martijn, die aangaf toestemming te hebben; modellen zonder foto tonen de neutrale tabletfoto. Lenovo-logo: Simple Icons (CC0) naar `public/brand/lenovo-logo.png`; Microsoft-merk: vier vierkantjes, zelf getekend. Logo's zijn merken van hun eigenaars en identificeren alleen de gerepareerde merken.

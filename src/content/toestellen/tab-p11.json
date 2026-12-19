@@ -1,0 +1,73 @@
+{
+  "name": "Lenovo Tab P11",
+  "brandId": "lenovo",
+  "categoryId": "tablet",
+  "series": "Lenovo Tab",
+  "order": 57440,
+  "releaseYear": "2020",
+  "art": "tablet",
+  "photo": "/images/toestellen/tab-p11/photo.jpg",
+  "popular": false,
+  "aliases": [],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€160,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€110,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€110,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€60,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "waterschade": true,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€50,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Lenovo Tab P11 reparatie Den Bosch | Op afspraak",
+    "description": "Lenovo Tab P11 kapot? Phone Repairs in Den Bosch vervangt scherm, batterij en oplaadpoort op afspraak. Bekijk prijzen en plan je reparatie."
+  },
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://gefixt.nl/lenovo-p11-reparatie/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = Gefixt-prijs + €30, naar boven afgerond op vijftal; honderdtal €5 lager (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}

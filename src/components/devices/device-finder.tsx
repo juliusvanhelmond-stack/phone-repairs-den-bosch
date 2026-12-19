@@ -566,6 +566,7 @@ const BRAND_LOGO_COLORS: Record<string, string> = {
   xiaomi: "text-black dark:text-white",
   motorola: "text-black dark:text-white",
   nintendo: "text-black dark:text-white",
+  microsoft: "text-black dark:text-white",
 };
 
 /** Brand logos supplied by the client as an image (original artwork, own colours). */
@@ -580,6 +581,7 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   oppo: { src: "/brand/oppo-logo-v2.png", className: "h-4 dark:invert" }, // black wordmark, white in the dark theme
   google: { src: "/brand/pixel-logo-v2.png", className: "h-5 dark:invert" },
   sony: { src: "/brand/sony-logo.png", className: "h-3.5 dark:invert" }, // black wordmark, white in the dark theme
+  lenovo: { src: "/brand/lenovo-logo.png", className: "h-4 dark:invert" }, // black logo, white in the dark theme
 };
 
 /** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */

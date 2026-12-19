@@ -12,6 +12,7 @@ const BRAND_LOGOS: Record<string, { file: string; ratio: number }> = {
   nokia: { file: "nokia-logo.png", ratio: 4.42 },
   sony: { file: "sony-logo.png", ratio: 5.56 },
   oppo: { file: "oppo-logo-v2.png", ratio: 4.02 },
+  lenovo: { file: "lenovo-logo.png", ratio: 3 },
 };
 
 /**

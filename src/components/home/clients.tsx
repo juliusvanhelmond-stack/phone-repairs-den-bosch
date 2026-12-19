@@ -24,6 +24,7 @@ const BRAND_IMAGES: Record<string, number> = {
   google: 87,
   sony: 156,
   oppo: 112,
+  lenovo: 84,
 };
 
 /** /brand is cached for a year (immutable): replaced logos get a new file name (-v2) so browsers fetch them. */

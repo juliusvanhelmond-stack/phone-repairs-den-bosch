@@ -1,0 +1,74 @@
+{
+  "name": "Microsoft Surface Pro 9",
+  "brandId": "microsoft",
+  "categoryId": "tablet",
+  "series": "Surface Pro",
+  "order": 56100,
+  "releaseYear": "2022",
+  "art": "tablet",
+  "popular": false,
+  "aliases": [
+    "2038"
+  ],
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€410,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€195,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€195,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€80,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "waterschade": true,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€70,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Microsoft Surface Pro 9 reparatie Den Bosch | Op afspraak",
+    "description": "Microsoft Surface Pro 9 kapot? Phone Repairs in Den Bosch vervangt scherm, batterij en oplaadpoort op afspraak. Bekijk prijzen en plan je reparatie."
+  },
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://gefixt.nl/surface-pro-9-reparatie/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = Gefixt-prijs + €50, naar boven afgerond op vijftal; honderdtal €5 lager (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}
