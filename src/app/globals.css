@@ -91,9 +91,15 @@
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
+  }
+
+  /* Smooth scrolling only with a mouse: on iPhone it breaks the tap on the status bar that scrolls to the top. */
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
