@@ -17,11 +17,11 @@
   },
   "prices": [
     {
-      "label": "Scherm vervangen",
+      "label": "Scherm incl. frame vervangen origineel OnePlus service pack, zoals OnePlus vereist",
       "price": "€125,-",
       "repairId": "scherm-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
