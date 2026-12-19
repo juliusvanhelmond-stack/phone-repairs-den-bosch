@@ -97,14 +97,13 @@ export async function Clients() {
             className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={brandLogoSrc(b.id)}
                 alt={b.name}
                 width={BRAND_IMAGES[b.id]}
                 height={b.id === "google" ? 32 : 28}
+                sizes={`${BRAND_IMAGES[b.id]}px`}
                 loading="lazy"
-                decoding="async"
                 className={`${b.id === "google" ? "h-8" : "h-7"} w-auto max-w-40 object-contain brightness-0 invert`}
                 draggable={false}
               />
