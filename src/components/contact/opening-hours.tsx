@@ -16,6 +16,7 @@ function amsterdamDay(): number {
 function useToday() {
   const [today, setToday] = useState<number | null>(null);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the current day is only known in the browser
     setToday(amsterdamDay());
   }, []);
   return today;
