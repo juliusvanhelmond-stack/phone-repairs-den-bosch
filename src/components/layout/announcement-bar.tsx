@@ -1,4 +1,3 @@
-import { Megaphone } from "lucide-react";
 import { Link } from "@/components/i18n/link";
 import announcement from "@/data/generated/announcement.json";
 
@@ -14,8 +13,7 @@ export function AnnouncementBar() {
   const external = a.linkHref && /^https?:\/\//.test(a.linkHref);
   return (
     <div role="status" className="bg-accent text-white">
-      <p className="container-page flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-center text-sm font-medium">
-        <Megaphone className="size-4 shrink-0" aria-hidden />
+      <p className="container-page flex flex-wrap items-center justify-center gap-x-2 py-1.5 text-center text-[10px] leading-snug font-medium min-[360px]:text-[11px] min-[400px]:text-xs sm:text-sm">
         <span>{a.text}</span>
         {a.linkHref &&
           a.linkLabel &&
