@@ -7,15 +7,25 @@
     "summary": "Barsten, strepen, zwarte vlekken of een touchscreen dat niet meer reageert.",
     "description": [
       "Een gebarsten of niet-reagerend scherm is de meest voorkomende reparatie. Bij een schermvervanging wordt het complete displaypakket vervangen, zodat beeld, helderheid en aanraakgevoeligheid weer werken zoals je gewend bent.",
+      "Bij geschikte iPhones kun je kiezen uit Soft OLED, refurbished, origineel pulled of een nieuw origineel Apple Service Pack-scherm. Scherm (Refurbished): Professioneel gereviseerd origineel OLED-scherm met vernieuwd glas: duurzaam, haarscherp en natuurgetrouw. Bekijk per model de beschikbare opties.",
       "Bij Phone Repairs wordt de reparatie op afspraak uitgevoerd. Veel schermreparaties zijn binnen 30 minuten klaar, terwijl je meekijkt."
     ],
     "icon": "smartphone",
-    "categories": ["smartphone", "tablet", "laptop"],
+    "categories": [
+      "smartphone",
+      "tablet",
+      "laptop"
+    ],
     "order": 1,
     "popular": true,
     "advice": [],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/", "verification": "search-index", "capturedAt": "2026-10-08", "note": "Screens are named as a typical repair; ~30 minutes while you watch." }
+      {
+        "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/",
+        "verification": "search-index",
+        "capturedAt": "2026-10-08",
+        "note": "Screens are named as a typical repair; ~30 minutes while you watch."
+      }
     ]
   },
   {
@@ -29,12 +39,23 @@
       "Is de batterij opgezwollen? Laad het toestel dan niet meer op en neem direct contact op."
     ],
     "icon": "battery-charging",
-    "categories": ["smartphone", "tablet", "laptop"],
+    "categories": [
+      "smartphone",
+      "tablet",
+      "laptop"
+    ],
     "order": 2,
     "popular": true,
-    "advice": ["Bij een opgezwollen batterij: niet opladen en niet meer gebruiken. Neem direct contact op."],
+    "advice": [
+      "Bij een opgezwollen batterij: niet opladen en niet meer gebruiken. Neem direct contact op."
+    ],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/", "verification": "search-index", "capturedAt": "2026-10-08", "note": "Batteries named as a typical repair; swollen-battery advice." }
+      {
+        "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/",
+        "verification": "search-index",
+        "capturedAt": "2026-10-08",
+        "note": "Batteries named as a typical repair; swollen-battery advice."
+      }
     ]
   },
   {
@@ -47,12 +68,20 @@
       "Laadproblemen worden vaak veroorzaakt door vuil in de poort of een beschadigde connector. Na een controle weet je of reinigen volstaat of dat de laadconnector vervangen moet worden."
     ],
     "icon": "plug-zap",
-    "categories": ["smartphone", "tablet"],
+    "categories": [
+      "smartphone",
+      "tablet"
+    ],
     "order": 3,
     "popular": true,
     "advice": [],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/", "verification": "demo", "capturedAt": "2026-10-08", "note": "Repair type from the JUNE Studio brief; availability to confirm against original site." }
+      {
+        "url": "https://www.phonerepairs.nl/",
+        "verification": "demo",
+        "capturedAt": "2026-10-08",
+        "note": "Repair type from the JUNE Studio brief; availability to confirm against original site."
+      }
     ]
   },
   {
@@ -65,12 +94,20 @@
       "Een gebarsten cameraglas of een defecte cameramodule maakt scherpe foto's onmogelijk. Afhankelijk van de oorzaak wordt het lensglas of de complete module vervangen."
     ],
     "icon": "camera",
-    "categories": ["smartphone", "tablet"],
+    "categories": [
+      "smartphone",
+      "tablet"
+    ],
     "order": 5,
     "popular": true,
     "advice": [],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/", "verification": "demo", "capturedAt": "2026-10-08", "note": "Repair type from the JUNE Studio brief; availability to confirm against original site." }
+      {
+        "url": "https://www.phonerepairs.nl/",
+        "verification": "demo",
+        "capturedAt": "2026-10-08",
+        "note": "Repair type from the JUNE Studio brief; availability to confirm against original site."
+      }
     ]
   },
   {
@@ -84,7 +121,11 @@
       "Na onderzoek hoor je wat er beschadigd is en welke reparatie mogelijk is."
     ],
     "icon": "droplets",
-    "categories": ["smartphone", "tablet", "laptop"],
+    "categories": [
+      "smartphone",
+      "tablet",
+      "laptop"
+    ],
     "order": 6,
     "popular": true,
     "advice": [
@@ -92,7 +133,12 @@
       "Neem direct contact op, zodat het toestel zo snel mogelijk chemisch gereinigd kan worden en daarna onderzocht kan worden."
     ],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/", "verification": "search-index", "capturedAt": "2026-10-08", "note": "Advice: do not switch on or charge, call right away." }
+      {
+        "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/",
+        "verification": "search-index",
+        "capturedAt": "2026-10-08",
+        "note": "Advice: do not switch on or charge, call right away."
+      }
     ]
   },
   {
@@ -105,12 +151,19 @@
       "Een gebarsten achterkant is meer dan een cosmetisch probleem: scherpe randen en binnendringend vocht kunnen verdere schade veroorzaken."
     ],
     "icon": "layers",
-    "categories": ["smartphone"],
+    "categories": [
+      "smartphone"
+    ],
     "order": 4,
     "popular": true,
     "advice": [],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/", "verification": "demo", "capturedAt": "2026-10-08", "note": "Availability to confirm against original site." }
+      {
+        "url": "https://www.phonerepairs.nl/",
+        "verification": "demo",
+        "capturedAt": "2026-10-08",
+        "note": "Availability to confirm against original site."
+      }
     ]
   },
   {
@@ -123,12 +176,19 @@
       "Haperende of niet-werkende toetsen kunnen het gevolg zijn van vuil, vocht of slijtage. Na onderzoek hoor je welke oplossing mogelijk is."
     ],
     "icon": "keyboard",
-    "categories": ["laptop"],
+    "categories": [
+      "laptop"
+    ],
     "order": 7,
     "popular": false,
     "advice": [],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/", "verification": "demo", "capturedAt": "2026-10-08", "note": "Availability to confirm against original site." }
+      {
+        "url": "https://www.phonerepairs.nl/",
+        "verification": "demo",
+        "capturedAt": "2026-10-08",
+        "note": "Availability to confirm against original site."
+      }
     ]
   },
   {
@@ -142,12 +202,21 @@
       "Bij een reparatie blijven je gegevens op je toestel."
     ],
     "icon": "wrench",
-    "categories": ["smartphone", "tablet", "laptop"],
+    "categories": [
+      "smartphone",
+      "tablet",
+      "laptop"
+    ],
     "order": 8,
     "popular": true,
     "advice": [],
     "sources": [
-      { "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/", "verification": "search-index", "capturedAt": "2026-10-08", "note": "Buttons named as a typical repair; data stays on the device." }
+      {
+        "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/",
+        "verification": "search-index",
+        "capturedAt": "2026-10-08",
+        "note": "Buttons named as a typical repair; data stays on the device."
+      }
     ]
   }
 ]
