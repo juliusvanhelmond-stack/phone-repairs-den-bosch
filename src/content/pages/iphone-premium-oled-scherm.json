@@ -15,7 +15,7 @@
     {
       "heading": "Geef je iPhone een Soft OLED scherm (niet origineel) -  Zonder het Apple prijskaartje",
       "intro": [
-        "Met ons Soft OLED scherm haal je een absoluut topkwaliteit alternatief (niet origineel) iPhone scherm in huis. Veel goedkoper dan een officieel Apple-scherm of een origineel Apple pulled scherm",
+        "Met ons Soft OLED scherm haal je een hoogwaardig, niet-origineel alternatief iPhone-scherm in huis.",
         "Een Soft OLED scherm is een alternatief scherm en komt niet van Apple. Daarom is kalibratie niet mogelijk. In de instellingen zie je dit als 'onbekend’ onderdeel. Ga naar: Instellingen > Algemeen > Info > Onderdelen- en servicegeschiedenis.",
         "Het Soft OLED scherm van Phone Repairs ondersteund natuurlijk ook de verversingssnelheid van 60 Hz of 120 Hz, afhankelijk van het model.",
         "Ons Soft OLED-scherm is net zo dun en flexibel als het origineel, waardoor ze perfect aansluiten op jouw iPhone. Laat je scherm vandaag nog professioneel vervangen door Mobile Device Engineer Martijn en geniet direct weer van een splinternieuwe iPhone ervaring! ",
@@ -38,6 +38,24 @@
         "height": 686,
         "after": 4
       }
+    },
+    {
+      "heading": "Welke schermkwaliteit past bij jouw iPhone?",
+      "intro": [
+        "Afhankelijk van je iPhone-model bieden we vier verschillende schermkwaliteiten. Bekijk bij jouw toestel de beschikbare opties en actuele reparatieprijzen."
+      ],
+      "bullets": [
+        "Soft OLED scherm: een hoogwaardig, niet-origineel alternatief OLED-scherm.",
+        "Scherm (Refurbished): Professioneel gereviseerd origineel OLED-scherm met vernieuwd glas: duurzaam, haarscherp en natuurgetrouw. Het originele OLED-paneel wordt hergebruikt; het glas is vernieuwd.",
+        "Origineel pulled scherm: een origineel Apple-scherm afkomstig uit een ander toestel.",
+        "Origineel Apple Service Pack scherm: een nieuw origineel Apple-scherm uit de fabrieksverpakking."
+      ],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Voor iPhones die van oorsprong een OLED-scherm hebben, plaatsen wij geen goedkope LCD-vervangschermen. LCD gebruikt een achtergrondverlichting, waardoor het contrast minder is, het energieverbruik vooral bij donkere beelden hoger kan zijn en het scherm dikker kan zijn of boven de behuizing kan uitsteken. Bij iPhones die oorspronkelijk een LCD hebben, gebruiken we uiteraard de passende schermtechnologie."
+      ],
+      "image": {}
     }
   ],
   "unconfirmed": [],
