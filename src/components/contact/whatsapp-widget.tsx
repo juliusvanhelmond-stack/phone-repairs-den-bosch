@@ -1,6 +1,5 @@
 "use client";
 
-import { ChristmasHat } from "@/components/seasonal/christmas-hat";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -232,8 +231,7 @@ if (!wa || !href) return null;
       >
         {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open. */}
         {!open && (
-          <span className="relative rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
-            <ChristmasHat className="-top-5 -left-3 h-8 w-auto -rotate-[18deg]" />
+          <span className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
             {t("Hulp nodig?", "Need help?")}
           </span>
         )}
