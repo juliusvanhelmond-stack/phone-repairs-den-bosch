@@ -14,7 +14,7 @@
   "prices": [
     {
       "label": "Scherm vervangen",
-      "price": "€410,-",
+      "price": "€595,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": false,
@@ -70,6 +70,12 @@
       "verification": "owner-confirmed",
       "capturedAt": "2026-12-19",
       "note": "Prijs = Gefixt-prijs + €50, naar boven afgerond op vijftal; honderdtal €5 lager (op verzoek van Martijn, 2026-12-19)."
+    },
+    {
+      "url": "https://thephonelab.nl/reparaties/microsoft-surface-pro-9/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Schermprijs = ThePhoneLab €599 (v.a.-prijs) min €4 (op verzoek van Martijn, 2026-12-19); overige prijzen blijven Gefixt + €50."
     }
   ]
 }
