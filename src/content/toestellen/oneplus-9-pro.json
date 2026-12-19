@@ -1,0 +1,60 @@
+{
+  "name": "OnePlus 9 Pro",
+  "brandId": "oneplus",
+  "categoryId": "smartphone",
+  "series": "OnePlus",
+  "order": 24850,
+  "releaseYear": "2021",
+  "art": "phone-punch-hole",
+  "photo": null,
+  "popular": false,
+  "aliases": [
+    "LE2123",
+    "LE2121",
+    "LE2125",
+    "LE2120",
+    "LE2127"
+  ],
+  "seo": {
+    "title": "OnePlus 9 Pro reparatie Den Bosch | Scherm & batterij",
+    "description": "OnePlus 9 Pro (LE2123) kapot? Phone Repairs in Den Bosch vervangt scherm, batterij en oplaadpoort op afspraak. Bekijk de prijzen en plan je reparatie."
+  },
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€365,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€95,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€75,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://thephonelab.nl/en/repairs/oneplus-9-pro/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = ThePhoneLab-prijs min €15, naar boven afgerond op vijftal (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}

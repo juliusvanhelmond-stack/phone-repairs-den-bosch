@@ -1,0 +1,48 @@
+{
+  "name": "OnePlus Nord 2T",
+  "brandId": "oneplus",
+  "categoryId": "smartphone",
+  "series": "OnePlus Nord",
+  "order": 25800,
+  "releaseYear": "2022",
+  "art": "phone-punch-hole",
+  "photo": null,
+  "popular": false,
+  "aliases": [
+    "CPH2399",
+    "CPH2401"
+  ],
+  "seo": {
+    "title": "OnePlus Nord 2T reparatie Den Bosch | Scherm & batterij",
+    "description": "OnePlus Nord 2T (CPH2399) kapot? Phone Repairs in Den Bosch vervangt scherm en batterij op afspraak. Bekijk de prijzen en plan je reparatie."
+  },
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€195,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€85,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://thephonelab.nl/en/repairs/oneplus-nord-2t/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = ThePhoneLab-prijs min €15, naar boven afgerond op vijftal (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}

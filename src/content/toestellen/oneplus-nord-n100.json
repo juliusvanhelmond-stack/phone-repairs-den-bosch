@@ -1,0 +1,59 @@
+{
+  "name": "OnePlus Nord N100",
+  "brandId": "oneplus",
+  "categoryId": "smartphone",
+  "series": "OnePlus Nord",
+  "order": 26500,
+  "releaseYear": "2020",
+  "art": "phone-punch-hole",
+  "photo": null,
+  "popular": false,
+  "aliases": [
+    "BE2013",
+    "BE2011",
+    "BE2012",
+    "BE2015"
+  ],
+  "seo": {
+    "title": "OnePlus Nord N100 reparatie Den Bosch | Scherm & batterij",
+    "description": "OnePlus Nord N100 (BE2013) kapot? Phone Repairs in Den Bosch vervangt scherm, batterij en oplaadpoort op afspraak. Bekijk de prijzen en plan je reparatie."
+  },
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€115,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€75,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€65,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://thephonelab.nl/en/repairs/oneplus-nord-n100/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = ThePhoneLab-prijs min €15, naar boven afgerond op vijftal (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}

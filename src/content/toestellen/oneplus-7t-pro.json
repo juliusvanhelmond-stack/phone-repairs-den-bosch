@@ -1,0 +1,59 @@
+{
+  "name": "OnePlus 7T Pro",
+  "brandId": "oneplus",
+  "categoryId": "smartphone",
+  "series": "OnePlus",
+  "order": 25100,
+  "releaseYear": "2019",
+  "art": "phone-punch-hole",
+  "photo": null,
+  "popular": false,
+  "aliases": [
+    "HD1913",
+    "HD1911",
+    "HD1910",
+    "HD1925"
+  ],
+  "seo": {
+    "title": "OnePlus 7T Pro reparatie Den Bosch | Scherm & batterij",
+    "description": "OnePlus 7T Pro (HD1913) kapot? Phone Repairs in Den Bosch vervangt scherm, batterij en oplaadpoort op afspraak. Bekijk de prijzen en plan je reparatie."
+  },
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€295,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€85,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€65,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://thephonelab.nl/en/repairs/oneplus-7t-pro/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = ThePhoneLab-prijs min €15, naar boven afgerond op vijftal (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}

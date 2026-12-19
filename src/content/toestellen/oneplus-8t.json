@@ -1,0 +1,60 @@
+{
+  "name": "OnePlus 8T",
+  "brandId": "oneplus",
+  "categoryId": "smartphone",
+  "series": "OnePlus",
+  "order": 24950,
+  "releaseYear": "2020",
+  "art": "phone-punch-hole",
+  "photo": null,
+  "popular": false,
+  "aliases": [
+    "KB2003",
+    "KB2001",
+    "KB2005",
+    "KB2000",
+    "KB2007"
+  ],
+  "seo": {
+    "title": "OnePlus 8T reparatie Den Bosch | Scherm & batterij",
+    "description": "OnePlus 8T (KB2003) kapot? Phone Repairs in Den Bosch vervangt scherm, batterij en oplaadpoort op afspraak. Bekijk de prijzen en plan je reparatie."
+  },
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€255,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€85,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€85,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://thephonelab.nl/en/repairs/oneplus-8t/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = ThePhoneLab-prijs min €15, naar boven afgerond op vijftal (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}

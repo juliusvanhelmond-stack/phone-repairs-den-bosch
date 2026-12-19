@@ -1,0 +1,48 @@
+{
+  "name": "OnePlus Nord CE3 Lite",
+  "brandId": "oneplus",
+  "categoryId": "smartphone",
+  "series": "OnePlus Nord",
+  "order": 26000,
+  "releaseYear": "2023",
+  "art": "phone-punch-hole",
+  "photo": null,
+  "popular": false,
+  "aliases": [
+    "CPH2465",
+    "CPH2467"
+  ],
+  "seo": {
+    "title": "OnePlus Nord CE3 Lite reparatie Den Bosch | Scherm & batterij",
+    "description": "OnePlus Nord CE3 Lite (CPH2465) kapot? Phone Repairs in Den Bosch vervangt scherm en batterij op afspraak. Bekijk de prijzen en plan je reparatie."
+  },
+  "prices": [
+    {
+      "label": "Scherm vervangen",
+      "price": "€155,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€75,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    }
+  ],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://thephonelab.nl/en/repairs/oneplus-nord-ce3-lite/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-19",
+      "note": "Prijs = ThePhoneLab-prijs min €15, naar boven afgerond op vijftal (op verzoek van Martijn, 2026-12-19)."
+    }
+  ]
+}
