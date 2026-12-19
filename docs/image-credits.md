@@ -91,3 +91,5 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
   (e-mail 2026-12-10), trimmed to its transparent edges; beside the H1 of the mobile homepage hero, in place of the
   earlier iPhone photo. An illustration of the device types, not presented as the shop.
 
+
+- OnePlus-modelfoto's (2026-12-19): 27 nieuwe OnePlus-modellen (`public/images/toestellen/oneplus-*/photo.jpg`) komen van GSMArena (fdn2.gsmarena.com/vv/bigpic), opgehaald op verzoek van Martijn, die aangaf toestemming te hebben.
