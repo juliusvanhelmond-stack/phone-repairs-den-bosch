@@ -95,7 +95,7 @@ export function WhatsAppWidget() {
   return () => document.documentElement.removeAttribute("data-wa-open");
   }, [open]);
 
-  // The nudge plays once per visit (client request 2026-12-18): remembered in sessionStorage once it has started (6 s delay), skipped on later page loads.
+  // The nudge plays once per visit (client request 2026-12-18): remembered in sessionStorage once a pulse has finished, skipped on later page loads.
   useEffect(() => {
     try {
       if (sessionStorage.getItem(NUDGED_KEY)) {
@@ -105,12 +105,15 @@ export function WhatsAppWidget() {
     } catch {
       return;
     }
-    const id = setTimeout(() => {
+    // Marked as played only when a pulse has really finished, so a reload before that still shows it.
+    const onEnd = (e: AnimationEvent) => {
+      if (!e.animationName.startsWith("wa-nudge")) return;
       try {
         sessionStorage.setItem(NUDGED_KEY, "1");
       } catch {}
-    }, 6000);
-    return () => clearTimeout(id);
+    };
+    document.addEventListener("animationend", onEnd);
+    return () => document.removeEventListener("animationend", onEnd);
   }, []);
 
   // Outside WhatsApp hours no nudge animation (client request 2026-12-17); null until the browser knows the time.

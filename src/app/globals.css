@@ -468,9 +468,9 @@
 
 /* Nudge on the WhatsApp buttons: two clear pulses (grow + fading green ring) 6 s after the page loads (client request 2026-12-16). */
 @keyframes wa-nudge {
-  0% { transform: scale(1); outline: 3px solid rgb(80 255 120 / 0.85); outline-offset: 0; }
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgb(80 255 120 / 0.85); }
   35% { transform: scale(1.12); }
-  70%, 100% { transform: scale(1); outline: 3px solid rgb(80 255 120 / 0); outline-offset: 12px; }
+  70%, 100% { transform: scale(1); box-shadow: 0 0 0 16px rgb(80 255 120 / 0); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .wa-nudge {
@@ -480,9 +480,9 @@
 
 /* Desktop only: a bigger, thicker, longer nudge (client request 2026-12-16). Mobile keeps the lighter one above. */
 @keyframes wa-nudge-desktop {
-  0% { transform: scale(1); outline: 5px solid rgb(80 255 120 / 0.95); outline-offset: 0; }
+  0% { transform: scale(1); box-shadow: 0 0 0 4px var(--color-accent), 0 0 0 4px rgb(80 255 120 / 0.95); }
   35% { transform: scale(1.3); }
-  70%, 100% { transform: scale(1); outline: 5px solid rgb(80 255 120 / 0); outline-offset: 22px; }
+  70%, 100% { transform: scale(1); box-shadow: 0 0 0 4px var(--color-accent), 0 0 0 32px rgb(80 255 120 / 0); }
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .wa-nudge {
