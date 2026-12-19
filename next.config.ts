@@ -84,7 +84,14 @@ const nextConfig: NextConfig = {
       ...["/brand", "/partners"].map((dir) => ({ dir, ttl: "public, max-age=31536000, immutable" })),
       ...["/images", "/wp-content/uploads"].map((dir) => ({ dir, ttl: "public, max-age=604800, stale-while-revalidate=86400" })),
     ].map(({ dir, ttl }) => ({ source: `${dir}/:path*`, headers: [{ key: "Cache-Control", value: ttl }] }));
+    const security = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+    ];
     return [
+      { source: "/:path*", headers: security },
       ...cache,
       ...(allowIndexing ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
     ];

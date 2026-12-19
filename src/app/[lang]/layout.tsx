@@ -17,7 +17,7 @@ import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { JsonLd } from "@/components/ui/json-ld";
 import { locales, translator } from "@/lib/i18n";
 import { getLocale } from "@/lib/i18n-server";
-import { localBusinessJsonLd, TITLE_SUFFIX } from "@/lib/seo";
+import { localBusinessJsonLd, TITLE_SUFFIX, websiteJsonLd } from "@/lib/seo";
 import { allowIndexing, site } from "@/lib/site";
 import "../globals.css";
 
@@ -85,6 +85,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <LiquidGlassFilter />
           <Squircles />
           <JsonLd data={localBusinessJsonLd()} />
+          <JsonLd data={websiteJsonLd()} />
         </LocaleProvider>
       </body>
     </html>

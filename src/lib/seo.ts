@@ -90,12 +90,44 @@ export function localBusinessJsonLd() {
       addressCountry: site.address.country,
     },
     areaServed: ["'s-Hertogenbosch", "Rosmalen"],
+    image: absoluteUrl(OG_IMAGE),
+    ...(site.logo ? { logo: absoluteUrl(site.logo.src) } : {}),
+    sameAs: site.socials.map((s) => s.url),
     openingHoursSpecification: site.openingHours.days.filter((d) => !d.closed).map((d) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: `https://schema.org/${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d.day]}`,
       opens: d.opens,
       closes: d.closes,
     })),
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
+    name: site.name,
+    url: site.url,
+    inLanguage: ["nl-NL", "en"],
+    publisher: { "@id": absoluteUrl("/#business") },
+  };
+}
+
+export function articleJsonLd(a: { title: string; description?: string; path: string; publishedAt?: string; updatedAt?: string; locale: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: a.title,
+    ...(a.description ? { description: a.description } : {}),
+    url: absoluteUrl(a.path),
+    mainEntityOfPage: absoluteUrl(a.path),
+    inLanguage: a.locale === "en" ? "en" : "nl-NL",
+    image: absoluteUrl(OG_IMAGE),
+    ...(a.publishedAt ? { datePublished: a.publishedAt } : {}),
+    ...(a.updatedAt || a.publishedAt ? { dateModified: a.updatedAt ?? a.publishedAt } : {}),
+    author: { "@id": absoluteUrl("/#business") },
+    publisher: { "@id": absoluteUrl("/#business") },
   };
 }
 

@@ -8,7 +8,8 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { blogPath, blogPosts, getBlogPost, hasEnglishBody, localizeBlog } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { articleJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/json-ld";
 import { embedVideos } from "@/lib/video-embed";
 import { BlogPriceList } from "@/components/blog/blog-price-list";
 import Image, { type StaticImageData } from "next/image";
@@ -51,6 +52,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
 
   return (
     <>
+      <JsonLd data={articleJsonLd({ title: post.title, description: post.excerpt, path: localizePath(blogPath(post.slug), locale), publishedAt: post.publishedAt, updatedAt: post.updatedAt, locale })} />
       <PageIntro
         crumbs={[
           { name: "Blog", href: "/blog-post" },
