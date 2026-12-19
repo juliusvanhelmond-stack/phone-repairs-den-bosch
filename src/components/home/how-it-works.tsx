@@ -54,7 +54,6 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
               <Reveal delay={i * 0.1}>
                 <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-surface text-xl font-semibold text-ink shadow-[var(--shadow-soft)] ring-1 ring-line">
                   {s.n}
-                  {i === 2 && <span className="absolute -top-0.5 -right-0.5 size-3 rounded-full bg-accent ring-4 ring-surface" />}
                 </span>
                 <h3 className="mt-7 text-title font-semibold text-ink">{s.title}</h3>
                 <p className="mx-auto mt-3 max-w-xs leading-relaxed text-pretty text-muted">{s.body}</p>
