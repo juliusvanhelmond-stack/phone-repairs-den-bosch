@@ -415,7 +415,7 @@ export function DeviceFinder({
                       <ChoiceCard key={b.id} onClick={() => update({ category: category.id, brand: b.id })}>
                         <span className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-ink">
                           <Mark brand={b} className="size-5" />
-                          {brandName(b, category.id)}
+                          {b.id === "nintendo" ? "Nintendo Switch" : brandName(b, category.id)}
                         </span>
                         <span className="mt-6 flex items-center justify-end text-sm text-muted">
                           <ArrowRight
