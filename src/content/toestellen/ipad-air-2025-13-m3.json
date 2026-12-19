@@ -63,6 +63,15 @@
       "softOled": false,
       "waterschade": true,
       "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
     }
   ],
   "seo": {

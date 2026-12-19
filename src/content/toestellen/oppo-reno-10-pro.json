@@ -165,6 +165,24 @@
       "softOled": false,
       "waterschade": true,
       "links": []
+    },
+    {
+      "label": "Simkaart houder vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Microfoon vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
     }
   ],
   "seo": {
