@@ -2,5 +2,5 @@
   { "id": "smartphone", "name": "Telefoon", "plural": "Telefoons", "description": "iPhone, Samsung Galaxy en meer", "order": 1 },
   { "id": "tablet", "name": "Tablet", "plural": "Tablets", "description": "iPad en Samsung Galaxy Tab", "order": 2 },
   { "id": "laptop", "name": "MacBook", "plural": "MacBooks", "description": "MacBook Pro, MacBook Air en MacBook Neo", "order": 3 },
-  { "id": "console", "name": "Game console", "plural": "Game consoles", "description": "Nintendo Switch", "order": 4 }
+  { "id": "console", "name": "Nintendo", "plural": "Nintendo", "description": "Nintendo Switch", "order": 4 }
 ]
