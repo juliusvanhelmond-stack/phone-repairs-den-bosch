@@ -238,10 +238,13 @@ export function DeviceFinder({
 
   const headings: Record<Step, string> = {
     category: t("Wat wil je laten repareren?", "What needs repairing?"),
-    brand: t(
-      `Welk merk ${category?.name.toLowerCase() ?? "toestel"} heb je?`,
-      `Which ${category?.name.toLowerCase() ?? "device"} brand do you have?`,
-    ),
+    brand:
+      category?.id === "console"
+        ? t("Welk Nintendo-toestel heb je?", "Which Nintendo device do you have?")
+        : t(
+            `Welk merk ${category?.name.toLowerCase() ?? "toestel"} heb je?`,
+            `Which ${category?.name.toLowerCase() ?? "device"} brand do you have?`,
+          ),
     model: t(
       `Welk ${brand ? brandName(brand, sel.category) : ""} model heb je?`,
       `Which ${brand ? brandName(brand, sel.category) : ""} model do you have?`,
