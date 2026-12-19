@@ -344,13 +344,13 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                     {nav.categories.map((cat) => (
                       <div key={cat.id}>
                         <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">{cat.name}</p>
-                        <div className="flex flex-wrap gap-2">
+                        <div className="grid grid-cols-2 gap-2">
                           {cat.brands.map((b) => (
                             <Link
                               key={b.href}
                               href={b.href}
                               onClick={close}
-                              className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                              className="flex min-w-0 items-center gap-1.5 rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                             >
                               <MenuBrandMark path={b.mark} />
                                 {b.name}
