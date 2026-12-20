@@ -3,7 +3,7 @@
  * water damage 2 to 4 working days; MacBooks and tablets 2 hours (client 2026-12-20); a full iPhone back 2-4
  * hours; the inner screen of a foldable, Face ID / front camera, original rear cameras and the iPhone charging port (Apple service pack) 60
  * minutes; the rest 30.
- * Game consoles 1-3 hours, their motherboard repairs 2 to 7 working days. Accessories and
+ * Game consoles (Switch): every repair 2 hours. Accessories and
  * other motherboard work get no time.
  */
 export type RepairDuration = { nl: string; en: string; noteNl?: string; noteEn?: string };
@@ -16,6 +16,7 @@ const MAC_HOURS: RepairDuration = { nl: "2 uur", en: "2 hours" };
 
 export function repairDuration(device: Device, row: Row): RepairDuration | null {
   if (!row.repairId) return null;
+  if (device.categoryId === "console") return { nl: "2 uur", en: "2 hours" }; // all consoles are Switches; every repair 2 hours (client 2026-12-20)
   if (row.repairId === "waterschade" || /waterschade|vochtschade|vloeistof/i.test(row.label))
     return {
       nl: "2 tot 4 werkdagen",
@@ -32,7 +33,6 @@ export function repairDuration(device: Device, row: Row): RepairDuration | null 
           noteEn: "(excluding weekends and public holidays)",
         }
       : null;
-  if (device.categoryId === "console") return { nl: "1-3 uur", en: "1-3 hours" };
   if (device.categoryId === "laptop" || device.categoryId === "tablet") return MAC_HOURS; // laptops are all MacBooks
   if (/volledige achterkant|volledig midframe/i.test(row.label)) return HOURS;
   if (/face id true depth camera|camera's aan de achterkant origineel (pulled|apple service pack)|^oplaadpoort vervangen (origineel )?apple service pack/i.test(row.label))
