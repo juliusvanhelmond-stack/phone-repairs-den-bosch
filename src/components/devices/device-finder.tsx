@@ -1035,13 +1035,22 @@ function QualityPicker({
       live = false;
     };
   }, [open, rows, device.id, repairId, chip]);
-  // The menu always opens downwards (client request 2026-12-14), so scroll the page when it would end below the screen.
+  // The menu always opens downwards (client request 2026-12-14). It opens in full (client request 2026-12-20): the page scrolls so
+  // the whole menu fits above the pinned phone bar and the header; a menu taller than that scrolls inside itself.
   const menu = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const id = setTimeout(() => {
-      const over = (menu.current?.getBoundingClientRect().bottom ?? 0) + 12 - window.innerHeight;
-      if (over > 0) window.scrollBy({ top: over, behavior: "smooth" });
+      const el = menu.current;
+      if (!el) return;
+      const bar = document.querySelector<HTMLElement>(".hide-while-typing.fixed")?.offsetHeight ?? 0;
+      const header = 76;
+      const rect = el.getBoundingClientRect();
+      const room = window.innerHeight - bar - 12;
+      const over = rect.bottom - room;
+      // Taller than the free screen: bring its top just below the header instead.
+      const top = rect.height > room - header ? rect.top - header : over;
+      if (top > 0) window.scrollBy({ top, behavior: "smooth" });
     }, 100);
     return () => clearTimeout(id);
   }, [open, rows]);
@@ -1067,7 +1076,7 @@ function QualityPicker({
           collisionPadding={{ left: 12, right: 12, bottom: -9999 }}
           // Keys stay here: the search list around the trigger would otherwise take Enter and the arrows.
           onKeyDown={(e) => e.stopPropagation()}
-          className="z-50 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-surface text-left shadow-[var(--shadow-lift)] ring-1 ring-line"
+          className="z-50 max-h-[calc(100dvh-9rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl bg-surface text-left shadow-[var(--shadow-lift)] ring-1 ring-line"
         >
           <p className="border-b border-line px-4 py-2.5 text-xs text-muted">
             {new Set(rows?.map((r) => qualityOption(r).title)).size > 1
