@@ -18,8 +18,10 @@ import {
   Mail,
   MessageCircle,
   Phone,
+  Search,
   SearchX,
   Timer,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import { DeviceArt } from "@/components/devices/device-art";
@@ -613,6 +615,7 @@ export function ModelSearch({
   dropdown = false,
   autoFocus = false,
   compact = false,
+  hero,
 }: {
   devices: FinderDevice[];
   brands: FinderBrand[];
@@ -625,6 +628,8 @@ export function ModelSearch({
   autoFocus?: boolean;
   /** Smaller field for device pages; its results open below it. */
   compact?: boolean;
+  /** Homepage hero look (title + hint beside a search icon, Zoek button); results open below it. */
+  hero?: { title: string; hint: string; button: string };
 }) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
@@ -679,9 +684,36 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       // Sized like the search on ntrepair.nl (client request 2026-12-13); dark in the dark theme (client request 2026-12-16).
       className={cn(
         "relative rounded-[1.25rem] bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50",
-        compact ? "rounded-[1.25rem]" : "overflow-hidden",
+        hero ? "rounded-2xl ring-2 ring-accent focus-within:ring-accent" : compact ? "rounded-[1.25rem]" : "overflow-hidden",
       )}
     >
+      {hero ? (
+        <div className="relative flex items-center gap-3.5 px-5 py-4.5 md:py-3.5 md:pr-3.5">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white md:hidden">
+            <Search className="size-5" aria-hidden />
+          </span>
+          <Search className="size-5 shrink-0 text-muted max-md:hidden" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <Command.Input
+              value={query}
+              onValueChange={(v) => { setQuery(v); setDismissed(false); }}
+              onFocus={() => setDismissed(false)}
+              placeholder={hero.title}
+              aria-label={hero.title}
+              className="block h-7 w-full bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium"
+            />
+            <span className="block truncate text-sm text-muted">{hero.hint}</span>
+          </div>
+          {query && (
+            <button type="button" aria-label={t("Zoekveld wissen", "Clear search")} onClick={() => setQuery("")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong hover:bg-accent hover:text-white">
+              <X className="size-4" aria-hidden />
+            </button>
+          )}
+          <button type="button" tabIndex={-1} onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="inline-flex h-11 shrink-0 items-center rounded-xl bg-accent px-5 font-semibold text-white transition-colors hover:bg-accent-strong max-md:hidden">
+            {hero.button}
+          </button>
+        </div>
+      ) : (
       <div className="relative">
         <Command.Input
           value={query}
@@ -692,12 +724,13 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
         />
         {query && <ClearSearch onClear={() => setQuery("")} />}
       </div>
+      )}
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
           hidden={!showList}
           className={cn(
             "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",
-            compact
+            compact || hero
               ? "mt-2 max-h-[min(24rem,55vh)] rounded-[1.25rem] border bg-surface shadow-[var(--shadow-lift)]"
               : "max-h-[32rem] border-t",
           )}

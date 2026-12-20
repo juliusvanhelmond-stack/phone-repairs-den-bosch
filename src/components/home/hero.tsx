@@ -5,7 +5,7 @@ import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
-import { HeroSearch } from "@/components/home/mobile-quick-start";
+import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { ContentIcon } from "@/components/repairs/icon";
 import heroDevices from "@/assets/photos/hero-devices.png";
 import { claims, localizeClaim } from "@/lib/catalog";
@@ -74,7 +74,15 @@ export async function Hero() {
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
           {/* The search is the central element on every screen (client requests 2026-12-07/08); the price and
               WhatsApp buttons were dropped: the search leads to the price, the WhatsApp button sits in the header. */}
-          <HeroSearch />
+          <CompactDeviceSearch
+            hero
+            contact={{
+              phoneDisplay: site.phone.display,
+              phoneHref: site.phone.href,
+              email: site.email,
+              whatsappNumber: site.whatsapp?.number ?? null,
+            }}
+          />
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft max-md:mt-6 max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2.5 max-md:text-[0.8125rem] lg:mt-5">
             {([[icons[0], text.point1], [icons[1], text.point2], [icons[2], text.point3], [icons[3], text.point4]] as const)
               .filter(([, label]) => label)
