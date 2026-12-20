@@ -16,6 +16,13 @@ const MAC_HOURS: RepairDuration = { nl: "2 uur", en: "2 hours" };
 
 export function repairDuration(device: Device, row: Row): RepairDuration | null {
   if (!row.repairId) return null;
+  if (/^moederbord onderzoek/i.test(row.label))
+    return {
+      nl: "2-5 werkdagen",
+      en: "2-5 working days",
+      noteNl: "(exclusief weekenden en feestdagen)",
+      noteEn: "(excluding weekends and public holidays)",
+    };
   if (device.categoryId === "console") return { nl: "2 uur", en: "2 hours" }; // all consoles are Switches; every repair 2 hours (client 2026-12-20)
   if (row.repairId === "waterschade" || /waterschade|vochtschade|vloeistof/i.test(row.label))
     return {
