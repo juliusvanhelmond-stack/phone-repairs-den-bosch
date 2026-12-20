@@ -30,6 +30,7 @@ import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-q
 import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
+import { shareFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
@@ -113,6 +114,7 @@ export function DeviceFinder({
 }) {
   const { t, href } = useI18n();
   const router = useRouter();
+  useEffect(() => shareFinderIndex({ brands, devices }), [brands, devices]);
   const [sel, setSel] = useState<Selection>({});
   /** Part option picked in the search's quality list; the price step starts on it. */
   const [preferredOption, setPreferredOption] = useState<number | undefined>();
@@ -747,9 +749,11 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
           hidden={!showList}
           className={cn(
             "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",
-            compact || hero
+            compact
               ? "mt-2 max-h-[min(24rem,55vh)] rounded-[1.25rem] border bg-surface shadow-[var(--shadow-lift)]"
-              : "max-h-[32rem] border-t",
+              : hero
+                ? "mt-2 max-h-[min(32rem,60vh)] rounded-[1.25rem] border bg-surface shadow-[var(--shadow-lift)]"
+                : "max-h-[32rem] border-t",
           )}
         >
           <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">

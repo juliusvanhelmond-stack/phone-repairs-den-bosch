@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ModelSearch, type FinderBrand, type FinderContact } from "@/components/devices/device-finder";
+import { sharedFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderDevice } from "@/lib/catalog";
 
@@ -18,6 +19,8 @@ export function CompactDeviceSearch({ contact, hero = false }: { contact: Finder
   function load() {
     if (requested) return;
     setRequested(true);
+    const known = sharedFinderIndex();
+    if (known) return setIndex(known);
     fetch("/api/toestellen")
       .then((r) => (r.ok ? (r.json() as Promise<Index>) : Promise.reject()))
       .then(setIndex)
