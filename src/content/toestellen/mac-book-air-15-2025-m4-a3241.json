@@ -23,7 +23,7 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel refurbished",
-      "price": "€705,-",
+      "price": "€675,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -32,7 +32,7 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel nieuw",
-      "price": "€760,-",
+      "price": "€730,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -41,7 +41,7 @@
     },
     {
       "label": "Batterij vervangen (vanafprijs)",
-      "price": "€200,-",
+      "price": "€170,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -95,7 +95,7 @@
     },
     {
       "label": "MacBook onderhoudsbeurt (Interne reiniging & stofverwijdering, koelpasta vervangen, ventilator- & batterijcontrole, scherm- & behuizingsreiniging)",
-      "price": "€125,-",
+      "price": "€95,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
@@ -104,7 +104,7 @@
     },
     {
       "label": "Schoonmaken, intern stof, vuil en (rook)aanslag verwijderen",
-      "price": "€80,-",
+      "price": "€50,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
@@ -113,7 +113,7 @@
     },
     {
       "label": "Chemische reiniging i.v.m. waterschade reiniging",
-      "price": "€150,-",
+      "price": "€120,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
@@ -122,7 +122,7 @@
     },
     {
       "label": "Moederbord onderzoek",
-      "price": "€69,-",
+      "price": "€40,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
