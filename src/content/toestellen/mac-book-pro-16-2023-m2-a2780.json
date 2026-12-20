@@ -15,7 +15,7 @@
   "prices": [
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel pulled",
-      "price": "€860,-",
+      "price": "€910,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": false,
@@ -30,7 +30,7 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
-      "price": "€1068,-",
+      "price": "€1118,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,

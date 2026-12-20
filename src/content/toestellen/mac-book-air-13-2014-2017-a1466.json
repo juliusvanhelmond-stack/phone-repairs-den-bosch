@@ -14,7 +14,7 @@
   "prices": [
     {
       "label": "Scherm unit (complete bovenkant) vervangen OEM Premium",
-      "price": "€250,-",
+      "price": "€300,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": false,
@@ -23,7 +23,7 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel refurbished",
-      "price": "€260,-",
+      "price": "€310,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
