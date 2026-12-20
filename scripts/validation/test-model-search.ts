@@ -44,6 +44,10 @@ expect("brand word in front", ids("samsung s25"), ["s25", "s25fe", "s25p", "s25u
 expect("'s25 u' is the Ultra", ids("s25 u"), ["s25u"]);
 expect("terms start a word (no A2161 for iPhone 16)", ids("iphone 16"), []);
 expect("plus sign", ids("s25+"), ["s25p"]);
+// Client request 2026-12-20: a vague query starts with the newest model, whatever the menu order.
+const air = (id: string, name: string, releaseYear: number) => ({ ...dev(id, name, "MacBook Air", ["MacBook"]), releaseYear });
+const macs = [air("m2", "MacBook Air 13″ 2022 M2", 2022), air("m4", "MacBook Air 13″ 2025 M4", 2025), air("m3", "MacBook Air 13″ 2024 M3", 2024)];
+expect("newest model first", searchDevices(macs, "macbook").map((d) => d.id), ["m4", "m3", "m2"]);
 // Client request 2026-12-20: every spelling, capitals and punctuation finds the model.
 expect("spoken 'aaifon'", ids("AAIFON 13")[0], "13");
 expect("'eifon' and 'ajfoon'", [ids("eifon 13")[0], ids("ajfoon 13")[0]], ["13", "13"]);

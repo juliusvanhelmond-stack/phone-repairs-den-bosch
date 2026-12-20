@@ -11,6 +11,8 @@ export type SearchableDevice = {
   series: string;
   /** Brand name and the name shown for it (Apple: iPhone/iPad/MacBook). */
   brandNames: string[];
+  /** Year of release when known; the newest model comes first among equal matches. */
+  releaseYear?: number;
 };
 
 const words = (value: string) => normalizeSearch(value).split(" ").filter(Boolean);
@@ -217,7 +219,19 @@ const popularity = (d: SearchableDevice) => [
 export function rankDevices<T extends SearchableDevice>(devices: T[], query: string): T[] {
   const q = words(query).join(" ");
   const generationRank = new Map<string, number>();
-  const gen = (d: T) => `${d.series}|${generationOf(d.name)}`;
+  // Newest first (client request 2026-12-20): by release year, so a vague query ("mic", "macbook", "ipad air") starts with the
+  // latest model. Without a year: the year in the name ("… 2023 M2"), else the year of the newer model before it in the menu.
+  const own = (d: T) => d.releaseYear || Number(/\b(20\d\d)\b/.exec(d.name)?.[1]) || 0;
+  const genYear = new Map<string, number>();
+  for (const d of devices) if (own(d)) genYear.set(`${d.brandId}|${generationOf(d.name)}`, Math.max(own(d), genYear.get(`${d.brandId}|${generationOf(d.name)}`) ?? 0));
+  const year = new Map<string, number>();
+  const lastYear: Record<string, number> = {};
+  for (const d of devices) {
+    const y = own(d) || genYear.get(`${d.brandId}|${generationOf(d.name)}`) || lastYear[d.brandId] || 0;
+    lastYear[d.brandId] = y;
+    year.set(d.id, y);
+  }
+  const gen = (d: T) => `${d.brandId}|${generationOf(d.name)}`;
   devices.forEach((d) => {
     const g = gen(d);
     if (!generationRank.has(g)) generationRank.set(g, generationRank.size);
@@ -249,6 +263,8 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
   const byName = new Map(
     devices.map((d) => [d.id, matchesDevice(query, { ...d, name: d.name, aliases: d.aliases.filter((a) => !codeForms(a).length) })]),
   );
+  // Typed in order from the name itself ("ipad pro" → iPad Pro) beats a match that needed the brand word dropped ("A20 Pro").
+  const strict = new Map(devices.map((d) => [d.id, matchesDevice(query, { ...d, brandNames: [] }, false)]));
   return [...devices].sort((a, b) => {
     const ea = exact(a) ? 0 : 1;
     const eb = exact(b) ? 0 : 1;
@@ -262,10 +278,16 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const na = byName.get(a.id) ? 0 : 1;
     const nb = byName.get(b.id) ? 0 : 1;
     if (na !== nb) return na - nb;
+    const ta = strict.get(a.id) ? 0 : 1;
+    const tb = strict.get(b.id) ? 0 : 1;
+    if (ta !== tb) return ta - tb;
     const pa = popularity(a);
     const pb = popularity(b);
     const differs = pa.findIndex((rank, i) => rank !== pb[i]);
     if (differs >= 0) return pa[differs] - pb[differs];
+    const ya = year.get(a.id)!;
+    const yb = year.get(b.id)!;
+    if (ya !== yb) return yb - ya;
     const ga = generationRank.get(gen(a))!;
     const gb = generationRank.get(gen(b))!;
     if (ga !== gb) return ga - gb;
