@@ -165,7 +165,7 @@ export const priceRowSchema = z.object({
   popular: z.boolean().optional(),
   /** Shows the "Origineel" badge (CMS switch per row, client request 2026-11-04). */
   original: z.boolean().optional(),
-  /** Shows the "Soft OLED" badge (CMS switch per row, client request 2026-12-04). */
+  /** Shows the "Premium Soft OLED" badge (CMS switch per row, client request 2026-12-04). */
   /** Shows the "Origineel pulled" badge (CMS switch per row, client request 2026-12-16). */
   originalPulled: z.boolean().optional(),
   softOled: z.boolean().optional(),

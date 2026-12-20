@@ -943,7 +943,7 @@ function ModelRow({
 function partQuality(row: PriceOption) {
   const { title } = qualityOption(row);
   if (title === "Origineel pulled") return "Origineel pulled";
-  if (title === "Soft OLED" || title === "Origineel Refurbished") return title;
+  if (title === "Premium Soft OLED" || title === "Origineel Refurbished") return title;
   const pack = /(origineel )?([a-z]+ )?service ?pack/i.exec(row.label)?.[0];
   return pack ? (/^origineel/i.test(pack) ? pack : `origineel ${pack}`).replace(/^o/, "O") : "Origineel service pack";
 }
@@ -1141,10 +1141,10 @@ function QualityPicker({
 
 /**
  * Part options in the finder from best to budget (client request 2026-12-11): original service pack first, then
- * pulled originals, then Soft OLED; other rows keep their price-list order in between.
+ * pulled originals, then Premium Soft OLED; other rows keep their price-list order in between.
  */
 function optionRank(r: PriceOption) {
-  // Pulled and Soft OLED labels can mention "service pack" too: they never count as the plain original.
+  // Pulled and Premium Soft OLED labels can mention "service pack" too: they never count as the plain original.
   if (/\bpulled\b/i.test(r.label)) return 1;
   if (r.softOled || /soft oled/i.test(r.label)) return 3;
   if (/service ?pack/i.test(r.label) || r.original) return 0;
