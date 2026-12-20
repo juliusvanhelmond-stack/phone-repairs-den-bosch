@@ -603,7 +603,7 @@ const REPAIR_HEADINGS: Record<string, { nl: string; en: string }> = {
 };
 const NO_CHARGING_PORT_CHIP_BRANDS = ["apple"]; // iPhone, iPad and MacBook
 
-function ModelSearch({
+export function ModelSearch({
   devices,
   brands,
   onSelect,
@@ -612,6 +612,7 @@ function ModelSearch({
   contact,
   dropdown = false,
   autoFocus = false,
+  compact = false,
 }: {
   devices: FinderDevice[];
   brands: FinderBrand[];
@@ -622,6 +623,8 @@ function ModelSearch({
   contact: FinderContact;
   dropdown?: boolean;
   autoFocus?: boolean;
+  /** Smaller field for device pages; its results open below it. */
+  compact?: boolean;
 }) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
@@ -674,7 +677,10 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
       shouldFilter={false}
       // Sized like the search on ntrepair.nl (client request 2026-12-13); dark in the dark theme (client request 2026-12-16).
-      className="relative overflow-hidden rounded-[1.25rem] bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50"
+      className={cn(
+        "relative rounded-[1.25rem] bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50",
+        compact ? "rounded-[1.25rem]" : "overflow-hidden",
+      )}
     >
       <div className="relative">
         <Command.Input
@@ -682,14 +688,19 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
           onValueChange={(v) => { setQuery(v); setDismissed(false); }}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
-          className="h-[3.25rem] w-full bg-transparent pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] dark:text-ink dark:placeholder:text-[#a3a3a3]"
+          className={cn("w-full bg-transparent pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]")}
         />
         {query && <ClearSearch onClear={() => setQuery("")} />}
       </div>
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
           hidden={!showList}
-          className="max-h-[32rem] overflow-y-auto overscroll-contain border-t border-[#eee] [scrollbar-width:thin] dark:border-line"
+          className={cn(
+            "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",
+            compact
+              ? "mt-2 max-h-[min(24rem,55vh)] rounded-[1.25rem] border bg-surface shadow-[var(--shadow-lift)]"
+              : "max-h-[32rem] border-t",
+          )}
         >
           <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
             <SearchX className="size-8 text-line-strong" aria-hidden />

@@ -32,7 +32,8 @@ import { PaymentFact } from "@/components/ui/payment-methods";
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath, type Translate } from "@/lib/i18n";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
-import { whatsappMessage } from "@/lib/site";
+import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
+import { site, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const formatDate = (iso: string, locale: "nl" | "en") =>
@@ -150,6 +151,16 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
         }
       >
         <ContactActions message={whatsappMessage({ device: fullName, locale })} />
+        <div className="mt-6">
+          <CompactDeviceSearch
+            contact={{
+              phoneDisplay: site.phone.display,
+              phoneHref: site.phone.href,
+              email: site.email,
+              whatsappNumber: site.whatsapp?.number ?? null,
+            }}
+          />
+        </div>
       </PageIntro>
 
       <section className="py-10 lg:py-14">
