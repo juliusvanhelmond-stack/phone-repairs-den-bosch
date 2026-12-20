@@ -235,9 +235,10 @@ if (!wa || !href) return null;
       >
         {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open. */}
         {!open && (
-          <span className="relative rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
+          <span className="relative rounded-3xl bg-accent px-4 py-2 text-center text-sm leading-tight font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
             <ChristmasHat className="-top-3.5 -left-4 h-8 w-auto -scale-x-100 rotate-[-40deg]" />
             {t("Hulp nodig?", "Need help?")}
+            <span className="block text-xs font-medium">{t("Afspraak maken?", "Book an appointment?")}</span>
           </span>
         )}
         <span className="wa-nudge relative grid size-14 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-lift)] ring-4 ring-accent transition-[transform,background-color] group-hover:scale-105 group-hover:bg-accent-strong motion-reduce:transition-none motion-reduce:group-hover:scale-100">
