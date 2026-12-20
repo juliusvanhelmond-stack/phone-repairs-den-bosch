@@ -4,7 +4,7 @@ import type { Translate } from "@/lib/i18n";
 import type { badgeLinks } from "@/lib/utils";
 
 /**
- * "Waterschade", "Origineel" and "Soft OLED+" badges of a price row, each linking to its explanation page
+ * "Waterschade", "Origineel" and "Soft OLED" badges of a price row, each linking to its explanation page
  * (client requests 2026-11-03, 2026-12-02, 2026-12-09), on the device page and in the search (2026-12-15).
  */
 export function RowBadges({ links, t, small }: { links: Partial<ReturnType<typeof badgeLinks>>; t: Translate; small?: boolean }) {
@@ -13,7 +13,7 @@ export function RowBadges({ links, t, small }: { links: Partial<ReturnType<typeo
       {links.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={links.waterschade} small={small} />}
       {links.original && <OriginalBadge label={t("Origineel", "Original")} href={links.original} small={small} />}
       {links.originalPulled && <OriginalBadge label={t("Origineel pulled", "Original pulled")} href={links.originalPulled} small={small} />}
-      {links.softOled && <OriginalBadge label="Soft OLED+" href={links.softOled} small={small} />}
+      {links.softOled && <OriginalBadge label="Soft OLED" href={links.softOled} small={small} />}
     </>
   );
 }

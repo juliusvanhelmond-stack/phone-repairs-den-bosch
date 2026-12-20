@@ -18,7 +18,7 @@ export type FinderPriceRow = {
   popular: boolean;
   /** The row mentions "origineel": shown with an "Origineel" badge. */
   original: boolean;
-  /** "Soft OLED+" badge (CMS switch, client request 2026-12-04). */
+  /** "Soft OLED" badge (CMS switch, client request 2026-12-04). */
   softOled: boolean;
   /** Links of the row's badges, as on the device page (client request 2026-12-15). */
   badges: ReturnType<typeof badgeLinks>;

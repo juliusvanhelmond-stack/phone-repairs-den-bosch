@@ -21,7 +21,7 @@ type Link = { text: string; href: string };
 /** One price row as stored in the CMS: the price is the text the shop types, e.g. "€130,-". */
 /** `original`: shows the "Origineel" badge (client request 2026-11-04); missing = the label mentions "origineel". */
 export type PriceEntry = { label: string; price: string; repairId: string; popular: boolean; original?: boolean; originalPulled?: boolean; softOled?: boolean; waterschade?: boolean; links: Link[] };
-/** `softOled`: shows the "Soft OLED+" badge (client request 2026-12-04); missing = the label mentions Soft/premium OLED. */
+/** `softOled`: shows the "Soft OLED" badge (client request 2026-12-04); missing = the label mentions Soft/premium OLED. */
 const SOFT_OLED_LABEL = /\b(soft|premium) oled\b/i;
 
 export type DeviceEntry = {

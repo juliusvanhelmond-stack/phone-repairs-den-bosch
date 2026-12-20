@@ -91,7 +91,7 @@ export function priceRowsDisplay<T extends { label: string; original?: boolean }
 /**
  * Part-quality links in price rows ("origineel pulled", "origineel Apple service pack", "Phone Repairs Soft
  * OLED"): since the client request of 2026-12-02 they are not underlined in the label; the "Origineel" and
- * "Soft OLED+" badges link to the explanation page instead.
+ * "Soft OLED" badges link to the explanation page instead.
  */
 export const QUALITY_LINK = /^(origineel (pulled|apple service pack)|(phone repairs )?soft oled\+?|premium oled)$/i;
 export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
@@ -100,7 +100,7 @@ export const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
 
 type BadgeRow = { repairId: string | null; original: boolean; originalPulled?: boolean; softOled?: boolean; waterschade?: boolean; links?: { text: string; href: string }[] };
 /**
- * Link of each badge a price row shows ("Waterschade", "Origineel", "Soft OLED+"), the same on the device page
+ * Link of each badge a price row shows ("Waterschade", "Origineel", "Soft OLED"), the same on the device page
  * and in the search (client requests 2026-12-14/15): the row's own quality link first, else the explanation page.
  */
 export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId: string }) {
@@ -123,7 +123,7 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
 
 /**
  * Heading, part and explanation of a part option in the finder (client request 2026-12-13): "Origineel",
- * "Origineel pulled" or "Soft OLED+" instead of the whole row label in bold. The part is left
+ * "Origineel pulled" or "Soft OLED" instead of the whole row label in bold. The part is left
  * out when it is just "... vervangen"; the explanation is the row's own wording.
  */
 export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean }) {
@@ -133,7 +133,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
   const title = /\bpulled\b/i.test(label)
     ? "Origineel pulled"
     : row.softOled || /soft oled/i.test(label)
-      ? "Soft OLED+"
+      ? "Soft OLED"
       : /\brefurbished\b/i.test(label)
         ? "Origineel Refurbished"
         : pack || row.original
@@ -146,7 +146,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     .replace(/(phone repairs )?soft oled\+?|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim();
-  const info = title === "Soft OLED+" ? "Het beste alternatieve scherm.\nSoft OLED+ biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs" : (note ?? pack ?? "");
+  const info = title === "Soft OLED" ? "Het beste alternatieve scherm.\nSoft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs" : (note ?? pack ?? "");
   return {
     title,
     part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,
