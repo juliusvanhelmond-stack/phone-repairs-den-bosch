@@ -20,8 +20,14 @@ const IPHONE_TYPOS =
   "iphone iphon iphoon iphoen ipone ipon iphne iphn iphoe ihpone iphnone ipohne iphome iphonne iphhone iphnoe iphine iphane iph0ne " +
   "iphoney iphonr iphonw iphond iphonf iphobe iphomee ipjone ipgone ipyone iphpne iphkne iphno " +
   "ifon ifone ifoon aifon aifone aifoon aiphone aaifon aaifone aaifoon aaiphone";
-const IPHONE_TYPO = new RegExp(`\\b(?:(?:aai|ai|i)[\\s-]+(?:phone|fone|foon)|${IPHONE_TYPOS.replaceAll(" ", "|")})(?![a-z])`, "gi");
-export const fixSpelling = (query: string) => query.replace(IPHONE_TYPO, "iphone ").trim();
+// Spoken forms: "ai-foon", "eifon", "ajfoon", "ayfone", "i phone".
+const IPHONE_SPOKEN = "(?:aa?[ijy]|e[ijy]|[ijy]|aai|ai)[\\s-]*(?:ph|f|v)(?:o+|a)[nm]e?";
+const IPHONE_TYPO = new RegExp(`\\b(?:${IPHONE_SPOKEN}|(?:aai|ai|i)[\\s-]+(?:phone|fone|foon)|${IPHONE_TYPOS.replaceAll(" ", "|")})(?![a-z])`, "gi");
+const ONEPLUS_TYPO = /\b(?:1|one|won|wan|van)[\s-]*pl[ua]s{1,2}(?![a-z])/gi;
+// A brand typed without a space before the model: "iPhoneXS", "OnePlusNord", "galaxys24".
+const GLUED = /\b(iphone|ipad|macbook|oneplus|galaxy|pixel|samsung|xiaomi|huawei|oppo|google|motorola|nokia|sony|realme|asus|nintendo|surface|lenovo|poco|redmi)(?=[a-z0-9])/gi;
+export const fixSpelling = (query: string) =>
+  query.replace(IPHONE_TYPO, "iphone ").replace(ONEPLUS_TYPO, "oneplus").replace(GLUED, "$1 ").replace(/\s+/g, " ").trim();
 
 /** Restricted Damerau-Levenshtein distance (a swap of two letters counts as one), stopping early above `max`. */
 function distance(a: string, b: string, max: number): number {
@@ -41,7 +47,19 @@ function distance(a: string, b: string, max: number): number {
 /** Sounds the client hears often that are too far from the right word for the typo check below. */
 const SOUNDS: Record<string, string> = {
   shaomi: "xiaomi", shiaomi: "xiaomi", chaomi: "xiaomi", sjaomi: "xiaomi", hoeawei: "huawei", wawei: "huawei", sumsung: "samsung",
-  opo: "oppo", mx: "max", maks: "max", pls: "plus", ulr: "ultra",
+  opo: "oppo", opoo: "oppo", mx: "max", maks: "max", pls: "plus", plas: "plus", ulr: "ultra", oltra: "ultra", ultar: "ultra",
+  mni: "mini", mnni: "mini", minni: "mini", flp: "flip", flop: "flip", fld: "fold", fould: "fold", foldd: "fold",
+  poko: "poco", pokko: "poco", pocco: "poco", huwai: "huawei", hauwei: "huawei", hawei: "huawei", huawey: "huawei", hwawei: "huawei",
+  samsum: "samsung", samsun: "samsung", samsong: "samsung", samsonk: "samsung", sansung: "samsung", samsug: "samsung", samsyng: "samsung",
+  galaksy: "galaxy", galacy: "galaxy", galxy: "galaxy", galaxi: "galaxy", gallaxy: "galaxy", galexy: "galaxy",
+  picksel: "pixel", piksel: "pixel", pixle: "pixel", pixl: "pixel", gogle: "google", googel: "google", gugle: "google", goggle: "google",
+  nrd: "nord", noord: "nord", wanplus: "oneplus", wonplus: "oneplus", oneplas: "oneplus",
+  raser: "razr", razer: "razr", rasr: "razr", makbuk: "macbook", makboek: "macbook", macboek: "macbook", mekbuk: "macbook",
+  nintando: "nintendo", nintedo: "nintendo", ninetendo: "nintendo", nintnedo: "nintendo", swich: "switch", switsch: "switch", svitch: "switch", sjwitch: "switch",
+  honer: "honor", onor: "honor", honnor: "honor", lenavo: "lenovo", lenvo: "lenovo", realmi: "realme", rielme: "realme", rialme: "realme",
+  azus: "asus", asis: "asus", experia: "xperia", xpiria: "xperia", exsperia: "xperia", soni: "sony", surfece: "surface", surfase: "surface", sufrace: "surface",
+  motorolla: "motorola", motorla: "motorola", motrola: "motorola", motoroola: "motorola", nokya: "nokia", noka: "nokia",
+  ari: "air", iar: "air", pormax: "pro max", prow: "pro", prp: "pro",
 };
 
 /**
@@ -54,8 +72,8 @@ export function fixTypos(query: string, vocabulary: Set<string>): string {
   return normalizeSearch(query).replace(/[a-z]{2,}/g, (run) => {
     if (known.some((w) => w.startsWith(run))) return run;
     if (SOUNDS[run]) return SOUNDS[run];
-    if (run.length < 4) return run;
-    const max = run.length >= 7 ? 2 : 1;
+    if (run.length < 3) return run;
+    const max = run.length >= 6 ? 2 : 1;
     let best = run;
     let bestDistance = max + 1;
     for (const w of known) {
@@ -268,13 +286,44 @@ function vocabularyOf(devices: SearchableDevice[]) {
   return v;
 }
 
-/** Matching devices for a query, ranked. */
+/** Look-alike digits typed for letters: "Pr0" → "Pro", "ult4" → "ulta". Only runs that start with two letters. */
+const leet = (q: string) => q.replace(/\b[a-z]{2,}[0-9]+[a-z0-9]*\b/gi, (w) => (/^[a-z]{2,}\d{1,2}$/i.test(w) && /^(?:pro|plus|ultra|mini|max|lite|fold|flip)/i.test(w.replace(/0/g, "o").replace(/1/g, "l")) ? w.replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s") : w));
+
+/** Terms that are a prefix of later words of the name, in order but not next to each other ("pixel fold", "iphone 15 max"). */
+function matchesLoose(terms: string[], device: SearchableDevice) {
+  const names = [device.name, ...device.aliases].map(words);
+  return names.some((n) => {
+    for (const brand of [[], ...device.brandNames.map(words)]) {
+      const hay = [...brand, ...n];
+      let at = 0;
+      if (terms.every((t) => { const i = hay.findIndex((w, j) => j >= at && w.startsWith(t)); at = i + 1; return i >= 0; })) return true;
+    }
+    return false;
+  });
+}
+
+/**
+ * Matching devices for a query, ranked. Client request 2026-12-20: any spelling a visitor may use ("aaifone", "Samsug",
+ * "PIXLE 8", "iphone-15", "ipad pro 13 inch") finds the right model. Capitals, accents and punctuation never matter
+ * (`normalizeSearch`); when nothing matches, the query is tried without "inch", with look-alike digits and finally
+ * with words skipped between the ones typed.
+ */
 export function searchDevices<T extends SearchableDevice>(devices: T[], query: string): T[] {
-  const spelled = fixSpelling(query);
-  const fixed = fixTypos(spelled, vocabularyOf(devices));
-  return rankDevices(
-    // The query as typed still counts, so a model number is never "corrected".
-    devices.filter((d) => matchesDevice(fixed, d) || matchesDevice(spelled, d)),
-    fixed,
-  );
+  const vocabulary = vocabularyOf(devices);
+  const attempt = (q: string, loose = false) => {
+    const spelled = fixSpelling(q);
+    const fixed = fixTypos(spelled, vocabulary);
+    const found = devices.filter((d) =>
+      loose ? matchesLoose(words(fixed), d) : matchesDevice(fixed, d) || matchesDevice(spelled, d),
+    );
+    return found.length ? rankDevices(found, fixed) : [];
+  };
+  // The query as typed still counts, so a model number is never "corrected".
+  const noInch = query.replace(/\b(?:inch|inches|inc|zoll)\b/gi, " ");
+  const tries: [string, boolean][] = [[query, false], [noInch, false], [leet(query), false], [query, true], [noInch, true], [leet(query), true]];
+  for (const [q, loose] of tries) {
+    const found = attempt(q, loose);
+    if (found.length) return found;
+  }
+  return [];
 }

@@ -44,6 +44,13 @@ expect("brand word in front", ids("samsung s25"), ["s25", "s25fe", "s25p", "s25u
 expect("'s25 u' is the Ultra", ids("s25 u"), ["s25u"]);
 expect("terms start a word (no A2161 for iPhone 16)", ids("iphone 16"), []);
 expect("plus sign", ids("s25+"), ["s25p"]);
+// Client request 2026-12-20: every spelling, capitals and punctuation finds the model.
+expect("spoken 'aaifon'", ids("AAIFON 13")[0], "13");
+expect("'eifon' and 'ajfoon'", [ids("eifon 13")[0], ids("ajfoon 13")[0]], ["13", "13"]);
+expect("capitals and hyphen", ids("IPhOnE-13")[0], "13");
+expect("brand glued to the model", ids("iPhone13mini"), ["13m"]);
+expect("typo in a short word", ids("samsung s25 ultr"), ["s25u"]);
+expect("'samsum' and 'galxy'", [ids("SAMSUM s25")[0], ids("galxy s25")[0]], ["s25", "s25"]);
 
 const letters = [
   dev("se", "iPhone SE 2022", "iPhone SE", apple),
