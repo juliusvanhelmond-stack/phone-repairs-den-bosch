@@ -654,6 +654,20 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
   );
   const results = useMemo(() => (query.trim() && !dismissed ? searchDevices(searchable, query) : null), [searchable, query, dismissed]);
   const showList = !dropdown || results !== null;
+  // A new query starts at the best match: the highlighted row (and so the scroll position) of the previous query
+  // must not carry over, or the list opens halfway down and hides the first results.
+  const [picked, setPicked] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
+  const firstId = results?.[0]?.id ?? "";
+  const active = results?.some((r) => r.id === picked) ? picked : firstId;
+  const typed = (v: string) => {
+    setQuery(v);
+    setPicked("");
+    setDismissed(false);
+  };
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: 0 });
+  }, [query]);
 
   const groups = useMemo(() => {
     const map = new Map<string, FinderDevice[]>();
@@ -678,6 +692,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
   return (
     <Command
       label={t("Zoek je model", "Find your model")} ref={boxRef}
+      value={active}
+      onValueChange={setPicked}
       loop
       // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
       shouldFilter={false}
@@ -696,7 +712,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
           <div className="min-w-0 flex-1">
             <Command.Input
               value={query}
-              onValueChange={(v) => { setQuery(v); setDismissed(false); }}
+              onValueChange={typed}
               onFocus={() => setDismissed(false)}
               placeholder={hero.title}
               aria-label={hero.title}
@@ -705,7 +721,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
             <span className="block truncate text-sm text-muted">{hero.hint}</span>
           </div>
           {query && (
-            <button type="button" aria-label={t("Zoekveld wissen", "Clear search")} onClick={() => setQuery("")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong hover:bg-accent hover:text-white">
+            <button type="button" aria-label={t("Zoekveld wissen", "Clear search")} onClick={() => typed("")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong hover:bg-accent hover:text-white">
               <X className="size-4" aria-hidden />
             </button>
           )}
@@ -717,16 +733,17 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       <div className="relative">
         <Command.Input
           value={query}
-          onValueChange={(v) => { setQuery(v); setDismissed(false); }}
+          onValueChange={typed}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
           className={cn("w-full bg-transparent pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]")}
         />
-        {query && <ClearSearch onClear={() => setQuery("")} />}
+        {query && <ClearSearch onClear={() => typed("")} />}
       </div>
       )}
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
+          ref={listRef}
           hidden={!showList}
           className={cn(
             "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",

@@ -221,7 +221,10 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
   const generationRank = new Map<string, number>();
   // Newest first (client request 2026-12-20): by release year, so a vague query ("mic", "macbook", "ipad air") starts with the
   // latest model. Without a year: the year in the name ("… 2023 M2"), else the year of the newer model before it in the menu.
-  const own = (d: T) => d.releaseYear || Number(/\b(20\d\d)\b/.exec(d.name)?.[1]) || 0;
+  // "iPhone 16e" is a variant of the 16, not a newer generation: it sorts under the base model's year.
+  const byName = new Map(devices.map((d) => [words(d.name).join(" "), d]));
+  const base = (d: T) => byName.get(words(d.name).join(" ").replace(/(\d)e\b/, "$1")) ?? d;
+  const own = (d: T): number => (base(d) !== d ? own(base(d)) : 0) || d.releaseYear || Number(/\b(20\d\d)\b/.exec(d.name)?.[1]) || 0;
   const genYear = new Map<string, number>();
   for (const d of devices) if (own(d)) genYear.set(`${d.brandId}|${generationOf(d.name)}`, Math.max(own(d), genYear.get(`${d.brandId}|${generationOf(d.name)}`) ?? 0));
   const year = new Map<string, number>();
@@ -231,7 +234,7 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     lastYear[d.brandId] = y;
     year.set(d.id, y);
   }
-  const gen = (d: T) => `${d.brandId}|${generationOf(d.name)}`;
+  const gen = (d: T) => `${d.brandId}|${generationOf(d.name).replace(/(\d)e$/, "$1")}`;
   devices.forEach((d) => {
     const g = gen(d);
     if (!generationRank.has(g)) generationRank.set(g, generationRank.size);
@@ -241,7 +244,7 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const n = words(d.name).join(" ");
     return q.length > 0 && d.brandNames.some((b) => [n, `${words(b).join(" ")} ${n}`].includes(q));
   };
-  const isBase = (d: T) => words(d.name).join(" ") === generationOf(d.name);
+  const isBase = (d: T) => words(d.name).join(" ") === generationOf(d.name) && !/\de$/.test(generationOf(d.name));
   // Client request 2026-12-13: "s" or "a5" means the Galaxy series, ahead of "SE", "Air", "Apple" and model numbers.
   const terms = words(query);
   const galaxy = (d: T) => {
@@ -260,7 +263,7 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     m: (d) => d.categoryId === "laptop" && d.brandId === "apple",
   };
   const xiaomi = (d: T) => terms.length === 1 && !!LETTER_FIRST[terms[0]]?.(d);
-  const byName = new Map(
+  const nameMatch = new Map(
     devices.map((d) => [d.id, matchesDevice(query, { ...d, name: d.name, aliases: d.aliases.filter((a) => !codeForms(a).length) })]),
   );
   // Typed in order from the name itself ("ipad pro" → iPad Pro) beats a match that needed the brand word dropped ("A20 Pro").
@@ -275,16 +278,16 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const sa = galaxy(a) ? 0 : 1;
     const sb = galaxy(b) ? 0 : 1;
     if (terms.length && sa !== sb) return sa - sb;
-    const na = byName.get(a.id) ? 0 : 1;
-    const nb = byName.get(b.id) ? 0 : 1;
+    const na = nameMatch.get(a.id) ? 0 : 1;
+    const nb = nameMatch.get(b.id) ? 0 : 1;
     if (na !== nb) return na - nb;
-    const ta = strict.get(a.id) ? 0 : 1;
-    const tb = strict.get(b.id) ? 0 : 1;
-    if (ta !== tb) return ta - tb;
     const pa = popularity(a);
     const pb = popularity(b);
     const differs = pa.findIndex((rank, i) => rank !== pb[i]);
     if (differs >= 0) return pa[differs] - pb[differs];
+    const ta = strict.get(a.id) ? 0 : 1;
+    const tb = strict.get(b.id) ? 0 : 1;
+    if (ta !== tb) return ta - tb;
     const ya = year.get(a.id)!;
     const yb = year.get(b.id)!;
     if (ya !== yb) return yb - ya;
