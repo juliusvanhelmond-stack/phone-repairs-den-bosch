@@ -1,14 +1,16 @@
 import { Link } from "@/components/i18n/link";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import aboutPhoto from "@/assets/photos/martijn-portrait.jpg";
+import portraitPhoto from "@/assets/photos/martijn-portrait.jpg";
+import bannerPhoto from "@/assets/photos/martijn-home.jpg";
 import workplacePhoto from "@/assets/photos/martijn-workplace.jpg";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Aura } from "@/components/ui/aura";
 import { getI18n } from "@/lib/i18n-server";
 
-export async function About({ withLink = true }: { withLink?: boolean }) {
+// newPhoto: the homepage shows the banner photo (2026-12-20); /over-ons keeps the old portrait here.
+export async function About({ withLink = true, newPhoto = true }: { withLink?: boolean; newPhoto?: boolean }) {
   const { t } = await getI18n();
   const facts = [
     { value: "±30 min", label: t("voor de meeste reparaties", "for most repairs") },
@@ -36,7 +38,7 @@ export async function About({ withLink = true }: { withLink?: boolean }) {
           </div>
           <div className="relative aspect-[5/4] overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-soft)] ring-1 ring-line max-md:hidden">
             <Image
-              src={aboutPhoto}
+              src={newPhoto ? bannerPhoto : portraitPhoto}
               alt={t(
                 "Martijn, eigenaar en technicus van Phone Repairs",
                 "Martijn, owner and technician of Phone Repairs",
@@ -44,7 +46,7 @@ export async function About({ withLink = true }: { withLink?: boolean }) {
               fill
               placeholder="blur"
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-[55%_35%]"
+              className={newPhoto ? "object-cover object-[50%_18%]" : "object-cover object-[55%_35%]"}
             />
           </div>
         </Reveal>

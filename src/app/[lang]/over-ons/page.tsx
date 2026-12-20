@@ -85,7 +85,7 @@ export default async function AboutPage() {
           </Reveal>
         </div>
       </section>
-      <About withLink={false} />
+      <About withLink={false} newPhoto={false} />
       <Trust />
       <Location />
       <FinalCta />
