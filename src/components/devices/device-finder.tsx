@@ -364,7 +364,6 @@ export function DeviceFinder({
             {step === "category" && (
               <div className="space-y-8">
                 <div>
-                <p className="mb-3 text-sm text-muted">{t("Kies je toestel", "Choose your device")}</p>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {categories.map((c) => {
                     return (
