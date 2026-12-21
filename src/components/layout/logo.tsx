@@ -70,7 +70,7 @@ export function Logo({
     >
       {site.logo ? (
         <>
-          <ChristmasHat className="top-[3%] left-[-9%] h-[40%] w-auto -scale-x-100 rotate-[-62deg]" />
+          <ChristmasHat className="top-[3%] left-[-4%] h-[40%] w-auto -scale-x-100 rotate-[-62deg]" />
           <Image
             src={
               tone === "light" && site.logo.light
