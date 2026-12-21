@@ -710,23 +710,23 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
             <Search className="size-5" aria-hidden />
           </span>
           <Search className="size-5 shrink-0 text-muted max-md:hidden" aria-hidden />
-          <div className="@container flex min-w-0 flex-1 flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-3">
+          <div className="@container min-w-0 flex-1"><div className="flex flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-3">
             <Command.Input
               value={query}
               onValueChange={typed}
               onFocus={() => setDismissed(false)}
               placeholder={hero.title}
               aria-label={hero.title}
-              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[9.5rem] @[22rem]:shrink-0")}
+              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[8.75rem] @[22rem]:shrink-0")}
             />
             {!query && (
               // Title and examples share one line (on very narrow screens the examples go below it); the last example drops out when the row is too narrow.
               <span className="block min-w-0 truncate text-sm text-muted">
                 {hero.hint.slice(0, hero.hint.lastIndexOf(","))}
-                <span className="hidden @[34rem]:inline">{hero.hint.slice(hero.hint.lastIndexOf(","))}</span>
+                <span className="hidden @[30.5rem]:inline">{hero.hint.slice(hero.hint.lastIndexOf(","))}</span>
               </span>
             )}
-          </div>
+          </div></div>
           {query && (
             <button type="button" aria-label={t("Zoekveld wissen", "Clear search")} onClick={() => typed("")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong hover:bg-accent hover:text-white">
               <X className="size-4" aria-hidden />
