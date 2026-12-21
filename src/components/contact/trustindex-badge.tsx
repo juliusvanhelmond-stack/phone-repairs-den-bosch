@@ -23,7 +23,7 @@ export function TrustindexBadge({ widgetId, className }: { widgetId: string; cla
       script.async = true;
       el.appendChild(script);
     };
-    // Wait for the first touch/scroll/key or 6 s, whichever comes first: the widget repaints the bar while PageSpeed is
+    // Wait for the first touch/scroll/key or 10 s, whichever comes first: the widget repaints the bar while PageSpeed is
     // still measuring (Speed Index 4.7 s on mobile, 2026-12-18). The "G" and the box are already in place.
     const events = ["pointerdown", "scroll", "keydown", "touchstart"] as const;
     function run() {
@@ -34,7 +34,7 @@ export function TrustindexBadge({ widgetId, className }: { widgetId: string; cla
       window.clearTimeout(timer);
       events.forEach((e) => window.removeEventListener(e, run));
     }
-    const timer = window.setTimeout(run, 6000);
+    const timer = window.setTimeout(run, 10000);
     events.forEach((e) => window.addEventListener(e, run, { once: true, passive: true }));
     return () => {
       cleanup();
