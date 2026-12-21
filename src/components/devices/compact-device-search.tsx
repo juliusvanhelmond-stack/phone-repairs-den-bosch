@@ -33,7 +33,7 @@ export function CompactDeviceSearch({ contact, hero = false }: { contact: Finder
   };
 
   return (
-    <div className={hero ? "mt-6 w-full md:mt-8 md:max-w-xl lg:mt-6" : "max-w-md"} onFocusCapture={load} onKeyDownCapture={load} onPointerEnter={load} onTouchStart={load}>
+    <div className={hero ? "mt-6 w-full md:mt-8 md:max-w-xl lg:mt-6 xl:max-w-[42rem]" : "max-w-md"} onFocusCapture={load} onKeyDownCapture={load} onPointerEnter={load} onTouchStart={load}>
       <ModelSearch
         compact={!hero}
         hero={hero ? { title: t("Zoek je toestel", "Find your device"), hint: t("Bijv. iPhone 15 Pro, Samsung S25 Ultra, Pixel 10 Pro", "E.g. iPhone 15 Pro, Samsung S25 Ultra, Pixel 10 Pro"), button: t("Zoek", "Search") } : undefined}
