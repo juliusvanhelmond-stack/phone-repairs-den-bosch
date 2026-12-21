@@ -10,9 +10,13 @@ import { getI18n } from "@/lib/i18n-server";
 export async function PopularBrands() {
   const { t } = await getI18n();
   return (
-    <section className="tone-grey py-10 max-sm:py-6 lg:pt-7 lg:pb-6">
-      <div className="container-page flex flex-col gap-8 max-sm:gap-4 lg:gap-14">
-        <p className="max-w-md text-sm leading-relaxed text-muted lg:mx-auto lg:max-w-sm lg:text-center lg:text-base">
+    <section className="tone-grey py-10 max-sm:py-6 lg:pt-11 lg:pb-6">
+      <div className="container-page flex flex-col gap-8 max-sm:gap-4 lg:gap-12">
+        {/* Desktop: the part of the band that shows on the first screen, between the Kiyoh and chat badges (client request 2026-12-21). */}
+        <p className="hidden text-center text-base font-semibold text-ink-soft lg:block">
+          {t("Eerlijk advies en vakkundige reparatie", "Honest advice and expert repair")}
+        </p>
+        <p className="max-w-md text-sm leading-relaxed text-muted">
           {t(
             "Reparaties voor alle gangbare merken. Kies je merk voor een overzicht van modellen.",
             "Repairs for all common brands. Choose your brand for an overview of models.",
