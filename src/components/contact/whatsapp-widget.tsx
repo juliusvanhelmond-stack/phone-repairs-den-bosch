@@ -129,7 +129,7 @@ if (!wa || !href) return null;
 
   return (
     // On mobile the action bar holds the WhatsApp button; the prompt opens just above it.
-    <div className="pointer-events-none fixed right-0 bottom-[calc(65px+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-11">
+    <div className="pointer-events-none fixed right-0 bottom-[calc(65px+env(safe-area-inset-bottom))] z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-11 lg:bottom-7">
       {/* Mobile: dim the page behind the open window; it sits flush on the action bar. */}
       {open && <div aria-hidden onClick={() => close(false)} className="pointer-events-auto fixed inset-x-0 top-0 bottom-[calc(65px+env(safe-area-inset-bottom))] -z-10 bg-black/55 md:hidden" />}
       <div
