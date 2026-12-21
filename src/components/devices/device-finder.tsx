@@ -363,21 +363,8 @@ export function DeviceFinder({
           >
             {step === "category" && (
               <div className="space-y-8">
-                {/* Direct model search first (client request 2026-10-19). */}
                 <div>
-                  <p className="mb-3 text-sm text-muted">{t("Zoek direct op merk, model, modelnaam of modelnummer", "Search by brand, model, model name or model number")}</p>
-                  <ModelSearch
-                    devices={devices}
-                    brands={brands}
-                    onSelect={(id) => chooseDevice(id)}
-                    onSelectRepair={chooseRepair}
-                    placeholder={t("Zoek je merk, model of modelnummer", "Search your brand, model or model number")}
-                    contact={contact}
-                    dropdown
-                  />
-                </div>
-                <div>
-                <p className="mb-3 text-sm text-muted">{t("Of kies je toestel", "Or choose your device")}</p>
+                <p className="mb-3 text-sm text-muted">{t("Kies je toestel", "Choose your device")}</p>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {categories.map((c) => {
                     return (
@@ -409,6 +396,19 @@ export function DeviceFinder({
                     );
                   })}
                 </div>
+                </div>
+                {/* Device choice first, model search below it (client request 2026-12-21). */}
+                <div>
+                  <p className="mb-3 text-sm text-muted">{t("Of zoek direct op merk, model, modelnaam of modelnummer", "Or search directly by brand, model, model name or model number")}</p>
+                  <ModelSearch
+                    devices={devices}
+                    brands={brands}
+                    onSelect={(id) => chooseDevice(id)}
+                    onSelectRepair={chooseRepair}
+                    placeholder={t("Zoek je merk, model of modelnummer", "Search your brand, model or model number")}
+                    contact={contact}
+                    dropdown
+                  />
                 </div>
               </div>
             )}
