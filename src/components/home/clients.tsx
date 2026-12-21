@@ -71,14 +71,17 @@ export async function Clients() {
     .map((b) => ({ key: b.id, id: b.id, name: b.name, href: brandPath(b.id) }));
   const apple = brands.find((b) => b.id === "apple");
   const appleLines = apple
-    ? (["smartphone", "tablet", "laptop"] as const)
-        .filter((c) => apple.categories.includes(c))
-        .map((c) => ({
-          key: `apple-${c}`,
-          id: apple.id,
-          name: brandLabel(apple.id, c),
-          href: `${brandPath(apple.id)}#${c}`,
-        }))
+    ? [
+        { key: "apple", id: apple.id, name: "Apple", href: brandPath(apple.id) },
+        ...(["smartphone", "tablet", "laptop"] as const)
+          .filter((c) => apple.categories.includes(c))
+          .map((c) => ({
+            key: `apple-${c}`,
+            id: apple.id,
+            name: brandLabel(apple.id, c),
+            href: `${brandPath(apple.id)}#${c}`,
+          })),
+      ]
     : [];
   const step = Math.ceil(others.length / Math.max(appleLines.length, 1));
   const bandBrands = others.flatMap((b, i) =>
@@ -157,6 +160,9 @@ export async function Clients() {
         className="tone-dark border-y border-white/10 bg-night"
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
+        <p className="container-page pt-5 text-center text-sm font-semibold tracking-wide text-white uppercase">
+          {t("Wij repareren o.a.", "Among others, we repair")}
+        </p>
         <div
           className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
           tabIndex={0}
