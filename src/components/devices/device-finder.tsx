@@ -1049,7 +1049,7 @@ function QualityPicker({
       const bar = document.querySelector<HTMLElement>(".hide-while-typing.fixed")?.offsetHeight ?? 0;
       const header = 76;
       const rect = el.getBoundingClientRect();
-      const room = window.innerHeight - bar - 12;
+      const room = window.innerHeight - bar - 64;
       const over = rect.bottom - room;
       // Taller than the free screen: bring its top just below the header instead.
       const top = rect.height > room - header ? rect.top - header : over;
