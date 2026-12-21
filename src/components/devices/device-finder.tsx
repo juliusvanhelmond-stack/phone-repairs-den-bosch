@@ -720,7 +720,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
               aria-label={hero.title}
               className="block h-7 w-full bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium"
             />
-            <span className="block truncate text-sm text-muted">{hero.hint}</span>
+            <span onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="block cursor-text truncate text-sm text-muted">{hero.hint}</span>
           </div>
           {query && (
             <button type="button" aria-label={t("Zoekveld wissen", "Clear search")} onClick={() => typed("")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong hover:bg-accent hover:text-white">
