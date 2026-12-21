@@ -98,7 +98,7 @@ export async function Clients() {
           <Link
             href={b.href}
             tabIndex={hidden ? -1 : undefined}
-            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
+            className="flex h-24 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
               <Image
@@ -133,7 +133,7 @@ export async function Clients() {
   return (
     <>
       <MarqueeSpeed />
-      <section className="py-10 lg:py-14" aria-labelledby="klanten-titel">
+      <section className="border-y border-transparent py-10 lg:py-14" aria-labelledby="klanten-titel">
         <div className="container-page">
           <h2
             id="klanten-titel"
@@ -157,14 +157,14 @@ export async function Clients() {
       </section>
       {/* Brands we repair: white marks on a dark band, running the other way. */}
       <section
-        className="tone-dark border-y border-white/10 bg-night"
+        className="tone-dark border-y border-white/10 bg-night py-10 lg:py-14"
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
-        <p className="container-page pt-5 text-center text-sm font-semibold tracking-wide text-white uppercase">
+        <p className="container-page text-center text-sm font-semibold tracking-wide text-white uppercase">
           {t("Wij repareren o.a.", "Among others, we repair")}
         </p>
         <div
-          className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+          className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
           tabIndex={0}
         >
           <div className="marquee-track marquee-reverse flex w-max">
