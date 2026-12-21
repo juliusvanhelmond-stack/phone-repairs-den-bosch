@@ -71,17 +71,14 @@ export async function Clients() {
     .map((b) => ({ key: b.id, id: b.id, name: b.name, href: brandPath(b.id) }));
   const apple = brands.find((b) => b.id === "apple");
   const appleLines = apple
-    ? [
-        { key: "apple", id: apple.id, name: "Apple", href: brandPath(apple.id) },
-        ...(["smartphone", "tablet", "laptop"] as const)
-          .filter((c) => apple.categories.includes(c))
-          .map((c) => ({
-            key: `apple-${c}`,
-            id: apple.id,
-            name: brandLabel(apple.id, c),
-            href: `${brandPath(apple.id)}#${c}`,
-          })),
-      ]
+    ? (["smartphone", "tablet", "laptop"] as const)
+        .filter((c) => apple.categories.includes(c))
+        .map((c) => ({
+          key: `apple-${c}`,
+          id: apple.id,
+          name: brandLabel(apple.id, c),
+          href: `${brandPath(apple.id)}#${c}`,
+        }))
     : [];
   const step = Math.ceil(others.length / Math.max(appleLines.length, 1));
   const bandBrands = others.flatMap((b, i) =>
@@ -98,7 +95,7 @@ export async function Clients() {
           <Link
             href={b.href}
             tabIndex={hidden ? -1 : undefined}
-            className="flex h-24 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
+            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
               <Image
@@ -133,7 +130,7 @@ export async function Clients() {
   return (
     <>
       <MarqueeSpeed />
-      <section className="border-y border-transparent py-10 lg:py-14" aria-labelledby="klanten-titel">
+      <section className="py-10 lg:py-14" aria-labelledby="klanten-titel">
         <div className="container-page">
           <h2
             id="klanten-titel"
@@ -157,14 +154,11 @@ export async function Clients() {
       </section>
       {/* Brands we repair: white marks on a dark band, running the other way. */}
       <section
-        className="tone-dark border-y border-white/10 bg-night py-10 lg:py-14"
+        className="tone-dark border-y border-white/10 bg-night"
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
-        <p className="container-page text-center text-sm font-semibold tracking-wide text-white uppercase">
-          {t("Wij repareren o.a.", "Among others, we repair")}
-        </p>
         <div
-          className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+          className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
           tabIndex={0}
         >
           <div className="marquee-track marquee-reverse flex w-max">
