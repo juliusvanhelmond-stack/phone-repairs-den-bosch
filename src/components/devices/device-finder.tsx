@@ -1053,10 +1053,27 @@ function QualityPicker({
       const over = rect.bottom - room;
       // Taller than the free screen: bring its top just below the header instead.
       const top = rect.height > room - header ? rect.top - header : over;
-      if (top > 0) window.scrollBy({ top, behavior: "smooth" });
+      if (top > 0) {
+        // Near the page bottom there is too little to scroll: add temporary room so the whole menu can come into view.
+        const spare = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        if (top > spare) {
+          const pad = Math.ceil(top - spare) + (parseFloat(document.body.style.paddingBottom) || 0);
+          document.body.style.paddingBottom = `${pad}px`;
+          document.body.dataset.menuPad = "1";
+        }
+        window.scrollBy({ top, behavior: "smooth" });
+      }
     }, 100);
     return () => clearTimeout(id);
   }, [open, rows]);
+  // Remove the extra room again when the menu closes.
+  useEffect(() => {
+    if (open) return;
+    if (document.body.dataset.menuPad) {
+      document.body.style.paddingBottom = "";
+      delete document.body.dataset.menuPad;
+    }
+  }, [open]);
   const price = (r: PriceOption) =>
     r.amount !== null ? formatEuro(r.amount, locale) : r.status === "expected" ? t("Binnenkort", "Coming soon") : t("Op aanvraag", "On request");
   const badge = "ml-1.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-[0.6875rem] font-semibold text-white";
