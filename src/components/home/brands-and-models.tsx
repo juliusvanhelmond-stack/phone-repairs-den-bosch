@@ -10,8 +10,8 @@ import { getI18n } from "@/lib/i18n-server";
 export async function PopularBrands() {
   const { t } = await getI18n();
   return (
-    <section className="tone-grey py-10 max-sm:py-6 lg:py-6">
-      <div className="container-page flex flex-col gap-8 max-sm:gap-4 lg:gap-14">
+    <section className="tone-grey py-10 max-sm:py-6 lg:pt-32 lg:pb-6">
+      <div className="container-page flex flex-col gap-8 max-sm:gap-4">
         <p className="max-w-md text-sm leading-relaxed text-muted lg:ml-48 min-[1600px]:ml-0">
           {t(
             "Reparaties voor alle gangbare merken. Kies je merk voor een overzicht van modellen.",
