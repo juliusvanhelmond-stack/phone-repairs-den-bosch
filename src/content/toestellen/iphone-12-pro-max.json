@@ -32,7 +32,7 @@
       ]
     },
     {
-      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een ander toestel)",
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerd toestel)",
       "price": "€155,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "label": "Batterij origineel pulled vervangen",
+      "label": "Batterij pulled vervangen (originele batterij afkomstig uit een gedemonteerd toestel)",
       "price": "€70,-",
       "repairId": "batterij-vervangen",
       "popular": true,
