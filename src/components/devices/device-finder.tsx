@@ -743,7 +743,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
           onValueChange={typed}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
-          className={cn("w-full bg-transparent pr-14 pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]")}
+          className={cn("w-full truncate bg-transparent pl-4 sm:pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
         />
         {query && <ClearSearch onClear={() => typed("")} />}
       </div>
