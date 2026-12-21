@@ -705,7 +705,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       )}
     >
       {hero ? (
-        <div className="relative flex items-center gap-3.5 px-5 py-4.5 md:py-3.5 md:pr-3.5">
+        <div onClick={(e) => { if (!(e.target as Element).closest("button")) e.currentTarget.querySelector("input")?.focus(); }} className="relative flex cursor-text items-center gap-3.5 px-5 py-4.5 md:py-3.5 md:pr-3.5">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white md:hidden">
             <Search className="size-5" aria-hidden />
           </span>
@@ -721,7 +721,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
             />
             {!query && (
               // Title and examples share one line (on very narrow screens the examples go below it); the last example drops out when the row is too narrow.
-              <span onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="block min-w-0 cursor-text truncate text-sm text-muted">
+              <span className="block min-w-0 truncate text-sm text-muted">
                 {hero.hint.slice(0, hero.hint.lastIndexOf(","))}
                 <span className="hidden @[34rem]:inline">{hero.hint.slice(hero.hint.lastIndexOf(","))}</span>
               </span>
