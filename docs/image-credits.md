@@ -87,7 +87,7 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
   /blog-post/flexible-hydrogel-screen-protectors.
 - `src/assets/page-icons/zakelijke-reparatie.png` and `src/assets/page-icons/accessoires.png`: illustrations sent by Martijn
   (e-mail 2026-12-06), trimmed and scaled; next to the titles of /veelgestelde-vragen/zakelijke-reparatie and /accessoires.
-- `src/assets/photos/hero-devices.png`: image of a phone, laptop and tablet with cracked screens, sent by Martijn
+- `src/assets/photos/hero-devices.png (original; the page uses the 544 px copy hero-devices-small.webp)`: image of a phone, laptop and tablet with cracked screens, sent by Martijn
   (e-mail 2026-12-10), trimmed to its transparent edges; beside the H1 of the mobile homepage hero, in place of the
   earlier iPhone photo. An illustration of the device types, not presented as the shop.
 

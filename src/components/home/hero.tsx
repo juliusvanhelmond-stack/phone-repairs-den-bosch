@@ -7,7 +7,7 @@ import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { ContentIcon } from "@/components/repairs/icon";
-import heroDevices from "@/assets/photos/hero-devices.png";
+import heroDevices from "@/assets/photos/hero-devices-small.webp";
 import { claims, localizeClaim } from "@/lib/catalog";
 import heroJson from "@/content/homepage.json";
 import type { Locale } from "@/lib/i18n";
@@ -62,8 +62,8 @@ export async function Hero() {
           <Image
             src={heroDevices}
             alt=""
-            sizes="clamp(9.775rem,34vw,17rem)"
-            quality={70}
+            // Pre-sized (544 px, 18 KB) and served as is: the image optimizer starts cold after every deploy and delayed the LCP.
+            unoptimized
             priority
             fetchPriority="high"
             className="pointer-events-none absolute top-0 right-0 w-[clamp(9.775rem,34vw,17rem)] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
