@@ -10,10 +10,10 @@ import { getI18n } from "@/lib/i18n-server";
 export async function PopularBrands() {
   const { t } = await getI18n();
   return (
-    <section className="tone-grey py-10 max-sm:py-6 lg:pt-11 lg:pb-6">
+    <section className="tone-grey py-10 max-sm:py-6 lg:pt-10 lg:pb-6">
       <div className="container-page flex flex-col gap-8 max-sm:gap-4 lg:gap-12">
         {/* Desktop: the part of the band that shows on the first screen, between the Kiyoh and chat badges (client request 2026-12-21). */}
-        <p className="hidden text-center text-base font-semibold text-ink-soft lg:block">
+        <p className="hidden text-center text-xl font-semibold text-ink-soft lg:block xl:text-2xl">
           {t("Eerlijk advies en vakkundige reparatie", "Honest advice and expert repair")}
         </p>
         <p className="max-w-md text-sm leading-relaxed text-muted">
