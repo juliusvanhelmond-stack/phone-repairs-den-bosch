@@ -710,18 +710,18 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
             <Search className="size-5" aria-hidden />
           </span>
           <Search className="size-5 shrink-0 text-muted max-md:hidden" aria-hidden />
-          <div className="@container flex min-w-0 flex-1 items-baseline gap-3">
+          <div className="@container flex min-w-0 flex-1 flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-3">
             <Command.Input
               value={query}
               onValueChange={typed}
               onFocus={() => setDismissed(false)}
               placeholder={hero.title}
               aria-label={hero.title}
-              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-[9.5rem] shrink-0")}
+              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[9.5rem] @[22rem]:shrink-0")}
             />
             {!query && (
-              // Title and examples share one line; the last example drops out when the row is too narrow.
-              <span onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="hidden min-w-0 cursor-text truncate text-sm text-muted @[22rem]:block">
+              // Title and examples share one line (on very narrow screens the examples go below it); the last example drops out when the row is too narrow.
+              <span onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="block min-w-0 cursor-text truncate text-sm text-muted">
                 {hero.hint.slice(0, hero.hint.lastIndexOf(","))}
                 <span className="hidden @[34rem]:inline">{hero.hint.slice(hero.hint.lastIndexOf(","))}</span>
               </span>
