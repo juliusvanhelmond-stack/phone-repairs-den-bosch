@@ -30,9 +30,10 @@ export async function Hero() {
   const text = heroText(locale);
   const icons = pointIcons();
   return (
-    <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:pt-[4.5rem]">
+    <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:flex lg:min-h-[calc(100svh-10.25rem)] lg:flex-col lg:justify-center lg:pt-[4.5rem]">
       <Aura variant="hero" />
-      <div className="container-page grid grid-cols-1 items-center gap-6 pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6">
+      {/* Desktop: the hero fills the first screen so the brand buttons start just below the fold (client request 2026-12-21). */}
+      <div className="container-page grid w-full grid-cols-1 items-center gap-6 pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6">
         <div className="relative min-w-0 max-w-2xl">
           {/* The page's H1 carries the keyword the current homepage ranks on (SEO audit HV Media). */}
           {/* Phones: title and subline in one column beside the devices image, so no text runs behind the image at any
