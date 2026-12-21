@@ -71,14 +71,17 @@ export async function Clients() {
     .map((b) => ({ key: b.id, id: b.id, name: b.name, href: brandPath(b.id) }));
   const apple = brands.find((b) => b.id === "apple");
   const appleLines = apple
-    ? (["smartphone", "tablet", "laptop"] as const)
-        .filter((c) => apple.categories.includes(c))
-        .map((c) => ({
-          key: `apple-${c}`,
-          id: apple.id,
-          name: brandLabel(apple.id, c),
-          href: `${brandPath(apple.id)}#${c}`,
-        }))
+    ? [
+        { key: "apple", id: apple.id, name: "Apple", href: brandPath(apple.id) },
+        ...(["smartphone", "tablet", "laptop"] as const)
+          .filter((c) => apple.categories.includes(c))
+          .map((c) => ({
+            key: `apple-${c}`,
+            id: apple.id,
+            name: brandLabel(apple.id, c),
+            href: `${brandPath(apple.id)}#${c}`,
+          })),
+      ]
     : [];
   const step = Math.ceil(others.length / Math.max(appleLines.length, 1));
   const bandBrands = others.flatMap((b, i) =>
