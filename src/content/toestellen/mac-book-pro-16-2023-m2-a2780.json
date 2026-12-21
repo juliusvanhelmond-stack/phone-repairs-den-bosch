@@ -21,6 +21,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel pulled",
@@ -30,11 +31,13 @@
     },
     {
       "label": "Scherm unit (complete bovenkant) vervangen origineel Apple service pack",
-      "price": "€1120,-",
+      "price": "€995,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": [
         {
           "text": "origineel Apple service pack",
@@ -48,7 +51,9 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -57,7 +62,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -66,7 +73,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -75,7 +84,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -84,7 +95,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -93,7 +106,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -102,7 +117,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -111,7 +128,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -120,7 +139,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -129,7 +150,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
