@@ -743,13 +743,14 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
           </button>
         </div>
       ) : (
-      <div className="relative">
+      <div className={cn("relative", !compact && "flex items-center pl-4 sm:pl-[1.125rem]")}>
+        {!compact && <Search className="size-5 shrink-0 text-[#767676] dark:text-[#a3a3a3]" aria-hidden />}
         <Command.Input
           value={query}
           onValueChange={typed}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
-          className={cn("w-full truncate bg-transparent pl-4 sm:pl-[1.125rem] text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
+          className={cn("w-full truncate bg-transparent", compact ? "pl-4 sm:pl-[1.125rem]" : "pl-3", "text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
         />
         {query && <ClearSearch onClear={() => typed("")} />}
       </div>
