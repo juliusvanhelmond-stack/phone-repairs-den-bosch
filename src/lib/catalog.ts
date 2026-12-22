@@ -193,15 +193,15 @@ export type FinderChip = {
 
 const OUTER = "buiten";
 
-/** Foldables (client request 2026-12-18): outer screen, inner screen, battery, then back and the rest, each with its own price. */
+/** Foldables (client request 2026-12-18): outer screen, inner screen, back, battery, then the rest, each with its own price. */
 function foldChips(d: DeviceModel): FinderChip[] | undefined {
   if (d.art !== "phone-foldable" && d.art !== "phone-flip") return;
   const specs: Omit<FinderChip, "from" | "multi">[] = [
     { id: "buiten", repairId: "scherm-vervangen", include: OUTER },
     { id: "buiten", repairId: "achterkant-vervangen", include: OUTER },
     { id: "binnen", repairId: "scherm-vervangen", include: "binnen" },
-    { id: "batterij", repairId: "batterij-vervangen" },
     { id: "achterkant", repairId: "achterkant-vervangen", exclude: OUTER },
+    { id: "batterij", repairId: "batterij-vervangen" },
     { id: "oplaadpoort", repairId: "oplaadpoort-repareren" },
   ];
   return specs.flatMap((c) => {

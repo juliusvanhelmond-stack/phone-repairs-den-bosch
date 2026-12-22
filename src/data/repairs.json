@@ -44,7 +44,7 @@
       "tablet",
       "laptop"
     ],
-    "order": 2,
+    "order": 3,
     "popular": true,
     "advice": [
       "Bij een opgezwollen batterij: niet opladen en niet meer gebruiken. Neem direct contact op."
@@ -72,7 +72,7 @@
       "smartphone",
       "tablet"
     ],
-    "order": 3,
+    "order": 4,
     "popular": true,
     "advice": [],
     "sources": [
@@ -154,7 +154,7 @@
     "categories": [
       "smartphone"
     ],
-    "order": 4,
+    "order": 2,
     "popular": true,
     "advice": [],
     "sources": [
