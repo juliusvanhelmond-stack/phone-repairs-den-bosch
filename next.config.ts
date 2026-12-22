@@ -73,7 +73,8 @@ const nextConfig: NextConfig = {
         destination: "/keystatic/branch/claude%2Fvigilant-archimedes-gadg6d/:path*",
         permanent: false,
       },
-      { source: "/oppporeparatiedenbosch", destination: "/oppo-reparatie-den-bosch", permanent: true },{ source: "/en/oppporeparatiedenbosch", destination: "/en/oppo-reparatie-den-bosch", permanent: true },...legacyRedirects(),
+      { source: "/oppporeparatiedenbosch", destination: "/oppo-reparatie-den-bosch", permanent: true },{ source: "/en/oppporeparatiedenbosch", destination: "/en/oppo-reparatie-den-bosch", permanent: true },{ source: "/en/repairs/oneplus/:model(oneplus-nord|oneplus-nord-(?:2|2t|3|ce|ce2|ce2-lite|ce3-lite|ce4-lite|n10|n100))", destination: "/en/repairs/oneplus", statusCode: 301 },
+      ...legacyRedirects(),
     ];
   },
   async headers() {
