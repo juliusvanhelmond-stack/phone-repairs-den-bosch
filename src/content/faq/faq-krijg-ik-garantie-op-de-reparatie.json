@@ -1,6 +1,6 @@
 {
   "question": "Krijg ik garantie op de reparatie?",
-  "answer": "De garantietermijn verschilt per reparatie. Op de meeste reparaties en alle schermreparaties krijg je 12 maanden garantie. Voor batterijen geldt 12 maanden en voor moederbordreparaties 60 dagen. Bij waterschade is er nooit sprake van garantie.",
+  "answer": "Op de meeste reparaties krijg je 12 maanden garantie, op het vervangen onderdeel. Voor moederbordreparaties geldt 60 dagen. Bij waterschade reparaties is er nooit sprake van garantie.",
   "order": 12,
   "repairIds": [
     "scherm-vervangen",
