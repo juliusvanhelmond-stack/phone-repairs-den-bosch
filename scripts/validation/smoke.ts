@@ -307,7 +307,7 @@ async function main() {
   await check("device finder: completed steps are clickable", async () => {
     const finder = page.locator("#toestel-zoeken");
     await finder.getByRole("button", { name: /Terug naar stap 1/ }).click();
-    await finder.getByRole("heading", { name: "Wat wil je laten repareren?" }).waitFor();
+    await finder.getByRole("heading", { name: "Welk apparaat heeft een reparatie nodig?" }).waitFor();
   });
 
   await check("device finder: deep link restores selection", async () => {

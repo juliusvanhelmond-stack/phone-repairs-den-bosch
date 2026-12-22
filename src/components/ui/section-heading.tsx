@@ -32,7 +32,7 @@ export function SectionHeading({
       {intro && (
         <p
           className={cn(
-            "mt-5 text-lg leading-relaxed text-pretty",
+            "mt-5 text-lg leading-relaxed text-pretty whitespace-pre-line",
             tone === "dark" ? "text-neutral-300" : "text-muted",
           )}
         >

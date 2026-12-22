@@ -241,7 +241,7 @@ export function DeviceFinder({
   ].filter(Boolean) as { label: string; onClick?: () => void }[];
 
   const headings: Record<Step, string> = {
-    category: t("Wat wil je laten repareren?", "What needs repairing?"),
+    category: t("Welk apparaat heeft een reparatie nodig?", "Which device needs a repair?"),
     brand:
       category?.id === "console"
         ? t("Welk Nintendo-toestel heb je?", "Which Nintendo device do you have?")

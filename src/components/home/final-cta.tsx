@@ -15,7 +15,7 @@ export async function FinalCta({
   message?: string;
 }) {
   const { t } = await getI18n();
-  title ??= t("Klaar om je toestel te laten repareren?", "Ready to have your device repaired?");
+  title ??= t("Wil je je toestel laten repareren?", "Would you like to have your device repaired?");
   body ??= t(
     "Stuur ons een WhatsApp of bel voor een afspraak. De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt.",
     "Send us a WhatsApp or call for an appointment. Most repairs are done within 30 minutes while you watch.",

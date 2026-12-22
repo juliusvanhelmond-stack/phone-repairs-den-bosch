@@ -17,18 +17,18 @@ const stepsFor = (t: Translate) => [
   },
   {
     n: "2",
-    title: t("Maak een afspraak", "Make an appointment"),
+    title: t("Plan je afspraak", "Plan your appointment"),
     body: t(
-      "Er wordt op afspraak gewerkt. Stuur een WhatsApp of bel, dan plannen we samen een dag en tijdstip in zodat het jou uitkomt.",
-      "We work by appointment. Send a WhatsApp or call, and we will plan a day and time together that works for you.",
+      "Stuur een WhatsApp-bericht of bel even, dan plannen we samen een afspraak in op een moment dat het jou uitkomt.",
+      "Send a WhatsApp message or give us a call, and together we will schedule an appointment at a time that suits you.",
     ),
   },
   {
     n: "3",
     title: t("Laat je toestel repareren", "Have your device repaired"),
     body: t(
-      "Je kijkt mee terwijl je toestel wordt gerepareerd. De meeste reparaties zijn binnen 30 minuten klaar, sommige duren langer.",
-      "You watch while your device is repaired. Most repairs are done within 30 minutes, some take longer.",
+      "Je kijkt mee terwijl je toestel wordt gerepareerd. De meeste reparaties zijn binnen 30 minuten klaar.",
+      "You watch while your device is repaired. Most repairs are done within 30 minutes.",
     ),
   },
 ];
@@ -41,7 +41,7 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
       <div className="container-page">
         {withHeading && (
           <Reveal>
-            <SectionHeading title={t("Jouw reparatie, in drie stappen", "Your repair, in three steps")} align="center" />
+            <SectionHeading title={t("Een professionele reparatie, eenvoudig geregeld", "A professional repair, simply arranged")} align="center" />
           </Reveal>
         )}
         <ol className={cn("relative grid gap-10 md:grid-cols-3 md:gap-8", withHeading && "mt-14")}>
