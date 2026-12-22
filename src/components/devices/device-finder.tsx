@@ -705,11 +705,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       )}
     >
       {hero ? (
-        <div onClick={(e) => { if (!(e.target as Element).closest("button")) e.currentTarget.querySelector("input")?.focus(); }} className="relative flex cursor-text items-center gap-3.5 px-5 py-4.5 md:py-3.5 md:pr-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white md:hidden">
-            <Search className="size-5" aria-hidden />
-          </span>
-          <Search className="size-5 shrink-0 text-muted max-md:hidden" aria-hidden />
+        <div onClick={(e) => { if (!(e.target as Element).closest("button")) e.currentTarget.querySelector("input")?.focus(); }} className="relative flex cursor-text items-center gap-3.5 py-4.5 pl-5 pr-3.5 md:py-3.5">
           <div className="@container min-w-0 flex-1"><div className="flex flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-3">
             <Command.Input
               value={query}
@@ -732,8 +728,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
               <X className="size-4" aria-hidden />
             </button>
           )}
-          <button type="button" tabIndex={-1} onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="inline-flex h-11 shrink-0 items-center rounded-xl bg-accent px-5 font-semibold text-white transition-colors hover:bg-accent-strong max-md:hidden">
-            {hero.button}
+          <button type="button" tabIndex={-1} aria-label={hero.button} onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-strong">
+            <Search className="size-5" aria-hidden />
           </button>
         </div>
       ) : (
