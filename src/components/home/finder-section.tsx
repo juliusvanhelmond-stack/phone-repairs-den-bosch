@@ -17,7 +17,7 @@ export async function FinderSection() {
           <SectionHeading
             eyebrow={t("Toestel zoeken", "Find your device")}
             title={t("Wat kost jouw reparatie?", "What does your repair cost?")}
-            intro={t("Selecteer je toestel en de gewenste reparatie. Je ziet direct de prijs, inclusief montage en btw.", "Select your device and the repair you need. You see the price straight away, including fitting and VAT.")}
+            intro={t("Selecteer je toestel en de gewenste reparatie.\nJe ziet direct de prijs, inclusief montage en btw.", "Select your device and the repair you need.\nYou see the price straight away, including fitting and VAT.")}
             className="mb-10 lg:mb-12"
           />
         </Reveal>
