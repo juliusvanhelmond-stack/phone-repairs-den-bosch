@@ -22,6 +22,7 @@ import {
 
 import categoriesJson from "@/data/categories.json";
 import brandsJson from "@/data/brands.json";
+import { SIM_HOLDER } from "@/lib/utils";
 import repairsJson from "@/data/repairs.json";
 // Devices and price lists: merged from the CMS files in src/content/toestellen by `npm run content`.
 import priceListsJson from "@/data/generated/price-lists.json";
@@ -62,7 +63,11 @@ const brandById = new Map(brands.map((b) => [b.id, b]));
 const categoryById = new Map(categories.map((c) => [c.id, c]));
 const repairBySlug = new Map(repairs.map((r) => [r.slug, r]));
 const deviceByPath = new Map(devices.map((d) => [`${d.brandId}/${d.slug}`, d]));
-const priceListByDevice = new Map(priceLists.map((l) => [l.deviceId, l]));
+// The SIM card holder and then "Software herstellen" are always the last rows (client requests 2026-12-22), wherever the CMS has them.
+const tail = (r: PriceRow) => (/software herstel/i.test(r.label) ? 2 : SIM_HOLDER.test(r.label) ? 1 : 0);
+const priceListByDevice = new Map(
+  priceLists.map((l) => [l.deviceId, { ...l, rows: [...l.rows].sort((a, b) => tail(a) - tail(b)) }]),
+);
 
 export const getBrand = (id: string): Brand | undefined => brandById.get(id);
 export const getCategory = (id: string): DeviceCategory | undefined => categoryById.get(id);
