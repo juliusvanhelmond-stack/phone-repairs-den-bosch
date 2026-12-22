@@ -638,7 +638,7 @@ const [dismissed, setDismissed] = useState(false);
 // Loupe tapped with an empty field: the newest phones per brand (client request 2026-12-22, 2 per brand).
 const [showLatest, setShowLatest] = useState(false);
 const boxRef = useRef<HTMLDivElement>(null);
-useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* the quality menu is portalled outside the box */ if (!boxRef.current?.contains(t) && !t.closest("[data-radix-popper-content-wrapper]")) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
+useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if (!t.closest("[data-loupe]")) setShowLatest(false); /* the quality menu is portalled outside the box */ if (!boxRef.current?.contains(t) && !t.closest("[data-radix-popper-content-wrapper]")) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
   const brandById = useMemo(() => new Map(brands.map((b) => [b.id, b])), [brands]);
   const labelOf = useCallback(
     (d: FinderDevice) => {
@@ -716,14 +716,14 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
     >
       {hero ? (
         <div onClick={(e) => { if (!(e.target as Element).closest("button")) e.currentTarget.querySelector("input")?.focus(); }} className="relative flex cursor-text items-center gap-3.5 py-4.5 pl-5 pr-3.5 md:py-3.5">
-          <div className="@container min-w-0 flex-1"><div className="flex flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-3">
+          <div className="@container min-w-0 flex-1"><div className="flex flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-2">
             <Command.Input
               value={query}
               onValueChange={typed}
               onFocus={() => setDismissed(false)}
               placeholder={hero.title}
               aria-label={hero.title}
-              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[8.75rem] @[22rem]:shrink-0")}
+              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[7.25em] @[22rem]:shrink-0")}
             />
             {!query && (
               // Title and examples share one line (on very narrow screens the examples go below it); the last example drops out when the row is too narrow.
@@ -738,7 +738,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
               <X className="size-4" aria-hidden />
             </button>
           )}
-          <button type="button" tabIndex={-1} aria-label={hero.button} onClick={(e) => { if (!query.trim()) { setShowLatest(true); setDismissed(false); } e.currentTarget.parentElement?.querySelector("input")?.focus(); }} className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-strong">
+          <button type="button" data-loupe tabIndex={-1} aria-label={hero.button} onClick={(e) => { if (!query.trim()) { setShowLatest(true); setDismissed(false); } e.currentTarget.parentElement?.querySelector("input")?.focus(); }} className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-strong">
             <Search className="size-5" aria-hidden />
           </button>
         </div>
