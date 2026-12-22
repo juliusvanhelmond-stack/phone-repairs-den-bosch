@@ -635,6 +635,8 @@ export function ModelSearch({
   const { t } = useI18n();
   const [query, setQuery] = useState("");
 const [dismissed, setDismissed] = useState(false);
+// Loupe tapped with an empty field: the newest phones per brand (client request 2026-12-22, 2 per brand).
+const [showLatest, setShowLatest] = useState(false);
 const boxRef = useRef<HTMLDivElement>(null);
 useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* the quality menu is portalled outside the box */ if (!boxRef.current?.contains(t) && !t.closest("[data-radix-popper-content-wrapper]")) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
   const brandById = useMemo(() => new Map(brands.map((b) => [b.id, b])), [brands]);
@@ -653,7 +655,14 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
       })),
     [devices, brandById, labelOf],
   );
-  const results = useMemo(() => (query.trim() && !dismissed ? searchDevices(searchable, query) : null), [searchable, query, dismissed]);
+  const latest = useMemo(
+    () => brands.flatMap((b) => devices.filter((d) => d.brandId === b.id && d.categoryId === "smartphone" && d.art !== "phone-foldable" && !/fold|flip/i.test(d.name)).slice(0, 2)),
+    [brands, devices],
+  );
+  const results = useMemo(
+    () => (dismissed ? null : query.trim() ? searchDevices(searchable, query) : showLatest ? latest : null),
+    [searchable, query, dismissed, showLatest, latest],
+  );
   const showList = !dropdown || results !== null;
   // A new query starts at the best match: the highlighted row (and so the scroll position) of the previous query
   // must not carry over, or the list opens halfway down and hides the first results.
@@ -663,6 +672,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
   const active = results?.some((r) => r.id === picked) ? picked : firstId;
   const typed = (v: string) => {
     setQuery(v);
+    setShowLatest(false);
     setPicked("");
     setDismissed(false);
   };
@@ -728,7 +738,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; /* 
               <X className="size-4" aria-hidden />
             </button>
           )}
-          <button type="button" tabIndex={-1} aria-label={hero.button} onClick={(e) => e.currentTarget.parentElement?.querySelector("input")?.focus()} className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-strong">
+          <button type="button" tabIndex={-1} aria-label={hero.button} onClick={(e) => { if (!query.trim()) { setShowLatest(true); setDismissed(false); } e.currentTarget.parentElement?.querySelector("input")?.focus(); }} className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-strong">
             <Search className="size-5" aria-hidden />
           </button>
         </div>
