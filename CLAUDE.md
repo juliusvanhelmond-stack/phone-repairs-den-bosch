@@ -42,6 +42,8 @@ version differs from older training data — check `node_modules/next/dist/docs/
 - Publishing (2026-11-07, Vercel costs): production commits that only change CMS content (`src/content/`, `public/images/toestellen|blog/`) are skipped by `scripts/vercel/ignore-build.mjs` (vercel.json `ignoreCommand`); a daily Vercel Cron (`/api/cron/publish`, 10:00 Amsterdam) calls the deploy hook (`DEPLOY_HOOK_URL`, guarded by `CRON_SECRET`) to publish them. Code changes still build at once; a commit message with `[publiceer]` forces a build. When the last commit you push is content-only (e.g. a merge of only CMS commits), add `[publiceer]` if it must go live now.
 - `scripts/{discovery,migration,validation,lib}` — migration pipeline and QA tooling (run with tsx).
 
+- Client request 2026-12-22: on the site every part of a non-Apple device reads "… (origineel <merk> service pack, zoals <merk> vereist)" (Poco: "zoals Xiaomi vereist"). Added at display time (`servicePackLabel` in `src/lib/utils.ts`), so CMS labels need not type it; services (software, cleaning, board diagnosis) get none.
+
 ## Content-preservation rules (non-negotiable)
 1. Never invent prices, warranty terms, reviews, ratings, opening hours or appointment slots.
 2. Every record from the old site keeps its source URL (`sources[]`, `legacyUrls[]`); unknown fields go to `extra`.

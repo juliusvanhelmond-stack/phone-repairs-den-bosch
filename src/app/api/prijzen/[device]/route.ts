@@ -1,4 +1,4 @@
-import { devices, getPriceList } from "@/lib/catalog";
+import { devices, getBrand, getPriceList } from "@/lib/catalog";
 import { badgeLinks, priceRowsDisplay } from "@/lib/utils";
 
 /**
@@ -29,7 +29,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ dev
   const list = getPriceList(device);
   const model = devices.find((d) => d.id === device);
   if (!list || !model) return Response.json([], { status: 404 });
-  const rows: FinderPriceRow[] = priceRowsDisplay(list.rows).flatMap((r) =>
+  const rows: FinderPriceRow[] = priceRowsDisplay(list.rows, getBrand(model.brandId)!).flatMap((r) =>
     r.repairId ? [{ repairId: r.repairId, label: r.label, original: r.original, softOled: !!r.softOled, amount: r.amount, status: r.status, popular: !!r.popular, badges: badgeLinks(r, model) }] : [],
   );
   return Response.json(rows);
