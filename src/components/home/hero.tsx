@@ -32,8 +32,10 @@ export async function Hero() {
   return (
     <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:flex lg:min-h-[calc(100svh-11.5rem)] lg:flex-col lg:justify-center lg:pt-[4.5rem]">
       <Aura variant="hero" />
+      {/* Landscape windows of 768-1023px (iPhone Duo open with the Safari sidebar) keep the photo on the right
+          (client, 2026-12-22); portrait tablets stay stacked. */}
       {/* Desktop: the hero fills the first screen so the brand buttons start the dark brands band peeks in 7rem with the Kiyoh and chat badges centred in it, brand buttons just below the fold (client request 2026-12-21). */}
-      <div className="container-page grid w-full grid-cols-1 items-center gap-6 pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6">
+      <div className="container-page grid w-full grid-cols-1 items-center gap-6 pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6 md:max-lg:landscape:grid-cols-[1.25fr_1fr] md:max-lg:landscape:items-start">
         <div className="relative min-w-0 max-w-2xl">
           {/* The page's H1 carries the keyword the current homepage ranks on (SEO audit HV Media). */}
           {/* Phones: title and subline in one column beside the devices image, so no text runs behind the image at any
@@ -53,7 +55,7 @@ export async function Hero() {
           </div>
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           {/* The CMS heading: the big line from md. Phones show their own subline under the H1 (text colour, mail 2026-12-11). */}
-          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
+          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)] md:max-lg:landscape:text-[clamp(2rem,4.4vw,2.5rem)]">
             <span className="max-md:hidden">{text.heading}</span>
             {/* Phones only, instead of the heading (client request 2026-12-22). */}
             <span className="md:hidden">
@@ -117,8 +119,8 @@ export async function Hero() {
         </div>
 
         {/* The photo of Martijn stays on tablet and desktop; phones get the compact hero (client request 2026-12-06). */}
-        <div className="relative mt-4 max-md:hidden lg:mt-0 lg:pl-6">
-          <div className="relative aspect-square overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line sm:aspect-[5/4] lg:aspect-[6/5]">
+        <div className="relative mt-4 max-md:hidden lg:mt-0 lg:pl-6 md:max-lg:landscape:mt-0">
+          <div className="relative aspect-square overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line sm:aspect-[5/4] lg:aspect-[6/5] md:max-lg:landscape:aspect-[4/5]">
             <Image
               src={heroPhoto}
               alt={t(
