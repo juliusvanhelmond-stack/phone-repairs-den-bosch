@@ -41,7 +41,7 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
       <div className="container-page">
         {withHeading && (
           <Reveal>
-            <SectionHeading title={t("Zo werkt een reparatie bij Phone Repairs", "How a repair works at Phone Repairs")} align="center" />
+            <SectionHeading title={t("Jouw reparatie, in drie stappen", "Your repair, in three steps")} align="center" />
           </Reveal>
         )}
         <ol className={cn("relative grid gap-10 md:grid-cols-3 md:gap-8", withHeading && "mt-14")}>

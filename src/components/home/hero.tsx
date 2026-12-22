@@ -69,7 +69,7 @@ export async function Hero() {
             className="pointer-events-none absolute top-0 right-0 w-[clamp(9.775rem,34vw,17rem)] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           </div>
-          <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
+          <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden whitespace-pre-line sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
             {text.intro}
           </p>
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
