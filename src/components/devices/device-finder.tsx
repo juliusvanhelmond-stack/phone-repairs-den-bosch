@@ -558,8 +558,8 @@ function ChoiceCard({
 /** The most asked-for repairs, shown with their "vanaf" price in the search results (client request 2026-12-07). */
 const QUICK_REPAIRS = [
   { id: "scherm-vervangen", nl: "Scherm", en: "Screen" },
-  { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
   { id: "achterkant-vervangen", nl: "Achterkant", en: "Back cover" },
+  { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
 ] as const;
 /** Single-colour marks like the brand band: black, white in the dark theme (client request 2026-12-18). */
 const BRAND_LOGO_COLORS: Record<string, string> = {
