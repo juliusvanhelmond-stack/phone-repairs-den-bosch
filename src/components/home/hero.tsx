@@ -56,7 +56,7 @@ export async function Hero() {
           <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
             {text.heading}
             {/* Phones only (client request 2026-12-22). */}
-            <span className="md:hidden">. {t("Meeste reparaties klaar binnen 30 minuten", "Most repairs ready within 30 minutes")}</span>
+            <span className="md:hidden">. {t("De meeste reparaties zijn klaar binnen 30 minuten", "Most repairs ready within 30 minutes")}</span>
           </p>
           </div>
           {/* Phones: a phone, laptop and tablet beside the title (image sent by the client, 2026-12-10; it replaced the
