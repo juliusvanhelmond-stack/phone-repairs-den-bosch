@@ -52,11 +52,16 @@ export async function Hero() {
             <span className="hidden text-sm text-muted md:inline">· {t("op afspraak", "by appointment")}</span>
           </div>
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
-          {/* The CMS heading: the big line from md, the subline under the H1 on phones (text colour, mail 2026-12-11). */}
+          {/* The CMS heading: the big line from md. Phones show their own subline under the H1 (text colour, mail 2026-12-11). */}
           <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
-            {text.heading}
-            {/* Phones only (client request 2026-12-22). */}
-            <span className="md:hidden">. {t("De meeste reparaties zijn klaar binnen 30 minuten", "Most repairs ready within 30 minutes")}</span>
+            <span className="max-md:hidden">{text.heading}</span>
+            {/* Phones only, instead of the heading (client request 2026-12-22). */}
+            <span className="md:hidden">
+              {t(
+                "Je toestel wordt professioneel en zorgvuldig gerepareerd terwijl je meekijkt. Zo weet je precies wat er met je toestel gebeurt en kun je het in de meeste gevallen binnen 30 minuten weer gebruiken.",
+                "Your device is repaired professionally and carefully while you watch. That way you know exactly what happens to it, and in most cases you can use it again within 30 minutes.",
+              )}
+            </span>
           </p>
           </div>
           {/* Phones: a phone, laptop and tablet beside the title (image sent by the client, 2026-12-10; it replaced the
