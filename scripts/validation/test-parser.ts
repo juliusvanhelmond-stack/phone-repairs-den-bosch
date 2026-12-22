@@ -3,6 +3,7 @@
  * Usage: npm run test:parser
  */
 import { readFileSync } from "node:fs";
+import { servicePackLabel } from "../../src/lib/utils";
 import { join } from "node:path";
 import { parseRobots } from "../lib/http";
 import { matchDevice, matchRepair } from "../lib/match";
@@ -47,6 +48,20 @@ expect("robots parsing", parseRobots("User-agent: *\nDisallow: /wp-admin/\nAllow
   allow: ["/wp-admin/admin-ajax.php"],
   sitemaps: ["https://x/sitemap.xml"],
 });
+
+// Service pack note on every non-Apple part (client request 2026-12-22).
+{
+  const poco = { id: "poco", name: "Poco" };
+  const note = "(origineel Poco service pack, zoals Xiaomi vereist)";
+  const is = (label: string, repairId: string, want: string) => {
+    const got = servicePackLabel(label, repairId, poco);
+    if (got !== want) throw new Error(`servicePackLabel: ${got} != ${want}`);
+  };
+  is("Batterij origineel vervangen", "batterij-vervangen", `Batterij vervangen ${note}`);
+  is("Scherm vervangen origineel Poco service pack, zoals Xiaomi vereist", "scherm-vervangen", `Scherm vervangen ${note}`);
+  is("Software herstellen", "overige-reparaties", "Software herstellen");
+  if (servicePackLabel("Batterij vervangen", "batterij-vervangen", { id: "apple", name: "Apple" }) !== "Batterij vervangen") throw new Error("Apple changed");
+}
 
 console.log(failures ? `\n${failures} failed` : "\nAll parser checks passed");
 process.exit(failures ? 1 : 0);

@@ -111,7 +111,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
 }
 
 function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: DeviceModel; t: Translate; locale: "nl" | "en" }) {
-  const shownRows = priceRowsDisplay(rows);
+  const shownRows = priceRowsDisplay(rows, getBrand(device.brandId)!);
   return (
     <ul className="divide-y divide-line">
       {rows.map((row, i) => {

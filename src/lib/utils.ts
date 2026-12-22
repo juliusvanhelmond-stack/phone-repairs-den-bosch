@@ -76,16 +76,45 @@ export function priceRowDisplay(label: string, original?: boolean): { label: str
 }
 
 /**
+ * Services without a part: no service pack note.
+ */
+const NO_PART = /software|reinig|schoonmaken|moederbord onderzoek|andere reparaties|^melding|^koelpasta/i;
+
+/**
+ * Every part of a non-Apple device reads "... (origineel <merk> service pack, zoals <merk> vereist)" (client
+ * request 2026-12-22); a note already typed in the CMS is moved into the brackets, never doubled.
+ */
+export function servicePackLabel(label: string, repairId: string | null | undefined, brand: { id: string; name: string }): string {
+  if (brand.id === "apple" || !repairId || repairId === "waterschade" || NO_PART.test(label)) return label;
+  // Poco and Redmi parts are Xiaomi's.
+  const maker = brand.id === "poco" || brand.id === "redmi" ? "Xiaomi" : brand.name;
+  const bare = label
+    .replace(/\(?(origineel )?([a-z]+ )?service ?pack( scherm)?(, zoals [a-z]+ vereist)?\)?\.?/gi, "")
+    .replace(/\borigineel\b/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  // The note follows the part name, before a longer explanation ("– beide ...", "(frame mag ...)").
+  const at = bare.search(/ – | \((frame mag|alleen mogelijk)/i);
+  const [name, rest] = at < 0 ? [bare, ""] : [bare.slice(0, at), bare.slice(at)];
+  return `${name} (origineel ${brand.name} service pack, zoals ${maker} vereist)${rest}`;
+}
+
+/**
  * priceRowDisplay for all rows of one device. When two rows would both read "Scherm vervangen" (one with
  * and one without the frame, e.g. Asus ROG Phone 6 Pro), the frame row says "Scherm en frame vervangen".
  */
-export function priceRowsDisplay<T extends { label: string; original?: boolean }>(rows: T[]): (T & { original: boolean })[] {
+export function priceRowsDisplay<T extends { label: string; original?: boolean; repairId?: string | null }>(
+  rows: T[],
+  brand: { id: string; name: string },
+): (T & { original: boolean })[] {
   const shown = rows.map((r) => ({ ...r, ...priceRowDisplay(r.label, r.original) }));
-  return shown.map((r, i) =>
-    r.label === "Scherm vervangen" && /\bframe\b/i.test(rows[i].label) && shown.some((o, j) => j !== i && o.label === "Scherm vervangen")
-      ? { ...r, label: "Scherm en frame vervangen" }
-      : r,
-  );
+  // Compared without the pack note, so it does not hide that two rows share a name.
+  const names = shown.map((r) => r.label.replace(/ \(?origineel [a-z]+ service ?pack.*$/i, ""));
+  return shown.map((r, i) => {
+    const frameRow = names[i] === "Scherm vervangen" && /\bframe\b/i.test(rows[i].label) && names.some((n, j) => j !== i && n === "Scherm vervangen");
+    const label = frameRow ? r.label.replace("Scherm vervangen", "Scherm en frame vervangen") : r.label;
+    return { ...r, label: servicePackLabel(label, r.repairId, brand) };
+  });
 }
 
 /**
@@ -129,7 +158,8 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
 export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean }) {
   const { label } = row;
   const note = /\((origineel(?:e)? (?:scherm|batterij)[^)]*)\)/i.exec(label)?.[1];
-  const pack = /(origineel )?([a-z]+ )?service ?pack( scherm)?(, zoals [a-z]+ vereist)?/i.exec(label)?.[0];
+  // Brackets around the pack note stay with it (client request 2026-12-22).
+  const pack = /\(?(origineel )?([a-z]+ )?service ?pack( scherm)?(, zoals [a-z]+ vereist)?\)?/i.exec(label)?.[0];
   const title = /\bpulled\b/i.test(label)
     ? "Origineel pulled"
     : row.softOled || /soft oled/i.test(label)
