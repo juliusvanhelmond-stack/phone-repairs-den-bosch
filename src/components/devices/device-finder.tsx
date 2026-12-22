@@ -638,7 +638,7 @@ const [dismissed, setDismissed] = useState(false);
 // Loupe tapped with an empty field: the newest phones per brand (client request 2026-12-22, 2 per brand).
 const [showLatest, setShowLatest] = useState(false);
 const boxRef = useRef<HTMLDivElement>(null);
-useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if (!t.closest("[data-loupe]")) setShowLatest(false); /* the quality menu is portalled outside the box */ if (!boxRef.current?.contains(t) && !t.closest("[data-radix-popper-content-wrapper]")) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
+useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if (!t.closest("[data-loupe],[cmdk-list]")) setShowLatest(false); /* the quality menu is portalled outside the box */ if (!boxRef.current?.contains(t) && !t.closest("[data-radix-popper-content-wrapper]")) setDismissed(true); }; document.addEventListener("pointerdown", out); return () => document.removeEventListener("pointerdown", out); }, []);
   const brandById = useMemo(() => new Map(brands.map((b) => [b.id, b])), [brands]);
   const labelOf = useCallback(
     (d: FinderDevice) => {
@@ -750,7 +750,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
           onValueChange={typed}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
-          className={cn("w-full truncate bg-transparent", compact ? "pl-4 sm:pl-[1.125rem]" : "pl-3", "text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
+          className={cn("w-full truncate bg-transparent", compact ? "pl-4 sm:pl-[1.125rem]" : "pl-3", "text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm max-[380px]:placeholder:text-[0.8125rem] dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
         />
         {query && <ClearSearch onClear={() => typed("")} />}
       </div>
