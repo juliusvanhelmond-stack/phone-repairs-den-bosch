@@ -45,8 +45,10 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
         return (
           <section
             key={r.id}
-            aria-labelledby={`prijs-${r.id}`}
-            className="overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line"
+            // Jump target of the search: the block starts right under the header, nothing of the block above shows (client request 2026-12-22).
+            id={`prijs-${r.id}`}
+            aria-labelledby={`titel-${r.id}`}
+            className="-scroll-mt-4 lg:-scroll-mt-2 overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-5 sm:px-6">
               <div className="flex items-center gap-4">
@@ -54,7 +56,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                   <ContentIcon name={r.icon} className="size-5" />
                 </span>
                 <div>
-                  <h3 id={`prijs-${r.id}`} className="scroll-mt-28 font-medium text-ink">
+                  <h3 id={`titel-${r.id}`} className="font-medium text-ink">
                     <Link href={explainer?.href ?? repairPath(r.slug)} className="hover:text-accent">
                       {r.name}
                     </Link>
