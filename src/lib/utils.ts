@@ -157,7 +157,7 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
  */
 export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean }) {
   const { label } = row;
-  const note = /\((origineel(?:e)? (?:scherm|batterij)[^)]*)\)/i.exec(label)?.[1];
+  const note = /\((origine(?:el|le) (?:scherm|batterij)[^)]*)\)/i.exec(label)?.[1];
   // Brackets around the pack note stay with it (client request 2026-12-22).
   const pack = /\(?(origineel )?([a-z]+ )?service ?pack( scherm)?(, zoals [a-z]+ vereist)?\)?/i.exec(label)?.[0];
   const title = /\bpulled\b/i.test(label)
@@ -171,7 +171,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
           : null;
   if (!title) return { title: label, part: "", info: "" };
   const rest = label
-    .replace(/\(origineele? (?:scherm|batterij)[^)]*\)/i, "")
+    .replace(/\(origine(?:el|le) (?:scherm|batterij)[^)]*\)/i, "")
     .replace(pack ?? "", "")
     .replace(/(phone repairs )?(premium )?soft oled\+?|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
     .replace(/\s+/g, " ")

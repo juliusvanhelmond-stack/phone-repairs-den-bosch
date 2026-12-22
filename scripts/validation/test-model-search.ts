@@ -124,6 +124,7 @@ const option = (label: string, extra = {}) => Object.values(qualityOption({ labe
 expect("Apple service pack", option("Scherm vervangen origineel Apple service pack"), "Origineel||Origineel Apple service pack");
 expect("Samsung service pack", option("Scherm incl. frame vervangen origineel Samsung service pack, zoals Samsung vereist"), "Origineel|Scherm incl. frame vervangen|Origineel Samsung service pack, zoals Samsung vereist");
 expect("pulled screen", option("Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)"), "Origineel pulled||Origineel scherm afkomstig uit een nieuw toestel");
+expect("pulled battery", option("Batterij origineel pulled vervangen (originele batterij afkomstig uit een gedemonteerd toestel)"), "Origineel pulled||Originele batterij afkomstig uit een gedemonteerd toestel");
 expect("Premium Soft OLED", option("Scherm vervangen Premium Soft OLED"), "Premium Soft OLED||Het beste alternatieve scherm.\nPremium Soft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs");
 expect("no quality named", option("Software herstellen"), "Software herstellen||");
 
