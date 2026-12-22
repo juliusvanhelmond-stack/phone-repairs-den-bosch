@@ -743,7 +743,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
           </button>
         </div>
       ) : (
-      <div className={cn("relative", !compact && "flex items-center pl-4 sm:pl-[1.125rem]")}>
+      <div className={cn("relative", !compact && "flex cursor-text items-center pl-4 sm:pl-[1.125rem]")} onClick={compact ? undefined : (e) => e.currentTarget.querySelector("input")?.focus()}>
         {!compact && <Search className="size-5 shrink-0 text-[#767676] dark:text-[#a3a3a3]" aria-hidden />}
         <Command.Input
           value={query}
