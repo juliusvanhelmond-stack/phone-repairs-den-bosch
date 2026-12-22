@@ -58,7 +58,7 @@ export async function Hero() {
             {/* Phones only, instead of the heading (client request 2026-12-22). */}
             <span className="md:hidden">
               {t(
-                "Je toestel wordt professioneel en zorgvuldig gerepareerd terwijl je meekijkt. Zo weet je precies wat er met je toestel gebeurt en kun je het in de meeste gevallen binnen 30 minuten weer gebruiken.",
+                "Je toestel wordt professioneel en zorgvuldig gerepareerd terwijl je meekijkt. Zo weet je precies wat er met je toestel gebeurt en kun je het toestel in de meeste gevallen binnen 30 minuten weer gebruiken.",
                 "Your device is repaired professionally and carefully while you watch. That way you know exactly what happens to it, and in most cases you can use it again within 30 minutes.",
               )}
             </span>
