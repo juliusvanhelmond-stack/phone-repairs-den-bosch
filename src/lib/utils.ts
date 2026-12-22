@@ -183,3 +183,6 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     info: info.charAt(0).toUpperCase() + info.slice(1),
   };
 }
+
+/** SIM card holder (not the card reader): 5 minutes, and second to last in "Overige reparaties" (client requests 2026-12-22). */
+export const SIM_HOLDER = /sim ?(kaart ?)?(houder|tray)/i;

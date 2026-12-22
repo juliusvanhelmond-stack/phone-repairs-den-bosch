@@ -2,9 +2,11 @@
  * How long a price row's repair takes, shown above its description (client rules 2026-12-15):
  * water damage 2 to 4 working days; MacBooks and tablets 2 hours (client 2026-12-20); a full iPhone back or midframe 2 hours; the inner screen of a foldable, Face ID / front camera, original rear cameras and the iPhone charging port (Apple service pack) 60
  * minutes; the rest 30.
- * Game consoles (Switch): every repair 2 hours. Accessories and
+ * SIM card holders 5 minutes. Game consoles (Switch): every repair 2 hours. Accessories and
  * other motherboard work get no time.
  */
+import { SIM_HOLDER } from "@/lib/utils";
+
 export type RepairDuration = { nl: string; en: string; noteNl?: string; noteEn?: string };
 
 type Device = { art: string; categoryId: string };
@@ -14,6 +16,7 @@ const MAC_HOURS: RepairDuration = { nl: "2 uur", en: "2 hours" };
 
 export function repairDuration(device: Device, row: Row): RepairDuration | null {
   if (!row.repairId) return null;
+  if (SIM_HOLDER.test(row.label)) return { nl: "5 minuten", en: "5 minutes" };
   if (/^moederbord onderzoek/i.test(row.label))
     return {
       nl: "2-5 werkdagen",
