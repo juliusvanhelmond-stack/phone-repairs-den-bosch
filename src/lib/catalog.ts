@@ -189,6 +189,8 @@ export type FinderChip = {
   exclude?: string;
   from: number;
   multi: boolean;
+  /** Number of price rows behind the chip. */
+  rows: number;
 };
 
 const OUTER = "buiten";
@@ -196,7 +198,7 @@ const OUTER = "buiten";
 /** Foldables (client request 2026-12-18): outer screen, inner screen, battery, then back and the rest, each with its own price. */
 function foldChips(d: DeviceModel): FinderChip[] | undefined {
   if (d.art !== "phone-foldable" && d.art !== "phone-flip") return;
-  const specs: Omit<FinderChip, "from" | "multi">[] = [
+  const specs: Omit<FinderChip, "from" | "multi" | "rows">[] = [
     { id: "buiten", repairId: "scherm-vervangen", include: OUTER },
     { id: "buiten", repairId: "achterkant-vervangen", include: OUTER },
     { id: "binnen", repairId: "scherm-vervangen", include: "binnen" },
@@ -205,10 +207,10 @@ function foldChips(d: DeviceModel): FinderChip[] | undefined {
     { id: "oplaadpoort", repairId: "oplaadpoort-repareren" },
   ];
   return specs.flatMap((c) => {
-    const amounts = priceRows(d.id, c.repairId)
-      .filter((r) => (!c.include || new RegExp(c.include, "i").test(r.label)) && (!c.exclude || !new RegExp(c.exclude, "i").test(r.label)))
-      .flatMap((r) => (r.amount === null ? [] : [r.amount]));
-    return amounts.length ? [{ ...c, from: Math.min(...amounts), multi: new Set(amounts).size > 1 }] : [];
+    const rows = priceRows(d.id, c.repairId)
+      .filter((r) => (!c.include || new RegExp(c.include, "i").test(r.label)) && (!c.exclude || !new RegExp(c.exclude, "i").test(r.label)));
+    const amounts = rows.flatMap((r) => (r.amount === null ? [] : [r.amount]));
+    return amounts.length ? [{ ...c, from: Math.min(...amounts), multi: new Set(amounts).size > 1, rows: rows.length }] : [];
   });
 }
 

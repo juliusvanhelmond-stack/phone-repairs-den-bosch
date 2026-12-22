@@ -919,7 +919,10 @@ function ModelRow({
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
           {/* One bold "Vanaf" in front of every row, in both searches (client choice 2026-12-20; before: per chip when a price is fixed). */}
           <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>
-          {quick.map((r) => (
+          {quick.map((r) => {
+            // One price row: nothing to choose, the chip goes straight to that repair on the model page (client request 2026-12-22).
+            const single = (r.chip?.rows ?? d.options[r.id]) === 1;
+            return (
             <QualityPicker
               key={r.chip?.id ?? r.id}
               device={d}
@@ -931,13 +934,15 @@ function ModelRow({
                   : t(REPAIR_HEADINGS[r.id]?.nl ?? r.nl, REPAIR_HEADINGS[r.id]?.en ?? r.en)
               }
               label={t(r.nl, r.en)}
+              single={single}
               ariaLabel={t(
-                `${r.nl} ${name}: ${r.multi ? "vanaf " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, bekijk de kwaliteiten`,
-                `${r.en} ${name}: ${r.multi ? "from " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, see the part qualities`,
+                `${r.nl} ${name}: ${r.multi ? "vanaf " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, ${single ? "bekijk de reparatie" : "bekijk de kwaliteiten"}`,
+                `${r.en} ${name}: ${r.multi ? "from " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, ${single ? "view the repair" : "see the part qualities"}`,
               )}
               onPick={(option) => onSelectRepair(r.id, option)}
             />
-          ))}
+            );
+          })}
           {more > 0 && (
             <button
               type="button"
@@ -1017,6 +1022,7 @@ function QualityPicker({
   heading,
   label,
   ariaLabel,
+  single,
   onPick,
 }: {
   device: FinderDevice;
@@ -1027,6 +1033,8 @@ function QualityPicker({
   heading?: string;
   label: string;
   ariaLabel: string;
+  /** Only one price row: the trigger picks it at once, without the menu. */
+  single: boolean;
   onPick: (option: number) => void;
 }) {
   const { locale, t } = useI18n();
@@ -1091,9 +1099,10 @@ function QualityPicker({
   const badge = "ml-1.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-[0.6875rem] font-semibold text-white";
 
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
+    <Popover.Root open={open} onOpenChange={(next) => (single ? onPick(0) : setOpen(next))}>
       <Popover.Trigger
         aria-label={ariaLabel}
+        {...(single && { "aria-haspopup": undefined, "aria-expanded": undefined })}
         className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
         {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(chip?.from ?? device.prices[repairId])}</span>
