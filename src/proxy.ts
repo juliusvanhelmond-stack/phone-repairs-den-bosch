@@ -99,5 +99,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Every page request; skips Next internals and files such as /robots.txt and images.
   // /keystatic is the CMS admin with its own layout.
-  matcher: ["/api/prijzen/:path*", "/api/toestellen", "/((?!_next|api|keystatic|.*\\..*).*)"],
+  // "/" is left out on purpose: next.config.ts rewrites it to /nl (no cold proxy function on the homepage).
+  matcher: ["/api/prijzen/:path*", "/api/toestellen", "/((?!_next|api|keystatic|.*\\..*).+)"],
 };

@@ -65,6 +65,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The Dutch homepage skips the proxy (see its matcher): the proxy bundle (about 2.5 MB incl. the whole catalog) made a
+  // cold start add seconds to the first byte. Same rewrite the proxy does for "/".
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/nl" }], afterFiles: [], fallback: [] };
+  },
   async redirects() {
     return [
       // The CMS on the old "main" branch (a bookmark or an old tab) goes to the branch the site is built from.
