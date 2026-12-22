@@ -716,14 +716,14 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
     >
       {hero ? (
         <div onClick={(e) => { if (!(e.target as Element).closest("button")) e.currentTarget.querySelector("input")?.focus(); }} className="relative flex cursor-text items-center gap-3.5 py-4.5 pl-5 pr-3.5 md:py-3.5">
-          <div className="@container min-w-0 flex-1"><div className="flex flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-2">
+          <div className="@container min-w-0 flex-1"><div className="flex flex-col @[22rem]:flex-row @[22rem]:items-baseline @[22rem]:gap-1.5">
             <Command.Input
               value={query}
               onValueChange={typed}
               onFocus={() => setDismissed(false)}
               placeholder={hero.title}
               aria-label={hero.title}
-              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[7.25em] @[22rem]:shrink-0")}
+              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[7em] @[22rem]:shrink-0 supports-[field-sizing:content]:@[22rem]:w-auto supports-[field-sizing:content]:@[22rem]:[field-sizing:content]")}
             />
             {!query && (
               // Title and examples share one line (on very narrow screens the examples go below it); the last example drops out when the row is too narrow.
