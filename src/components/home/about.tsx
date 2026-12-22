@@ -58,8 +58,8 @@ export async function About({ withLink = true, newPhoto = true }: { withLink?: b
               eyebrow={t("Over Phone Repairs", "About Phone Repairs")}
               title={t("Jouw onafhankelijke reparatiespecialist in Den Bosch", "Your independent repair specialist in Den Bosch")}
               intro={t(
-                "Als Mobile Device Engineer combineer ik ruim 20 jaar reparatie-ervaring met uitgebreide technische kennis en professionele apparatuur. Ik repareer smartphones, tablets, MacBooks en Nintendo Switch-consoles.\n\nIk werk uitsluitend op afspraak, zodat ik alle aandacht heb voor jou en je toestel. Je kunt meekijken tijdens de reparatie, waarbij ik zorgvuldig omga met je toestel en persoonlijke gegevens.",
-                "As a Mobile Device Engineer I combine over 20 years of repair experience with extensive technical knowledge and professional equipment. I repair smartphones, tablets, MacBooks and Nintendo Switch consoles.\n\nI work by appointment only, so I can give you and your device my full attention. You can watch during the repair, and I handle your device and personal data with care.",
+                "Als Mobile Device Engineer combineer ik ruim 20 jaar reparatie-ervaring met uitgebreide technische kennis en professionele apparatuur. Ik repareer telefoons, tablets, MacBooks en Nintendo Switch-consoles.\n\nIk werk uitsluitend op afspraak, zodat ik alle aandacht heb voor jou en je toestel. Je kunt meekijken tijdens de reparatie, waarbij ik zorgvuldig omga met je toestel en persoonlijke gegevens.",
+                "As a Mobile Device Engineer I combine over 20 years of repair experience with extensive technical knowledge and professional equipment. I repair phones, tablets, MacBooks and Nintendo Switch consoles.\n\nI work by appointment only, so I can give you and your device my full attention. You can watch during the repair, and I handle your device and personal data with care.",
               )}
             />
           </Reveal>
