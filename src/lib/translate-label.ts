@@ -31,6 +31,7 @@ const RULES: [RegExp, string][] = [
   rule("origineel scherm afkomstig uit een gedemonteerd toestel", "original screen from a dismantled device"),
   rule("originele batterij afkomstig uit een gedemonteerd toestel", "original battery from a dismantled device"),
   rule("origineel scherm afkomstig uit een gedemonteerde iPhone", "original screen from a dismantled iPhone"),
+  rule("origineel scherm afkomstig uit een gedemonteerde MacBook", "original screen from a dismantled MacBook"),
   rule("originele batterij afkomstig uit een gedemonteerde iPhone", "original battery from a dismantled iPhone"),
   rule("originele camera's afkomstig uit een gedemonteerde iPhone", "original cameras from a dismantled iPhone"),
   rule("originele module afkomstig uit een gedemonteerde iPhone", "original module from a dismantled iPhone"),
