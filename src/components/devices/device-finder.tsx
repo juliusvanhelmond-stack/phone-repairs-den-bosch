@@ -30,7 +30,7 @@ import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-q
 import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
-import { shareFinderIndex } from "@/components/devices/finder-index-store";
+import { loadFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
@@ -103,18 +103,21 @@ export function DeviceFinder({
   categories,
   brands,
   repairs,
-  devices,
   contact,
 }: {
   categories: FinderCategory[];
   brands: FinderBrand[];
   repairs: FinderRepair[];
-  devices: FinderDevice[];
   contact: FinderContact;
 }) {
   const { t, href } = useI18n();
   const router = useRouter();
-  useEffect(() => shareFinderIndex({ brands, devices }), [brands, devices]);
+  // Loaded after the page: keeps all prices out of the HTML. Hover, focus and touch retry a failed load.
+  const [devices, setDevices] = useState<FinderDevice[]>([]);
+  const load = useCallback(() => {
+    loadFinderIndex().then((index) => setDevices(index.devices)).catch(() => {});
+  }, []);
+  useEffect(load, [load]);
   const [sel, setSel] = useState<Selection>({});
   /** Part option picked in the search's quality list; the price step starts on it. */
   const [preferredOption, setPreferredOption] = useState<number | undefined>();
@@ -131,8 +134,9 @@ export function DeviceFinder({
   const device = sel.device ? deviceById.get(sel.device) : undefined;
   const repair = repairs.find((r) => r.id === sel.repair);
 
-  // Restore a shared/deep-linked selection from the URL once on mount.
+  // Restore a shared/deep-linked selection from the URL, until the visitor makes a choice.
   useEffect(() => {
+    if (dirty) return;
     const params = new URLSearchParams(window.location.search);
     const next: Selection = {};
     const c = params.get(PARAMS.category);
@@ -150,9 +154,9 @@ export function DeviceFinder({
       if (next.category && b && brands.some((x) => x.id === b && x.categories.includes(next.category!)))
         next.brand = b;
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL on mount
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync from the URL once the devices are loaded
     if (Object.keys(next).length) setSel(next);
-  }, [brands, categories, deviceById]);
+  }, [brands, categories, deviceById, dirty]);
 
   // Keep the URL shareable without adding history entries for each step.
   useEffect(() => {
@@ -261,7 +265,7 @@ export function DeviceFinder({
   };
 
   return (
-    <div ref={rootRef} className="glass scroll-mt-24 overflow-hidden rounded-[var(--radius-panel)]">
+    <div ref={rootRef} onPointerEnter={load} onFocusCapture={load} onTouchStart={load} className="glass scroll-mt-24 overflow-hidden rounded-[var(--radius-panel)]">
       {/* Progress */}
       <div className="flex items-center justify-between gap-4 border-b border-white/80 bg-surface/50 px-5 py-4 sm:px-8">
         <ol className="hidden items-center gap-2 md:flex" aria-label={t("Stappen", "Steps")}>
@@ -768,7 +772,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
                 : "max-h-[32rem] border-t",
           )}
         >
-          <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
+          {devices.length === 0 && <p className="px-4 py-6 text-center text-sm text-muted" role="status">{t("Toestellen laden…", "Loading devices…")}</p>}
+          {devices.length > 0 && <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
             <SearchX className="size-8 text-line-strong" aria-hidden />
             <p className="mt-3 font-medium text-ink">
               {t("Geen model gevonden voor", "No model found for")} “{query}”
@@ -805,7 +810,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
                 </a>
               </Button>
             </div>
-          </Command.Empty>
+          </Command.Empty>}
           {results !== null ? (
             results.length > 0 && (
               <>

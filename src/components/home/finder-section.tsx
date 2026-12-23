@@ -2,7 +2,7 @@ import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { DeviceFinder } from "@/components/devices/device-finder";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { brandLabel, brands, categories, finderIndex, localizeCategory, localizeRepair, repairs } from "@/lib/catalog";
+import { brandLabel, brands, categories, localizeCategory, localizeRepair, repairs } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
@@ -41,7 +41,6 @@ export async function FinderSection() {
               categories,
               advice,
             }))}
-            devices={finderIndex()}
             contact={{
               phoneDisplay: site.phone.display,
               phoneHref: site.phone.href,
