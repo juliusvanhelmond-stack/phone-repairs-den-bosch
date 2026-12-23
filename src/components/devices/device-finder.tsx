@@ -748,14 +748,14 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
           </button>
         </div>
       ) : (
-      <div className={cn("relative", !compact && "flex cursor-text items-center pl-4 sm:pl-[1.125rem]")} onClick={compact ? undefined : (e) => e.currentTarget.querySelector("input")?.focus()}>
-        {!compact && <Search className="size-5 shrink-0 text-[#767676] dark:text-[#a3a3a3]" aria-hidden />}
+      <div className="relative flex cursor-text items-center pl-4 sm:pl-[1.125rem]" onClick={(e) => e.currentTarget.querySelector("input")?.focus()}>
+        <Search className="size-5 shrink-0 text-[#767676] dark:text-[#a3a3a3]" aria-hidden />
         <Command.Input
           value={query}
           onValueChange={typed}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
-          className={cn("w-full truncate bg-transparent", compact ? "pl-4 sm:pl-[1.125rem]" : "pl-3", "text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm max-[380px]:placeholder:text-[0.8125rem] dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
+          className={cn("w-full truncate bg-transparent pl-3 text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm max-[380px]:placeholder:text-[0.8125rem] dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
         />
         {query && <ClearSearch onClear={() => typed("")} />}
       </div>

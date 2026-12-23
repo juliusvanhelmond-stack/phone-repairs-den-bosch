@@ -34,7 +34,7 @@ export function CompactDeviceSearch({ contact, hero = false }: { contact: Finder
         brands={index.brands}
         onSelect={(id) => go(id)}
         onSelectRepair={(id, repairId) => go(id, repairId)}
-        placeholder={hero ? "" : t("Ander toestel? Zoek je merk of model", "Other device? Search your brand or model")}
+        placeholder={hero ? "" : t("Ander toestel? Zoek je merk of model", "Other device? Search brand or model")}
         contact={contact}
       />
     </div>
