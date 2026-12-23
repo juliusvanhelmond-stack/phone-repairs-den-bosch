@@ -4,45 +4,56 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Waalwijk",
   "eyebrow": "Voor Waalwijk",
-  "intro": "Woon je in Waalwijk in de Langstraat en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Waalwijk. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen ongeveer een half uur klaar.",
+  "intro": "Woon je in Waalwijk of elders in de Langstraat? Dan heb je twee routes: in ongeveer 25 minuten naar ons toe rijden, of je toestel opsturen. Ook voor lastige moederbordproblemen.",
   "seo": {
-    "title": "Telefoon reparatie Waalwijk | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Waalwijk? Phone Repairs in Den Bosch, zo'n 25 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "Telefoon reparatie Waalwijk, ook opsturen | Phone Repairs",
+    "description": "Vanuit Waalwijk naar Phone Repairs in Den Bosch, of stuur je toestel op. Ook moederbordreparatie en microsolderen."
   },
   "place": "Waalwijk",
   "placeKind": "plaats",
   "focus": "telefoon",
   "sections": [
     {
-      "heading": "Welke reparaties doet Phone Repairs?",
+      "heading": "Doet je telefoon helemaal niets meer?",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Phone Repairs heeft meer dan 20 jaar ervaring met het onderzoeken en repareren van telefoons en tablets. Er worden onder andere schermen, batterijen, oplaadpoorten, achterkanten en camera's vervangen, en toestellen met waterschade onderzocht. Dat kan voor iPhone, Samsung, Google, OPPO, OnePlus, Xiaomi, Motorola, Huawei en andere merken, en ook voor iPads, Samsung-tablets en MacBooks. Voor reparaties worden originele service packs gebruikt van onder andere Apple, Samsung en Google Pixel. Op de meeste reparaties krijg je 12 maanden garantie op het vervangen onderdeel. Bij waterschade geldt geen garantie."
+        "Dan kan het aan het moederbord liggen. Martijn onderzoekt en repareert dat onder de microscoop, met microsoldeerapparatuur. Vooraf is niet te zeggen of volledig herstel lukt. Heeft iemand anders al aan het moederbord gewerkt, vertel dat dan: in principe beginnen we daar niet aan. De tarieven staan op de pagina over moederbordreparatie."
       ],
       "image": {}
     },
     {
-      "heading": "Vanuit Waalwijk naar de Ploossche Hof",
+      "heading": "Langskomen met de auto of bus",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Vanuit Waalwijk rijd je via de A59 naar Den Bosch. Het is ongeveer 22 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 25 minuten. Met het openbaar vervoer reis je via station 's-Hertogenbosch. Daar stap je over op Arriva-lijn 6, die in de straat van Phone Repairs stopt. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+        "Via de A59 is het ongeveer 22 kilometer naar de Ploossche Hof. Met het openbaar vervoer reis je via station 's-Hertogenbosch en neem je daar Arriva-lijn 6, die in onze straat stopt. Parkeren is gratis en er zijn laadpalen."
       ],
       "image": {}
     },
     {
-      "heading": "Afspraak maken of opsturen",
+      "heading": "Liever opsturen",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Je maakt een afspraak via WhatsApp, telefoon (073 822 0013) of de afspraakpagina. Van maandag tot en met donderdag kan dat tot 20:00 uur, op vrijdag, zaterdag en zondag tot 17:00 uur. Het vooronderzoek is gratis en je hoort vooraf wat de reparatie kost. Lukt de reparatie niet, dan betaal je niets. Tijdens de reparatie kijk je mee, met een kop koffie of thee erbij. Wil je liever niet langskomen, dan kun je je toestel opsturen. De retourzending binnen Nederland kost € 12 en gaat aangetekend en verzekerd via PostNL. Is het onderdeel op voorraad, dan is de reparatie meestal binnen 1 tot 2 werkdagen klaar."
+        "Verpak je toestel stevig en verstuur het aangetekend, zonder oplader, kabels of hoesje. Na ontvangst hoor je binnen enkele uren wat de reparatie kost. Na je akkoord en betaling is het bij voorraad meestal binnen 1 tot 2 werkdagen gerepareerd. De retourzending binnen Nederland kost € 12, aangetekend en verzekerd via PostNL."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Afspraak maken",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "App of bel 073 822 0013. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
       ],
       "image": {}
     }
