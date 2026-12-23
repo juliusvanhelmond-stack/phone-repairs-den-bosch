@@ -1,4 +1,3 @@
-import { Statistics } from "@/components/layout/statistics";
 import type { Metadata, Viewport } from "next";
 import { Open_Sans } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
@@ -85,7 +84,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <WhatsAppWidget />
           <LiquidGlassFilter />
           <Squircles />
-          <Statistics />
           <JsonLd data={localBusinessJsonLd()} />
           <JsonLd data={websiteJsonLd()} />
         </LocaleProvider>
