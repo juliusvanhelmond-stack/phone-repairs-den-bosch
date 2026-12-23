@@ -4,45 +4,56 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Zaltbommel",
   "eyebrow": "Voor Zaltbommel",
-  "intro": "Woon je in Zaltbommel in de Bommelerwaard en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Zaltbommel. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen ongeveer een half uur klaar.",
+  "intro": "Kom je uit Zaltbommel of de rest van de Bommelerwaard en is je telefoon of tablet gevallen? Phone Repairs in Den Bosch repareert hem en helpt je met de papieren voor je verzekering.",
   "seo": {
-    "title": "Telefoon reparatie Zaltbommel | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Zaltbommel? Phone Repairs in Den Bosch, zo'n 20 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "Telefoon reparatie Zaltbommel en verzekering | Phone Repairs",
+    "description": "Telefoon gevallen in Zaltbommel? Reparatie in Den Bosch op afspraak, met kosteloos schaderapport of offerte voor je verzekering."
   },
   "place": "Zaltbommel",
   "placeKind": "plaats",
   "focus": "telefoon",
   "sections": [
     {
-      "heading": "Welke reparaties doet Phone Repairs?",
+      "heading": "Schade door een val? Kijk naar je verzekering",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Phone Repairs heeft meer dan 20 jaar ervaring met het onderzoeken en repareren van telefoons en tablets. Er worden onder andere schermen, batterijen, oplaadpoorten, achterkanten en camera's vervangen, en toestellen met waterschade onderzocht. Dat kan voor iPhone, Samsung, Google, OPPO, OnePlus, Xiaomi, Motorola, Huawei en andere merken, en ook voor iPads, Samsung-tablets en MacBooks. Voor reparaties worden originele service packs gebruikt van onder andere Apple, Samsung en Google Pixel. Op de meeste reparaties krijg je 12 maanden garantie op het vervangen onderdeel. Bij waterschade geldt geen garantie."
+        "Een inboedelverzekering, buitenshuisdekking, reisverzekering of de aansprakelijkheidsverzekering van een ander vergoedt soms (een deel van) de reparatie. Dat hangt af van je polis. Wij maken kosteloos een schaderapport of reparatieofferte, zodat je die kunt indienen."
       ],
       "image": {}
     },
     {
-      "heading": "Vanuit Zaltbommel naar de Ploossche Hof",
+      "heading": "Als repareren niet meer loont",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Vanuit Zaltbommel steek je via de A2 de Maas over naar Den Bosch. Het is ongeveer 16 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 20 minuten. Met de trein ga je vanaf station Zaltbommel naar station 's-Hertogenbosch. Daar stap je over op Arriva-lijn 6, die in de straat van Phone Repairs stopt. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+        "Is de reparatie duurder dan het toestel waard is, dan kunnen we een verklaring van economisch total loss opstellen voor je verzekeraar. De kosten daarvan staan op onze verzekeringspagina."
       ],
       "image": {}
     },
     {
-      "heading": "Afspraak maken of opsturen",
+      "heading": "Over de Maas naar de Ploossche Hof",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Je maakt een afspraak via WhatsApp, telefoon (073 822 0013) of de afspraakpagina. Van maandag tot en met donderdag kan dat tot 20:00 uur, op vrijdag, zaterdag en zondag tot 17:00 uur. Het vooronderzoek is gratis en je hoort vooraf wat de reparatie kost. Lukt de reparatie niet, dan betaal je niets. Tijdens de reparatie kijk je mee, met een kop koffie of thee erbij. Wil je liever niet langskomen, dan kun je je toestel opsturen. De retourzending binnen Nederland kost € 12 en gaat aangetekend en verzekerd via PostNL. Is het onderdeel op voorraad, dan is de reparatie meestal binnen 1 tot 2 werkdagen klaar."
+        "Vanuit Zaltbommel rijd je via de A2 over de Maas naar Den Bosch, ongeveer 16 kilometer en buiten de spits zo'n 20 minuten. Met de trein ga je naar station 's-Hertogenbosch en neem je daar Arriva-lijn 6 tot in onze straat. Parkeren voor de deur is gratis."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Eén keer rijden is genoeg",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Stuur vooraf een WhatsApp met je model en de schade. Dan weet je wat het ongeveer gaat kosten en de meeste reparaties aan telefoons zijn binnen 30 minuten klaar, terwijl je meekijkt. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
       ],
       "image": {}
     }

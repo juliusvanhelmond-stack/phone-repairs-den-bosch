@@ -4,45 +4,56 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Vught",
   "eyebrow": "Voor Vught",
-  "intro": "Woon je in Vught en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Vught. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen ongeveer een half uur klaar.",
+  "intro": "Telefoon in het water gevallen of koffie over je toetsenbord? Vanuit Vught is het ongeveer 15 tot 20 minuten rijden naar Phone Repairs aan de Ploossche Hof 13 in Den Bosch. Bij vocht telt elk uur.",
   "seo": {
-    "title": "Telefoon reparatie Vught | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Vught? Phone Repairs in Den Bosch, zo'n 15 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "Waterschade telefoon Vught | Phone Repairs",
+    "description": "Waterschade aan je telefoon in Vught? Zet hem uit en kom op afspraak naar Phone Repairs in Den Bosch voor reiniging en onderzoek."
   },
   "place": "Vught",
   "placeKind": "plaats",
   "focus": "telefoon",
   "sections": [
     {
-      "heading": "Welke reparaties doet Phone Repairs?",
+      "heading": "Eerst dit: zet je toestel uit",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Phone Repairs heeft meer dan 20 jaar ervaring met het onderzoeken en repareren van telefoons en tablets. Er worden onder andere schermen, batterijen, oplaadpoorten, achterkanten en camera's vervangen, en toestellen met waterschade onderzocht. Dat kan voor iPhone, Samsung, Google, OPPO, OnePlus, Xiaomi, Motorola, Huawei en andere merken, en ook voor iPads, Samsung-tablets en MacBooks. Voor reparaties worden originele service packs gebruikt van onder andere Apple, Samsung en Google Pixel. Op de meeste reparaties krijg je 12 maanden garantie op het vervangen onderdeel. Bij waterschade geldt geen garantie."
+        "Schakel de telefoon uit, koppel kabels los en laat hem niet opladen. Leg hem niet in rijst: dat werkt niet betrouwbaar en er kunnen korreltjes in de aansluitingen komen. Bel daarna 073 822 0013 om zo snel mogelijk langs te komen."
       ],
       "image": {}
     },
     {
-      "heading": "Vanuit Vught naar de Ploossche Hof",
+      "heading": "Wat we met een nat toestel doen",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Vught grenst aan de zuidkant van Den Bosch. Via de A2 is het ongeveer 10 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 15 tot 20 minuten. Met de trein ga je vanaf station Vught naar station 's-Hertogenbosch. Daar stap je over op Arriva-lijn 6, die in de straat van Phone Repairs stopt. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+        "Je toestel wordt chemisch gereinigd en de onderdelen binnenin, ook het moederbord, worden nagekeken. Zo proberen we corrosie te stoppen voordat er meer stukgaat. De reiniging duurt gemiddeld 2 tot 4 werkdagen. Op waterschade zit geen garantie en ook een toestel met IP68 is niet bestand tegen elke vloeistof."
       ],
       "image": {}
     },
     {
-      "heading": "Afspraak maken of opsturen",
+      "heading": "Van Vught naar Den Bosch",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Je maakt een afspraak via WhatsApp, telefoon (073 822 0013) of de afspraakpagina. Van maandag tot en met donderdag kan dat tot 20:00 uur, op vrijdag, zaterdag en zondag tot 17:00 uur. Het vooronderzoek is gratis en je hoort vooraf wat de reparatie kost. Lukt de reparatie niet, dan betaal je niets. Tijdens de reparatie kijk je mee, met een kop koffie of thee erbij. Wil je liever niet langskomen, dan kun je je toestel opsturen. De retourzending binnen Nederland kost € 12 en gaat aangetekend en verzekerd via PostNL. Is het onderdeel op voorraad, dan is de reparatie meestal binnen 1 tot 2 werkdagen klaar."
+        "Vught ligt tegen Den Bosch aan. Via de A2 is het ongeveer 10 kilometer. Met de trein reis je van station Vught naar 's-Hertogenbosch en stap je daar over op Arriva-lijn 6, die in onze straat stopt. Met de auto parkeer je gratis voor de deur."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Ook voor gewone reparaties",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Een gebarsten scherm, een slechte batterij of een oplaadpoort die niet meer werkt kan ook. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
       ],
       "image": {}
     }

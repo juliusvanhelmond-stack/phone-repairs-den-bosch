@@ -4,45 +4,56 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Oss",
   "eyebrow": "Voor Oss",
-  "intro": "Woon je in Oss en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Oss. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen ongeveer een half uur klaar.",
+  "intro": "Scherm kapot in Oss? Phone Repairs zit aan de Ploossche Hof 13 in Den Bosch, ongeveer 20 kilometer via de A59. Je komt op afspraak, zodat je de rit niet voor niets maakt.",
   "seo": {
-    "title": "Telefoon reparatie Oss | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Oss? Phone Repairs in Den Bosch, zo'n 20 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "Telefoon scherm vervangen voor Oss | Phone Repairs",
+    "description": "Scherm kapot in Oss? Kies uit Premium Soft OLED, origineel pulled of Apple Service Pack. Op afspraak in Den Bosch, meestal binnen 30 minuten."
   },
   "place": "Oss",
   "placeKind": "plaats",
   "focus": "telefoon",
   "sections": [
     {
-      "heading": "Welke reparaties doet Phone Repairs?",
+      "heading": "Drie soorten iPhone-schermen",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Phone Repairs heeft meer dan 20 jaar ervaring met het onderzoeken en repareren van telefoons en tablets. Er worden onder andere schermen, batterijen, oplaadpoorten, achterkanten en camera's vervangen, en toestellen met waterschade onderzocht. Dat kan voor iPhone, Samsung, Google, OPPO, OnePlus, Xiaomi, Motorola, Huawei en andere merken, en ook voor iPads, Samsung-tablets en MacBooks. Voor reparaties worden originele service packs gebruikt van onder andere Apple, Samsung en Google Pixel. Op de meeste reparaties krijg je 12 maanden garantie op het vervangen onderdeel. Bij waterschade geldt geen garantie."
+        "Bij geschikte iPhones kies je uit drie schermen. Premium Soft OLED is een hoogwaardig, niet-origineel alternatief. Origineel pulled is een origineel Apple-scherm uit een gedemonteerde iPhone. Origineel Apple Service Pack is een nieuw Apple-scherm in de fabrieksverpakking. Bij je model zie je welke er zijn en wat ze kosten."
       ],
       "image": {}
     },
     {
-      "heading": "Vanuit Oss naar de Ploossche Hof",
+      "heading": "Barst, maar alles werkt nog?",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Vanuit Oss rijd je via de A59 naar Den Bosch. Het is ongeveer 20 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 20 tot 25 minuten. Met de trein ga je vanaf station Oss of Oss West met de Sprinter naar station 's-Hertogenbosch Oost. Vanaf daar is het 10 minuten lopen naar de Ploossche Hof. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+        "Toch is repareren verstandig. Een barst kan groter worden, je kunt je snijden aan splinters en stof en vocht komen makkelijker binnen. Zwarte vlekken of strepen wijzen vaak op schade aan het scherm zelf, ook als het glas heel is."
       ],
       "image": {}
     },
     {
-      "heading": "Afspraak maken of opsturen",
+      "heading": "Met de auto of de Sprinter",
       "intro": [],
       "bullets": [],
       "steps": [],
       "prices": [],
       "body": [
-        "Je maakt een afspraak via WhatsApp, telefoon (073 822 0013) of de afspraakpagina. Van maandag tot en met donderdag kan dat tot 20:00 uur, op vrijdag, zaterdag en zondag tot 17:00 uur. Het vooronderzoek is gratis en je hoort vooraf wat de reparatie kost. Lukt de reparatie niet, dan betaal je niets. Tijdens de reparatie kijk je mee, met een kop koffie of thee erbij. Wil je liever niet langskomen, dan kun je je toestel opsturen. De retourzending binnen Nederland kost € 12 en gaat aangetekend en verzekerd via PostNL. Is het onderdeel op voorraad, dan is de reparatie meestal binnen 1 tot 2 werkdagen klaar."
+        "Met de auto ben je er buiten de spits in 20 tot 25 minuten en parkeer je gratis, met laadpalen voor de deur. Met de trein neem je vanaf Oss of Oss West de Sprinter naar 's-Hertogenbosch Oost. Daarvandaan is het 10 minuten lopen."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Maak eerst een back-up",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Werkt je scherm nog genoeg, maak dan voor je komt een back-up via iCloud, Google of je computer. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
       ],
       "image": {}
     }
