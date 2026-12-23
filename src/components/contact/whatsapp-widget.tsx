@@ -12,8 +12,6 @@ import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contac
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
 
-const NUDGED_KEY = "pr-whatsapp-nudged";
-
 const subscribe = () => () => {};
 
 function markSeen() {
@@ -95,25 +93,23 @@ export function WhatsAppWidget() {
   return () => document.documentElement.removeAttribute("data-wa-open");
   }, [open]);
 
-  // The nudge plays once per visit (client request 2026-12-18): remembered in sessionStorage once a pulse has finished, skipped on later page loads.
+  // The nudge plays on every visit and page refresh, not again while clicking through the site (client request 2026-12-23).
+  // Kept on <html> only, so a full load starts fresh.
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(NUDGED_KEY)) {
-        document.documentElement.setAttribute("data-wa-nudged", "");
-        return;
-      }
-    } catch {
-      return;
-    }
-    // Marked as played only when a pulse has really finished, so a reload before that still shows it.
+    const root = document.documentElement;
     const onEnd = (e: AnimationEvent) => {
-      if (!e.animationName.startsWith("wa-nudge")) return;
-      try {
-        sessionStorage.setItem(NUDGED_KEY, "1");
-      } catch {}
+      if (e.animationName.startsWith("wa-nudge")) root.setAttribute("data-wa-nudged", "");
+    };
+    // Coming back through the browser's back button restores the old page: that is a new visit too.
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) root.removeAttribute("data-wa-nudged");
     };
     document.addEventListener("animationend", onEnd);
-    return () => document.removeEventListener("animationend", onEnd);
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      document.removeEventListener("animationend", onEnd);
+      window.removeEventListener("pageshow", onShow);
+    };
   }, []);
 
   // Outside WhatsApp hours no nudge animation (client request 2026-12-17); null until the browser knows the time.
