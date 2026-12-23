@@ -31,7 +31,7 @@
       ]
     },
     {
-      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerd toestel)",
+      "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerde iPhone)",
       "price": "€285,-",
       "repairId": "scherm-vervangen",
       "popular": false,
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "label": "Batterij origineel pulled vervangen (originele batterij afkomstig uit een gedemonteerd toestel)",
+      "label": "Batterij origineel pulled vervangen (originele batterij afkomstig uit een gedemonteerde iPhone)",
       "price": "€80,-",
       "repairId": "batterij-vervangen",
       "popular": true,
@@ -148,7 +148,7 @@
       "links": []
     },
     {
-      "label": "Camera's aan de achterkant origineel pulled vervangen",
+      "label": "Camera's aan de achterkant origineel pulled vervangen (originele camera's afkomstig uit een gedemonteerde iPhone)",
       "price": "€100,-",
       "repairId": "camera-repareren",
       "popular": false,
