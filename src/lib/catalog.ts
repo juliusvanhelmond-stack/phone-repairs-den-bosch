@@ -63,8 +63,8 @@ const brandById = new Map(brands.map((b) => [b.id, b]));
 const categoryById = new Map(categories.map((c) => [c.id, c]));
 const repairBySlug = new Map(repairs.map((r) => [r.slug, r]));
 const deviceByPath = new Map(devices.map((d) => [`${d.brandId}/${d.slug}`, d]));
-// The SIM card holder and then "Software herstellen" are always the last rows (client requests 2026-12-22), wherever the CMS has them.
-const tail = (r: PriceRow) => (/software herstel/i.test(r.label) ? 2 : SIM_HOLDER.test(r.label) ? 1 : 0);
+// Taptic Engine, SIM card holder and "Software herstellen" are always the last rows, in that order (client requests 2026-12-22/23), wherever the CMS has them.
+const tail = (r: PriceRow) => (/software herstel/i.test(r.label) ? 3 : SIM_HOLDER.test(r.label) ? 2 : /^taptic engine/i.test(r.label) ? 1 : 0);
 const priceListByDevice = new Map(
   priceLists.map((l) => [l.deviceId, { ...l, rows: [...l.rows].sort((a, b) => tail(a) - tail(b)) }]),
 );
