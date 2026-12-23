@@ -37,6 +37,8 @@ import { repairDuration } from "@/lib/repair-duration";
 import { translateLabel } from "@/lib/translate-label";
 import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices } from "@/lib/model-search";
+import { DamageLinks } from "@/components/devices/damage-links";
+import { damageSearch } from "@/lib/damage-search";
 
 export type FinderCategory = { id: string; name: string; plural: string; description: string };
 export type FinderBrand = {
@@ -637,7 +639,8 @@ export function ModelSearch({
   /** Homepage hero look (title + hint beside a search icon, Zoek button); results open below it. */
   hero?: { title: string; hint: string; button: string };
 }) {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
+  const router = useRouter();
   const [query, setQuery] = useState("");
 const [dismissed, setDismissed] = useState(false);
 // Loupe tapped with an empty field: the newest phones per brand (client request 2026-12-22, 2 per brand).
@@ -664,17 +667,19 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
     () => brands.flatMap((b) => devices.filter((d) => d.brandId === b.id && d.categoryId === "smartphone" && d.art !== "phone-foldable" && !/fold|flip/i.test(d.name)).slice(0, 2)),
     [brands, devices],
   );
+  const damage = useMemo(() => damageSearch(query), [query]);
   const results = useMemo(
-    () => (dismissed ? null : query.trim() ? searchDevices(searchable, query) : showLatest ? latest : null),
-    [searchable, query, dismissed, showLatest, latest],
+    () => (dismissed ? null : query.trim() ? (damage.rest ? searchDevices(searchable, damage.rest) : []) : showLatest ? latest : null),
+    [searchable, query, damage, dismissed, showLatest, latest],
   );
   const showList = !dropdown || results !== null;
   // A new query starts at the best match: the highlighted row (and so the scroll position) of the previous query
   // must not carry over, or the list opens halfway down and hides the first results.
   const [picked, setPicked] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
-  const firstId = results?.[0]?.id ?? "";
-  const active = results?.some((r) => r.id === picked) ? picked : firstId;
+  const links = results === null ? [] : damage.links;
+  const firstId = links[0]?.path ?? results?.[0]?.id ?? "";
+  const active = links.some((l) => l.path === picked) || results?.some((r) => r.id === picked) ? picked : firstId;
   const typed = (v: string) => {
     setQuery(v);
     setShowLatest(false);
@@ -773,6 +778,11 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
                 : "max-h-[32rem] border-t",
           )}
         >
+          {links.length > 0 && (
+            <div className="divide-y divide-[#eee] border-b border-[#eee] dark:divide-line dark:border-line">
+              <DamageLinks links={links} onSelect={(path) => router.push(href(path))} />
+            </div>
+          )}
           {devices.length === 0 && <p className="px-4 py-6 text-center text-sm text-muted" role="status">{t("Toestellen laden…", "Loading devices…")}</p>}
           {devices.length > 0 && <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
             <SearchX className="size-8 text-line-strong" aria-hidden />
