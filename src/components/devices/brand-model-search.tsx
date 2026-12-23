@@ -2,8 +2,10 @@
 
 import { Search } from "lucide-react";
 import { useState } from "react";
+import { DamageLinks } from "@/components/devices/damage-links";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { ClearSearch } from "@/components/ui/clear-search";
+import { damageSearch } from "@/lib/damage-search";
 import { fixSpelling, fixTypos, matchesCompact, matchesModelNumber } from "@/lib/model-search";
 import { normalizeSearch } from "@/lib/utils";
 
@@ -17,6 +19,8 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
   const [query, setQuery] = useState("");
   const [count, setCount] = useState<number | null>(null);
 
+  const { links, rest } = damageSearch(query);
+
   function filter(value: string) {
     setQuery(value);
     const root = document.getElementById("modellen");
@@ -24,7 +28,8 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
     const items = [...root.querySelectorAll<HTMLElement>("[data-model-search]")];
     // Typos and spaces as in the device finder (client request 2026-12-16).
     const vocabulary = new Set(items.flatMap((item) => normalizeSearch(item.dataset.modelSearch ?? "").split(" ")));
-    const terms = fixTypos(fixSpelling(value), vocabulary).split(" ").filter(Boolean);
+    // Water damage and motherboard words filter nothing: they show their pages below.
+    const terms = fixTypos(fixSpelling(damageSearch(value).rest), vocabulary).split(" ").filter(Boolean);
     let shown = 0;
     items.forEach((item) => {
       const words = normalizeSearch(item.dataset.modelSearch ?? "").split(" ");
@@ -32,7 +37,7 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
       const match =
         terms.every((term) => words.some((w) => w.startsWith(term))) ||
         matchesCompact(terms, words) ||
-        matchesModelNumber(value, codes, [brandName]);
+        matchesModelNumber(damageSearch(value).rest, codes, [brandName]);
       item.hidden = !match;
       if (match) shown++;
     });
@@ -57,8 +62,13 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
         />
         {query && <ClearSearch onClear={() => filter("")} />}
       </label>
+      {links.length > 0 && (
+        <div className="mt-2 divide-y divide-line overflow-hidden rounded-[1.25rem] border border-line bg-surface">
+          <DamageLinks links={links} />
+        </div>
+      )}
       <p aria-live="polite" className="mt-2 min-h-5 text-sm text-muted">
-        {count === null
+        {count === null || (links.length > 0 && !rest)
           ? ""
           : count === 0
             ? t("Geen model gevonden. Neem contact op, dan kijken we graag mee.", "No model found. Get in touch and we'll gladly take a look.")
