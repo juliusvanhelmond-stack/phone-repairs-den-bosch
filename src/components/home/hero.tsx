@@ -47,7 +47,7 @@ export async function Hero() {
               <MapPin className="size-4" aria-hidden />
             </span>
             <h1 className="text-[0.9375rem] font-semibold whitespace-nowrap text-ink md:text-base max-md:text-[1.875rem] max-md:leading-[1.08] max-md:font-bold max-md:tracking-tight max-md:whitespace-normal max-md:text-balance">
-              {t(`Telefoon reparatie ${site.address.cityShort}`, `Phone repair ${site.address.cityShort}`)}
+              {t(`Telefoon Reparatie ${site.address.cityShort}`, `Phone Repair ${site.address.cityShort}`)}
             </h1>
             <span className="hidden text-sm text-muted md:inline">· {t("op afspraak", "by appointment")}</span>
           </div>

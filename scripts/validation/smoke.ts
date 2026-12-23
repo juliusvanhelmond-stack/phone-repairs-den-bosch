@@ -405,7 +405,7 @@ async function main() {
     assert(!/bel:/i.test(title) && (title.match(/Den Bosch/g) ?? []).length <= 1, `title ${title}`);
     const home = await (await fetch(BASE + "/")).text();
     const h1s = home.match(/<h1[\s>][\s\S]*?<\/h1>/g) ?? [];
-    assert(h1s.length === 1 && /Telefoon reparatie Den Bosch/.test(h1s[0]), `homepage h1: ${h1s.join(" | ")}`);
+    assert(h1s.length === 1 && /Telefoon Reparatie Den Bosch/.test(h1s[0]), `homepage h1: ${h1s.join(" | ")}`);
     // Area pages were rewritten by HV Media (2026-12-03): check the merged page, not its wording.
     const area = await (await fetch(BASE + "/telefoon-reparatie-waalwijk")).text();
     assert(/<h1[\s>][\s\S]*?Waalwijk[\s\S]*?<\/h1>/.test(area), "area page lacks its heading");
