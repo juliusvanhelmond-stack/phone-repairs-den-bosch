@@ -36,6 +36,8 @@ const stepsFor = (t: Translate) => [
 export async function HowItWorks({ withHeading = true, withPhoto = true, light = false }: { withHeading?: boolean; withPhoto?: boolean; light?: boolean }) {
   const { t } = await getI18n();
   const steps = stepsFor(t);
+  // Without the section heading (/werkwijze) the steps sit right under the H1.
+  const StepHeading = withHeading ? "h3" : "h2";
   return (
     <section className={cn(!light && "tone-grey", "relative isolate overflow-hidden py-10 lg:py-14")}>
       <div className="container-page">
@@ -55,7 +57,7 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
                 <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-surface text-xl font-semibold text-ink shadow-[var(--shadow-soft)] ring-1 ring-line">
                   {s.n}
                 </span>
-                <h3 className="mt-7 text-title font-semibold text-ink">{s.title}</h3>
+                <StepHeading className="mt-7 text-title font-semibold text-ink">{s.title}</StepHeading>
                 <p className="mx-auto mt-3 max-w-xs leading-relaxed text-pretty text-muted">{s.body}</p>
               </Reveal>
             </li>

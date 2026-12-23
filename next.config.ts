@@ -91,6 +91,8 @@ const nextConfig: NextConfig = {
       ...["/images", "/wp-content/uploads"].map((dir) => ({ dir, ttl: "public, max-age=604800, stale-while-revalidate=86400" })),
     ].map(({ dir, ttl }) => ({ source: `${dir}/:path*`, headers: [{ key: "Cache-Control", value: ttl }] }));
     const security = [
+      // Only the directives that cannot break the third-party widgets (Trustindex, Maps, YouTube).
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

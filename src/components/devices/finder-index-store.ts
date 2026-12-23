@@ -2,10 +2,13 @@ import type { FinderBrand } from "@/components/devices/device-finder";
 import type { FinderDevice } from "@/lib/catalog";
 
 type Index = { brands: FinderBrand[]; devices: FinderDevice[] };
-let shared: Index | null = null;
+let pending: Promise<Index> | null = null;
 
-/** The device finder further down the homepage registers its own data here, so the top search shows exactly the same prices. */
-export const shareFinderIndex = (index: Index) => {
-  shared = index;
-};
-export const sharedFinderIndex = () => shared;
+/** One fetch for every search on the page. The data stays out of the HTML, so it passes the bot check of the proxy. */
+export const loadFinderIndex = () =>
+  (pending ??= fetch("/api/toestellen")
+    .then((r) => (r.ok ? (r.json() as Promise<Index>) : Promise.reject(new Error(String(r.status)))))
+    .catch((error) => {
+      pending = null;
+      throw error;
+    }));

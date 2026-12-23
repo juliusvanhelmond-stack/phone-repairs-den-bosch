@@ -6,6 +6,7 @@ import {
   brands,
   devicePath,
   devices,
+  getPriceList,
   isDutchOnly,
   landingPages,
   repairPath,
@@ -16,7 +17,7 @@ import { staticPaths } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/seo";
 
 /** One entry per locale, each listing its language alternates (hreflang). */
-function entries(path: string, priority: number): MetadataRoute.Sitemap {
+function entries(path: string, priority: number, lastModified?: string): MetadataRoute.Sitemap {
   // Dutch-only pages (area pages, untranslated posts): no English URL in the sitemap.
   const langs = isDutchOnly(path) ? locales.filter((l) => l === "nl") : locales;
   const languages = Object.fromEntries(langs.map((l) => [l, absoluteUrl(localizePath(path, l))]));
@@ -24,6 +25,7 @@ function entries(path: string, priority: number): MetadataRoute.Sitemap {
     url: absoluteUrl(localizePath(path, l)),
     priority: l === "nl" ? priority : Math.round(priority * 0.8 * 10) / 10,
     alternates: { languages },
+    ...(lastModified ? { lastModified } : {}),
   }));
 }
 
@@ -32,8 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPaths.flatMap((p) => entries(p, p === "/" ? 1 : 0.7)),
     ...brands.flatMap((b) => entries(brandPath(b.id), 0.8)),
     ...repairs.flatMap((r) => entries(repairPath(r.slug), 0.8)),
-    ...devices.flatMap((d) => entries(devicePath(d), 0.6)),
+    ...devices.flatMap((d) => entries(devicePath(d), 0.6, getPriceList(d.id)?.updatedAt)),
     ...landingPages.flatMap((p) => entries(p.path, 0.6)),
-    ...blogPosts.flatMap((p) => entries(blogPath(p.slug), 0.4)),
+    ...blogPosts.flatMap((p) => entries(blogPath(p.slug), 0.4, p.updatedAt ?? p.publishedAt)),
   ];
 }

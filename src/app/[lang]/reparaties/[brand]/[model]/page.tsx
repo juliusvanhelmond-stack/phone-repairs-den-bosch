@@ -32,6 +32,7 @@ import { PaymentFact } from "@/components/ui/payment-methods";
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath, type Translate } from "@/lib/i18n";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { translateLabel } from "@/lib/translate-label";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { site, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
       (locale === "nl" && device.seo?.description) ||
       t(
         `${fullName} kapot? Scherm, batterij en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
-        `${fullName} broken? Phone Repairs Den Bosch repairs the screen, battery, charging port and more, by appointment. See the prices and book your repair.`,
+        `${fullName} broken? Phone Repairs Den Bosch repairs screen, battery, charging port and more, by appointment. See prices and book.`,
       ),
     path: devicePath(device),
     locale,
@@ -108,8 +109,8 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
     .slice(0, 6)
     .map((f) => localizeFaq(f, locale));
   const priceList = getPriceList(device.id);
-  // Each published row with an amount is an Offer, under its original label.
-  const offers = (priceList?.rows ?? []).flatMap((r) => (r.amount === null ? [] : [{ name: r.label, price: r.amount }]));
+  // Each published row with an amount is an Offer, under its label in the page's language.
+  const offers = (priceList?.rows ?? []).flatMap((r) => (r.amount === null ? [] : [{ name: translateLabel(r.label, locale), price: r.amount }]));
   const fullName = device.name.startsWith(brand.name) || brand.id === "apple" ? device.name : `${brand.name} ${device.name}`;
   const wide = device.art === "laptop";
   const medium = device.art.startsWith("tablet") || device.art === "phone-foldable";
