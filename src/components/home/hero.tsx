@@ -53,7 +53,7 @@ export async function Hero() {
           </div>
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           {/* The CMS heading: the big line from md. Phones show their own subline under the H1 (text colour, mail 2026-12-11). */}
-          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:text-[1.0625rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
+          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:font-normal max-md:text-pretty max-md:text-[1rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
             <span className="max-md:hidden">{text.heading}</span>
             {/* Phones only, instead of the heading (client request 2026-12-22). */}
             <span className="md:hidden">
