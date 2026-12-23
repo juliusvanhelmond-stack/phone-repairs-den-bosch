@@ -34,6 +34,7 @@ import { shareFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
+import { translateLabel } from "@/lib/translate-label";
 import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices } from "@/lib/model-search";
 
@@ -971,7 +972,10 @@ function partQuality(row: PriceOption) {
 /** A part option as heading, part and explanation (client request 2026-12-13). */
 function QualityText({ row, device, small, children }: { row: PriceOption; device: FinderDevice; small?: boolean; children?: ReactNode }) {
   const q = qualityOption(row);
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  // Where a pulled part comes from (bracket in the label) is shown in English on /en.
+  const note = locale === "en" && /afkomstig/i.test(q.info) ? translateLabel(q.info) : q.info;
+  const info = note.charAt(0).toUpperCase() + note.slice(1);
   const dur = repairDuration(device, row);
   // Client request 2026-12-15: back-glass, full-back and midframe rows keep "origineel Apple Service pack" on the same line, as in the price list.
   const packInline = !!q.part && !!q.info && /^(achterkant glas|volledige achterkant|volledig midframe)/i.test(row.label);
@@ -988,20 +992,13 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
           {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
         </span>
       )}
-      {/* Client request 2026-12-14: iPhones only; the capacity line follows below this. */}
-      {device.brandId === "apple" && device.categoryId === "smartphone" && row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label) && (
-        <span className="block text-xs text-muted">{t("Batterij afkomstig uit een andere iPhone", "Battery taken from another iPhone")}</span>
-      )}
-      {/* Client request 2026-12-15: MacBook pulled screens say where the part comes from, on the same line as the part. */}
       {q.part && (
         <span className="block text-xs text-muted">
           {q.part.replace(/\.$/, "")}
           {packInline && ` ${q.info.replace(/^Origineel/, "origineel")}`}
-          {device.brandId === "apple" && device.categoryId === "laptop" && row.repairId === "scherm-vervangen" && /\bpulled\b/i.test(row.label) &&
-            `. ${t("Origineel scherm afkomstig van een andere MacBook", "Original screen taken from another MacBook")}`}
         </span>
       )}
-      {q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
+      {q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{info}</span>}
     </>
   );
 }
