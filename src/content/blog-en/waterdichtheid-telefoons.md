@@ -1,7 +1,7 @@
 ---
 title: "Waterproof phones"
 excerpt: "Water damage calls for immediate action. The longer moisture stays in your device, the greater the risk of corrosion and further damage to the electronics."
-seoTitle: "Waterproof phones & what to do about water damage"
+seoTitle: "Is your phone waterproof? The facts on IP68"
 seoDescription: "Are smartphones really waterproof despite IP68? Read the facts, what to do immediately in case of water damage and how professional cleaning helps."
 ---
 ![](/images/blog/waterdichtheid-telefoons/ec60a378-f683-45e6-80e3-8e04e61a0a1a.png)

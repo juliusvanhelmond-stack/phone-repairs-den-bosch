@@ -34,6 +34,8 @@ export async function generateMetadata({
     brand.id === "apple"
       ? t("iPhone, iPad en MacBook", "iPhone, iPad and MacBook")
       : brand.name;
+  // "30 minutes" holds for phones only: not for tablet or console brands, nor Apple with iPad and MacBook.
+  const quick = brand.id !== "apple" && devicesForBrand(brand.id, "smartphone").length > 0;
   return pageMetadata({
     title:
       (locale === "nl" && brand.seo?.title) ||
@@ -41,8 +43,8 @@ export async function generateMetadata({
     description:
       (locale === "nl" && brand.seo?.description) ||
       t(
-        `${name} laten repareren in Den Bosch. Kies je model en bekijk welke reparaties mogelijk zijn. Op afspraak, meestal binnen 30 minuten.`,
-        `Have your ${name} repaired in Den Bosch. Choose your model and see which repairs are possible. By appointment, usually within 30 minutes.`,
+        `${name} laten repareren in Den Bosch. Kies je model en bekijk welke reparaties mogelijk zijn. ${quick ? "Op afspraak, meestal binnen 30 minuten." : "Met de prijs vooraf, op afspraak."}`,
+        `Have your ${name} repaired in Den Bosch. Choose your model and see which repairs are possible. ${quick ? "By appointment, usually within 30 minutes." : "Price upfront, by appointment."}`,
       ),
     path: brandPath(brand.id),
     locale,
