@@ -1,8 +1,8 @@
 ---
 title: "A full phone: why free storage matters for your device's lifespan"
 excerpt: "A warning about low storage on an iPhone or Android smartphone is often ignored. As long as the device keeps working, there seems to be little wrong. Yet permanently full storage can contribute to faster wear of the internal memory, serious software problems and even permanent data loss."
-seoTitle: "Full phone storage"
-seoDescription: "A full phone: why free storage is essential for your device's lifespan."
+seoTitle: "Phone storage full? Why it matters"
+seoDescription: "A full phone can wear out its memory faster and lead to software problems or data loss. Read why free storage matters."
 ---
 ![](/images/blog/een-volle-telefoon-waarom-vrije-opslagruimte-belangrijk-is-voor-de-levensduur-van-je-toestel/header-en.png)
 
