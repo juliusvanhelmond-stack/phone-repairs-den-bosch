@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
       (locale === "nl" && device.seo?.description) ||
       t(
         `${fullName} kapot? Scherm, batterij en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
-        `${fullName} broken? Phone Repairs Den Bosch repairs the screen, battery, charging port and more, by appointment. See the prices and book your repair.`,
+        `${fullName} broken? Phone Repairs Den Bosch repairs screen, battery, charging port and more, by appointment. See prices and book.`,
       ),
     path: devicePath(device),
     locale,

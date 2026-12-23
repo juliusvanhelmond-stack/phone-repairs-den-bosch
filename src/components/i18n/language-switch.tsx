@@ -1,20 +1,22 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useId } from "react";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { localizePath, parsePublicPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 // The squircle is drawn in the SVG itself: the corner-shape polyfill left the flags blank in Safari.
 function Flag({ code }: { code: "nl" | "en" }) {
+  const clip = useId();
   return (
     <svg viewBox="0 0 22 22" className="size-5 shrink-0" aria-hidden>
       <defs>
-        <clipPath id="flag-squircle">
+        <clipPath id={clip}>
           <path d="M11 0C19 0 22 3 22 11C22 19 19 22 11 22C3 22 0 19 0 11C0 3 3 0 11 0Z" />
         </clipPath>
       </defs>
-      <g clipPath="url(#flag-squircle)">
+      <g clipPath={`url(#${clip})`}>
         {code === "nl" ? (
           <>
             <rect width="22" height="7.4" fill="#ae1c28" />

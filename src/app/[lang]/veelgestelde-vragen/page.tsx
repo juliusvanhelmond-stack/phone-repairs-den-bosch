@@ -37,6 +37,7 @@ export default async function FaqPage() {
       />
       <section className="py-10 lg:py-14">
         <div className="container-page max-w-3xl">
+          <h2 className="sr-only">{t("Vragen en antwoorden", "Questions and answers")}</h2>
           <FaqList items={faqs.map((f) => localizeFaq(f, locale))} />
           <WhatsAppCard className="mt-12" message={t("Hoi Phone Repairs, ik heb een vraag.", "Hi Phone Repairs, I have a question.")} />
           <h2 className="mt-16 text-title font-semibold text-ink">{t("Meer informatie", "More information")}</h2>
