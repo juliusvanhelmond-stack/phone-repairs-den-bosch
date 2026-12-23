@@ -7,7 +7,7 @@ import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { ContentIcon } from "@/components/repairs/icon";
-import heroDevices from "@/assets/photos/hero-devices-small.webp";
+import heroRepair from "@/assets/photos/hero-repair-small.webp";
 import { claims, localizeClaim } from "@/lib/catalog";
 import heroJson from "@/content/homepage.json";
 import type { Locale } from "@/lib/i18n";
@@ -41,7 +41,7 @@ export async function Hero() {
           <div className="max-md:relative md:contents">
           <div className="min-w-0 flex-1 md:contents">
           {/* On phones the H1 is the big title of the compact hero (client request 2026-12-06); from md it is the chip. */}
-          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:flex max-md:min-h-[calc(clamp(9.775rem,34vw,17rem)*0.6)] max-md:items-center max-md:py-0 max-md:pr-[calc(clamp(9.775rem,34vw,17rem)+0.75rem)] max-md:pl-0">
+          <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:flex max-md:min-h-[calc(clamp(9.775rem,34vw,17rem)*0.67)] max-md:items-center max-md:py-0 max-md:pr-[calc(clamp(9.775rem,34vw,17rem)+0.75rem)] max-md:pl-0">
             {/* White icon in the dark theme, like the photo cards (client request 2026-10-29). */}
             <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent dark:bg-white/10 dark:text-white max-md:hidden">
               <MapPin className="size-4" aria-hidden />
@@ -64,16 +64,16 @@ export async function Hero() {
             </span>
           </p>
           </div>
-          {/* Phones: a phone, laptop and tablet beside the title (image sent by the client, 2026-12-10; it replaced the
-              iPhone photo). */}
+          {/* Phones: the shop's own photo of Martijn at work beside the title, St. Pauli logo in view (client request
+              2026-12-23; it replaced the image of cracked devices). */}
           <Image
-            src={heroDevices}
+            src={heroRepair}
             alt=""
-            // Pre-sized (544 px, 18 KB) and served as is: the image optimizer starts cold after every deploy and delayed the LCP.
+            // Pre-sized (720 px) and served as is: the image optimizer starts cold after every deploy and delayed the LCP.
             unoptimized
             priority
             fetchPriority="high"
-            className="pointer-events-none absolute top-0 right-0 w-[clamp(9.775rem,34vw,17rem)] drop-shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
+            className="pointer-events-none absolute top-0 right-0 w-[min(clamp(9.775rem,34vw,17rem),44vw)] rounded-[0.875rem] shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           </div>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden whitespace-pre-line sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">

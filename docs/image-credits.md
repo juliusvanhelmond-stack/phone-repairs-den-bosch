@@ -87,9 +87,8 @@ those models, and 36 models of the brands above that Icecat lacks, keep their cu
   /blog-post/flexible-hydrogel-screen-protectors.
 - `src/assets/page-icons/zakelijke-reparatie.png` and `src/assets/page-icons/accessoires.png`: illustrations sent by Martijn
   (e-mail 2026-12-06), trimmed and scaled; next to the titles of /veelgestelde-vragen/zakelijke-reparatie and /accessoires.
-- `src/assets/photos/hero-devices.png (original; the page uses the 544 px copy hero-devices-small.webp)`: image of a phone, laptop and tablet with cracked screens, sent by Martijn
-  (e-mail 2026-12-10), trimmed to its transparent edges; beside the H1 of the mobile homepage hero, in place of the
-  earlier iPhone photo. An illustration of the device types, not presented as the shop.
+- `src/assets/photos/hero-repair-small.webp`: RVM 810_6360 (2), Martijn repairing an iPhone, cropped with the St. Pauli logo in view and
+  scaled to 720 px; beside the H1 of the mobile homepage hero (client request 2026-12-23).
 
 
 - OnePlus-modelfoto's (2026-12-19): 27 nieuwe OnePlus-modellen (`public/images/toestellen/oneplus-*/photo.jpg`) komen van GSMArena (fdn2.gsmarena.com/vv/bigpic), opgehaald op verzoek van Martijn, die aangaf toestemming te hebben.
