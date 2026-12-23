@@ -69,7 +69,7 @@ export async function ContactDetails({ className }: { className?: string }) {
                 className="group inline-flex items-center gap-1 font-medium break-words text-ink hover:text-accent"
               >
                 {r.value}
-                {r.external && <ArrowUpRight className="size-4 text-muted group-hover:text-accent" aria-hidden />}
+                <ArrowUpRight className="size-4 text-muted group-hover:text-accent" aria-hidden />
               </a>
             ) : (
               <span className="block font-medium text-ink">{r.value}</span>
