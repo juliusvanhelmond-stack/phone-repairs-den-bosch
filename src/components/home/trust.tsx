@@ -18,7 +18,7 @@ export async function Trust() {
           <SectionHeading
             tone="dark"
             eyebrow={t("Waarom Phone Repairs", "Why Phone Repairs")}
-            title={t("Vakwerk waar je zelf bij bent", "Expert craftsmanship, right before your eyes")}
+            title={t("Kwaliteit die je met je eigen ogen ziet", "Quality you can see with your own eyes")}
             intro={t("Persoonlijke service, technisch vakmanschap en volledige transparantie.", "Personal service, technical craftsmanship and complete transparency.")}
           />
         </Reveal>
