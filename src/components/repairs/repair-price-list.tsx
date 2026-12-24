@@ -137,8 +137,9 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                   text then (client request 2026-12-09). */}
               <RowLabel row={{ ...row, label: locale === "en" ? translateLabel(shown.label) : shown.label, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} />
               <RowBadges links={badgeLinks({ ...row, original: shown.original }, device)} t={t} />
+              {row.popular && " "}
               {row.popular && (
-                <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                   {t("Meest gekozen", "Most chosen")}
                 </span>
               )}

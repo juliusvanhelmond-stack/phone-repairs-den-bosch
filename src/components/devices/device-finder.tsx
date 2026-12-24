@@ -1109,7 +1109,7 @@ function QualityPicker({
   }, [open]);
   const price = (r: PriceOption) =>
     r.amount !== null ? formatEuro(r.amount, locale) : r.status === "expected" ? t("Binnenkort", "Coming soon") : t("Op aanvraag", "On request");
-  const badge = "ml-1.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-[0.6875rem] font-semibold text-white";
+  const badge = "my-0.5 mr-0.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-[0.6875rem] font-semibold text-white";
 
   return (
     <Popover.Root open={open} onOpenChange={(next) => (single ? onPick(0) : setOpen(next))}>
@@ -1169,6 +1169,7 @@ function QualityPicker({
                         </span>
                       )}
                       <QualityText row={r} device={device} small={!!heading}>
+                        {r.popular && " "}
                         {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
                       {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
@@ -1352,8 +1353,9 @@ function FinderResult({
                   />
                   <span className="flex-1 text-[0.9375rem] text-ink-soft" lang="nl">
                     <QualityText row={r} device={device}>
+                      {r.popular && " "}
                       {r.popular && (
-                        <span className="ml-2 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                        <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                           {t("Meest gekozen", "Most chosen")}
                         </span>
                       )}
