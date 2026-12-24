@@ -29,3 +29,13 @@ function OriginalBadge({ label, href, small }: { label: string; href: string; sm
     </Link>
   );
 }
+
+/** Price with a small raised euro sign, as on ntrepair.nl (client request 2026-12-13), in the search and on the device page (2026-12-24). */
+export function RaisedEuro({ price }: { price: string }) {
+  return (
+    <>
+      <span className="mr-px align-top text-[0.65em]">€</span>
+      {price.replace(/€\s?/, "")}
+    </>
+  );
+}

@@ -35,6 +35,7 @@ import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
 import { translateLabel } from "@/lib/translate-label";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices, orderSeries } from "@/lib/model-search";
 import { DamageLinks } from "@/components/devices/damage-links";
@@ -1117,7 +1118,9 @@ function QualityPicker({
         {...(single && { "aria-haspopup": undefined, "aria-expanded": undefined })}
         className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
-        {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(chip?.from ?? device.prices[repairId])}</span>
+        {label} <span className="font-bold text-accent dark:text-accent-light">
+          <RaisedEuro price={formatEuro(chip?.from ?? device.prices[repairId], locale)} />
+        </span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
@@ -1171,15 +1174,7 @@ function QualityPicker({
                       {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
                     </span>
                     <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
-                      {/* Small raised euro sign, as on ntrepair.nl (client request 2026-12-13). */}
-                      {r.amount !== null ? (
-                        <>
-                          <span className="mr-px align-top text-[0.65em]">€</span>
-                          {price(r).replace(/€\s?/, "")}
-                        </>
-                      ) : (
-                        price(r)
-                      )}
+                      {r.amount !== null ? <RaisedEuro price={price(r)} /> : price(r)}
                     </span>
                   </li>
                 );

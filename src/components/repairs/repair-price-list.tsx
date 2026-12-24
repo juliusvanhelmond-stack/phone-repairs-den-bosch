@@ -9,7 +9,7 @@ import type { Translate } from "@/lib/i18n";
 import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
-import { RowBadges } from "@/components/repairs/row-badges";
+import { RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
 
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
   if (row.amount !== null) return formatEuro(row.amount, locale);
@@ -62,11 +62,14 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                     </Link>
                   </h3>
                   <p className="text-sm text-muted">
-                    {from
-                      ? several
-                        ? t(`vanaf ${formatEuro(from, locale)}`, `from ${formatEuro(from, locale)}`)
-                        : formatEuro(from, locale)
-                      : t("prijs op aanvraag", "price on request")}
+                    {from ? (
+                      <>
+                        {several && t("vanaf ", "from ")}
+                        <RaisedEuro price={formatEuro(from, locale)} />
+                      </>
+                    ) : (
+                      t("prijs op aanvraag", "price on request")
+                    )}
                     {rows.length > 1 && ` · ${t(`${rows.length} opties`, `${rows.length} options`)}`}
                   </p>
                   {explainer && (
@@ -142,7 +145,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
             <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
-              {priceText(row, t, locale)}
+              {row.amount !== null ? <RaisedEuro price={priceText(row, t, locale)} /> : priceText(row, t, locale)}
             </span>
           </li>
         );
