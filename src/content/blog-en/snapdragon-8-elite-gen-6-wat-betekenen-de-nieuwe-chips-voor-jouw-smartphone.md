@@ -18,7 +18,7 @@ On 22 September 2026, Qualcomm announced the **Snapdragon 8 Elite Gen 6** and **
 
 The Snapdragon 8 Elite Gen 6 targets a broad group of premium smartphones. The Extreme version is the top model, intended for devices where maximum performance is central.
 
-Both use a 2 nm manufacturing process and a Qualcomm Oryon processor. OnePlus, OPPO, Xiaomi, Motorola and HONOR, among others, will release devices with the new platforms. Which version ends up in which model is up to the manufacturer. This is stated in [Qualcomm's official announcement](https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast).
+Both use a 2 nm manufacturing process and a Qualcomm Oryon processor. OPPO, OnePlus, Motorola, Xiaomi and HONOR, among others, will release devices with the new platforms. Which version ends up in which model is up to the manufacturer. This is stated in [Qualcomm's official announcement](https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast).
 
 ## The numbers explained: what improves on paper?
 

@@ -106,13 +106,33 @@
     ]
   },
   {
+    "id": "motorola",
+    "name": "Motorola",
+    "categories": [
+      "smartphone"
+    ],
+    "popular": false,
+    "order": 6,
+    "legacyUrls": [
+      "https://www.phonerepairs.nl/motorola-reparatie/"
+    ],
+    "sources": [
+      {
+        "url": "https://www.phonerepairs.nl/motorola-reparatie/",
+        "verification": "verified-source",
+        "capturedAt": "2026-10-12",
+        "note": "WordPress export 2026-10-12; page last changed 2020-02-21."
+      }
+    ]
+  },
+  {
     "id": "xiaomi",
     "name": "Xiaomi",
     "categories": [
       "smartphone"
     ],
     "popular": true,
-    "order": 6,
+    "order": 7,
     "legacyUrls": [
       "https://www.phonerepairs.nl/xiaomi-reparatie/"
     ],
@@ -132,7 +152,7 @@
       "smartphone"
     ],
     "popular": false,
-    "order": 7,
+    "order": 8,
     "legacyUrls": [
       "https://www.phonerepairs.nl/xiaomi-pocophone-reparatie/"
     ],
@@ -152,7 +172,7 @@
       "smartphone"
     ],
     "popular": false,
-    "order": 8,
+    "order": 9,
     "legacyUrls": [
       "https://www.phonerepairs.nl/redmi-reparatie-den-bosch/"
     ],
@@ -162,26 +182,6 @@
         "verification": "verified-source",
         "capturedAt": "2026-10-12",
         "note": "WordPress export 2026-10-12; page last changed 2021-02-01."
-      }
-    ]
-  },
-  {
-    "id": "motorola",
-    "name": "Motorola",
-    "categories": [
-      "smartphone"
-    ],
-    "popular": false,
-    "order": 9,
-    "legacyUrls": [
-      "https://www.phonerepairs.nl/motorola-reparatie/"
-    ],
-    "sources": [
-      {
-        "url": "https://www.phonerepairs.nl/motorola-reparatie/",
-        "verification": "verified-source",
-        "capturedAt": "2026-10-12",
-        "note": "WordPress export 2026-10-12; page last changed 2020-02-21."
       }
     ]
   },
