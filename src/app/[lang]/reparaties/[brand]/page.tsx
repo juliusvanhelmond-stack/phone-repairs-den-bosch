@@ -13,6 +13,7 @@ import {
   getBrand,
   localizeCategory,
 } from "@/lib/catalog";
+import { orderSeries } from "@/lib/model-search";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 
@@ -62,7 +63,7 @@ export default async function BrandPage({
     .filter((c) => brand.categories.includes(c.id))
     .map((c) => {
       const list = devicesForBrand(brand.id, c.id);
-      const series = [...new Set(list.map((d) => d.series))].map((s) => ({
+      const series = orderSeries([...new Set(list.map((d) => d.series))]).map((s) => ({
         name: s,
         devices: list.filter((d) => d.series === s),
       }));
