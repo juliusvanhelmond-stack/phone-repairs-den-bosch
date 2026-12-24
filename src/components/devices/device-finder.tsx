@@ -1118,7 +1118,9 @@ function QualityPicker({
         {...(single && { "aria-haspopup": undefined, "aria-expanded": undefined })}
         className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
       >
-        {label} <span className="font-bold text-accent dark:text-accent-light">{formatEuro(chip?.from ?? device.prices[repairId])}</span>
+        {label} <span className="font-bold text-accent dark:text-accent-light">
+          <RaisedEuro price={formatEuro(chip?.from ?? device.prices[repairId], locale)} />
+        </span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content

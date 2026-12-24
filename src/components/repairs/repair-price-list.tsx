@@ -62,11 +62,14 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                     </Link>
                   </h3>
                   <p className="text-sm text-muted">
-                    {from
-                      ? several
-                        ? t(`vanaf ${formatEuro(from, locale)}`, `from ${formatEuro(from, locale)}`)
-                        : formatEuro(from, locale)
-                      : t("prijs op aanvraag", "price on request")}
+                    {from ? (
+                      <>
+                        {several && t("vanaf ", "from ")}
+                        <RaisedEuro price={formatEuro(from, locale)} />
+                      </>
+                    ) : (
+                      t("prijs op aanvraag", "price on request")
+                    )}
                     {rows.length > 1 && ` · ${t(`${rows.length} opties`, `${rows.length} options`)}`}
                   </p>
                   {explainer && (
