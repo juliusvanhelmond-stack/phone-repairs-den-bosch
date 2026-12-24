@@ -93,7 +93,7 @@
       "links": []
     },
     {
-      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€90,-",
       "repairId": "waterschade",
       "popular": false,
@@ -109,7 +109,7 @@
     },
     {
       "label": "Software herstel",
-      "price": "€30,--",
+      "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,

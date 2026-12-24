@@ -23,7 +23,7 @@
     },
     {
       "label": "Achterkant vervangen",
-      "price": "€80.-",
+      "price": "€80,-",
       "repairId": "achterkant-vervangen",
       "popular": false,
       "original": true,
@@ -32,7 +32,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€80.-",
+      "price": "€80,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -41,7 +41,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€90.-",
+      "price": "€90,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
