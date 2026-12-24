@@ -137,7 +137,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
-      "price": "€50,-",
+      "price": "€60,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -156,7 +156,7 @@
       "url": "https://gefixt.nl/xiaomi-note-12-pro-reparatie/",
       "verification": "verified-source",
       "capturedAt": "2026-12-24",
-      "note": "Gefixt-prijs +€20, afgerond naar boven op 5 (op verzoek van Martijn)."
+      "note": "Gefixt-prijs +€20, afgerond naar boven op 5 (op verzoek van Martijn). Waterschade €60."
     }
   ],
   "extra": {}
