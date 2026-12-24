@@ -24,7 +24,7 @@ seoDescription: "Samsung Galaxy XCover broken? Have the screen, battery or charg
 
 ### Several company phones?
 
-Do you use the XCover for your business? Read more about [business repairs](/zakelijke-reparatie).
+Do you use the XCover for your business? Read more about [business repairs](/veelgestelde-vragen/zakelijke-reparatie).
 
 ✔ **Ready in 30 minutes:** We carry out most repairs (such as a screen or battery replacement) straight away.
 
