@@ -175,12 +175,14 @@
       "question": "Do you use original parts?",
       "answer": [
         "We use original service pack parts, for all brands. Supplied to us directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
-        "For iPhone screen repairs we offer two original quality options in two price ranges:",
+        "For iPhone screen repairs you can, depending on your model, choose from three screen qualities:",
         "✔ Apple Service Pack screen: brand-new, original Apple parts that we buy directly from Apple. New from the factory packaging, with the quality you may expect from Apple.",
         "✔ Original pulled screen: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price.",
+        "✔ Premium Soft OLED screen: a high-quality, non-original alternative OLED screen.",
         "For iPhone battery replacements we offer two original quality options in two price ranges:",
         "✔ Original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-        "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 94% to 100%."
+        "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 94% to 100%.",
+        "We offer the pulled or Premium Soft OLED options above because unfortunately not everyone is able to pay for original Apple service pack parts."
       ]
     },
     "faq-krijg-ik-garantie-op-de-reparatie": {
@@ -1423,7 +1425,7 @@
           "heading": "We use original service pack parts",
           "intro": [
             "We use original service pack parts, for all brands. Supplied to us directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
-            "For iPhone screen repairs we offer two original quality options in two price ranges:"
+            "For iPhone screen repairs you can, depending on your model, choose from three screen qualities:"
           ],
           "body": [
             "For iPhone battery replacements we offer two original quality options in two price ranges:",
@@ -1432,7 +1434,8 @@
           ],
           "bullets": [
             "Apple Service Pack screen: brand-new, original Apple parts that we buy directly from Apple. New from the factory packaging, with the quality you may expect from Apple.",
-            "Original pulled screen: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price."
+            "Original pulled screen: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price.",
+            "Premium Soft OLED screen: a high-quality, non-original alternative OLED screen."
           ],
           "steps": [],
           "prices": []
@@ -1444,7 +1447,8 @@
             "After a repair you can calibrate original parts (pair the new parts) with your iPhone: screen, battery and cameras (including the front camera with Face ID) from iPhone 12, the back cover from iPhone 14 and the mid-frame from iPhone 16. Install the latest iOS version first, otherwise calibration is not possible.",
             "If one of the above parts has been replaced, you can check in the settings after the repair that it is an original part. This is a \"service book\", so you can see which parts have been replaced and which quality was used.",
             "When your iPhone has been repaired, \"Parts and Service History\" appears under \"Settings\" > \"General\" > \"About\" on your iPhone. If the repair was done with original Apple service pack parts and processes, you see \"Genuine\" next to the part.",
-            "For pulled parts it says \"Used\", because these parts come from another new iPhone."
+            "For pulled parts it says \"Used\", because they have already been in another iPhone, even if that was a new one.",
+            "A Premium Soft OLED screen is not original. It is shown as an 'Unknown' part and cannot be calibrated."
           ],
           "bullets": [],
           "steps": [],
@@ -1531,14 +1535,13 @@
         {
           "heading": "Your iPhone, you choose the quality of the parts",
           "intro": [
-            "We work with original parts and, depending on the model, also offer Premium Soft OLED for iPhone screen repairs. Which parts can be calibrated and how they are recognised depends on the part, your device and the iOS version."
+            "We work with original parts and, depending on the model, also offer Premium Soft OLED for iPhone screen repairs. What your iPhone shows under Parts and Service History after the repair differs per quality."
           ],
           "body": [],
           "bullets": [
-            "Apple Service Pack: brand-new, original Apple parts that we buy directly from Apple or an authorised wholesaler. New from the factory packaging, with the quality you may expect from Apple.",
-            "Original Apple service pack parts are shown in the Parts and Service History in the Settings app as 'Genuine'.",
-            "Original pulled: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a sharper price. The parts history then shows 'Used'.",
-            "Premium Soft OLED screen: a non-original alternative. This screen is shown as an 'Unknown' part and cannot be calibrated."
+            "Apple Service Pack: brand-new, original Apple parts that we buy directly from Apple or an authorised wholesaler. New from the factory packaging, with the quality you may expect from Apple. After calibration it shows 'Genuine'.",
+            "Original pulled: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a sharper price. After calibration it shows 'Used', because the part has already been in another iPhone, even if that was a new one.",
+            "Premium Soft OLED screen: a non-original alternative. Your iPhone shows it as an 'Unknown' part and it cannot be calibrated."
           ],
           "steps": []
         },

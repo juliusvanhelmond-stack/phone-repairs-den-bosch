@@ -19,9 +19,9 @@
         "Voor iPhone-schermreparaties kun je, afhankelijk van je model, kiezen uit drie schermkwaliteiten:"
       ],
       "bullets": [
-        "Premium Soft OLED scherm: een hoogwaardig, niet-origineel alternatief OLED-scherm.",
+        "Apple Service Pack scherm: gloednieuwe, originele Apple-onderdelen die wij rechtstreeks bij Apple inkopen. Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten.",
         "Origineel pulled scherm: originele Apple-onderdelen die wij zorgvuldig uit nieuwe iPhone's demonteren of inkopen bij gespecialiseerde demontagebedrijven. Zo krijg je een origineel Apple-onderdeel voor een veel scherpere prijs.",
-        "Apple Service Pack scherm: gloednieuwe, originele Apple-onderdelen die wij rechtstreeks bij Apple inkopen Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten."
+        "Premium Soft OLED scherm: een hoogwaardig, niet-origineel alternatief OLED-scherm."
       ],
       "steps": [],
       "prices": [],
@@ -40,9 +40,10 @@
       "prices": [],
       "body": [
         "Na een reparatie kun je originele onderdelen kalibreren (de nieuwe onderdelen koppelen) aan je iPhone: scherm, batterij en camera's (ook de frontcamera met Face ID) vanaf iPhone 12, de achterkant vanaf iPhone 14 en het midframe vanaf iPhone 16. Installeer eerst de nieuwste iOS-versie, anders is kalibreren niet mogelijk. ",
-        "Als een van bovenstaande onderdelen vervangen zijn dan ben je na reparatie in staat om te controleren, in de instellingen, dat het een origineel onderdeel betreft. Dit is een 'onderhoudsboekje', zodat je inzicht krijgt welke onderdelen vervangen zijn en welke kwaliteit is gebruikt.",
+        "Als een van bovenstaande onderdelen is vervangen dan ben je na reparatie in staat om te controleren, in de instellingen, dat het een origineel onderdeel betreft. Dit is een 'onderhoudsboekje', zodat je inzicht krijgt welke onderdelen vervangen zijn en welke kwaliteit is gebruikt.",
         "Als je iPhone is gerepareerd, verschijnt het gedeelte 'Onderdelen- en servicegeschiedenis' onder 'Instellingen' > 'Algemeen' > 'Info’ op je iPhone. Als de reparatie met originele Apple servicepack-onderdelen en processen is uitgevoerd, zie je 'Origineel' naast het onderdeel staan. ",
-        "Bij pulled onderdelen staat er ‘Gebruikt’ omdat deze onderdelen uit een andere nieuwe iPhone komen."
+        "Bij pulled onderdelen staat er ‘Gebruikt’, omdat ze al in een andere iPhone hebben gezeten, ook als dat een nieuw toestel was.",
+        "Een Premium Soft OLED scherm is niet origineel. Dat wordt als ‘Onbekend’ onderdeel weergegeven en is niet te kalibreren."
       ],
       "image": {}
     }
