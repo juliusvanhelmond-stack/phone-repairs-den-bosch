@@ -281,6 +281,11 @@ export default config({
               description: "Toont het label 'Premium Soft OLED' (met link naar de uitlegpagina) bij deze reparatie.",
               defaultValue: false,
             }),
+            premiumBattery: fields.checkbox({
+              label: "Premium batterij",
+              description: "Toont het label 'Premium batterij' (met link naar de uitlegpagina) en de batterijcapaciteit 98% tot 100% bij deze reparatie.",
+              defaultValue: false,
+            }),
             waterschade: fields.checkbox({
               label: "Waterschade",
               description: "Toont het label 'Waterschade' (met link naar de waterschadepagina) bij deze reparatie.",

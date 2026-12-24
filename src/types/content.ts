@@ -169,6 +169,8 @@ export const priceRowSchema = z.object({
   /** Shows the "Origineel pulled" badge (CMS switch per row, client request 2026-12-16). */
   originalPulled: z.boolean().optional(),
   softOled: z.boolean().optional(),
+  /** Shows the "Premium batterij" badge (CMS switch per row, client request 2026-12-24). */
+  premiumBattery: z.boolean().optional(),
   /** Shows the "Waterschade" badge (CMS switch per row, client request 2026-12-11). */
   waterschade: z.boolean().optional(),
   /** Parts of the label that link to an explanation ("premium OLED" → /iphone-premium-oled-scherm). */

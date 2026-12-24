@@ -66,6 +66,22 @@
       ]
     },
     {
+      "label": "Batterij vervangen Premium batterij",
+      "price": "€100,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "premiumBattery": true,
+      "waterschade": false,
+      "links": [
+        {
+          "text": "Premium batterij",
+          "href": "/iphone-batterij-vervanging"
+        }
+      ]
+    },
+    {
       "label": "Batterij origineel pulled vervangen (originele batterij afkomstig uit een gedemonteerde iPhone)",
       "price": "€125,-",
       "repairId": "batterij-vervangen",

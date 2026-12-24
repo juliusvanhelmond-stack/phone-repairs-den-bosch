@@ -20,6 +20,8 @@ export type FinderPriceRow = {
   original: boolean;
   /** "Premium Soft OLED" badge (CMS switch, client request 2026-12-04). */
   softOled: boolean;
+  /** "Premium batterij" badge (CMS switch). */
+  premiumBattery: boolean;
   /** Links of the row's badges, as on the device page (client request 2026-12-15). */
   badges: ReturnType<typeof badgeLinks>;
 };
@@ -30,7 +32,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ dev
   const model = devices.find((d) => d.id === device);
   if (!list || !model) return Response.json([], { status: 404 });
   const rows: FinderPriceRow[] = priceRowsDisplay(list.rows, getBrand(model.brandId)!).flatMap((r) =>
-    r.repairId ? [{ repairId: r.repairId, label: r.label, original: r.original, softOled: !!r.softOled, amount: r.amount, status: r.status, popular: !!r.popular, badges: badgeLinks(r, model) }] : [],
+    r.repairId ? [{ repairId: r.repairId, label: r.label, original: r.original, softOled: !!r.softOled, premiumBattery: !!r.premiumBattery, amount: r.amount, status: r.status, popular: !!r.popular, badges: badgeLinks(r, model) }] : [],
   );
   return Response.json(rows);
 }
