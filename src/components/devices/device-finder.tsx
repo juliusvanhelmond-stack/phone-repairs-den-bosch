@@ -36,7 +36,7 @@ import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
 import { translateLabel } from "@/lib/translate-label";
 import { RaisedEuro } from "@/components/repairs/row-badges";
-import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
+import { cn, formatEuro, isApple, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices, orderSeries } from "@/lib/model-search";
 import { DamageLinks } from "@/components/devices/damage-links";
 import { damageSearch } from "@/lib/damage-search";
@@ -976,9 +976,9 @@ function ModelRow({
 }
 
 /** "Onderdeelkwaliteit" value, without the repair name: the shop's own pack wording, pulled stays pulled (client request 2026-12-15). */
-function partQuality(row: PriceOption) {
+function partQuality(row: PriceOption, apple: boolean) {
   const { title } = qualityOption(row);
-  if (title === "Origineel pulled") return "Origineel pulled";
+  if (title === "Origineel pulled") return qualityOption(row, apple).title;
   if (title === "Premium Soft OLED" || title === "Premium batterij" || title === "Origineel Refurbished") return title;
   const pack = /(origineel )?([a-z]+ )?service ?pack/i.exec(row.label)?.[0];
   return pack ? (/^origineel/i.test(pack) ? pack : `origineel ${pack}`).replace(/^o/, "O") : "Origineel service pack";
@@ -986,7 +986,7 @@ function partQuality(row: PriceOption) {
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
 function QualityText({ row, device, small, children }: { row: PriceOption; device: FinderDevice; small?: boolean; children?: ReactNode }) {
-  const q = qualityOption(row);
+  const q = qualityOption(row, isApple(device));
   const { t, locale } = useI18n();
   // Where a pulled part comes from (bracket in the label) is shown in English on /en.
   const note = locale === "en" && q.title === "Premium batterij"
@@ -999,7 +999,7 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
   return (
     <>
       <span className={cn("block font-semibold text-ink", small ? "text-sm" : "text-base")}>
-        {q.title}
+        {locale === "en" && isApple(device) ? q.title.replace(/^Origineel/, "Original") : q.title}
         {children}
       </span>
       {/* Repair time per row (client rules 2026-12-15, see repairDuration). */}
@@ -1156,7 +1156,7 @@ function QualityPicker({
                   >
                     <button
                       type="button"
-                      aria-label={`${qualityOption(r).title}: ${price(r)}`}
+                      aria-label={`${qualityOption(r, isApple(device)).title}: ${price(r)}`}
                       onClick={() => {
                         setOpen(false);
                         onPick(index.indexOf(r));
@@ -1215,7 +1215,7 @@ type PriceOption = {
   original?: boolean;
   softOled?: boolean;
   premiumBattery?: boolean;
-  badges?: { waterschade?: string; original?: string; originalPulled?: string; softOled?: string; premiumBattery?: string };
+  badges?: { waterschade?: string; apple?: boolean; original?: string; originalPulled?: string; softOled?: string; premiumBattery?: string };
 };
 
 /** Price rows per device, fetched once from the prerendered /api/prijzen/[device]. */
@@ -1291,7 +1291,7 @@ function FinderResult({
       "Hoi Phone Repairs, ik wil graag een afspraak aanvragen.",
       `Toestel: ${name}`,
       `Reparatie: ${repair.name}`,
-      option && `Onderdeelkwaliteit: ${partQuality(option)}`,
+      option && `Onderdeelkwaliteit: ${partQuality(option, isApple(device))}`,
       option && `Prijs: ${priceLabel(option)}`,
       "Wanneer kan ik langskomen?",
     ]
@@ -1393,7 +1393,7 @@ function FinderResult({
             {option && (
               <>
                 <dt className="text-muted">{t("Onderdeelkwaliteit", "Part quality")}</dt>
-                <dd className="text-ink" lang="nl">{partQuality(option)}</dd>
+                <dd className="text-ink" lang="nl">{partQuality(option, isApple(device))}</dd>
               </>
             )}
           </dl>

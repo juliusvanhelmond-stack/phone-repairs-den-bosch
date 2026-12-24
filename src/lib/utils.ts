@@ -41,11 +41,11 @@ export function normalizeSearch(value: string): string {
 
 /**
  * Extra line under a price row (client request 2026-10-29): an original pulled battery has a
- * capacity of 94% to 100%. Matched on the row so devices added in the CMS get it too.
+ * capacity of 94% to 99%. Matched on the row so devices added in the CMS get it too.
  */
 export function priceRowNote(row: { label: string; repairId: string | null; premiumBattery?: boolean }): { nl: string; en: string } | null {
   if (row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label)) {
-    return { nl: "Batterijcapaciteit 94% tot 100%", en: "Battery capacity 94% to 100%" };
+    return { nl: "Batterijcapaciteit 94% tot 99%", en: "Battery capacity 94% to 99%" };
   }
   if (row.repairId === "batterij-vervangen" && (row.premiumBattery || PREMIUM_BATTERY.test(row.label))) {
     return { nl: "Batterijcapaciteit 98% tot 100%", en: "Battery capacity 98% to 100%" };
@@ -133,6 +133,8 @@ export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
 export const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
 
 type BadgeRow = { label: string; repairId: string | null; original: boolean; originalPulled?: boolean; softOled?: boolean; premiumBattery?: boolean; waterschade?: boolean; links?: { text: string; href: string }[] };
+export const isApple = (device: { brandId: string }) => device.brandId === "apple";
+
 /**
  * Link of each badge a price row shows ("Waterschade", "Origineel", "Premium Soft OLED"), the same on the device page
  * and in the search (client requests 2026-12-14/15): the row's own quality link first, else the explanation page.
@@ -147,6 +149,7 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
         ? "/iphone-batterij-vervanging"
         : "/iphone-onderdelen-kalibreren";
   return {
+    apple: isApple(device),
     waterschade: row.waterschade ? WATER_DAMAGE_PAGE : undefined,
     original: row.original ? (quality(/^origineel/i) ?? originalPage) : undefined,
     originalPulled: row.originalPulled ? (quality(/^origineel/i) ?? originalPage) : undefined,
@@ -161,7 +164,7 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
  * "Origineel pulled" or "Premium Soft OLED" instead of the whole row label in bold. The part is left
  * out when it is just "... vervangen"; the explanation is the row's own wording.
  */
-export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean; premiumBattery?: boolean }) {
+export function qualityOption(row: { label: string; original?: boolean; softOled?: boolean; premiumBattery?: boolean }, apple = false) {
   const { label } = row;
   const note = /\((origine(?:el|le) (?:scherm|batterij|camera's|module)[^)]*)\)/i.exec(label)?.[1];
   // Brackets around the pack note stay with it (client request 2026-12-22).
@@ -188,7 +191,8 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     : title === "Premium batterij" ? "De beste alternatieve Premium batterij biedt betrouwbare prestaties, een lange gebruiksduur en bijna originele kwaliteit voor een scherpe prijs"
     : (note ?? pack ?? "");
   return {
-    title,
+    // Apple devices (iPhone, iPad, MacBook) name the maker: "Origineel Apple", "Origineel Apple pulled" (client request 2026-12-24).
+    title: apple ? title.replace(/^Origineel(?= pulled$|$)/, "Origineel Apple") : title,
     part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,
     info: info.charAt(0).toUpperCase() + info.slice(1),
   };

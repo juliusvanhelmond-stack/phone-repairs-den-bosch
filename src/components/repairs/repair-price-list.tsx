@@ -11,6 +11,9 @@ import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
 import { RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
 
+// A bit larger than in the search (client request 2026-12-25).
+const EURO_SIZE = "text-[0.78em]";
+
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
   if (row.amount !== null) return formatEuro(row.amount, locale);
   return row.status === "expected" ? t("Binnenkort", "Coming soon") : t("Prijs op aanvraag", "Price on request");
@@ -65,7 +68,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                     {from ? (
                       <>
                         {several && t("vanaf ", "from ")}
-                        <RaisedEuro price={formatEuro(from, locale)} />
+                        <RaisedEuro price={formatEuro(from, locale)} size={EURO_SIZE} />
                       </>
                     ) : (
                       t("prijs op aanvraag", "price on request")
@@ -146,7 +149,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
             <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
-              {row.amount !== null ? <RaisedEuro price={priceText(row, t, locale)} /> : priceText(row, t, locale)}
+              {row.amount !== null ? <RaisedEuro price={priceText(row, t, locale)} size={EURO_SIZE} /> : priceText(row, t, locale)}
             </span>
           </li>
         );
