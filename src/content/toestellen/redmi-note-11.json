@@ -1,0 +1,168 @@
+{
+  "name": "Redmi Note 11",
+  "brandId": "redmi",
+  "categoryId": "smartphone",
+  "series": "Redmi Note",
+  "order": 43150,
+  "art": "phone-punch-hole",
+  "photo": "/images/toestellen/redmi-note-11/photo.jpg",
+  "popular": false,
+  "aliases": [
+    "2201117TG",
+    "2201117TI",
+    "2201117TY",
+    "2201117TL"
+  ],
+  "prices": [
+    {
+      "label": "Scherm incl. frame vervangen",
+      "price": "€150,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Achterkant vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "achterkant-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€120,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€120,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Camera's achterzijde vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Camera voorzijde (selfie camera) vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Cameraglas vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Microfoon vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oorluidspreker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Luidspreker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€50,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Oude gegevens overzetten",
+      "price": "€50,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Vergrendeling resetten",
+      "price": "€50,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Onderzoek (andere reparaties) – vanafprijs",
+      "price": "€30,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€50,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
+      "softOled": false,
+      "waterschade": true,
+      "links": []
+    }
+  ],
+  "seo": {
+    "title": "Redmi Note 11 reparatie Den Bosch",
+    "description": "Redmi Note 11 repareren in Den Bosch? Phone Repairs vervangt scherm, batterij en oplaadpoort, altijd met originele onderdelen. Maak een afspraak."
+  },
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://gefixt.nl/redmi-note-11-reparatie/",
+      "verification": "verified-source",
+      "capturedAt": "2026-12-24",
+      "note": "Gefixt-prijs +€20, afgerond naar boven op 5 (op verzoek van Martijn)."
+    }
+  ],
+  "extra": {}
+}
