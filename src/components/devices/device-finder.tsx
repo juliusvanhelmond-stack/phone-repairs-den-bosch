@@ -1199,7 +1199,7 @@ function QualityPicker({
 function optionRank(r: PriceOption) {
   // Pulled and Premium Soft OLED labels can mention "service pack" too: they never count as the plain original.
   if (/\bpulled\b/i.test(r.label)) return 1;
-  if (r.softOled || /soft oled|premium batterij/i.test(r.label)) return 3;
+  if (r.softOled || r.premiumBattery || /soft oled|premium batterij/i.test(r.label)) return 3;
   if (/service ?pack/i.test(r.label) || r.original) return 0;
   return 2;
 }
@@ -1217,6 +1217,7 @@ type PriceOption = {
   popular: boolean;
   original?: boolean;
   softOled?: boolean;
+  premiumBattery?: boolean;
   badges?: { waterschade?: string; original?: string; originalPulled?: string; softOled?: string; premiumBattery?: string };
 };
 

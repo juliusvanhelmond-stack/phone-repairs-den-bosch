@@ -20,7 +20,7 @@ type Link = { text: string; href: string };
 
 /** One price row as stored in the CMS: the price is the text the shop types, e.g. "€130,-". */
 /** `original`: shows the "Origineel" badge (client request 2026-11-04); missing = the label mentions "origineel". */
-export type PriceEntry = { label: string; price: string; repairId: string; popular: boolean; original?: boolean; originalPulled?: boolean; softOled?: boolean; waterschade?: boolean; links: Link[] };
+export type PriceEntry = { label: string; price: string; repairId: string; popular: boolean; original?: boolean; originalPulled?: boolean; softOled?: boolean; premiumBattery?: boolean; waterschade?: boolean; links: Link[] };
 /** `softOled`: shows the "Premium Soft OLED" badge (client request 2026-12-04); missing = the label mentions Soft/premium OLED. */
 const SOFT_OLED_LABEL = /\b(soft|premium) oled\b/i;
 
@@ -168,6 +168,7 @@ export function fromEntry(slug: string, e: DeviceEntry, errors: string[], root =
           original: repairId !== null && (p.original ?? /\borigine(el|le)\b/i.test(label)),
           ...(repairId !== null && p.originalPulled ? { originalPulled: true } : {}),
           ...(repairId !== null && (p.softOled ?? SOFT_OLED_LABEL.test(label)) ? { softOled: true } : {}),
+          ...(repairId !== null && (p.premiumBattery ?? /premium batterij/i.test(label)) ? { premiumBattery: true } : {}),
           // "Waterschade" badge, a CMS switch per row (client request 2026-12-11); missing = water damage rows.
           ...(repairId !== null && (p.waterschade ?? repairId === "waterschade") ? { waterschade: true } : {}),
           ...(links.length ? { links } : {}),

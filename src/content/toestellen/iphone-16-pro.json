@@ -70,6 +70,7 @@
       "popular": false,
       "original": false,
       "softOled": false,
+      "premiumBattery": true,
       "waterschade": false,
       "links": [
         {
