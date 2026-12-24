@@ -172,7 +172,7 @@
     },
     {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
-      "price": "Prijs op aanvraag",
+      "price": "€60,-",
       "repairId": "waterschade",
       "popular": false,
       "original": false,
@@ -193,6 +193,7 @@
   },
   "legacyUrls": [],
   "extra": {
-    "prijsbron": "https://gefixt.nl/galaxy-xcover6-pro-reparatie/ min €4, naar beneden op 5/0 (Martijn, 2026-12-24)"
+    "prijsbron": "https://gefixt.nl/galaxy-xcover6-pro-reparatie/ min €4, naar beneden op 5/0 (Martijn, 2026-12-24)",
+    "waterschade": "€60 op verzoek van Martijn (2026-12-24)"
   }
 }
