@@ -14,7 +14,7 @@
   "prices": [
     {
       "label": "Scherm incl. frame vervangen",
-      "price": "€170,-",
+      "price": "€185,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
@@ -32,7 +32,7 @@
     },
     {
       "label": "Batterij vervangen",
-      "price": "€120,-",
+      "price": "€135,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
@@ -41,7 +41,7 @@
     },
     {
       "label": "Oplaadpoort vervangen",
-      "price": "€120,-",
+      "price": "€135,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -104,7 +104,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€50,-",
+      "price": "€65,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
@@ -113,7 +113,7 @@
     },
     {
       "label": "Oude gegevens overzetten",
-      "price": "€50,-",
+      "price": "€65,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
@@ -122,7 +122,7 @@
     },
     {
       "label": "Vergrendeling resetten",
-      "price": "€50,-",
+      "price": "€65,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
@@ -131,7 +131,7 @@
     },
     {
       "label": "Onderzoek (andere reparaties) – vanafprijs",
-      "price": "€30,-",
+      "price": "€45,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
