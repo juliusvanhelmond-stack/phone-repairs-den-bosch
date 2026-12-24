@@ -32,6 +32,7 @@
     ],
     "popular": true,
     "order": 2,
+    "seo": {"title": "Samsung reparatie Den Bosch | Galaxy S, Z, A & Note", "description": "Samsung kapot? Wij repareren Galaxy S, Z Fold, Z Flip, A, Note en XCover in Den Bosch. Kies je model, bekijk de reparaties en maak een afspraak."},
     "legacyUrls": [
       "https://www.phonerepairs.nl/samsung-reparatie-den-bosch/",
       "https://www.phonerepairs.nl/samsung-tab-reparatie-den-bosch/"
@@ -173,6 +174,7 @@
     ],
     "popular": false,
     "order": 9,
+    "seo": {"title": "Redmi reparatie Den Bosch | Redmi Note", "description": "Redmi Note kapot? Phone Repairs in Den Bosch repareert scherm, batterij en oplaadpoort. Kies je model, bekijk de prijs en maak een afspraak."},
     "legacyUrls": [
       "https://www.phonerepairs.nl/redmi-reparatie-den-bosch/"
     ],
