@@ -35,6 +35,7 @@ import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
 import { translateLabel } from "@/lib/translate-label";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices } from "@/lib/model-search";
 import { DamageLinks } from "@/components/devices/damage-links";
@@ -1171,15 +1172,7 @@ function QualityPicker({
                       {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
                     </span>
                     <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
-                      {/* Small raised euro sign, as on ntrepair.nl (client request 2026-12-13). */}
-                      {r.amount !== null ? (
-                        <>
-                          <span className="mr-px align-top text-[0.65em]">€</span>
-                          {price(r).replace(/€\s?/, "")}
-                        </>
-                      ) : (
-                        price(r)
-                      )}
+                      {r.amount !== null ? <RaisedEuro price={price(r)} /> : price(r)}
                     </span>
                   </li>
                 );
