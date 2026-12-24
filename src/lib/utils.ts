@@ -47,6 +47,9 @@ export function priceRowNote(row: { label: string; repairId: string | null }): {
   if (row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label)) {
     return { nl: "Batterijcapaciteit 94% tot 100%", en: "Battery capacity 94% to 100%" };
   }
+  if (row.repairId === "batterij-vervangen" && PREMIUM_BATTERY.test(row.label)) {
+    return { nl: "Batterijcapaciteit 95% tot 100%", en: "Battery capacity 95% to 100%" };
+  }
   return null;
 }
 
