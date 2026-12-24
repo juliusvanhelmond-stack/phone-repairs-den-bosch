@@ -3,7 +3,7 @@
  * Usage: npm run test:parser (runs after the parser test)
  */
 import { orderSeries, searchDevices, type SearchableDevice } from "../../src/lib/model-search";
-import { qualityOption } from "../../src/lib/utils";
+import { priceRowNote, qualityOption } from "../../src/lib/utils";
 
 let failures = 0;
 function expect(name: string, actual: unknown, expected: unknown) {
@@ -120,6 +120,9 @@ expect("'xiomi 15'", t("xiomi 15"), ["x15"]);
 expect("'iphone13promax'", t("iphone13promax"), ["13pm"]);
 expect("a word that starts a name stays as typed", t("galax s25 u"), ["s25u"]);
 
+const note = (label: string) => priceRowNote({ label, repairId: "batterij-vervangen" })?.nl ?? "";
+expect("note Service Pack", note("Batterij origineel Apple Service pack vervangen"), "Batterijcapaciteit 100%");
+expect("note iPad", note("Batterij origineel vervangen"), "");
 const option = (label: string, extra = {}) => Object.values(qualityOption({ label, ...extra })).join("|");
 expect("Apple service pack", option("Scherm vervangen origineel Apple service pack"), "Origineel||Origineel Apple service pack");
 expect("Samsung service pack", option("Scherm incl. frame vervangen origineel Samsung service pack, zoals Samsung vereist"), "Origineel|Scherm incl. frame vervangen|Origineel Samsung service pack, zoals Samsung vereist");
