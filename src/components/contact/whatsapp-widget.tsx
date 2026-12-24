@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { Link } from "@/components/i18n/link";
@@ -11,8 +11,6 @@ import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contac
 
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
-
-const subscribe = () => () => {};
 
 function markSeen() {
   try {
@@ -111,13 +109,6 @@ export function WhatsAppWidget() {
       window.removeEventListener("pageshow", onShow);
     };
   }, []);
-
-  // Outside WhatsApp hours no nudge animation (client request 2026-12-17); null until the browser knows the time.
-  const inHours = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
-  useEffect(() => {
-    document.documentElement.toggleAttribute("data-wa-closed", inHours === false);
-    return () => document.documentElement.removeAttribute("data-wa-closed");
-  }, [inHours]);
 
     useEffect(() => { if (!open) return; const onDown = (e: PointerEvent) => { const t = e.target; if (!(t instanceof Element) || t.closest("[data-whatsapp-open]") || document.getElementById(panelId)?.contains(t)) return; close(false); }; document.addEventListener("pointerdown", onDown); return () => document.removeEventListener("pointerdown", onDown); }, [open, close, panelId]);
 if (!wa || !href) return null;

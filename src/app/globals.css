@@ -490,9 +490,8 @@
   }
 }
 
-/* No nudge while the chat window is open, nor outside WhatsApp hours (client requests 2026-12-17). */
+/* No nudge while the chat window is open (2026-12-17); outside WhatsApp hours it does play (2026-12-24). */
 html[data-wa-open] .wa-nudge,
-html[data-wa-closed] .wa-nudge,
 html[data-wa-nudged] .wa-nudge {
   animation: none;
 }
