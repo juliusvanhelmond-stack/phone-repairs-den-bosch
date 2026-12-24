@@ -4,10 +4,10 @@
   "kind": "service",
   "title": "Uitleg iPhone onderdelen kalibreren na reparatie",
   "eyebrow": "iPhone onderdelen",
-  "intro": "Heeft je iPhone, iPad of MacBook een nieuwe batterij, nieuw scherm of een andere reparatie gehad? Met iOS 27 krijg je op een iPhone 12 of nieuwer meer inzicht in de vervangen onderdelen. Je kunt zelf controleren of de kalibratie is afgerond en het onderdeel correct aan je toestel is gekoppeld. Ook zie je of het gaat om een nieuw origineel onderdeel, een eerder gebruikt origineel onderdeel (‘pulled’) of een niet-origineel onderdeel (onbekend).",
+  "intro": "Heeft je iPhone, iPad of MacBook een nieuwe batterij, nieuw scherm of een andere reparatie gehad? Na een reparatie zie je in de instellingen welke onderdelen zijn vervangen. Kalibreren doe je met de Reparatie-assistent van Apple, met de nieuwste softwareversie. Bij een iPhone zie je ook of het gaat om een nieuw origineel onderdeel (‘Origineel’), een eerder gebruikt origineel onderdeel (‘Gebruikt’) of een niet-origineel onderdeel (‘Onbekend’).",
   "seo": {
     "title": "iPhone onderdelen kalibreren na reparatie uitleg",
-    "description": "iPhone laten repareren? Ontdek hoe je in iOS 27 de kalibratie en herkomst van vervangen onderdelen controleert. Zo weet je wat er in je toestel zit."
+    "description": "iPhone laten repareren? Zo kalibreer je vervangen onderdelen met de Reparatie-assistent en controleer je wat er in je toestel zit."
   },
   "placeKind": "plaats",
   "focus": "",
@@ -18,28 +18,40 @@
         "Na het vervangen van je scherm, batterij, camera of backcover moet het nieuwe onderdeel goed worden afgestemd op je iPhone, iPad en Mac. Dit proces noemen we kalibreren en zorgt ervoor dat je toestel en het onderdeel correct kunnen samenwerken."
       ],
       "bullets": [
-        "Voorwaarde is dat de nieuwste iOS-versie op je iPhone is geïnstalleerd. ",
-        "Voorwaarde is dat de nieuwste iPadOS-versie op je iPad is geïnstalleerd. ",
-        "Voorwaarde is dat de nieuwste MacOS-versie op je Mac is geïnstalleerd. ",
+        "Installeer eerst de nieuwste versie van iOS, iPadOS of macOS.",
         "Het resultaat: meer inzicht in de herkomst en status van het vervangen onderdeel. Zie het als een digitaal onderhoudsboekje voor je iPhone, iPad en MacBook.",
-        "Na de reparatie controleer je eenvoudig zelf de status van je onderdelen via Instellingen > Algemeen > Info > Onderdelen- en servicegeschiedenis.",
-        "Het menu onderdelen- en servicegeschiedenis, is pas zichtbaar op je toestel als je toestel een reparatie heeft gehad. Zonder reparatie zie je dit menu niet op je iPhone."
+        "Na de reparatie controleer je op je iPhone of iPad eenvoudig zelf de status via Instellingen > Algemeen > Info > Onderdelen- en servicegeschiedenis.",
+        "Dit menu is pas zichtbaar als je toestel een reparatie heeft gehad.",
+        "Op een Mac met Apple-chip en macOS Tahoe 26 of nieuwer vind je dit via Systeeminstellingen > Algemeen > Over > Onderdelen en service."
       ],
       "steps": [],
       "prices": [],
       "body": [],
       "image": {}
+    },
+    {
+      "heading": "Zo kalibreer je op iPhone of iPad",
+      "intro": [
+        "Zorg voor wifi, meer dan 20% batterij en de nieuwste versie van iOS of iPadOS. Zolang een vervangen Face ID- of Touch ID-onderdeel niet is gekalibreerd, werkt die functie niet."
+      ],
+      "steps": [
+        "Open Instellingen en tik op Algemeen en daarna Info.",
+        "Tik op Onderdelen- en servicegeschiedenis.",
+        "Tik op ‘Herstart en voltooi reparatie’ en volg de stappen op het scherm."
+      ],
+      "bullets": [],
+      "prices": [],
+      "body": []
     },
     {
       "heading": "Jouw iPhone, jij kiest de kwaliteit van de onderdelen",
       "intro": [
-        "Wij werken met originele onderdelen en bieden voor iPhone-schermreparaties, afhankelijk van het model, ook Premium Soft OLED aan. Welke onderdelen gekalibreerd kunnen worden en hoe ze worden herkend, hangt af van het onderdeel, je toestel en de iOS-versie."
+        "Wij werken met originele onderdelen en bieden voor iPhone-schermreparaties, afhankelijk van het model, ook Premium Soft OLED aan. Wat je iPhone na de reparatie laat zien bij Onderdelen- en servicegeschiedenis, verschilt per kwaliteit."
       ],
       "bullets": [
-        "Apple Service Pack: gloednieuwe, originele Apple-onderdelen die wij rechtstreeks bij Apple of een erkende groothandel inkopen. Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten.",
-        "Originele Apple servicepack-onderdelen worden vanaf iOS 27 in de onderdelen- en servicegeschiedenis van de Instellingen-app weergegeven als ‘Origineel Apple-onderdeel’.",
-        "Origineel pulled: originele Apple-onderdelen die wij zorgvuldig uit nieuwe iPhone's demonteren of inkopen bij gespecialiseerde demontagebedrijven. Zo krijg je een origineel Apple-onderdeel voor een scherpere prijs.",
-        "Premium Soft OLED scherm: een niet-origineel alternatief. Bij deze keuze kan het scherm als onbekend onderdeel worden weergegeven."
+        "Apple Service Pack: gloednieuwe, originele Apple-onderdelen die wij rechtstreeks bij Apple of een erkende groothandel inkopen. Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten. Na het kalibreren staat er ‘Origineel’.",
+        "Origineel pulled: originele Apple-onderdelen die wij zorgvuldig uit nieuwe iPhone's demonteren of inkopen bij gespecialiseerde demontagebedrijven. Zo krijg je een origineel Apple-onderdeel voor een scherpere prijs. Na het kalibreren staat er ‘Gebruikt’, omdat het onderdeel al in een andere iPhone heeft gezeten, ook als dat een nieuw toestel was.",
+        "Premium Soft OLED scherm: een niet-origineel alternatief. Je iPhone toont dit als ‘Onbekend’ onderdeel en je kunt het niet kalibreren."
       ],
       "steps": [],
       "prices": [],
@@ -47,20 +59,21 @@
       "image": {}
     },
     {
-      "heading": "Welke onderdelen worden herkend?",
+      "heading": "Welke iPhone-onderdelen kun je kalibreren?",
       "intro": [
-        "Een overzicht over onderdeelherkenning vind je hieronder."
+        "Met de Reparatie-assistent kalibreer je deze originele Apple-onderdelen:"
       ],
       "body": [],
-      "bullets": [],
+      "bullets": [
+        "Scherm: vanaf iPhone 12",
+        "Batterij: vanaf iPhone 12",
+        "Camera achterkant: vanaf iPhone 12",
+        "Frontcamera (Face ID / TrueDepth): vanaf iPhone 12",
+        "Achterkant: vanaf iPhone 14",
+        "Midframe (behuizing): vanaf iPhone 16"
+      ],
       "steps": [],
-      "prices": [],
-      "image": {
-        "src": "/wp-content/uploads/2026/12/iphone-onderdelen-herkenning-2.webp",
-        "alt": "Overzicht van iPhone-onderdelen en hun onderdeelherkenning: batterij, achterkant, midframe, camera achterkant en Face ID / TrueDepth-camera worden als Apple origineel herkend, pulled onderdelen als gebruikt.",
-        "width": 800,
-        "height": 533
-      }
+      "prices": []
     }
   ],
   "unconfirmed": [],

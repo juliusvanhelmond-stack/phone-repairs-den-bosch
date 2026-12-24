@@ -105,7 +105,7 @@
     },
     {
       "label": "Camera lenzen achterkant vervangen",
-      "price": "€40-",
+      "price": "€40,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -148,7 +148,7 @@
       "links": []
     },
     {
-      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
       "popular": false,
@@ -165,7 +165,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€30,--",
+      "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,

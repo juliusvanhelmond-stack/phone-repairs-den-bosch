@@ -60,7 +60,7 @@
     },
     {
       "label": "Speaker onderkant vervangen",
-      "price": "€70.-",
+      "price": "€70,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -160,7 +160,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€30,--",
+      "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,

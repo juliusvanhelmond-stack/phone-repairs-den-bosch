@@ -200,7 +200,7 @@
     },
     {
       "label": "Gesprekspartner hoort mij niet, microfoon vervangen",
-      "price": "€90.-",
+      "price": "€90,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -211,7 +211,7 @@
     },
     {
       "label": "Ik hoor mijn gesprekspartner niet, oorluidspreker vervangen",
-      "price": "€90.-",
+      "price": "€90,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,

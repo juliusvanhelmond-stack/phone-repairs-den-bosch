@@ -94,7 +94,7 @@
     },
     {
       "label": "Camera lens aan de achterkant vervangen",
-      "price": "€30,--",
+      "price": "€30,-",
       "repairId": "camera-repareren",
       "popular": false,
       "original": true,
@@ -174,7 +174,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€30,--",
+      "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,

@@ -56,7 +56,7 @@ In exceptional cases it is technically not possible to carry out this service. S
 
 ### Is motherboard repair possible?
 
-In a motherboard repair, also called logic board repair, microscopic faults at component level are tracked down and fixed. Because modern motherboards are full of tiny SMD (Surface Mount Device) components and microchips, specialist equipment and extremely precise micro-soldering are required to replace them. The smallest parts are often only a few tenths of a millimetre in size. As a result, they can only be examined and replaced using a high-end trinocular microscope. Motherboard repairs are already possible from €250. You can find more information about this option on our [motherboard repairs](/moederbord-reparatie-den-bosch) page.
+In a motherboard repair, also called logic board repair, microscopic faults at component level are tracked down and fixed. Because modern motherboards are full of tiny SMD (Surface Mount Device) components and microchips, specialist equipment and extremely precise micro-soldering are required to replace them. The smallest parts are often only a few tenths of a millimetre in size. As a result, they can only be examined and replaced using a high-end trinocular microscope. Motherboard repairs are already possible from €175. You can find more information about this option on our [motherboard repairs](/moederbord-reparatie-den-bosch) page.
 
 ### What if a temporary repair and motherboard repair are no longer possible?
 

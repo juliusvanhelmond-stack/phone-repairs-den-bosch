@@ -59,7 +59,7 @@
     },
     {
       "label": "Oplaadpoort vervangen origineel Samsung service pack, zoals Samsung vereist",
-      "price": "€95,",
+      "price": "€95,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
@@ -69,7 +69,7 @@
       "links": []
     },
     {
-      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade)",
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€140,-",
       "repairId": "waterschade",
       "popular": false,
@@ -86,7 +86,7 @@
     },
     {
       "label": "Software herstellen",
-      "price": "€30,--",
+      "price": "€30,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,

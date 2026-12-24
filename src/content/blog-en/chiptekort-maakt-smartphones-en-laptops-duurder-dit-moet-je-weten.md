@@ -41,7 +41,7 @@ If your device starts to stutter, you have three options: repair it, make do for
 A few concrete steps:
 
 - **Check your battery.** If your phone drains faster than it used to, it feels like new again with a new battery. On an iPhone that is usually done within 30 minutes, with a 12-month warranty.
-- **Have a cracked screen replaced.** A new screen costs much less than a new device, and you get a lifetime warranty on it.
+- **Have a cracked screen replaced.** A new screen costs much less than a new device, and you get a 12-month warranty on it.
 - **Protect what you have.** A case and a screen protector prevent the repairs we see most often.
 - **Check the price first.** With our [device finder](/werkwijze#toestel-zoeken) you can see per model what a repair costs, before you buy something new.
 
