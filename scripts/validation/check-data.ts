@@ -159,7 +159,8 @@ for (const o of seoOverrides as { id: string; path: string; title?: string; desc
     (parts[0] === "reparatie" && parts.length === 2 && !!getRepair(parts[1]));
   // A shop entry for a page that does not exist (yet) has no effect; it must not block publishing (2026-12-04).
   if (!exists) warn(`SEO (CMS) ${o.id}: ${o.path} is not a page on the site (ignored)`);
-  if (o.title && o.title.length > 70) fail(`SEO (CMS) ${o.id}: title longer than 70 characters`);
+  // Homepage title is longer on purpose (Martijn, 2026-12-24).
+  if (o.title && o.title.length > 70 && o.path !== "/") fail(`SEO (CMS) ${o.id}: title longer than 70 characters`);
   if (o.description && o.description.length > 170) fail(`SEO (CMS) ${o.id}: description longer than 170 characters`);
 }
 
