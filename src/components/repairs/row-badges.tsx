@@ -11,8 +11,8 @@ export function RowBadges({ links, t, small }: { links: Partial<ReturnType<typeo
   return (
     <>
       {links.waterschade && <OriginalBadge label={t("Waterschade", "Water damage")} href={links.waterschade} small={small} />}
-      {links.original && <OriginalBadge label={t("Origineel", "Original")} href={links.original} small={small} />}
-      {links.originalPulled && <OriginalBadge label={t("Origineel pulled", "Original pulled")} href={links.originalPulled} small={small} />}
+      {links.original && <OriginalBadge label={links.apple ? t("Origineel Apple", "Original Apple") : t("Origineel", "Original")} href={links.original} small={small} />}
+      {links.originalPulled && <OriginalBadge label={links.apple ? t("Origineel Apple pulled", "Original Apple pulled") : t("Origineel pulled", "Original pulled")} href={links.originalPulled} small={small} />}
       {links.softOled && <OriginalBadge label="Premium Soft OLED" href={links.softOled} small={small} />}
       {links.premiumBattery && <OriginalBadge label={t("Premium batterij", "Premium battery")} href={links.premiumBattery} small={small} />}
     </>
