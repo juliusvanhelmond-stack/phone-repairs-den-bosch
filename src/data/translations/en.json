@@ -1441,7 +1441,7 @@
           "heading": "Calibrating iPhone parts",
           "intro": [],
           "body": [
-            "From iOS 26 and the iPhone 13 and newer, it is possible after a screen, battery, camera, housing, Face ID module and back cover repair to calibrate the part (pair the new parts) with your iPhone. Your device must be updated to the latest iOS version available, otherwise calibration is not possible.",
+            "After a repair you can calibrate original parts (pair the new parts) with your iPhone: screen, battery and cameras (including the front camera with Face ID) from iPhone 12, the back cover from iPhone 14 and the mid-frame from iPhone 16. Install the latest iOS version first, otherwise calibration is not possible.",
             "If one of the above parts has been replaced, you can check in the settings after the repair that it is an original part. This is a \"service book\", so you can see which parts have been replaced and which quality was used.",
             "When your iPhone has been repaired, \"Parts and Service History\" appears under \"Settings\" > \"General\" > \"About\" on your iPhone. If the repair was done with original Apple service pack parts and processes, you see \"Genuine\" next to the part.",
             "For pulled parts it says \"Used\", because these parts come from another new iPhone."
@@ -2169,7 +2169,7 @@
           "heading": "Calibrating the iPhone battery",
           "intro": [],
           "body": [
-            "From iOS 18 and the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
+            "With the latest iOS version, on the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
             "The original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
             "With original pulled batteries it says 'Used', because the battery was taken from another iPhone. These pulled batteries have a battery capacity of 94% to 100%."
           ],
