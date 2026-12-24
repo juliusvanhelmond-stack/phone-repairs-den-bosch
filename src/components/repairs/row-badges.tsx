@@ -21,13 +21,16 @@ export function RowBadges({ links, t, small }: { links: Partial<ReturnType<typeo
 
 function OriginalBadge({ label, href, small }: { label: string; href: string; small?: boolean }) {
   return (
-    <Link
-      href={href}
-      className={`${small ? "ml-1.5 px-1.5 text-[0.6875rem]" : "ml-2 px-2 text-xs"} relative z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle font-semibold text-white transition-colors hover:bg-accent dark:bg-[#106f31] dark:hover:bg-[#0c5a27]`}
-    >
-      {label}
-      <ArrowUpRight className="size-3" aria-hidden />
-    </Link>
+    <>
+      {/* Spacing sits after the badge (a normal space before it), so a badge that wraps starts flush with the text above. */}{" "}
+      <Link
+        href={href}
+        className={`${small ? "mr-0.5 px-1.5 text-[0.6875rem]" : "mr-1 px-2 text-xs"} my-0.5 relative z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle font-semibold text-white transition-colors hover:bg-accent dark:bg-[#106f31] dark:hover:bg-[#0c5a27]`}
+      >
+        {label}
+        <ArrowUpRight className="size-3" aria-hidden />
+      </Link>
+    </>
   );
 }
 
