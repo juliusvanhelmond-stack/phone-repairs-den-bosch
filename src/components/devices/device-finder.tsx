@@ -595,7 +595,7 @@ const BRAND_LOGO_IMAGES: Record<string, { src: string; className: string }> = {
   lenovo: { src: "/brand/lenovo-logo.png", className: "h-4 dark:invert" }, // black logo, white in the dark theme
 };
 
-/** A fourth chip, for every brand except Apple (iPhone, iPad, MacBook), charging ports only (client request 2026-12-18). */
+/** A fourth chip, charging ports only: every brand and iPhone, not iPad or MacBook (client requests 2026-12-18 and 2026-12-24). */
 const CHARGING_PORT = { id: "oplaadpoort-repareren", nl: "Oplaadpoort", en: "Charging port" } as const;
 /** Chip names for foldables: a book-style fold has an outer screen, a flip a cover screen. */
 const FOLD_LABELS = (d: FinderDevice): Record<FinderChip["id"], { nl: string; en: string }> => ({
@@ -612,7 +612,6 @@ const REPAIR_HEADINGS: Record<string, { nl: string; en: string }> = {
   "achterkant-vervangen": { nl: "Achterkant vervangen", en: "Back cover replacement" },
   "oplaadpoort-repareren": { nl: "Oplaadpoort vervangen", en: "Charging port replacement" },
 };
-const NO_CHARGING_PORT_CHIP_BRANDS = ["apple"]; // iPhone, iPad and MacBook
 
 export function ModelSearch({
   devices,
@@ -878,7 +877,7 @@ function ModelRow({
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
   const { t } = useI18n();
-  const base = [...QUICK_REPAIRS, ...(!NO_CHARGING_PORT_CHIP_BRANDS.includes(d.brandId) ? [CHARGING_PORT] : [])];
+  const base = [...QUICK_REPAIRS, ...(d.brandId !== "apple" || d.categoryId === "smartphone" ? [CHARGING_PORT] : [])];
   // Foldables: outer screen, inner screen, battery, back (client request 2026-12-18); the rest as before.
   const quick: { id: string; nl: string; en: string; chip?: FinderChip; multi: boolean }[] = d.chips
     ? d.chips
