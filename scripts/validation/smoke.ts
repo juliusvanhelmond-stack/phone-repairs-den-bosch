@@ -433,7 +433,7 @@ async function main() {
     await page.getByRole("button", { name: /Reparaties/ }).first().click();
     const menu = page.locator("header").getByText("Telefoons", { exact: true }).locator("xpath=..");
     const names = (await menu.getByRole("link").allTextContents()).map((s) => s.trim());
-    const expected = ["iPhone", "Samsung", "Google", "OPPO", "OnePlus", "Xiaomi", "Poco", "Motorola", "Huawei", "Honor", "Nokia", "Sony", "Realme", "Asus"];
+    const expected = ["iPhone", "Samsung", "Google", "OPPO", "OnePlus", "Motorola", "Xiaomi", "Poco", "Huawei", "Honor", "Nokia", "Sony", "Realme", "Asus"];
     // The client's order for these brands; brands added or deleted in the CMS later (Vivo, Redmi) don't break it.
     const known = names.filter((n) => expected.includes(n));
     assert(known.length >= 10 && JSON.stringify(known) === JSON.stringify(expected.filter((n) => names.includes(n))), `menu order ${names.join(", ")}`);
