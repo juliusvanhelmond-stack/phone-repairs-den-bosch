@@ -2,7 +2,7 @@
  * Offline test for the model search (client request 2026-12-07), on a small synthetic list in menu order.
  * Usage: npm run test:parser (runs after the parser test)
  */
-import { searchDevices, type SearchableDevice } from "../../src/lib/model-search";
+import { orderSeries, searchDevices, type SearchableDevice } from "../../src/lib/model-search";
 import { qualityOption } from "../../src/lib/utils";
 
 let failures = 0;
@@ -128,6 +128,9 @@ expect("pulled battery", option("Batterij origineel pulled vervangen (originele 
 expect("pulled iPhone camera", option("Camera's aan de achterkant origineel pulled vervangen (originele camera's afkomstig uit een gedemonteerde iPhone)"), "Origineel pulled|Camera's aan de achterkant vervangen|Originele camera's afkomstig uit een gedemonteerde iPhone");
 expect("Premium Soft OLED", option("Scherm vervangen Premium Soft OLED"), "Premium Soft OLED||Het beste alternatieve scherm.\nPremium Soft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs");
 expect("no quality named", option("Software herstellen"), "Software herstellen||");
+
+expect("Find N above Find X", orderSeries(["OPPO Find X", "OPPO Reno", "OPPO Find N"]), ["OPPO Find N", "OPPO Find X", "OPPO Reno"]);
+expect("other series keep menu order", orderSeries(["Galaxy S", "Galaxy A"]), ["Galaxy S", "Galaxy A"]);
 
 if (failures) {
   console.error(`\n${failures} model search check(s) failed`);

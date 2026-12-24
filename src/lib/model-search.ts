@@ -202,6 +202,15 @@ const BRAND_ORDER = ["apple", "samsung", "xiaomi", "poco", "redmi", "oppo", "goo
 /** Series not listed come after the listed ones, in menu order; the foldable iPhone comes last of all. */
 const SERIES_ORDER = ["Galaxy S", "Galaxy A", "Galaxy Z Flip", "Galaxy Z Fold"];
 
+/** Series headings in menu order, except that OPPO Find N stands above OPPO Find X (client request 2026-12-24). */
+export function orderSeries(names: string[]): string[] {
+  const x = names.indexOf("OPPO Find X");
+  if (x < 0 || names.indexOf("OPPO Find N") <= x) return names;
+  const out = names.filter((n) => n !== "OPPO Find N");
+  out.splice(x, 0, "OPPO Find N");
+  return out;
+}
+
 const rankIn = (order: string[], value: string) => (order.includes(value) ? order.indexOf(value) : order.length);
 const popularity = (d: SearchableDevice) => [
   rankIn(CATEGORY_ORDER, d.categoryId),

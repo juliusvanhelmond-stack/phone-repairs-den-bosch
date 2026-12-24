@@ -36,7 +36,7 @@ import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { repairDuration } from "@/lib/repair-duration";
 import { translateLabel } from "@/lib/translate-label";
 import { cn, formatEuro, priceRowNote, qualityOption } from "@/lib/utils";
-import { searchDevices } from "@/lib/model-search";
+import { searchDevices, orderSeries } from "@/lib/model-search";
 import { DamageLinks } from "@/components/devices/damage-links";
 import { damageSearch } from "@/lib/damage-search";
 
@@ -693,7 +693,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   const groups = useMemo(() => {
     const map = new Map<string, FinderDevice[]>();
     for (const d of devices) map.set(d.series, [...(map.get(d.series) ?? []), d]);
-    return [...map.entries()];
+    return orderSeries([...map.keys()]).map((s) => [s, map.get(s)!] as const);
   }, [devices]);
 
   const row = (d: FinderDevice) => (
