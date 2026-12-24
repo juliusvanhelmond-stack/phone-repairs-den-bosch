@@ -990,7 +990,9 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
   const q = qualityOption(row);
   const { t, locale } = useI18n();
   // Where a pulled part comes from (bracket in the label) is shown in English on /en.
-  const note = locale === "en" && /afkomstig/i.test(q.info) ? translateLabel(q.info) : q.info;
+  const note = locale === "en" && q.title === "Premium batterij"
+    ? "The best alternative Premium battery offers reliable performance, long battery life and almost original quality at a sharp price"
+    : locale === "en" && /afkomstig/i.test(q.info) ? translateLabel(q.info) : q.info;
   const info = note.charAt(0).toUpperCase() + note.slice(1);
   const dur = repairDuration(device, row);
   // Client request 2026-12-15: back-glass, full-back and midframe rows keep "origineel Apple Service pack" on the same line, as in the price list.

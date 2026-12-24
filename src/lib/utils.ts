@@ -185,7 +185,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     .replace(/\s+/g, " ")
     .trim();
   const info = title === "Premium Soft OLED" ? "Het beste alternatieve scherm.\nPremium Soft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs"
-    : title === "Premium batterij" ? "De beste alternatieve batterij.\nPremium batterij biedt betrouwbare prestaties, een lange gebruiksduur en bijna originele kwaliteit voor een scherpe prijs"
+    : title === "Premium batterij" ? "De beste alternatieve Premium batterij biedt betrouwbare prestaties, een lange gebruiksduur en bijna originele kwaliteit voor een scherpe prijs"
     : (note ?? pack ?? "");
   return {
     title,
