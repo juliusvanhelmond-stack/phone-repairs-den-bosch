@@ -1085,7 +1085,7 @@
             "Make sure you always include the completely filled-in form.",
             "Phone Repairs charges €12 for returning your device (registered and insured via Post.nl) within the Netherlands. For rates and shipping method outside the Netherlands or outside Europe, please contact us.",
             "Always send your device to us registered at:",
-            "Ploossche hof 13\n5233 HA Den Bosch"
+            "Ploossche Hof 13\n5233 HA Den Bosch"
           ],
           "bullets": [],
           "steps": [],
@@ -1494,10 +1494,10 @@
     "iphone-onderdelen-kalibreren": {
       "title": "Calibrating iPhone parts after a repair explained",
       "eyebrow": "iPhone parts",
-      "intro": "Has your iPhone, iPad or MacBook had a new battery, a new screen or another repair? With iOS 27 on an iPhone 12 or newer you get more insight into the replaced parts. You can check for yourself whether calibration is complete and the part is correctly paired with your device. You also see whether it is a new original part, a previously used original part ('pulled') or a non-original part (unknown).",
+      "intro": "Has your iPhone, iPad or MacBook had a new battery, a new screen or another repair? After a repair, your settings show which parts were replaced. You calibrate them with Apple's Repair Assistant on the latest software version. On an iPhone you also see whether it is a new original part ('Genuine'), a previously used original part ('Used') or a non-original part ('Unknown').",
       "seo": {
         "title": "Calibrating iPhone parts after a repair explained",
-        "description": "Had your iPhone repaired? Find out how to check the calibration and origin of replaced parts in iOS 27, so you know what is inside your device."
+        "description": "Had your iPhone repaired? Calibrate replaced parts with Repair Assistant and check what is inside your device."
       },
       "sections": [
         {
@@ -1507,43 +1507,56 @@
           ],
           "body": [],
           "bullets": [
-            "The condition is that the latest iOS version is installed on your iPhone.",
-            "The condition is that the latest iPadOS version is installed on your iPad.",
-            "The condition is that the latest macOS version is installed on your Mac.",
+            "First install the latest version of iOS, iPadOS or macOS.",
             "The result: more insight into the origin and status of the replaced part. Think of it as a digital service book for your iPhone, iPad and MacBook.",
-            "After the repair you can easily check the status of your parts yourself via Settings > General > About > Parts and Service History.",
-            "The Parts and Service History menu only becomes visible on your device once it has had a repair. Without a repair you will not see this menu on your iPhone."
+            "After the repair you can easily check the status on your iPhone or iPad via Settings > General > About > Parts and Service History.",
+            "This menu only becomes visible once your device has had a repair.",
+            "On a Mac with Apple silicon and macOS Tahoe 26 or later you find it via System Settings > General > About > Parts & Service."
           ],
           "steps": []
+        },
+        {
+          "heading": "How to calibrate on iPhone or iPad",
+          "intro": [
+            "You need Wi-Fi, more than 20% battery and the latest version of iOS or iPadOS. Until a replaced Face ID or Touch ID part is calibrated, that feature does not work."
+          ],
+          "body": [],
+          "bullets": [],
+          "steps": [
+            "Open Settings, tap General and then About.",
+            "Tap Parts and Service History.",
+            "Tap 'Restart & Finish Repair' and follow the steps on screen."
+          ]
         },
         {
           "heading": "Your iPhone, you choose the quality of the parts",
           "intro": [
-            "For all iPhone repairs we work with original parts. After the repair these parts have to be paired with your device. You can choose between two original options:"
+            "We work with original parts and, depending on the model, also offer Premium Soft OLED for iPhone screen repairs. Which parts can be calibrated and how they are recognised depends on the part, your device and the iOS version."
           ],
           "body": [],
           "bullets": [
             "Apple Service Pack: brand-new, original Apple parts that we buy directly from Apple or an authorised wholesaler. New from the factory packaging, with the quality you may expect from Apple.",
-            "From iOS 27, original Apple service pack parts are shown in the Parts and Service History in the Settings app as 'Genuine Apple Part'.",
-            "Original pulled: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a sharper price.",
-            "Why choose Apple service packs or original pulled parts? With original screens and components you keep the best performance and an optimal lifespan for your iPhone."
+            "Original Apple service pack parts are shown in the Parts and Service History in the Settings app as 'Genuine'.",
+            "Original pulled: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a sharper price. The parts history then shows 'Used'.",
+            "Premium Soft OLED screen: a non-original alternative. This screen is shown as an 'Unknown' part and cannot be calibrated."
           ],
           "steps": []
         },
         {
-          "heading": "Which parts are recognised?",
+          "heading": "Which iPhone parts can you calibrate?",
           "intro": [
-            "You will find an overview of part recognition below."
+            "With Repair Assistant you can calibrate these original Apple parts:"
           ],
           "body": [],
-          "bullets": [],
-          "steps": [],
-          "image": {
-            "src": "/wp-content/uploads/2026/12/iphone-parts-recognition-en.webp",
-            "alt": "Overview of iPhone parts and their part recognition: battery, back cover, midframe, rear camera and Face ID / TrueDepth camera are recognised as Apple original, pulled parts as used.",
-            "width": 800,
-            "height": 533
-          }
+          "bullets": [
+            "Screen: iPhone 12 and later",
+            "Battery: iPhone 12 and later",
+            "Rear camera: iPhone 12 and later",
+            "Front camera (Face ID / TrueDepth): iPhone 12 and later",
+            "Back cover: iPhone 14 and later",
+            "Midframe (enclosure): iPhone 16 and later"
+          ],
+          "steps": []
         }
       ],
       "unconfirmed": []
