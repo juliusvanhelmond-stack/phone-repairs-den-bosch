@@ -174,8 +174,10 @@ export function fromEntry(slug: string, e: DeviceEntry, errors: string[], root =
         },
       ];
     });
-  const sources = e.sources?.length
-    ? e.sources
+  // Device data is sent to the browser: only our own site's sources go along, internal price notes stay in the CMS file.
+  const own = (e.sources ?? []).filter((s) => (s as { url?: string }).url?.startsWith(ORIGIN));
+  const sources = own.length
+    ? own
     : [{ url: `${ORIGIN}${path}/`, verification: "owner-confirmed", capturedAt: today(), note: "Added in the CMS by Phone Repairs." }];
   const device = {
     id,
@@ -196,7 +198,7 @@ export function fromEntry(slug: string, e: DeviceEntry, errors: string[], root =
     ...(e.seo?.title || e.seo?.description
       ? { seo: { ...(e.seo.title ? { title: e.seo.title } : {}), ...(e.seo.description ? { description: e.seo.description } : {}) } }
       : {}),
-    extra: e.extra ?? {},
+    extra: {},
   };
   const priceList = rows.length
     ? {
