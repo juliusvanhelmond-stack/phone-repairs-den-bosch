@@ -83,7 +83,7 @@
     },
     {
       "label": "Microfoon vervangen",
-      "price": "€50,-",
+      "price": "€55,-",
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
@@ -180,7 +180,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -189,7 +191,9 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "waterschade": false,
       "links": []
     }
   ],
