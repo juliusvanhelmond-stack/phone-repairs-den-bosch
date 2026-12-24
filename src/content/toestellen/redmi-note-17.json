@@ -201,15 +201,6 @@
       "links": []
     },
     {
-      "label": "Moederbord onderzoek en microsolderen – vanafprijs",
-      "price": "€239,-",
-      "repairId": "overige-reparaties",
-      "popular": false,
-      "original": false,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
