@@ -1,0 +1,248 @@
+{
+  "name": "Samsung Galaxy Note 8",
+  "brandId": "samsung",
+  "categoryId": "smartphone",
+  "series": "Galaxy Note",
+  "order": 16950,
+  "releaseYear": "2017",
+  "art": "phone-punch-hole",
+  "photo": "/images/toestellen/galaxy-note-8/photo.jpg",
+  "popular": false,
+  "aliases": [
+    "Samsung Note 8",
+    "Samsung Galaxy Note 8 (N950)",
+    "N950",
+    "SM-N950F"
+  ],
+  "seo": {
+    "title": "Samsung Galaxy Note 8 reparatie Den Bosch",
+    "description": "Reparatie van je Samsung Galaxy Note 8 in Den Bosch: scherm, batterij en achterkant. Op afspraak, en jij kijkt mee bij Phone Repairs."
+  },
+  "prices": [
+    {
+      "label": "Scherm, LCD en frame vervangen",
+      "price": "€245,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Achterzijde vervangen",
+      "price": "€75,-",
+      "repairId": "achterkant-vervangen",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€75,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€85,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Camera achterkant vervangen – vanafprijs",
+      "price": "€95,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Camera voorzijde vervangen",
+      "price": "€65,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Camera lenzen achterkant vervangen",
+      "price": "€75,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Microfoon vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Oorluidspreker vervangen",
+      "price": "€65,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Luidspreker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Aan/uit/volume knoppen vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Trilmotor vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Draadloos laden coil/NFC vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Vingerafdruklezer vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Koptelefoon aansluiting vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Nabijheidssensor vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Simkaart houder vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€25,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€60,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": true,
+      "links": [
+        {
+          "text": "Chemisch reinigen",
+          "href": "/waterschade-reparatie-phone-repairs"
+        }
+      ]
+    }
+  ],
+  "legacyUrls": [
+    "https://www.phonerepairs.nl/samsung-reparatie-den-bosch/samsung-note-reparatie/samsung-note-8-reparatie/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.phonerepairs.nl/samsung-reparatie-den-bosch/samsung-note-reparatie/samsung-note-8-reparatie/",
+      "verification": "verified-source",
+      "capturedAt": "2026-10-12",
+      "note": "WordPress export 2026-10-12; page last changed 2020-06-16."
+    }
+  ]
+}

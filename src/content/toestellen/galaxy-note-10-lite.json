@@ -1,0 +1,203 @@
+{
+  "name": "Samsung Galaxy Note 10 Lite",
+  "brandId": "samsung",
+  "categoryId": "smartphone",
+  "series": "Galaxy Note",
+  "order": 16930,
+  "releaseYear": "2020",
+  "art": "phone-punch-hole",
+  "photo": "/images/toestellen/galaxy-note-10-lite/photo.jpg",
+  "popular": false,
+  "aliases": [
+    "Samsung Note 10 Lite",
+    "Samsung Galaxy Note 10 Lite",
+    "SM-N770F"
+  ],
+  "seo": {
+    "title": "Samsung Galaxy Note 10 Lite reparatie Den Bosch",
+    "description": "Reparatie van je Samsung Galaxy Note 10 Lite in Den Bosch: scherm, batterij en achterkant. Op afspraak, en jij kijkt mee bij Phone Repairs."
+  },
+  "prices": [
+    {
+      "label": "Scherm, LCD en frame vervangen",
+      "price": "€215,-",
+      "repairId": "scherm-vervangen",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Achterzijde vervangen",
+      "price": "€75,-",
+      "repairId": "achterkant-vervangen",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Batterij vervangen",
+      "price": "€75,-",
+      "repairId": "batterij-vervangen",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Oplaadpoort vervangen",
+      "price": "€85,-",
+      "repairId": "oplaadpoort-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Camera achterkant vervangen – vanafprijs",
+      "price": "€80,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Camera voorzijde vervangen",
+      "price": "€65,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Camera lenzen achterkant vervangen",
+      "price": "€75,-",
+      "repairId": "camera-repareren",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Microfoon vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Oorluidspreker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Luidspreker vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Aan/uit/volume knoppen vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Trilmotor vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Simkaart houder vervangen",
+      "price": "Prijs op aanvraag",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Software herstellen",
+      "price": "€25,-",
+      "repairId": "overige-reparaties",
+      "popular": false,
+      "original": false,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
+      "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
+      "price": "€60,-",
+      "repairId": "waterschade",
+      "popular": false,
+      "original": false,
+      "originalPulled": false,
+      "softOled": false,
+      "waterschade": true,
+      "links": [
+        {
+          "text": "Chemisch reinigen",
+          "href": "/waterschade-reparatie-phone-repairs"
+        }
+      ]
+    }
+  ],
+  "legacyUrls": [
+    "https://www.phonerepairs.nl/samsung-reparatie-den-bosch/samsung-note-reparatie/samsung-note-10-lite-reparatie/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.phonerepairs.nl/samsung-reparatie-den-bosch/samsung-note-reparatie/samsung-note-10-lite-reparatie/",
+      "verification": "verified-source",
+      "capturedAt": "2026-10-12",
+      "note": "WordPress export 2026-10-12; page last changed 2023-07-05."
+    }
+  ]
+}
