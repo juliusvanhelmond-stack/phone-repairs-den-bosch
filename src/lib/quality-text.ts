@@ -24,7 +24,7 @@ export function qualityText(
   const title = en ? q.title.replace(/^Origineel/, "Original").replace("Premium batterij", "Premium battery") : q.title;
   const enInfo = en ? (EN_INFO[q.title] ?? (q.info && translateLabel(q.info))) : "";
   const info = en ? enInfo.charAt(0).toUpperCase() + enInfo.slice(1) : q.info;
-  // Every original Apple part is named in the text, part first: "Batterij origineel Apple service pack" (client request
+  // Every original Apple part is named in the text: "Batterij vervangen origineel Apple service pack" (client request
   // 2026-12-25). Services and water damage have no part; a row the CMS does not mark as original never gets the words.
   const isPart = row.repairId && row.repairId !== "waterschade" && !NO_PART.test(row.label) && !/earpods|face id reparatie/i.test(row.label) && !/afkomstig/i.test(q.info);
   let line: string | null = null;
@@ -32,11 +32,16 @@ export function qualityText(
     const rest = q.rest.replace(/\bnieuw\b/i, "").trim();
     const name = (en ? translateLabel(rest).replace(/\s*\breplacement\b/i, "") : rest.replace(/\s*\bvervangen\b\.?/i, ""))
       .replace(/\s+/g, " ")
-      .replace(/[.\s]+$/, "");
-    // A complaint goes at the end: "Oorluidspreker origineel Apple service pack (ik hoor mijn gesprekspartner niet)".
-    const [, complaint, partName = name] = /^(.*(?: niet| niet goed|n't hear .*|n't hear me|not working)), (.+)$/i.exec(name) ?? [];
+      .replace(/\s*\b(defect|faulty)\b/i, "")
+      .replace("LCD. ", "LCD ")
+      .replace(/[.\s]+$/, "")
+      // A leading complaint moves behind the part like the others (client report 2026-12-25).
+      .replace(/^(geen\/slecht beeld|no\/poor image) (.+)$/i, "$1, $2");
+    // A complaint goes at the end: "Oorluidspreker vervangen origineel Apple service pack (ik hoor mijn gesprekspartner niet)".
+    const [, complaint, partName = name] = /^(.*(?: niet| niet goed|n't hear .*|n't hear me|not working)|geen\/slecht beeld|no\/poor image), (.+)$/i.exec(name) ?? [];
     const pack = `${en ? ", original" : " origineel"} Apple service pack`;
-    line = `${partName.charAt(0).toUpperCase()}${partName.slice(1)}${pack}${complaint ? ` (${complaint})` : ""}`;
+    const [, part1 = partName, from = ""] = /^(.*?)( \((?:vanafprijs|from price)\))$/i.exec(partName) ?? [];
+    line = `${part1.charAt(0).toUpperCase()}${part1.slice(1)} ${en ? "replacement" : "vervangen"}${from}${pack}${complaint ? ` (${complaint})` : ""}`;
   }
   return { title, part: en ? part && translateLabel(part) : part, info, line };
 }
