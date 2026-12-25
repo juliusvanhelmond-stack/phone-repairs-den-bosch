@@ -148,11 +148,6 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               )}
               {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
                   text then (client request 2026-12-09). */}
-              {!quality && <RowLabel row={{ ...row, label: words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />}
-              {whole && <span className="block text-sm text-muted">{quality.line ?? words}</span>}
-              {!whole && quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
-              {!whole && quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
-              {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
               {/* All badges sit under the description (client request 2026-12-25). */}
               <span className="mt-0.5 block empty:hidden">
                 {quality ? (
@@ -170,6 +165,11 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                   </span>
                 )}
               </span>
+              {!quality && <RowLabel row={{ ...row, label: words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />}
+              {whole && <span className="block text-sm text-muted">{quality.line ?? words}</span>}
+              {!whole && quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
+              {!whole && quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
+              {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
             <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
               {row.amount !== null ? <RaisedEuro price={priceText(row, t, locale)} /> : priceText(row, t, locale)}
