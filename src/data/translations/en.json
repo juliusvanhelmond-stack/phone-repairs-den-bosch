@@ -181,7 +181,7 @@
         "✔ Premium Soft OLED screen: a high-quality, non-original alternative OLED screen.",
         "For iPhone battery replacements we offer three quality options in three price ranges:",
         "✔ Original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-        "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 94% to 99%.",
+        "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
         "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%).",
         "We offer the pulled, Premium battery or Premium Soft OLED options above because unfortunately not everyone is able to pay for original Apple service pack parts."
       ]
@@ -526,19 +526,19 @@
     },
     "meekijken": {
       "title": "Feel free to watch",
-      "body": "You can simply watch how our specialist professionally repairs your device."
+      "body": "You can simply watch while I professionally repair your device."
     },
     "originele-onderdelen": {
       "title": "Original service pack parts",
       "body": "Phone Repairs works with original parts, such as the original service packs from Apple, Samsung, Google Pixel and more."
     },
     "gegevens-veilig": {
-      "title": "Your data stays yours",
+      "title": "Your data is kept",
       "body": "Your photos, apps and messages simply stay on your device during a repair."
     },
     "op-afspraak": {
       "title": "Personal, by appointment",
-      "body": "We work by appointment, so there is full attention for you and your device."
+      "body": "I work by appointment, so I have all the time and attention for you and your device."
     },
     "transparante-prijzen": {
       "title": "Prices include fitting and VAT",
@@ -999,7 +999,7 @@
           "body": [
             "For iPhone battery replacements we offer three quality options in three price ranges:",
             "✔ Original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-            "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 94% to 99%.",
+            "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
             "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%)."
           ],
           "bullets": [
@@ -1432,7 +1432,7 @@
           "body": [
             "For iPhone battery replacements we offer three quality options in three price ranges:",
             "✔ Original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-            "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 94% to 99%.",
+            "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
             "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%)."
           ],
           "bullets": [
@@ -2177,15 +2177,15 @@
           "body": [
             "With the latest iOS version, on the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
             "The original Apple Service Pack batteries are supplied to us directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-            "With original pulled batteries it says 'Used', because the battery was taken from another iPhone. These pulled batteries have a battery capacity of 94% to 99%.",
+            "With original pulled batteries it says 'Used', because the battery was taken from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
             "The Premium battery is the best alternative battery: reliable performance, long battery life and almost original quality at a sharp price. It is not made by Apple, so calibration is not possible. The settings show 'unknown part' and battery health is still shown (98% to 100%). Go to: Settings > General > About > Parts and Service History."
           ],
           "bullets": [],
           "steps": [],
           "prices": [],
           "image": {
-            "src": "/wp-content/uploads/2026/12/iphone-battery-comparison-premium-en-9499.webp",
-            "alt": "Comparison of iPhone batteries: Premium battery (alternative, unknown part), original pulled (used, battery health 94–99%) and Apple original Service Pack (new, battery health 100%)",
+            "src": "/wp-content/uploads/2026/12/iphone-battery-comparison-premium-en-95100.webp",
+            "alt": "Comparison of iPhone batteries: Premium battery (alternative, unknown part), original pulled (used, battery health 95–100%) and Apple original Service Pack (new, battery health 100%)",
             "width": 1847,
             "height": 732
           }
