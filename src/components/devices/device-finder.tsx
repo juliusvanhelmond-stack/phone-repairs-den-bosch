@@ -567,9 +567,10 @@ function ChoiceCard({
 /** The most asked-for repairs, shown with their "vanaf" price in the search results (client request 2026-12-07). */
 const QUICK_REPAIRS = [
   { id: "scherm-vervangen", nl: "Scherm", en: "Screen" },
-  { id: "achterkant-vervangen", nl: "Achterkant", en: "Back cover" },
   { id: "batterij-vervangen", nl: "Batterij", en: "Battery" },
 ] as const;
+/** Last chip, after the charging port (client request 2026-12-25). */
+const BACK_COVER = { id: "achterkant-vervangen", nl: "Achterkant", en: "Back cover" } as const;
 /** Single-colour marks like the brand band: black, white in the dark theme (client request 2026-12-18). */
 const BRAND_LOGO_COLORS: Record<string, string> = {
   apple: "text-black dark:text-white",
@@ -878,7 +879,7 @@ function ModelRow({
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
   const { t } = useI18n();
-  const base = [...QUICK_REPAIRS, ...(d.brandId !== "apple" || d.categoryId === "smartphone" ? [CHARGING_PORT] : [])];
+  const base = [...QUICK_REPAIRS, ...(d.brandId !== "apple" || d.categoryId === "smartphone" ? [CHARGING_PORT] : []), BACK_COVER];
   // Foldables: outer screen, inner screen, battery, back (client request 2026-12-18); the rest as before.
   const quick: { id: string; nl: string; en: string; chip?: FinderChip; multi: boolean }[] = d.chips
     ? d.chips
