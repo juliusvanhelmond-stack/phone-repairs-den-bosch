@@ -23,8 +23,11 @@ export function OriginalBadge({ label, href, small }: { label: string; href: str
   return (
     <>
       {/* Spacing sits after the badge (a normal space before it), so a badge that wraps starts flush with the text above. */}{" "}
+      {/* A badge opens its explanation in a new tab, so the price list stays (client request 2026-12-25). */}
       <Link
         href={href}
+        target="_blank"
+        rel="noopener"
         className={`${small ? "mr-0.5 px-1.5 text-[0.6875rem]" : "mr-1 px-2 text-xs"} my-0.5 relative z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle font-semibold text-white transition-colors hover:bg-accent dark:bg-[#106f31] dark:hover:bg-[#0c5a27]`}
       >
         {label}
