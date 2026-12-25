@@ -129,9 +129,8 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const href = links.originalPulled ?? links.original ?? links.softOled ?? links.premiumBattery;
         // A row with a quality badge reads as in the search: its explanation, the badge under it (client request 2026-12-25).
         // A row with a text link of its own keeps its wording, so the link stays.
-        const screenOrBattery = row.repairId === "scherm-vervangen" || row.repairId === "batterij-vervangen";
         const ownLink = otherLinks(row, Object.values(links)).length > 0 && !row.waterschade;
-        const q = href && !ownLink ? qualityText(shown, links.apple, locale, !screenOrBattery) : null;
+        const q = href && !ownLink ? qualityText(shown, links.apple, locale) : null;
         // A row without a known quality keeps its own wording.
         const quality = q && q.title !== shown.label ? q : null;
         const words = locale === "en" ? translateLabel(shown.label) : shown.label;

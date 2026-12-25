@@ -15,11 +15,10 @@ export function qualityText(
   row: Parameters<typeof qualityOption>[0] & { repairId?: string | null },
   apple: boolean,
   locale: "nl" | "en",
-  keepPart = false,
 ) {
   const q = qualityOption(row, apple);
-  // Under a mixed heading ("Overige reparaties") the part name is the only thing that says what is replaced.
-  const part = (keepPart ? q.rest : q.part).replace(/\.$/, "");
+  // Every quality row starts with the part, "Scherm vervangen", then the explanation (client report 2026-12-25).
+  const part = q.rest.replace(/\.$/, "");
   const en = locale === "en";
   const title = en ? q.title.replace(/^Origineel/, "Original").replace("Premium batterij", "Premium battery") : q.title;
   const enInfo = en ? (EN_INFO[q.title] ?? (q.info && translateLabel(q.info))) : "";
