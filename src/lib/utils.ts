@@ -84,7 +84,7 @@ export function priceRowDisplay(label: string, original?: boolean): { label: str
 /**
  * Services without a part: no service pack note.
  */
-const NO_PART = /software|reinig|schoonmaken|moederbord onderzoek|andere reparaties|^melding|^koelpasta/i;
+export const NO_PART = /software|reinig|schoonmaken|moederbord onderzoek|andere reparaties|^melding|^koelpasta/i;
 
 /**
  * Every part of a non-Apple device reads "... (origineel <merk> service pack, zoals <merk> vereist)" (client
