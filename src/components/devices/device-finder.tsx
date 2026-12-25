@@ -33,6 +33,7 @@ import { ClearSearch } from "@/components/ui/clear-search";
 import { loadFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
+import { qualityText } from "@/lib/quality-text";
 import { repairDuration } from "@/lib/repair-duration";
 import { translateLabel } from "@/lib/translate-label";
 import { RaisedEuro } from "@/components/repairs/row-badges";
@@ -986,20 +987,15 @@ function partQuality(row: PriceOption, apple: boolean) {
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
 function QualityText({ row, device, small, children }: { row: PriceOption; device: FinderDevice; small?: boolean; children?: ReactNode }) {
-  const q = qualityOption(row, isApple(device));
   const { t, locale } = useI18n();
-  // Where a pulled part comes from (bracket in the label) is shown in English on /en.
-  const note = locale === "en" && q.title === "Premium batterij"
-    ? "The best alternative Premium battery offers reliable performance, long battery life and almost original quality at a sharp price"
-    : locale === "en" && /afkomstig/i.test(q.info) ? translateLabel(q.info) : q.info;
-  const info = note.charAt(0).toUpperCase() + note.slice(1);
+  const q = qualityText(row, isApple(device), locale);
   const dur = repairDuration(device, row);
   // Client request 2026-12-15: back-glass, full-back and midframe rows keep "origineel Apple Service pack" on the same line, as in the price list.
   const packInline = !!q.part && !!q.info && /^(achterkant glas|volledige achterkant|volledig midframe)/i.test(row.label);
   return (
     <>
       <span className={cn("block font-semibold text-ink", small ? "text-sm" : "text-base")}>
-        {locale === "en" && isApple(device) ? q.title.replace(/^Origineel/, "Original") : q.title}
+        {q.title}
         {children}
       </span>
       {/* Repair time per row (client rules 2026-12-15, see repairDuration). */}
@@ -1011,11 +1007,11 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
       )}
       {q.part && (
         <span className="block text-xs text-muted">
-          {q.part.replace(/\.$/, "")}
-          {packInline && ` ${q.info.replace(/^Origineel/, "origineel")}`}
+          {q.part}
+          {packInline && ` ${q.info.replace(/^Origin(?=eel|al)/, "origin")}`}
         </span>
       )}
-      {q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{info}</span>}
+      {q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
     </>
   );
 }

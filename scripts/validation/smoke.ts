@@ -213,7 +213,7 @@ async function main() {
   await check("device page: verbatim price list from the current site", async () => {
     await page.goto(BASE + "/reparaties/apple/iphone-15-pro");
     // Row texts are the shop's own (CMS): check a screen row, not its exact wording.
-    const row = page.getByRole("listitem").filter({ hasText: /^Scherm vervangen/ }).first();
+    const row = page.getByRole("listitem").filter({ hasText: /Premium Soft OLED|Origineel Apple/ }).first();
     await row.waitFor();
     // The shop edits its prices in the CMS since 2026-10-21: check that an amount is shown, not which one.
     assert(/€\s?\d+/.test((await row.textContent()) ?? ""), `row: ${await row.textContent()}`);
@@ -222,9 +222,10 @@ async function main() {
     // "Meest gekozen", and the "Origineel" badge linking to the quality's explanation page (client request 2026-12-02)
     await page.goto(BASE + "/reparaties/apple/iphone-14-pro");
     await page.getByText("Meest gekozen").first().waitFor();
-    const pulled = page.getByRole("listitem").filter({ hasText: /^Scherm vervangen origineel pulled/ });
-    assert((await pulled.getByRole("link", { name: "origineel pulled" }).count()) === 0, "quality text still a link");
-    assert((await pulled.getByRole("link", { name: /Origineel/ }).getAttribute("href")) === "/iphone-onderdelen-kalibreren", "badge link");
+    // Apple rows are named as in the search, the name itself being the link (client request 2026-12-25).
+    const pulled = page.locator("#prijs-scherm-vervangen li").filter({ hasText: "Origineel Apple pulled" });
+    assert((await pulled.getByRole("link").count()) === 1, "one link per quality, no repeated badge");
+    assert((await pulled.getByRole("link", { name: "Origineel Apple pulled" }).getAttribute("href")) === "/iphone-onderdelen-kalibreren", "quality link");
   });
 
   await check("canonical + JSON-LD on device page", async () => {
