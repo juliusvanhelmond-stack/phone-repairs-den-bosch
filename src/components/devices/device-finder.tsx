@@ -614,6 +614,12 @@ const REPAIR_HEADINGS: Record<string, { nl: string; en: string }> = {
   "achterkant-vervangen": { nl: "Achterkant vervangen", en: "Back cover replacement" },
   "oplaadpoort-repareren": { nl: "Oplaadpoort vervangen", en: "Charging port replacement" },
 };
+/** An iPhone's full midframe row replaces the back and the frame, its heading says so (client request 2026-12-25). */
+function frameHeading(row: PriceOption | undefined, device: FinderDevice) {
+  return row && isApple(device) && /^volledig midframe/i.test(row.label)
+    ? { nl: "Achterkant & frame vervangen", en: "Back cover & frame replacement" }
+    : null;
+}
 
 export function ModelSearch({
   devices,
@@ -1170,7 +1176,7 @@ function QualityPicker({
                     <span className="flex-1 text-sm text-ink-soft" lang="nl">
                       {heading && (
                         <span className="mb-0.5 block text-[0.9375rem] font-semibold uppercase tracking-wide text-ink">
-                          {heading}
+                          {frameHeading(r, device) ? t(frameHeading(r, device)!.nl, frameHeading(r, device)!.en) : heading}
                         </span>
                       )}
                       <QualityText row={r} device={device} small={!!heading}>
@@ -1288,13 +1294,15 @@ function FinderResult({
         ? t("Binnenkort", "Coming soon")
         : t("Prijs op aanvraag", "Price on request");
   const name = fullName(device, brandName);
+  const frame = frameHeading(option, device);
+  const repairName = frame ? t(frame.nl, frame.en) : repair.name;
   const appointmentHref = `/afspraak?toestel=${encodeURIComponent(device.id)}&reparatie=${encodeURIComponent(repair.id)}`;
   const devicePageHref = `/reparaties/${device.brandId}/${device.slug}`;
   const message = t(
     [
       "Hoi Phone Repairs, ik wil graag een afspraak aanvragen.",
       `Toestel: ${name}`,
-      `Reparatie: ${repair.name}`,
+      `Reparatie: ${repairName}`,
       option && `Onderdeelkwaliteit: ${partQuality(option, isApple(device))}`,
       option && `Prijs: ${priceLabel(option)}`,
       "Wanneer kan ik langskomen?",
@@ -1304,7 +1312,7 @@ function FinderResult({
     [
       "Hi Phone Repairs, I'd like to request an appointment.",
       `Device: ${name}`,
-      `Repair: ${repair.name}`,
+      `Repair: ${repairName}`,
       option && `Option: ${option.label}`,
       option && `Price: ${priceLabel(option)}`,
       "When can I come by?",
@@ -1393,7 +1401,7 @@ function FinderResult({
             <dt className="text-muted">{t("Toestel", "Device")}</dt>
             <dd className="text-ink">{name}</dd>
             <dt className="text-muted">{t("Reparatie", "Repair")}</dt>
-            <dd className="text-ink">{repair.name}</dd>
+            <dd className="text-ink">{repairName}</dd>
             {option && (
               <>
                 <dt className="text-muted">{t("Onderdeelkwaliteit", "Part quality")}</dt>
