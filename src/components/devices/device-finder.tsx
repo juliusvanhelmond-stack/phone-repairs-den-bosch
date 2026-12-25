@@ -1005,13 +1005,14 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
           {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
         </span>
       )}
-      {q.part && (
+      {q.line && <span className="mt-0.5 block text-xs text-muted">{q.line}</span>}
+      {!q.line && q.part && (
         <span className="block text-xs text-muted">
           {q.part}
           {packInline && ` ${q.info.replace(/^Origin(?=eel|al)/, "origin")}`}
         </span>
       )}
-      {q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
+      {!q.line && q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
     </>
   );
 }

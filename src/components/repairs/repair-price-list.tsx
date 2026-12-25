@@ -7,7 +7,7 @@ import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
 import { qualityText } from "@/lib/quality-text";
-import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay, qualityOption } from "@/lib/utils";
+import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
 import { OriginalBadge, RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
@@ -140,11 +140,6 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const words = locale === "en" ? translateLabel(shown.label) : shown.label;
         // A new original part keeps the whole line under the badge, "Batterij Apple Service pack vervangen" (client request 2026-12-25).
         const whole = quality && /^Origin(eel|al)( Apple)?$/.test(quality.title) && !/afkomstig|dismantled/i.test(quality.info);
-        // Apple screens and batteries: "Origineel Apple service pack batterij" (client request 2026-12-25).
-        const applePack = whole && links.apple && screenOrBattery && /service pack/i.test(quality.info);
-        const noun = applePack ? qualityOption(shown).rest.replace(/\s*\bvervangen\b\.?/i, "").replace(/[.\s]+$/, "") : "";
-        const part = locale === "en" ? translateLabel(`${noun} vervangen`).replace(/\s*replacement$/i, "") : noun;
-        const line = applePack ? `${quality.title} service pack ${part.charAt(0).toLowerCase()}${part.slice(1)}` : words;
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang={locale}>
@@ -175,7 +170,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                   {t("Meest gekozen", "Most chosen")}
                 </span>
               )}
-              {whole && <span className="mt-0.5 block text-sm text-muted">{line}</span>}
+              {whole && <span className="mt-0.5 block text-sm text-muted">{quality.line ?? words}</span>}
               {!whole && quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
               {!whole && quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
