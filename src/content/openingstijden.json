@@ -21,12 +21,12 @@
   },
   "vrijdag": {
     "gesloten": false,
-    "open": "11:00",
+    "open": "10:00",
     "dicht": "17:00"
   },
   "zaterdag": {
     "gesloten": false,
-    "open": "11:00",
+    "open": "10:00",
     "dicht": "17:00"
   },
   "zondag": {
