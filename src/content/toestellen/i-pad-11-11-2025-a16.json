@@ -106,7 +106,7 @@
       "price": "Prijs op aanvraag",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     }

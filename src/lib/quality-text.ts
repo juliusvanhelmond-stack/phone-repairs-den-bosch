@@ -24,20 +24,19 @@ export function qualityText(
   const title = en ? q.title.replace(/^Origineel/, "Original").replace("Premium batterij", "Premium battery") : q.title;
   const enInfo = en ? (EN_INFO[q.title] ?? (q.info && translateLabel(q.info))) : "";
   const info = en ? enInfo.charAt(0).toUpperCase() + enInfo.slice(1) : q.info;
-  // Every original Apple part is named in the text: "Origineel Apple service pack batterij" (client request 2026-12-25).
-  // Services and water damage have no part; a row the CMS does not mark as original never gets the words.
+  // Every original Apple part is named in the text, part first: "Batterij origineel Apple service pack" (client request
+  // 2026-12-25). Services and water damage have no part; a row the CMS does not mark as original never gets the words.
   const isPart = row.repairId && row.repairId !== "waterschade" && !NO_PART.test(row.label) && !/earpods|face id reparatie/i.test(row.label) && !/afkomstig/i.test(q.info);
   let line: string | null = null;
   if (apple && q.title === "Origineel Apple" && isPart) {
     const rest = q.rest.replace(/\bnieuw\b/i, "").trim();
     const name = (en ? translateLabel(rest).replace(/\s*\breplacement\b/i, "") : rest.replace(/\s*\bvervangen\b\.?/i, ""))
       .replace(/\s+/g, " ")
-      .replace(/[.\s]+$/, "")
-      // A complaint goes behind the part: "oorluidspreker (ik hoor mijn gesprekspartner niet)".
-      .replace(/^(.*(?: niet| niet goed|n't hear .*|n't hear me|not working)), (.+)$/i, "$2 ($1)");
-    // "Face ID" keeps its capital.
-    const noun = /^(?!Face ID|Touch ID|Siri )[A-Z][a-z]/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
-    line = `${title} service pack ${noun}`;
+      .replace(/[.\s]+$/, "");
+    // A complaint goes at the end: "Oorluidspreker origineel Apple service pack (ik hoor mijn gesprekspartner niet)".
+    const [, complaint, partName = name] = /^(.*(?: niet| niet goed|n't hear .*|n't hear me|not working)), (.+)$/i.exec(name) ?? [];
+    const pack = `${en ? ", original" : " origineel"} Apple service pack`;
+    line = `${partName.charAt(0).toUpperCase()}${partName.slice(1)}${pack}${complaint ? ` (${complaint})` : ""}`;
   }
   return { title, part: en ? part && translateLabel(part) : part, info, line };
 }

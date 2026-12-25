@@ -981,8 +981,14 @@ function partQuality(row: PriceOption, apple: boolean) {
   const { title } = qualityOption(row);
   if (title === "Origineel pulled") return qualityOption(row, apple).title;
   if (title === "Premium Soft OLED" || title === "Premium batterij" || title === "Origineel Refurbished") return title;
+  if (apple && title === "Origineel") return "Origineel Apple service pack";
   const pack = /(origineel )?([a-z]+ )?service ?pack/i.exec(row.label)?.[0];
   return pack ? (/^origineel/i.test(pack) ? pack : `origineel ${pack}`).replace(/^o/, "O") : "Origineel service pack";
+}
+
+/** The finder spells out an original Apple part's quality name in full (client request 2026-12-25); the price list badge stays short. */
+function finderTitle(title: string) {
+  return /^Origin(eel|al) Apple$/.test(title) ? `${title} service pack` : title;
 }
 
 /** A part option as heading, part and explanation (client request 2026-12-13). */
@@ -995,7 +1001,7 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
   return (
     <>
       <span className={cn("block font-semibold text-ink", small ? "text-sm" : "text-base")}>
-        {q.title}
+        {finderTitle(q.title)}
         {children}
       </span>
       {/* Repair time per row (client rules 2026-12-15, see repairDuration). */}
@@ -1153,7 +1159,7 @@ function QualityPicker({
                   >
                     <button
                       type="button"
-                      aria-label={`${qualityOption(r, isApple(device)).title}: ${price(r)}`}
+                      aria-label={`${finderTitle(qualityOption(r, isApple(device)).title)}: ${price(r)}`}
                       onClick={() => {
                         setOpen(false);
                         onPick(index.indexOf(r));
