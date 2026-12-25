@@ -1175,7 +1175,7 @@ function QualityPicker({
                       )}
                       <QualityText row={r} device={device} small={!!heading}>
                         {r.popular && " "}
-                        {r.popular && <span className={cn(badge, "bg-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
+                        {r.popular && <span className={cn(badge, "bg-white text-accent ring-2 ring-inset ring-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
                       {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
                     </span>
@@ -1360,7 +1360,7 @@ function FinderResult({
                     <QualityText row={r} device={device}>
                       {r.popular && " "}
                       {r.popular && (
-                        <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                        <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-white text-accent ring-2 ring-inset ring-accent px-2 py-0.5 align-middle text-xs font-semibold">
                           {t("Meest gekozen", "Most chosen")}
                         </span>
                       )}
