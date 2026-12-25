@@ -1,11 +1,12 @@
 import { Link } from "@/components/i18n/link";
 import { translateLabel } from "@/lib/translate-label";
-import { MessageCircle, Package, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Package, Phone } from "lucide-react";
 import { ContentIcon } from "@/components/repairs/icon";
 import { fromPrice, getBrand, getPriceList, repairPath } from "@/lib/catalog";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
+import { qualityText } from "@/lib/quality-text";
 import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
@@ -127,6 +128,13 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const note = priceRowNote(row);
         const shown = shownRows[i];
         const dur = repairDuration(device, row);
+        const links = badgeLinks({ ...row, original: shown.original }, device);
+        // Apple screens and batteries read as in the search: quality name, then its explanation (client request 2026-12-25).
+        const named = links.apple && (row.repairId === "scherm-vervangen" || row.repairId === "batterij-vervangen");
+        const q = named ? qualityText(shown, true, locale) : null;
+        // A row without a known quality keeps its own wording.
+        const quality = q && q.title !== shown.label ? q : null;
+        const href = links.originalPulled ?? links.original ?? links.softOled ?? links.premiumBattery;
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang={locale}>
@@ -139,14 +147,33 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               )}
               {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
                   text then (client request 2026-12-09). */}
-              <RowLabel row={{ ...row, label: locale === "en" ? translateLabel(shown.label) : shown.label, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} />
-              <RowBadges links={badgeLinks({ ...row, original: shown.original }, device)} t={t} />
+              {quality ? (
+                <>
+                  {href ? (
+                    <Link href={href} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong">
+                      {quality.title}
+                      <ArrowUpRight className="ml-0.5 inline size-3.5 text-accent-strong" aria-hidden />
+                    </Link>
+                  ) : (
+                    <span className="font-semibold text-ink">{quality.title}</span>
+                  )}{" "}
+                  {/* The name is the link to the explanation, so no badge repeats it. */}
+                  <RowBadges links={{ waterschade: links.waterschade }} t={t} />
+                </>
+              ) : (
+                <>
+                  <RowLabel row={{ ...row, label: locale === "en" ? translateLabel(shown.label) : shown.label, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} />
+                  <RowBadges links={links} t={t} />
+                </>
+              )}
               {row.popular && " "}
               {row.popular && (
                 <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
                   {t("Meest gekozen", "Most chosen")}
                 </span>
               )}
+              {quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
+              {quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
             <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
