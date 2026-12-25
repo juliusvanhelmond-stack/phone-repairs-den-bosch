@@ -160,7 +160,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                 )}
                 {row.popular && " "}
                 {row.popular && (
-                  <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                  <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-white text-accent ring-2 ring-inset ring-accent px-2 py-0.5 align-middle text-xs font-semibold">
                     {t("Meest gekozen", "Most chosen")}
                   </span>
                 )}
