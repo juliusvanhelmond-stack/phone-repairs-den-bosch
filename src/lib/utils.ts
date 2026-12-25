@@ -183,7 +183,7 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
         : pack || row.original
           ? "Origineel"
           : null;
-  if (!title) return { title: label, part: "", info: "" };
+  if (!title) return { title: label, part: "", rest: "", info: "" };
   const rest = label
     .replace(/\(origine(?:el|le) (?:scherm|batterij|camera's|module)[^)]*\)/i, "")
     .replace(pack ?? "", "")
@@ -196,7 +196,8 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
   return {
     // Apple devices (iPhone, iPad, MacBook) name the maker: "Origineel Apple", "Origineel Apple pulled" (client request 2026-12-24).
     title: apple ? title.replace(/^Origineel(?= pulled$|$)/, "Origineel Apple") : title,
-    part: /^[a-z]+ vervangen$/i.test(rest) ? "" : rest,
+    part: /^[a-z]+ vervangen\.?$/i.test(rest) ? "" : rest,
+    rest,
     info: info.charAt(0).toUpperCase() + info.slice(1),
   };
 }

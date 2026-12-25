@@ -11,9 +11,10 @@ const EN_INFO: Record<string, string> = {
  * Name, part and explanation of a part quality as shown on the site, in the finder and in the device page's price
  * list (client request 2026-12-25: the same wording in both).
  */
-export function qualityText(row: Parameters<typeof qualityOption>[0], apple: boolean, locale: "nl" | "en") {
+export function qualityText(row: Parameters<typeof qualityOption>[0], apple: boolean, locale: "nl" | "en", keepPart = false) {
   const q = qualityOption(row, apple);
-  const part = q.part.replace(/\.$/, "");
+  // Under a mixed heading ("Overige reparaties") the part name is the only thing that says what is replaced.
+  const part = (keepPart ? q.rest : q.part).replace(/\.$/, "");
   if (locale === "nl") return { title: q.title, part, info: q.info };
   const info = EN_INFO[q.title] ?? (q.info && translateLabel(q.info));
   return {

@@ -7,7 +7,7 @@ import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
 import { qualityText } from "@/lib/quality-text";
-import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
+import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay, qualityOption } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
 import { OriginalBadge, RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
@@ -129,12 +129,22 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const shown = shownRows[i];
         const dur = repairDuration(device, row);
         const links = badgeLinks({ ...row, original: shown.original }, device);
-        // Apple screens and batteries read as in the search: quality name, then its explanation (client request 2026-12-25).
-        const named = links.apple && (row.repairId === "scherm-vervangen" || row.repairId === "batterij-vervangen");
-        const q = named ? qualityText(shown, true, locale) : null;
+        const href = links.originalPulled ?? links.original ?? links.softOled ?? links.premiumBattery;
+        // A row with a quality badge reads as in the search: badge, then its explanation (client request 2026-12-25).
+        // A row with a text link of its own keeps its wording, so the link stays.
+        const screenOrBattery = row.repairId === "scherm-vervangen" || row.repairId === "batterij-vervangen";
+        const ownLink = otherLinks(row, Object.values(links)).length > 0 && !row.waterschade;
+        const q = href && !ownLink ? qualityText(shown, links.apple, locale, !screenOrBattery) : null;
         // A row without a known quality keeps its own wording.
         const quality = q && q.title !== shown.label ? q : null;
-        const href = links.originalPulled ?? links.original ?? links.softOled ?? links.premiumBattery;
+        const words = locale === "en" ? translateLabel(shown.label) : shown.label;
+        // A new original part keeps the whole line under the badge, "Batterij Apple Service pack vervangen" (client request 2026-12-25).
+        const whole = quality && /^Origin(eel|al)( Apple)?$/.test(quality.title) && !/afkomstig|dismantled/i.test(quality.info);
+        // Apple screens and batteries: "Origineel Apple service pack batterij" (client request 2026-12-25).
+        const applePack = whole && links.apple && screenOrBattery && /service pack/i.test(quality.info);
+        const noun = applePack ? qualityOption(shown).rest.replace(/\s*\bvervangen\b\.?/i, "").replace(/[.\s]+$/, "") : "";
+        const part = locale === "en" ? translateLabel(`${noun} vervangen`).replace(/\s*replacement$/i, "") : noun;
+        const line = applePack ? `${quality.title} service pack ${part.charAt(0).toLowerCase()}${part.slice(1)}` : words;
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang={locale}>
@@ -150,12 +160,12 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               {quality ? (
                 <>
                   {/* The badge is the quality's name (client request 2026-12-25). */}
-                  {href ? <OriginalBadge label={quality.title} href={href} /> : <span className="mr-1 font-semibold text-ink">{quality.title}</span>}
+                  <OriginalBadge label={quality.title} href={href!} />
                   <RowBadges links={{ waterschade: links.waterschade }} t={t} />
                 </>
               ) : (
                 <>
-                  <RowLabel row={{ ...row, label: locale === "en" ? translateLabel(shown.label) : shown.label, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />
+                  <RowLabel row={{ ...row, label: words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />
                   <RowBadges links={links} t={t} />
                 </>
               )}
@@ -165,8 +175,9 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                   {t("Meest gekozen", "Most chosen")}
                 </span>
               )}
-              {quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
-              {quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
+              {whole && <span className="mt-0.5 block text-sm text-muted">{line}</span>}
+              {!whole && quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
+              {!whole && quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
             <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
@@ -179,10 +190,15 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
   );
 }
 
-/** The label with its original links, except where a badge of the row already links there (client request 2026-12-25). */
+/** The row's own links, except where a badge of the row already links there (client request 2026-12-25). */
+function otherLinks(row: PriceRow, badgeHrefs: unknown[]) {
+  return row.links?.filter((l) => !QUALITY_LINK.test(l.text) && !badgeHrefs.includes(l.href.replace(/^https:\/\/www\.phonerepairs\.nl/, ""))) ?? [];
+}
+
+/** The label with those links. */
 function RowLabel({ row, badgeHrefs }: { row: PriceRow; badgeHrefs: unknown[] }) {
   // Part-quality links are carried by the badges instead (client request 2026-12-02).
-  const links = row.links?.filter((l) => !QUALITY_LINK.test(l.text) && !badgeHrefs.includes(l.href.replace(/^https:\/\/www\.phonerepairs\.nl/, ""))) ?? [];
+  const links = otherLinks(row, badgeHrefs);
   if (!links.length) return <>{row.label}</>;
   const parts: React.ReactNode[] = [];
   let rest = row.label;
