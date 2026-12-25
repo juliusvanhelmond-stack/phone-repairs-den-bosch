@@ -136,6 +136,9 @@ expect("Apple pulled title", appleTitle("Batterij origineel pulled vervangen"), 
 const line = (label: string) => qualityText({ label, original: true, repairId: "overige-reparaties" }, true, "nl").line;
 expect("defect stays out of the part name", line("Handsfree/muziek luidspreker defect vervangen"), "Handsfree/muziek luidspreker vervangen origineel Apple service pack");
 expect("leading complaint goes behind", line("Geen/slecht beeld LCD incl. scherm (glas) vervangen"), "LCD incl. scherm (glas) vervangen origineel Apple service pack (Geen/slecht beeld)");
+const partOf = (label: string) => qualityText({ label }, true, "nl").part;
+expect("Soft OLED row names the part", partOf("Scherm vervangen Premium Soft OLED"), "Scherm vervangen");
+expect("pulled row names the part", partOf("Batterij origineel pulled vervangen"), "Batterij vervangen");
 expect("Apple refurbished title", appleTitle("Scherm vervangen origineel refurbished"), "Origineel Refurbished");
 expect("pulled screen", option("Scherm vervangen origineel pulled (origineel scherm afkomstig uit een nieuw toestel)"), "Origineel pulled||Origineel scherm afkomstig uit een nieuw toestel");
 expect("pulled battery", option("Batterij origineel pulled vervangen (originele batterij afkomstig uit een gedemonteerd toestel)"), "Origineel pulled||Originele batterij afkomstig uit een gedemonteerd toestel");
