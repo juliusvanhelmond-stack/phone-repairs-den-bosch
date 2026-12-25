@@ -35,10 +35,10 @@ export function OriginalBadge({ label, href, small }: { label: string; href: str
 }
 
 /** Price with a small raised euro sign, as on ntrepair.nl (client request 2026-12-13), in the search and on the device page (2026-12-24). */
-export function RaisedEuro({ price, size = "text-[0.65em]" }: { price: string; size?: string }) {
+export function RaisedEuro({ price }: { price: string }) {
   return (
     <>
-      <span className={`mr-px align-top ${size}`}>€</span>
+      <span className="mr-px align-top text-[0.78em]">€</span>
       {price.replace(/€\s?/, "")}
     </>
   );
