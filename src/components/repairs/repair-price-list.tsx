@@ -127,7 +127,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const dur = repairDuration(device, row);
         const links = badgeLinks({ ...row, original: shown.original }, device);
         const href = links.originalPulled ?? links.original ?? links.softOled ?? links.premiumBattery;
-        // A row with a quality badge reads as in the search: badge, then its explanation (client request 2026-12-25).
+        // A row with a quality badge reads as in the search: its explanation, the badge under it (client request 2026-12-25).
         // A row with a text link of its own keeps its wording, so the link stays.
         const screenOrBattery = row.repairId === "scherm-vervangen" || row.repairId === "batterij-vervangen";
         const ownLink = otherLinks(row, Object.values(links)).length > 0 && !row.waterschade;
@@ -149,28 +149,28 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               )}
               {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
                   text then (client request 2026-12-09). */}
-              {quality ? (
-                <>
-                  {/* The badge is the quality's name (client request 2026-12-25). */}
-                  <OriginalBadge label={quality.title} href={href!} />
-                  <RowBadges links={{ waterschade: links.waterschade }} t={t} />
-                </>
-              ) : (
-                <>
-                  <RowLabel row={{ ...row, label: words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />
-                  <RowBadges links={links} t={t} />
-                </>
-              )}
-              {row.popular && " "}
-              {row.popular && (
-                <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
-                  {t("Meest gekozen", "Most chosen")}
-                </span>
-              )}
-              {whole && <span className="mt-0.5 block text-sm text-muted">{quality.line ?? words}</span>}
+              {!quality && <RowLabel row={{ ...row, label: words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />}
+              {whole && <span className="block text-sm text-muted">{quality.line ?? words}</span>}
               {!whole && quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
               {!whole && quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
+              {/* All badges sit under the description (client request 2026-12-25). */}
+              <span className="mt-0.5 block empty:hidden">
+                {quality ? (
+                  <>
+                    <OriginalBadge label={quality.title} href={href!} />
+                    <RowBadges links={{ waterschade: links.waterschade }} t={t} />
+                  </>
+                ) : (
+                  <RowBadges links={links} t={t} />
+                )}
+                {row.popular && " "}
+                {row.popular && (
+                  <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-accent px-2 py-0.5 align-middle text-xs font-semibold text-white">
+                    {t("Meest gekozen", "Most chosen")}
+                  </span>
+                )}
+              </span>
             </span>
             <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
               {row.amount !== null ? <RaisedEuro price={priceText(row, t, locale)} /> : priceText(row, t, locale)}
