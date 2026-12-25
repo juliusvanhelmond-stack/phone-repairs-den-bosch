@@ -41,11 +41,11 @@ export function normalizeSearch(value: string): string {
 
 /**
  * Extra line under a price row (client request 2026-10-29): an original pulled battery has a
- * capacity of 94% to 99%, a new Apple Service Pack one 100% (2026-12-25). Matched on the row so devices added in the CMS get it too.
+ * capacity of 95% to 100%, a new Apple Service Pack one 100% (2026-12-25). Matched on the row so devices added in the CMS get it too.
  */
 export function priceRowNote(row: { label: string; repairId: string | null; premiumBattery?: boolean }): { nl: string; en: string } | null {
   if (row.repairId === "batterij-vervangen" && /\bpulled\b/i.test(row.label)) {
-    return { nl: "Batterijcapaciteit 94% tot 99%", en: "Battery capacity 94% to 99%" };
+    return { nl: "Batterijcapaciteit 95% tot 100%", en: "Battery capacity 95% to 100%" };
   }
   if (row.repairId === "batterij-vervangen" && (row.premiumBattery || PREMIUM_BATTERY.test(row.label))) {
     return { nl: "Batterijcapaciteit 98% tot 100%", en: "Battery capacity 98% to 100%" };
