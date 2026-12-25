@@ -19,7 +19,7 @@ export function RowBadges({ links, t, small }: { links: Partial<ReturnType<typeo
   );
 }
 
-function OriginalBadge({ label, href, small }: { label: string; href: string; small?: boolean }) {
+export function OriginalBadge({ label, href, small }: { label: string; href: string; small?: boolean }) {
   return (
     <>
       {/* Spacing sits after the badge (a normal space before it), so a badge that wraps starts flush with the text above. */}{" "}

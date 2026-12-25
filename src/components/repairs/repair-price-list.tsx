@@ -1,6 +1,6 @@
 import { Link } from "@/components/i18n/link";
 import { translateLabel } from "@/lib/translate-label";
-import { ArrowUpRight, MessageCircle, Package, Phone } from "lucide-react";
+import { MessageCircle, Package, Phone } from "lucide-react";
 import { ContentIcon } from "@/components/repairs/icon";
 import { fromPrice, getBrand, getPriceList, repairPath } from "@/lib/catalog";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
@@ -10,7 +10,7 @@ import { qualityText } from "@/lib/quality-text";
 import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
-import { RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
+import { OriginalBadge, RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
 
 // A bit larger than in the search (client request 2026-12-25).
 const EURO_SIZE = "text-[0.78em]";
@@ -149,20 +149,13 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                   text then (client request 2026-12-09). */}
               {quality ? (
                 <>
-                  {href ? (
-                    <Link href={href} className="font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong">
-                      {quality.title}
-                      <ArrowUpRight className="ml-0.5 inline size-3.5 text-accent-strong" aria-hidden />
-                    </Link>
-                  ) : (
-                    <span className="font-semibold text-ink">{quality.title}</span>
-                  )}{" "}
-                  {/* The name is the link to the explanation, so no badge repeats it. */}
+                  {/* The badge is the quality's name (client request 2026-12-25). */}
+                  {href ? <OriginalBadge label={quality.title} href={href} /> : <span className="mr-1 font-semibold text-ink">{quality.title}</span>}
                   <RowBadges links={{ waterschade: links.waterschade }} t={t} />
                 </>
               ) : (
                 <>
-                  <RowLabel row={{ ...row, label: locale === "en" ? translateLabel(shown.label) : shown.label, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} />
+                  <RowLabel row={{ ...row, label: locale === "en" ? translateLabel(shown.label) : shown.label, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />
                   <RowBadges links={links} t={t} />
                 </>
               )}
@@ -186,10 +179,10 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
   );
 }
 
-/** The label with its original links (other than the part qualities, see OriginalBadge). */
-function RowLabel({ row }: { row: PriceRow }) {
+/** The label with its original links, except where a badge of the row already links there (client request 2026-12-25). */
+function RowLabel({ row, badgeHrefs }: { row: PriceRow; badgeHrefs: unknown[] }) {
   // Part-quality links are carried by the badges instead (client request 2026-12-02).
-  const links = row.links?.filter((l) => !QUALITY_LINK.test(l.text)) ?? [];
+  const links = row.links?.filter((l) => !QUALITY_LINK.test(l.text) && !badgeHrefs.includes(l.href.replace(/^https:\/\/www\.phonerepairs\.nl/, ""))) ?? [];
   if (!links.length) return <>{row.label}</>;
   const parts: React.ReactNode[] = [];
   let rest = row.label;
