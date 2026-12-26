@@ -18,8 +18,8 @@ export async function Trust() {
           <SectionHeading
             tone="dark"
             eyebrow={t("Waarom Phone Repairs", "Why Phone Repairs")}
-            title={t("Kwaliteit die je met je eigen ogen ziet", "Quality you can see with your own eyes")}
-            intro={t("Persoonlijke service, technisch vakmanschap en volledige transparantie.", "Personal service, technical craftsmanship and complete transparency.")}
+            title={t("Je ziet wat ik doe met je toestel", "You see what I do with your device")}
+            intro={t("Persoonlijke service, technisch vakmanschap en een transparante werkwijze, die je zelden nog ziet.", "Personal service, technical craftsmanship and a transparent way of working that you rarely see anymore.")}
           />
         </Reveal>
         <ul className="mt-14 grid gap-3 max-md:hidden sm:grid-cols-2 lg:grid-cols-3">
