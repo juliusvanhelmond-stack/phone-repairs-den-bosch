@@ -79,7 +79,7 @@ At Phone Repairs we work by appointment, so we can start on your repair straight
 - **Friday and Saturday:** 10:00 – 17:00
 - **Sunday and public holidays:** 11:00 – 17:00
 
-We can be reached seven days a week by phone and WhatsApp from 10:00 to 21:00.
+We can be reached seven days a week by phone and WhatsApp from 10:00 to 20:00.
 
 **Phone and WhatsApp:** 073 822 0013\
 **Email:** [info@phonerepairs.nl](mailto:info@phonerepairs.nl)
