@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/components/i18n/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight, Check } from "lucide-react";
 import { DeviceCard } from "@/components/devices/device-card";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
@@ -11,7 +11,7 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { ContactActions } from "@/components/contact/contact-actions";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { JsonLd } from "@/components/ui/json-ld";
-import { brandEntries, brands, faqs, getRepair, localizeFaq, localizeRepair, popularDevices, repairPath, repairs } from "@/lib/catalog";
+import { brandEntries, brands, faqs, getLandingPage, getRepair, localizeFaq, localizeLanding, localizeRepair, popularDevices, repairPath, repairs } from "@/lib/catalog";
 import { localizePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -48,6 +48,10 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
   const found = getRepair((await params).repair);
   if (!found) notFound();
   const repair = localizeRepair(found, locale);
+  // Water damage: the cleaning prices come from the CMS info page, so the shop edits them in one place.
+  const water = repair.id === "waterschade";
+  const infoPage = water ? getLandingPage("/waterschade-reparatie-phone-repairs") : undefined;
+  const prices = infoPage ? localizeLanding(infoPage, locale).sections.flatMap((s) => s.prices ?? []) : [];
 
   // Apple as iPhone/iPad/MacBook, like every other brand list (client request, 2026-10-13).
   const relevantBrands = brandEntries().filter((e) =>
@@ -102,6 +106,41 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
                 </div>
               </div>
             )}
+            {prices.length > 0 && (
+              <div className="pt-4">
+                <h2 className="text-title font-semibold text-ink">
+                  {t("Kosten chemische reiniging", "Chemical cleaning costs")}
+                </h2>
+                <dl className="mt-4 divide-y divide-line border-y border-line text-base">
+                  {prices.map((r) => (
+                    <div key={r.label} className="flex justify-between gap-6 py-3">
+                      <dt className="text-ink">{r.label}</dt>
+                      <dd className="shrink-0 font-semibold text-ink tabular-nums">{r.price}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+            {repair.details.map((d) => (
+              <div key={d.heading} className="pt-4">
+                <h2 className="text-title font-semibold text-ink">{d.heading}</h2>
+                {d.body.map((p) => (
+                  <p key={p} className="mt-4">
+                    {p}
+                  </p>
+                ))}
+                {d.bullets.length > 0 && (
+                  <ul className="mt-4 space-y-2.5">
+                    {d.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-3">
+                        <Check className="mt-1.5 size-4 shrink-0 text-accent-strong" aria-hidden />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
           <div className="space-y-4">
             <div className="rounded-[var(--radius-card)] bg-mist p-7 ring-1 ring-line">
@@ -148,7 +187,16 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
           </div>
         </section>
       )}
-      <HowItWorks />
+      <HowItWorks
+        lastStep={
+          water
+            ? t(
+                "Ik reinig je toestel chemisch. Een telefoon, tablet of Nintendo Switch is gemiddeld in 3 uur klaar, een MacBook in 2 tot 4 werkdagen.",
+                "I chemically clean your device. A phone, tablet or Nintendo Switch is ready in 3 hours on average, a MacBook in 2 to 4 working days.",
+              )
+            : undefined
+        }
+      />
       <Faq items={faqItems} />
       <div className="pt-10 lg:pt-14">
         <FinalCta message={whatsappMessage({ repair: repair.name, locale })} />

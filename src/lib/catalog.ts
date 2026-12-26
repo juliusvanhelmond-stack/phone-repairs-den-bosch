@@ -297,6 +297,7 @@ const translationsSchema = z.object({
       summary: z.string(),
       description: z.array(z.string()),
       advice: z.array(z.string()),
+      details: repairServiceSchema.shape.details.optional(),
     }),
   ),
   faqs: z.record(z.string(), z.object({ question: z.string(), answer: z.array(z.string()) })),
