@@ -40,7 +40,7 @@ export async function ContactDetails({ className }: { className?: string }) {
     { icon: MapPin, label: t("Adres", "Address"), value: fullAddress, href: mapsUrl, external: true },
     { icon: Mail, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
     // Tap to call (client request 2026-12-02).
-    { icon: CalendarCheck, label: t("Afspraak", "Appointment"), value: t("Op afspraak", "By appointment"), href: site.phone.href },
+    { icon: CalendarCheck, label: t("Afspraak", "Appointment"), value: t("Afspraak maken?", "Make an appointment?"), href: site.phone.href },
     // Starts the route in Google Maps (client request 2026-12-04).
     { icon: Car, label: t("Parkeren", "Parking"), value: t(site.parkingNote, "Free parking right outside"), href: site.navigateUrl, external: true },
   ];
