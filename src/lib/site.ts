@@ -56,8 +56,8 @@ export const site = {
     number: "31738220013",
     title: "WhatsApp met Phone Repairs",
     intro:
-      "Wij zijn het snelst bereikbaar via WhatsApp! Start een gesprek met Phone Repairs via de onderstaande knop. Ook kun je dan het gesprek gemakkelijk op een ander apparaat voortzetten. Wij zijn 7 dagen per week bereikbaar van 10 tot 21 uur. Gemiddelde reactietijd: 10 minuten.",
-    hours: "7 dagen per week, 10 tot 21 uur",
+      "Wij zijn het snelst bereikbaar via WhatsApp! Start een gesprek met Phone Repairs via de onderstaande knop. Ook kun je dan het gesprek gemakkelijk op een ander apparaat voortzetten. Wij zijn 7 dagen per week bereikbaar van 10 tot 20 uur. Gemiddelde reactietijd: 10 minuten.",
+    hours: "7 dagen per week bereikbaar, van 10 tot 20 uur",
   } as null | { display: string; number: string; title: string; intro: string; hours: string },
   /**
    * Google Business profile with reviews: the Google Maps review link the client asked for (mail 2026-10-15).
@@ -173,8 +173,8 @@ export function whatsappCopy(locale: Locale) {
     ...site.whatsapp,
     title: "WhatsApp Phone Repairs",
     intro:
-      "WhatsApp is the fastest way to reach us! Start a conversation with Phone Repairs using the button below. You can also easily continue the conversation on another device. We are available 7 days a week from 10:00 to 21:00. Average response time: 10 minutes.",
-    hours: "7 days a week, 10:00 to 21:00",
+      "WhatsApp is the fastest way to reach us! Start a conversation with Phone Repairs using the button below. You can also easily continue the conversation on another device. We are available 7 days a week from 10:00 to 20:00. Average response time: 10 minutes.",
+    hours: "7 days a week, available from 10:00 to 20:00",
   };
 }
 
