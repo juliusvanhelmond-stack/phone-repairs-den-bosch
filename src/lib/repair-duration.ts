@@ -1,6 +1,7 @@
 /**
  * How long a price row's repair takes, shown above its description (client rules 2026-12-15):
- * water damage 3 hours on phones, tablets and Switch (client 2026-12-23), 2 to 4 working days on MacBooks; MacBooks and tablets 2 hours (client 2026-12-20); a full iPhone back or midframe 2 hours; the inner screen of a foldable 60
+ * water damage 3 hours on phones, tablets and Switch (client 2026-12-23), 2 to 4 working days on MacBooks; MacBooks and tablets 2 hours (client 2026-12-20); a full iPhone back 1 hour (client 2026-12-25), the midframe
+ * variants 2 hours; the inner screen of a foldable 60
  * minutes; the rest 30, including every iPhone camera and charging port (client 2026-12-25).
  * SIM card holders 5 minutes. Game consoles (Switch): every repair 2 hours. Accessories and
  * other motherboard work get no time.
@@ -44,6 +45,7 @@ export function repairDuration(device: Device, row: Row): RepairDuration | null 
         }
       : null;
   if (device.categoryId === "laptop" || device.categoryId === "tablet") return MAC_HOURS; // laptops are all MacBooks
+  if (/^volledige achterkant vervangen \(incl\. knoppen, oplaadpoort/i.test(row.label)) return { nl: "1 uur", en: "1 hour" };
   if (/volledige achterkant|midframe/i.test(row.label)) return MAC_HOURS;
   if (
     row.repairId === "scherm-vervangen" &&
