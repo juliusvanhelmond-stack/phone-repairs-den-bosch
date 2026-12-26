@@ -18,12 +18,13 @@
   "prices": [
     {
       "label": "Scherm vervangen Premium Soft OLED",
-      "price": "€85,-",
+      "price": "€95,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
       "originalPulled": false,
       "softOled": true,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -40,6 +41,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -56,6 +58,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -70,6 +73,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "premiumBattery": true,
       "waterschade": false,
@@ -88,6 +92,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -104,6 +109,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -120,6 +126,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -136,6 +143,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -152,6 +160,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -163,6 +172,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -179,6 +189,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -195,6 +206,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -211,6 +223,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -222,6 +235,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -233,6 +247,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -244,6 +259,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -255,6 +271,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -266,6 +283,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
       "links": []
     },
@@ -277,6 +295,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     }
