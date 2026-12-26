@@ -42,8 +42,8 @@ const HOLIDAY_NOTE = "Op feestdagen gelden de openingstijden van zondag.";
 /** Notes the shop has typed in the CMS, with their English text; any other note is shown as typed. */
 const NOTES_EN: Record<string, string> = {
   [HOLIDAY_NOTE]: "On public holidays the Sunday hours apply.",
-  "Bel of WhatsApp ons om een afspraak te maken. Wij zijn 7 dagen per week open op afspraak. Op zon- en feestdagen gelden de openingstijden van zondag.":
-    "Call or WhatsApp us to make an appointment. We are open 7 days a week by appointment. On Sundays and public holidays the Sunday hours apply.",
+  "Bel of WhatsApp ons om een afspraak te maken. Wij zijn 7 dagen per week open op afspraak. Op feestdagen gelden de openingstijden van zondag.":
+    "Call or WhatsApp us to make an appointment. We are open 7 days a week by appointment. On public holidays the Sunday hours apply.",
 };
 
 type Day = { closed: boolean; opens: string; closes: string };
