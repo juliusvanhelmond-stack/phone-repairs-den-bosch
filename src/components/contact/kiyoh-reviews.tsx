@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { KiyohReviewText } from "@/components/contact/kiyoh-review-text";
 import { localeTag } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { getKiyohSummary } from "@/lib/kiyoh";
@@ -56,7 +57,7 @@ export async function KiyohReviews({ className }: { className?: string }) {
               {[r.city, date(r.date)].filter(Boolean).join(" · ")}
             </p>
             {r.title && <p className="mt-3 font-medium">{r.title}</p>}
-            {r.text && <p className="mt-1 line-clamp-4 text-sm leading-relaxed text-muted">{r.text}</p>}
+            {r.text && <KiyohReviewText text={r.text} />}
           </li>
         ))}
       </ul>
