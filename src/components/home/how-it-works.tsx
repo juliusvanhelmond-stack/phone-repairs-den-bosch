@@ -33,9 +33,9 @@ const stepsFor = (t: Translate) => [
   },
 ];
 
-export async function HowItWorks({ withHeading = true, withPhoto = true, light = false }: { withHeading?: boolean; withPhoto?: boolean; light?: boolean }) {
+export async function HowItWorks({ withHeading = true, withPhoto = true, light = false, lastStep }: { withHeading?: boolean; withPhoto?: boolean; light?: boolean; lastStep?: string }) {
   const { t } = await getI18n();
-  const steps = stepsFor(t);
+  const steps = stepsFor(t).map((s) => (lastStep && s.n === "3" ? { ...s, body: lastStep } : s));
   // Without the section heading (/werkwijze) the steps sit right under the H1.
   const StepHeading = withHeading ? "h3" : "h2";
   return (

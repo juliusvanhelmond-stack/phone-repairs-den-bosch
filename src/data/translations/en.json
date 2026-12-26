@@ -73,6 +73,42 @@
       "advice": [
         "Do not switch your device on and do not charge it.",
         "Get in touch straight away so the device can be examined as soon as possible."
+      ],
+      "details": [
+        {
+          "heading": "What to do with water damage",
+          "bullets": [
+            "Switch your device off immediately and do not turn it on again",
+            "Do not connect it to a charger under any circumstances",
+            "Carefully dry the outside. Rice does not help",
+            "Get in touch right away. I no longer accept devices that got wet more than 72 hours ago"
+          ]
+        },
+        {
+          "heading": "How chemical cleaning works",
+          "body": [
+            "I take your device apart and chemically clean all internal parts, including the logic board. This removes leftover moisture, salt, limescale, minerals and corrosion. Then I dry the device carefully and test the parts.",
+            "A phone, tablet or Nintendo Switch is ready in 3 hours on average. A MacBook takes 2 to 4 working days on average (excluding weekends and public holidays).",
+            "There are then three possible outcomes:"
+          ],
+          "bullets": [
+            "The water damage is fixed and your device works fully again",
+            "One or more parts are permanently damaged and need replacing, often the screen and/or the battery",
+            "The logic board shows no sign of life. If you like, I can continue with a logic board repair, at extra cost"
+          ]
+        },
+        {
+          "heading": "No warranty on water damage",
+          "body": [
+            "Moisture damage is covered neither by the manufacturer's warranty nor by mine. Recovery may be partial or temporary and new faults can appear later. So make a full backup of your data as soon as you collect your device."
+          ]
+        },
+        {
+          "heading": "Isn't my device waterproof?",
+          "body": [
+            "No, phones are water resistant, not waterproof. An IP rating such as IP68 is tested under ideal conditions, in still fresh water. Sea water, chlorinated water, soapy water and hot steam attack the seals. Drops, knocks, wear and earlier repairs also reduce the protection."
+          ]
+        }
       ]
     },
     "achterkant-vervangen": {

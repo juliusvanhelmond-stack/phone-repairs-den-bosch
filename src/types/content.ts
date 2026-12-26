@@ -121,6 +121,10 @@ export const repairServiceSchema = z.object({
   popular: z.boolean().default(false),
   /** Advice that is safety-relevant (e.g. water damage) shown prominently. */
   advice: z.array(z.string()).default([]),
+  /** Extra text blocks below the description on the repair page. */
+  details: z
+    .array(z.object({ heading: z.string(), body: z.array(z.string()).default([]), bullets: z.array(z.string()).default([]) }))
+    .default([]),
   sources: z.array(sourceRefSchema).default([]),
   seo: seoMetaSchema.optional(),
 });

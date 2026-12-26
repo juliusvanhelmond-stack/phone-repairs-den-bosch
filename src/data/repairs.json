@@ -132,6 +132,42 @@
       "Zet je toestel niet aan en laad het toestel zeker niet op!",
       "Neem direct contact op, zodat het toestel zo snel mogelijk chemisch gereinigd kan worden en daarna onderzocht kan worden."
     ],
+    "details": [
+      {
+        "heading": "Wat doe je bij waterschade?",
+        "bullets": [
+          "Zet je toestel direct uit en schakel het niet opnieuw in",
+          "Sluit het absoluut niet aan op een oplader",
+          "Droog de buitenkant voorzichtig af. Rijst helpt niet",
+          "Neem meteen contact op. Toestellen die langer dan 72 uur geleden nat zijn geworden, neem ik niet meer in behandeling"
+        ]
+      },
+      {
+        "heading": "Zo werkt de chemische reiniging",
+        "body": [
+          "Ik demonteer je toestel en reinig alle interne onderdelen, waaronder het moederbord, chemisch. Zo verwijder ik achtergebleven vocht, zout, kalk, mineralen en corrosie. Daarna droog ik het toestel zorgvuldig en test ik de onderdelen.",
+          "Een telefoon, tablet of Nintendo Switch is gemiddeld in 3 uur klaar. Voor een MacBook duurt het gemiddeld 2 tot 4 werkdagen (exclusief weekenden en feestdagen).",
+          "Daarna zijn er drie uitkomsten mogelijk:"
+        ],
+        "bullets": [
+          "De waterschade is hersteld en je toestel werkt weer volledig",
+          "Een of meer onderdelen zijn blijvend beschadigd en moeten vervangen worden, vaak het scherm en/of de batterij",
+          "Het moederbord geeft geen teken van leven. Als je wilt, ga ik verder met een moederbordreparatie, tegen extra kosten"
+        ]
+      },
+      {
+        "heading": "Geen garantie bij waterschade",
+        "body": [
+          "Vochtschade valt buiten de fabrieksgarantie en buiten mijn garantie. Herstel kan gedeeltelijk of tijdelijk zijn en later kunnen nieuwe defecten ontstaan. Maak daarom direct na het ophalen een volledige back-up van je gegevens."
+        ]
+      },
+      {
+        "heading": "Mijn toestel is toch waterdicht?",
+        "body": [
+          "Nee, telefoons zijn waterbestendig, niet waterdicht. Een IP-waarde zoals IP68 is getest onder ideale omstandigheden, in stilstaand zoet water. Zeewater, chloorwater, zeepsop en hete stoom tasten de afdichtingen aan. Door vallen, stoten, slijtage of eerdere reparaties neemt de bescherming bovendien af."
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.phonerepairs.nl/telefoon-reparatie-den-bosch/",
