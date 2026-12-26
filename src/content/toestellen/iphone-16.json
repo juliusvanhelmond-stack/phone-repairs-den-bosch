@@ -23,6 +23,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": true,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -39,6 +40,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -55,6 +57,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -69,6 +72,7 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
       "premiumBattery": true,
       "waterschade": false,
@@ -81,12 +85,13 @@
     },
     {
       "label": "Batterij origineel pulled vervangen (originele batterij afkomstig uit een gedemonteerde iPhone)",
-      "price": "€105,-",
+      "price": "€110,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -103,6 +108,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -119,6 +125,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -135,6 +142,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -151,6 +159,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -167,6 +176,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -178,6 +188,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -194,6 +205,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -210,6 +222,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -221,6 +234,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -237,6 +251,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -248,6 +263,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -259,6 +275,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -270,6 +287,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -281,6 +299,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -292,6 +311,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -303,6 +323,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
       "links": []
     },
@@ -314,6 +335,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     }
