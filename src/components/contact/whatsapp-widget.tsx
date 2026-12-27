@@ -6,7 +6,8 @@ import { useI18n } from "@/components/i18n/locale-provider";
 import { Link } from "@/components/i18n/link";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { MartijnAvatar, OpeningDot, isWhatsAppOnline, shopToday } from "@/components/contact/martijn-avatar";
+import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
+import { TodayHours } from "@/components/contact/today-hours";
 
 /** Once dismissed or opened, the panel does not open by itself again in this session. */
 const SEEN_KEY = "pr-whatsapp-prompt";
@@ -112,8 +113,6 @@ export function WhatsAppWidget() {
     useEffect(() => { if (!open) return; const onDown = (e: PointerEvent) => { const t = e.target; if (!(t instanceof Element) || t.closest("[data-whatsapp-open]") || document.getElementById(panelId)?.contains(t)) return; close(false); }; document.addEventListener("pointerdown", onDown); return () => document.removeEventListener("pointerdown", onDown); }, [open, close, panelId]);
 if (!wa || !href) return null;
   const online = open && isWhatsAppOnline();
-  // Only in the opened window: the prerendered page must not carry the build day's hours.
-  const today = open ? shopToday() : undefined;
 
   return (
     // On mobile the action bar holds the WhatsApp button; the prompt opens just above it.
@@ -184,18 +183,7 @@ if (!wa || !href) return null;
           <p className="mt-3 mb-1 whitespace-pre-line text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
             {t("Ik reageer meestal binnen 10 minuten.\nDagelijks bereikbaar van ", "I usually reply within 10 minutes.\nAvailable daily from ")}<Link href="/contact" onClick={() => close(false)} className="font-medium text-accent-strong underline underline-offset-2">{t("10:00 tot 20:00 uur", "10:00 to 20:00")}</Link>.
           </p>
-          {today && (
-            // The shop's hours of the day the visitor sees this (client request 2026-12-27).
-            <p className="mb-1 text-[0.8125rem] font-semibold text-[#171717] dark:text-[#F2F4F3]">
-              {t("Vandaag ", "Today ")}
-              <Link href="/contact" onClick={() => close(false)} className="text-accent-strong underline underline-offset-2">
-                {today.closed
-                  ? t("gesloten", "closed")
-                  : t(`open van ${today.opens} tot ${today.closes} uur`, `open from ${today.opens} to ${today.closes}`)}
-              </Link>
-              .
-            </p>
-          )}
+          <TodayHours onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]" />
         </div>
         <div className="px-4 pt-4 pb-3">
           <a
