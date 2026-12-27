@@ -55,7 +55,7 @@ export default async function RepairsOverviewPage() {
         <div className="container-page grid gap-4 lg:grid-cols-3">
           {categories.map((cat) => localizeCategory(cat, locale)).map((c) => (
             <div key={c.id} id={c.id} className="rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line">
-              <h2 className="text-title font-semibold text-ink">{c.plural}</h2>
+              <h2 className="text-title font-semibold text-ink">{c.name}</h2>
               <ul className="mt-6 divide-y divide-line border-t border-line">
                 {brandEntries(c.id).map((b) => (
                   <li key={b.key}>
