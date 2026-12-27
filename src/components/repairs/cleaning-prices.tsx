@@ -1,12 +1,13 @@
 import { Clock, Gamepad2, Laptop, Smartphone, Tablet, TabletSmartphone } from "lucide-react";
 
-const icon = (l: string) => (/macbook/i.test(l) ? Laptop : /foldable/i.test(l) ? TabletSmartphone : /tablet/i.test(l) ? Tablet : /switch/i.test(l) ? Gamepad2 : Smartphone);
+const isMac = (l: string) => /macbook/i.test(l);
+const icon = (l: string) => (isMac(l) ? Laptop : /foldable/i.test(l) ? TabletSmartphone : /tablet/i.test(l) ? Tablet : /switch/i.test(l) ? Gamepad2 : Smartphone);
 
-/** Voorstel: per device the cleaning price and turnaround together. */
-export function CleaningPrices({ prices }: { prices: { label: string; price: string }[] }) {
-  // Proposal only: Switch €60 (confirmed by Martijn) is not yet in the CMS price list.
+/** Cleaning price and turnaround per device; prices come from the CMS page "waterschade-reparatie-phone-repairs". */
+export function CleaningPrices({ prices, locale }: { prices: { label: string; price: string }[]; locale: "nl" | "en" }) {
+  const t = (nl: string, en: string) => (locale === "nl" ? nl : en);
   // MacBook always last (client request, 2026-12-27).
-  const rows = [...prices, { label: "Nintendo Switch", price: "€60" }].sort((a, b) => Number(/macbook/i.test(a.label)) - Number(/macbook/i.test(b.label)));
+  const rows = [...prices].sort((a, b) => Number(isMac(a.label)) - Number(isMac(b.label)));
   return (
     <div className="mt-5 text-base">
       <ul className="space-y-2.5">
@@ -18,10 +19,11 @@ export function CleaningPrices({ prices }: { prices: { label: string; price: str
                 <Icon className="size-5" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold text-ink">{r.label.replace(/\s*chemische reiniging\s*/i, "")}</span>
+                <span className="block font-semibold text-ink">{r.label.replace(/\s*(chemische reiniging|chemical cleaning)\s*/i, "")}</span>
                 <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
                   <Clock className="size-3.5 shrink-0" aria-hidden />
-                  {/macbook/i.test(r.label) ? "2 tot 4 werkdagen" : "1-2 werkdagen"}
+                  {/* shortcut: turnaround lives here and in lib/repair-duration.ts, change both. */}
+                  {isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days")}
                 </span>
               </span>
               <span className="shrink-0 text-2xl font-semibold text-ink tabular-nums">{r.price}</span>
@@ -29,7 +31,9 @@ export function CleaningPrices({ prices }: { prices: { label: string; price: str
           );
         })}
       </ul>
-      <p className="mt-3 text-sm text-muted">Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.</p>
+      <p className="mt-3 text-sm text-muted">
+        {t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays.")}
+      </p>
     </div>
   );
 }

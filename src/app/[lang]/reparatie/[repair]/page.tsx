@@ -7,6 +7,7 @@ import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { PageIntro } from "@/components/layout/page-intro";
+import { CleaningPrices } from "@/components/repairs/cleaning-prices";
 import { Outcomes } from "@/components/repairs/outcomes";
 import { ContentIcon } from "@/components/repairs/icon";
 import { ContactActions } from "@/components/contact/contact-actions";
@@ -112,14 +113,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
                 <h2 className="text-title font-semibold text-ink">
                   {t("Kosten chemische reiniging", "Chemical cleaning costs")}
                 </h2>
-                <dl className="mt-4 divide-y divide-line border-y border-line text-base">
-                  {prices.map((r) => (
-                    <div key={r.label} className="flex justify-between gap-6 py-3">
-                      <dt className="text-ink">{r.label}</dt>
-                      <dd className="shrink-0 font-semibold text-ink tabular-nums">{r.price}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <CleaningPrices prices={prices} locale={locale} />
               </div>
             )}
             {repair.details.map((d) => (

@@ -313,8 +313,8 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         </ul>
       )}
       {/* English overlays (translations/en.json) may leave out prices: they are optional there. */}
-      {section.heading === "Kosten chemische reiniging" ? (
-        <CleaningPrices prices={section.prices} />
+      {/chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
+        <CleaningPrices prices={section.prices} locale={t("nl", "en") as "nl" | "en"} />
       ) : section.prices?.length > 0 && (
         <dl className="mt-5 divide-y divide-line border-y border-line">
           {section.prices.map((r) => (
@@ -333,7 +333,7 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         const starred = section.body.filter((p) => p.startsWith("* "));
         const outcomes = starred.length === 3 && starred.every((p) => p.includes(" – ")) ? starred : [];
         // The turnaround sentence now sits in the price cards.
-        const body = section.heading === "Kosten chemische reiniging" ? section.body.slice(1) : section.body;
+        const body = /chemische reiniging|chemical cleaning/i.test(section.heading) ? section.body.filter((p) => !/doorlooptijd|turnaround time/i.test(p)) : section.body;
         return body.map((p) =>
           outcomes.includes(p) ? (
             p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
