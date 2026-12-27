@@ -1,3 +1,4 @@
+import { CleaningPrices } from "@/components/repairs/cleaning-prices";
 import { WaterResistance } from "@/components/repairs/water-resistance";
 import { Outcomes } from "@/components/repairs/outcomes";
 import { Link } from "@/components/i18n/link";
@@ -312,7 +313,9 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         </ul>
       )}
       {/* English overlays (translations/en.json) may leave out prices: they are optional there. */}
-      {section.prices?.length > 0 && (
+      {section.heading === "Kosten chemische reiniging" ? (
+        <CleaningPrices prices={section.prices} />
+      ) : section.prices?.length > 0 && (
         <dl className="mt-5 divide-y divide-line border-y border-line">
           {section.prices.map((r) => (
             <div key={r.label} className="flex items-start justify-between gap-6 py-3">
@@ -329,7 +332,9 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         // Exactly three "* Title – text" lines become outcome cards.
         const starred = section.body.filter((p) => p.startsWith("* "));
         const outcomes = starred.length === 3 && starred.every((p) => p.includes(" – ")) ? starred : [];
-        return section.body.map((p) =>
+        // The turnaround sentence now sits in the price cards.
+        const body = section.heading === "Kosten chemische reiniging" ? section.body.slice(1) : section.body;
+        return body.map((p) =>
           outcomes.includes(p) ? (
             p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
           ) : (
