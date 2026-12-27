@@ -1,4 +1,5 @@
 import { MessageCircle, Phone } from "lucide-react";
+import { TodayHours } from "@/components/contact/today-hours";
 import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ export async function WhatsAppCard({
         <p className="rounded-3xl rounded-bl-md bg-surface px-5 py-4 text-[0.9375rem] leading-relaxed text-ink-soft shadow-[var(--shadow-soft)]">
           {wa.intro}
         </p>
+        <TodayHours className="mt-4 px-5 text-[0.9375rem] text-ink" />
         <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
           <a
             href={site.phone.href}
