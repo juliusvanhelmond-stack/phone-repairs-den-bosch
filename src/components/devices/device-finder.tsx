@@ -243,7 +243,7 @@ export function DeviceFinder({
   const chooseRepair = (id: string, repairId: string) => chooseDevice(id, repairId);
 
   const crumbs = [
-    category && { label: category.plural, onClick: () => update({ category: sel.category }) },
+    category && { label: category.name, onClick: () => update({ category: sel.category }) },
     brand && { label: brandName(brand, sel.category), onClick: () => update({ category: sel.category, brand: sel.brand }) },
     device && { label: device.name, onClick: () => update({ ...sel, repair: undefined }) },
     repair && { label: repair.name, onClick: undefined },
@@ -395,7 +395,7 @@ export function DeviceFinder({
                         </div>
                         <div className="flex flex-1 items-center justify-between gap-3 p-4 sm:p-5">
                           <span>
-                            <span className="block font-medium text-ink">{c.plural}</span>
+                            <span className="block font-medium text-ink">{c.name}</span>
                             <span className="mt-0.5 block text-sm text-muted">{c.description}</span>
                           </span>
 
