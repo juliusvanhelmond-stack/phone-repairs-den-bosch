@@ -134,8 +134,6 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         // A row without a known quality keeps its own wording.
         const quality = q && q.title !== shown.label ? q : null;
         const words = locale === "en" ? translateLabel(shown.label) : shown.label;
-        // A new original part keeps the whole line under the badge, "Batterij Apple Service pack vervangen" (client request 2026-12-25).
-        const whole = quality && /^Origin(eel|al)( Apple)?$/.test(quality.title) && !/afkomstig|dismantled/i.test(quality.info);
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang={locale}>
@@ -166,9 +164,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                 )}
               </span>
               {!quality && <RowLabel row={{ ...row, label: words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />}
-              {whole && <span className="block text-sm text-muted">{quality.line ?? words}</span>}
-              {!whole && quality?.part && <span className="block text-sm text-muted">{quality.part}</span>}
-              {!whole && quality?.info && <span className="mt-0.5 block whitespace-pre-line text-sm text-muted">{quality.info}</span>}
+              {quality && <span className="block text-sm text-muted">{quality.line ?? words}</span>}
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
             <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>

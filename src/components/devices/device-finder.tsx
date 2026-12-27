@@ -1003,8 +1003,6 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
   const { t, locale } = useI18n();
   const q = qualityText(row, isApple(device), locale);
   const dur = repairDuration(device, row);
-  // Client request 2026-12-15: back-glass, full-back and midframe rows keep "origineel Apple Service pack" on the same line, as in the price list.
-  const packInline = !!q.part && !!q.info && /^(achterkant glas|volledige achterkant|volledig midframe)/i.test(row.label);
   return (
     <>
       <span className={cn("block font-semibold text-ink", small ? "text-sm" : "text-base")}>
@@ -1019,13 +1017,7 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
         </span>
       )}
       {q.line && <span className="mt-0.5 block text-xs text-muted">{q.line}</span>}
-      {!q.line && q.part && (
-        <span className="block text-xs text-muted">
-          {q.part}
-          {packInline && ` ${q.info.replace(/^Origin(?=eel|al)/, "origin")}`}
-        </span>
-      )}
-      {!q.line && q.info && !packInline && <span className="mt-0.5 block whitespace-pre-line text-xs text-muted">{q.info}</span>}
+      {!q.line && q.part && <span className="block text-xs text-muted">{q.part}</span>}
     </>
   );
 }
