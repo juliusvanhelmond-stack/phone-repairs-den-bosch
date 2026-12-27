@@ -52,8 +52,9 @@ export function qualityText(
         .replace(/^(original) (?=(screen|battery|cameras|module) from a dismantled)/i, "$1 Apple ")
     : info;
   // Every other quality reads as one running text too, as the service pack does (client request 2026-12-27).
-  const rest = q.rest.replace(/\.$/, "");
-  if (q.title !== row.label && q.title !== "Origineel Apple" && (info || q.title === "Origineel Refurbished")) {
+  // A row the shop named after the quality only ("Premium Soft OLED") takes the part from its repair.
+  const rest = q.rest.replace(/\.$/, "") || (row.repairId === "batterij-vervangen" ? "Batterij vervangen" : "Scherm vervangen");
+  if (q.title !== "Origineel Apple" && (info || q.title === "Origineel Refurbished")) {
     if (q.title === "Origineel") {
       // Other brands: the label already carries "(origineel <merk> service pack, …)" behind the part name.
       line = `${(en ? translateLabel(row.label) : row.label).replace(/\.$/, "")}.`;
