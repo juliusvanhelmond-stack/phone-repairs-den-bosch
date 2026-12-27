@@ -92,9 +92,9 @@
             "There are then three possible outcomes:"
           ],
           "bullets": [
-            "The water damage is fixed and your device works fully again",
-            "One or more parts are permanently damaged and need replacing, often the screen and/or the battery",
-            "The logic board shows no sign of life. If you like, I can continue with a logic board repair, at extra cost"
+            "Full recovery – After cleaning, the device works fully again and no further repairs are needed.",
+            "Further repair required – Cleaning and diagnosis show that one or more parts are permanently damaged. These need to be replaced for the device to work fully, for example the screen or the battery.",
+            "Logic board damage – The logic board shows no sign of life, so the other parts cannot be tested either. If you wish, an additional logic board repair can be carried out. This comes at extra cost, which is discussed with you beforehand."
           ]
         },
         {
@@ -1297,7 +1297,11 @@
           "heading": "Chemical cleaning costs",
           "intro": [],
           "body": [
-            "Your device is chemically cleaned. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays)."
+            "Your device is chemically cleaned. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays).",
+            "To limit damage from water, steam and moisture, we recommend having the device chemically cleaned as soon as possible. During this cleaning we take the device apart and chemically clean all internal parts, such as the logic board. This removes leftover moisture, salt, limescale, minerals and the corrosion that has formed. Then we carefully dry the device.\n\nAfter the chemical cleaning the device can be switched on safely and all parts can be tested. Put simply, there are three possible outcomes:",
+            "* Full recovery – After cleaning, the device works fully again and no further repairs are needed.",
+            "* Further repair required – Cleaning and diagnosis show that one or more parts are permanently damaged. These need to be replaced for the device to work fully, for example the screen or the battery.",
+            "* Logic board damage – The logic board shows no sign of life, so the other parts cannot be tested either. If you wish, an additional logic board repair can be carried out. This comes at extra cost, which is discussed with you beforehand."
           ],
           "bullets": [],
           "steps": [],
@@ -1348,10 +1352,10 @@
             "Not resistant to all liquids: the protection only applies to cold, still fresh water. Sea water (salt), chlorinated water, soapy water, hot steam (bathroom or sauna) and chemicals attack the seals directly.",
             "Only meant for accidents: the seal serves as an emergency solution for a fall in a puddle or a rain shower, not for actively taking photos under water or taking the device into the shower.",
             "Wear reduces the protection: through drops, knocks, normal ageing of the seals or earlier repairs, water resistance gradually decreases. A one-year-old device is nowhere near as well protected as a new model.",
-            "No warranty on water damage: no manufacturer – and Phone Repairs neither – covers moisture damage under warranty, regardless of the device’s IP rating.",
+            "No warranty on water damage: no manufacturer or repair service gives a warranty on water damage, Phone Repairs included, regardless of the device’s IP rating.",
             "Liquid Damage Indicator (LDI): this indicator is inside your device, changes colour when it gets damp, and your manufacturer’s warranty is then no longer valid.",
             "Apple, for example, says the following about the iPhone 17 Pro and iPhone 17 Pro Max:",
-            "iPhone 17 Pro and iPhone 17 Pro Max are splash, water and dust resistant and meet the IP68 rating under IEC standard 60529 (up to 30 minutes at a depth of 2 metres, tested under controlled conditions).",
+            "iPhone 17 Pro and iPhone 17 Pro Max are splash, water and dust resistant and meet the IP68 rating under IEC standard 60529 (up to 30 minutes at a depth of 6 metres, tested under controlled conditions).",
             "Splash, water and dust resistance may decrease over time as a result of normal wear. Do not try to charge a wet iPhone. Refer to the user guide for instructions on cleaning and drying. Liquid damage is not covered by the warranty."
           ],
           "steps": [],

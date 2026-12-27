@@ -55,9 +55,9 @@
       "body": [
         "Je toestel wordt chemisch gereinigd. Voor telefoons, tablets en de Nintendo Switch is de doorlooptijd gemiddeld 1-2 werkdagen, voor een MacBook gemiddeld 2 tot 4 werkdagen (uitgezonderd zon- en feestdagen). ",
         "Om de schade door water, stoom, vocht te beperken is het aan te raden het toestel zo snel mogelijk chemisch te laten reinigen. Bij deze chemische reiniging demonteren wij het toestel en reinigen we alle interne onderdelen zoals het moederbord chemisch. Hierdoor verwijderen wij overgebleven vocht, zout, kalk en mineralen die achter zijn gebleven en de ontstane corrosie. Hierna drogen wij het toestel zorgvuldig.\n\nNa de chemische reiniging is het mogelijk om het toestel veilig aan te zetten, en de functionaliteit van alle onderdelen te testen. Er zijn simpel gezegd drie uitkomsten mogelijk:",
-        "* Na de reiniging is de waterschade volledig hersteld en functioneert het toestel weer volledig.",
-        "* Na de reiniging en diagnose is gebleken dat een of meerdere onderdelen permanente schade hebben opgelopen en vervangen dienen te worden voordat het toestel weer volledig werkt. (vaak scherm en/of batterij)",
-        "* Het moederbord geeft geen teken van leven en hierdoor is het ook niet mogelijk om de werking van overige onderdelen te testen. Indien gewenst kan ik daarna verder gaan met een moederbord reparatie. Dit brengt echter wel extra kosten met zich mee."
+        "* Volledig herstel – Na de reiniging functioneert het toestel weer volledig en zijn er geen aanvullende reparaties nodig.",
+        "* Aanvullende reparatie noodzakelijk – Uit de reiniging en diagnose blijkt dat een of meerdere onderdelen blijvend beschadigd zijn. Deze moeten worden vervangen om het toestel volledig te laten functioneren, bijvoorbeeld het scherm of de batterij.",
+        "* Schade aan het moederbord – Het moederbord vertoont geen tekenen van leven, waardoor ook de overige onderdelen niet getest kunnen worden. Indien gewenst kan een aanvullende moederbordreparatie worden uitgevoerd. Hieraan zijn extra kosten verbonden, die vooraf met je worden besproken."
       ],
       "image": {}
     },
@@ -89,10 +89,10 @@
         "Niet bestand tegen alle vloeistoffen: De bescherming geldt puur voor koud stilstaand zoetwater. Zeewater (zout), chloorwater, zeepsop, hete stoom (badkamer of sauna) en chemische stoffen tasten de afdichtingen (seals) direct aan.",
         "Alleen bedoeld voor ongelukjes: De afdichting (seal) dient als noodoplossing voor een val in een plas of een regenbui, niet om actief onder water foto's mee te maken of het toestel mee te nemen onder de douche.",
         "Slijtage vermindert de bescherming: Door vallen, stoten, normale veroudering van de seals of eerdere reparaties neemt de waterbestendigheid geleidelijk af. Een toestel van een jaar oud is lang niet zo goed beschermd als een nieuw model.",
-        "Geen garantie op waterschade: geen enkele fabrikant - en ook Phone Repairs niet - dekt vochtschade binnen de garantie, ongeacht de IP-rating van het toestel.",
+        "Geen garantie op waterschade: geen enkele fabrikant of reparatieservice geeft garantie bij waterschade, ook Phone Repairs niet, ongeacht de IP-rating van het toestel.",
         "Liquid Damage Indicator (LDI): deze indicator zit in je toestel, bij vocht verkleurt deze, en is je fabrieksgarantie niet meer geldig.",
         "Apple zegt bijvoorbeeld over de iPhone 17 Pro en iPhone 17 Pro Max dit:",
-        "iPhone 17 Pro en iPhone 17 Pro Max zijn spat‑, water‑ en stofbestendig en voldoen aan bestendigheidsnorm IP68 volgens IEC‑standaard 60529 (tot 30 minuten en 2 meter diep, getest onder gecontroleerde omstandigheden). ",
+        "iPhone 17 Pro en iPhone 17 Pro Max zijn spat‑, water‑ en stofbestendig en voldoen aan bestendigheidsnorm IP68 volgens IEC‑standaard 60529 (tot 30 minuten en 6 meter diep, getest onder gecontroleerde omstandigheden). ",
         "Spat‑, water‑ en stofbestendigheid kunnen na verloop van tijd afnemen als gevolg van normale slijtage. Probeer een natte iPhone niet op te laden. Raadpleeg de handleiding voor instructies met betrekking tot reinigen en drogen. Vloeistofschade valt niet onder de garantie."
       ],
       "steps": [],
