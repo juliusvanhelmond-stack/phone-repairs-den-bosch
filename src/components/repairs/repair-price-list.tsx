@@ -132,7 +132,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const ownLink = otherLinks(row, Object.values(links)).length > 0 && !row.waterschade;
         const q = href && !ownLink ? qualityText(shown, links.apple, locale) : null;
         // A row without a known quality keeps its own wording.
-        const quality = q && q.title !== shown.label ? q : null;
+        const quality = q && (q.line || q.title !== shown.label) ? q : null;
         const words = locale === "en" ? translateLabel(shown.label) : shown.label;
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
