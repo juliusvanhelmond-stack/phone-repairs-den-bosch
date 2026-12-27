@@ -168,7 +168,7 @@ if (!wa || !href) return null;
               <p className="text-sm font-semibold text-accent-strong">Martijn:</p>
               {/* The time on the last line of the message, as in WhatsApp (client request 2026-12-16). */}
               <p className="mt-0.5 flex items-end justify-between gap-3 text-[0.9375rem] leading-snug">
-                <span className="whitespace-nowrap">{t("Hey, waarmee kan ik je helpen?", "Hey, how can I help you?")}</span>
+                <span className="whitespace-nowrap">{t("Hoi, waarmee kan ik je helpen?", "Hey, how can I help you?")}</span>
                 <span className="shrink-0 text-[0.6875rem] text-[#52645A] dark:text-[#AABBB0]">
                   {new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "nl-NL", { hour: "2-digit", minute: "2-digit" }).format(new Date())}
                 </span>
