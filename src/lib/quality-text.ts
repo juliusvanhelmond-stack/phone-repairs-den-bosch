@@ -51,5 +51,17 @@ export function qualityText(
         .replace(/^(originee?le?) (?=(scherm|batterij|camera's|module) afkomstig)/i, "$1 Apple ")
         .replace(/^(original) (?=(screen|battery|cameras|module) from a dismantled)/i, "$1 Apple ")
     : info;
+  // Every other quality reads as one running text too, as the service pack does (client request 2026-12-27).
+  const rest = q.rest.replace(/\.$/, "");
+  if (q.title !== row.label && q.title !== "Origineel Apple" && (info || q.title === "Origineel Refurbished")) {
+    if (q.title === "Origineel") {
+      // Other brands: the label already carries "(origineel <merk> service pack, …)" behind the part name.
+      line = `${(en ? translateLabel(row.label) : row.label).replace(/\.$/, "")}.`;
+    } else {
+      const name = q.title === "Origineel pulled" && apple ? "origineel Apple pulled" : q.title.replace(/^Origineel/, "origineel");
+      const shownName = en ? `, ${name.replace(/^origineel/, "original").replace("Premium batterij", "Premium battery")}` : ` ${name}`;
+      line = `${en ? translateLabel(rest) : rest}${shownName}.${shownInfo ? ` ${shownInfo.replace(/\.$/, "")}.` : ""}`;
+    }
+  }
   return { title, part: en ? part && translateLabel(part) : part, info: shownInfo, line };
 }
