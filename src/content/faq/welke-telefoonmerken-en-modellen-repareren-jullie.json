@@ -1,6 +1,6 @@
 {
-  "question": "Welke telefoonmerken en modellen repareren jullie?",
-  "answer": "Wij repareren: iPhone, iPad, MacBook, Samsung, Google Pixel, OPPO, OnePlus, Motorola, Xiaomi, Poco, Vivo, Huawei, Honor, Nokia, Sony, Realme en ASUS.\n\nMaar als jouw merk of toestel er niet tussen staat, neem contact met ons op. Waarschijnlijk kunnen we je wel helpen.",
+  "question": "Welke merken repareren jullie?",
+  "answer": "Wij repareren: iPhone, iPad, MacBook, Samsung, Google Pixel, OPPO, OnePlus, Motorola, Xiaomi, Poco, Redmi, Vivo, Huawei, Honor, Nokia, Sony, Realme, Microsoft, Lenovo en ASUS.\n\nMaar als jouw merk of toestel er niet tussen staat, neem contact met ons op. Waarschijnlijk kunnen we je wel helpen.",
   "order": 500,
   "repairIds": [
     "scherm-vervangen",
