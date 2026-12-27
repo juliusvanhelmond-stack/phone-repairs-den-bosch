@@ -5,7 +5,8 @@ const icon = (l: string) => (/macbook/i.test(l) ? Laptop : /foldable/i.test(l) ?
 /** Voorstel: per device the cleaning price and turnaround together. */
 export function CleaningPrices({ prices }: { prices: { label: string; price: string }[] }) {
   // Proposal only: Switch €60 (confirmed by Martijn) is not yet in the CMS price list.
-  const rows = [...prices, { label: "Nintendo Switch", price: "€60" }];
+  // MacBook always last (client request, 2026-12-27).
+  const rows = [...prices, { label: "Nintendo Switch", price: "€60" }].sort((a, b) => Number(/macbook/i.test(a.label)) - Number(/macbook/i.test(b.label)));
   return (
     <div className="mt-5 text-base">
       <ul className="space-y-2.5">
