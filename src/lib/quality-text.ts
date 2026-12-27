@@ -45,7 +45,11 @@ export function qualityText(
       en ? "Supplied to us directly by Apple, new in the factory packaging." : "Direct vanuit Apple aan ons geleverd, nieuw uit de fabrieksverpakking."
     }`;
   }
-  // Client request 2026-12-27: the pulled iPhone screen is named as an Apple screen.
-  const shownInfo = apple ? info.replace(/(riginee?l) (?=scherm afkomstig uit een gedemonteerde iPhone)/i, "$1 Apple ").replace(/(riginal) (?=screen from a dismantled iPhone)/i, "$1 Apple ") : info;
+  // Client request 2026-12-27: every pulled Apple part is named as an Apple part.
+  const shownInfo = apple
+    ? info
+        .replace(/^(originee?le?) (?=(scherm|batterij|camera's|module) afkomstig)/i, "$1 Apple ")
+        .replace(/^(original) (?=(screen|battery|cameras|module) from a dismantled)/i, "$1 Apple ")
+    : info;
   return { title, part: en ? part && translateLabel(part) : part, info: shownInfo, line };
 }
