@@ -1,3 +1,5 @@
+import { WaterResistance } from "@/components/repairs/water-resistance";
+import { Outcomes } from "@/components/repairs/outcomes";
 import { Link } from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image from "next/image";
@@ -289,7 +291,9 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
           ))}
         </ol>
       )}
-      {section.bullets.length > 0 && (
+      {section.heading.includes("waterdicht?") && section.bullets.length === 10 ? (
+        <WaterResistance bullets={section.bullets} />
+      ) : section.bullets.length > 0 && (
         <ul className="mt-5 space-y-2.5">
           {section.bullets.map((b) => {
             // Exclusions on the original site start with "✕": a red cross instead of a checkmark.
@@ -321,11 +325,18 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
           ))}
         </dl>
       )}
-      {section.body.map((p) => (
-        <p key={p} className="mt-4 leading-relaxed text-muted">
-          {linkTerms(p)}
-        </p>
-      ))}
+      {(() => {
+        const outcomes = section.body.filter((p) => p.startsWith("* "));
+        return section.body.map((p) =>
+          p.startsWith("* ") ? (
+            p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
+          ) : (
+            <p key={p} className="mt-4 leading-relaxed text-muted">
+              {linkTerms(p)}
+            </p>
+          ),
+        );
+      })()}
       {mentionsTerms && (
         <a
           href={site.legal.terms}
