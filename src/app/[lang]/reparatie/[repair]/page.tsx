@@ -7,6 +7,7 @@ import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { PageIntro } from "@/components/layout/page-intro";
+import { Outcomes } from "@/components/repairs/outcomes";
 import { ContentIcon } from "@/components/repairs/icon";
 import { ContactActions } from "@/components/contact/contact-actions";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
@@ -129,7 +130,9 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
                     {p}
                   </p>
                 ))}
-                {d.bullets.length > 0 && (
+                {d.body.some((p) => /drie uitkomsten|three possible outcomes/.test(p)) ? (
+                  <Outcomes items={d.bullets} />
+                ) : d.bullets.length > 0 && (
                   <ul className="mt-4 space-y-2.5">
                     {d.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-3">
