@@ -5,12 +5,16 @@ import { martijnAvatar } from "@/assets/photos/martijn-avatar";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+/** Today's row of the shop's opening hours (CMS), by the Dutch date. */
+export function shopToday(now = new Date()) {
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(now));
+  return site.openingHours.days.find((x) => x.day === day);
+}
+
 /** Open per the shop's opening hours (CMS, per weekday), Dutch time: Friday closes at 17:00. */
 export function isWhatsAppOnline(now = new Date()) {
-  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hourCycle: "h23", ...o }).format(now);
-  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Amsterdam", weekday: "short" }).format(now));
-  const d = site.openingHours.days.find((x) => x.day === day);
-  const time = f({ hour: "2-digit", minute: "2-digit" });
+  const d = shopToday(now);
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).format(now);
   return !!d && !d.closed && time >= d.opens && time < d.closes;
 }
 
