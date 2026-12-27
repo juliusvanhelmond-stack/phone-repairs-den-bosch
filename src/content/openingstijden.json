@@ -20,7 +20,7 @@
     "dicht": "20:00"
   },
   "vrijdag": {
-    "gesloten": true,
+    "gesloten": false,
     "open": "10:00",
     "dicht": "17:00"
   },
