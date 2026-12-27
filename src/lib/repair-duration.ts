@@ -1,6 +1,6 @@
 /**
  * How long a price row's repair takes, shown above its description (client rules 2026-12-15):
- * water damage 3 hours on phones, tablets and Switch (client 2026-12-23), 2 to 4 working days on MacBooks; MacBooks and tablets 2 hours (client 2026-12-20); a full iPhone back 1 hour (client 2026-12-25), the midframe
+ * water damage 1-2 working days on phones, tablets and Switch, 2 to 4 on MacBooks, Sundays and public holidays excluded (client 2026-12-27); MacBooks and tablets 2 hours (client 2026-12-20); a full iPhone back 1 hour (client 2026-12-25), the midframe
  * variants 2 hours; the inner screen of a foldable 60
  * minutes; the rest 30, including every iPhone camera and charging port (client 2026-12-25).
  * SIM card holders 5 minutes. Game consoles (Switch): every repair 2 hours. Accessories and
@@ -26,15 +26,13 @@ export function repairDuration(device: Device, row: Row): RepairDuration | null 
       noteEn: "(excluding weekends and public holidays)",
     };
   const water = row.repairId === "waterschade" || /waterschade|vochtschade|vloeistof/i.test(row.label);
-  if (water && device.categoryId !== "laptop") return { nl: "3 uur", en: "3 hours" };
+  if (water) {
+    const note = { noteNl: "(uitgezonderd zon- en feestdagen)", noteEn: "(excluding Sundays and public holidays)" };
+    return device.categoryId === "laptop"
+      ? { nl: "2 tot 4 werkdagen", en: "2 to 4 working days", ...note }
+      : { nl: "1-2 werkdagen", en: "1-2 working days", ...note };
+  }
   if (device.categoryId === "console") return { nl: "2 uur", en: "2 hours" }; // all consoles are Switches; every repair 2 hours (client 2026-12-20)
-  if (water)
-    return {
-      nl: "2 tot 4 werkdagen",
-      en: "2 to 4 working days",
-      noteNl: "(exclusief weekenden en feestdagen)",
-      noteEn: "(excluding weekends and public holidays)",
-    };
   if (/moederbord/i.test(row.label))
     return device.categoryId === "console"
       ? {

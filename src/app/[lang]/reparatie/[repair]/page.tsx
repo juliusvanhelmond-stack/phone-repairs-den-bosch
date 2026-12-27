@@ -191,8 +191,8 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
         lastStep={
           water
             ? t(
-                "Ik reinig je toestel chemisch. Een telefoon, tablet of Nintendo Switch is gemiddeld in 3 uur klaar, een MacBook in 2 tot 4 werkdagen.",
-                "I chemically clean your device. A phone, tablet or Nintendo Switch is ready in 3 hours on average, a MacBook in 2 to 4 working days.",
+                "Ik reinig je toestel chemisch. Een telefoon, tablet of Nintendo Switch is gemiddeld in 1-2 werkdagen klaar, een MacBook in 2 tot 4 werkdagen (uitgezonderd zon- en feestdagen).",
+                "I chemically clean your device. A phone, tablet or Nintendo Switch is ready in 1-2 working days on average, a MacBook in 2 to 4 working days (excluding Sundays and public holidays).",
               )
             : undefined
         }
