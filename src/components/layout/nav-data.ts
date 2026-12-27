@@ -67,7 +67,7 @@ export function getNavData(locale: Locale) {
     main: mainNav,
     categories: categories.map((c) => localizeCategory(c, locale)).map((c) => ({
       id: c.id,
-      name: c.plural,
+      name: c.name,
       brands: brandEntries(c.id).map((b) => ({
           name: b.label,
           brandId: b.brandId,
