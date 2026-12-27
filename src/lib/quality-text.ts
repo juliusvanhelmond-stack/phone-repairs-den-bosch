@@ -40,7 +40,12 @@ export function qualityText(
     const [, complaint, partName = name] = /^(.*(?: niet| niet goed|n't hear .*|n't hear me|not working)|geen\/slecht beeld|no\/poor image), (.+)$/i.exec(name) ?? [];
     const pack = `${en ? ", original" : " origineel"} Apple service pack`;
     const [, part1 = partName, from = ""] = /^(.*?)( \((?:vanafprijs|from price)\))$/i.exec(partName) ?? [];
-    line = `${part1.charAt(0).toUpperCase()}${part1.slice(1)} ${en ? "replacement" : "vervangen"}${from}${pack}${complaint ? ` (${complaint})` : ""}`;
+    line = `${part1.charAt(0).toUpperCase()}${part1.slice(1)} ${en ? "replacement" : "vervangen"}${from}${pack}${complaint ? ` (${complaint})` : ""}. ${
+      // Client request 2026-12-27: behind every original Apple service pack repair.
+      en ? "Supplied to us directly by Apple, new in the factory packaging." : "Direct vanuit Apple aan ons geleverd, nieuw uit de fabrieksverpakking."
+    }`;
   }
-  return { title, part: en ? part && translateLabel(part) : part, info, line };
+  // Client request 2026-12-27: the pulled iPhone screen is named as an Apple screen.
+  const shownInfo = apple ? info.replace(/(riginee?l) (?=scherm afkomstig uit een gedemonteerde iPhone)/i, "$1 Apple ").replace(/(riginal) (?=screen from a dismantled iPhone)/i, "$1 Apple ") : info;
+  return { title, part: en ? part && translateLabel(part) : part, info: shownInfo, line };
 }
