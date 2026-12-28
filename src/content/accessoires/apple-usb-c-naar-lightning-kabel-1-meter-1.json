@@ -3,5 +3,7 @@
   "price": "€20",
   "image": "/images/accessoires/apple-usb-c-naar-lightning-kabel-1-meter-1/image.jpg",
   "description": "Apple USB-C 60W laadkabel 1 meter",
-  "order": 1
+  "order": 1,
+  "nameEn": "Apple USB-C 60W charging cable 1 metre",
+  "descriptionEn": "Apple USB-C 60W charging cable 1 metre"
 }

@@ -3,5 +3,7 @@
   "price": "€15",
   "image": "/images/accessoires/apple-usb-c-naar-lightning-kabel-1-meter/image.jpeg",
   "description": "Apple USB-C naar Lightning kabel 1 meter",
-  "order": 2
+  "order": 2,
+  "nameEn": "Apple USB-C to Lightning cable 1 metre",
+  "descriptionEn": "Apple USB-C to Lightning cable 1 metre"
 }

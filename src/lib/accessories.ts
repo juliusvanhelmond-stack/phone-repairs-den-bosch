@@ -5,7 +5,7 @@ import type { Locale } from "./i18n";
 
 /**
  * Accessories the shop sells (client request 2026-12-02), edited in the CMS ("Accessoires").
- * Names, prices and descriptions are shown exactly as the shop typed them, in both languages.
+ * Shown as the shop typed them; the English page uses nameEn/descriptionEn where filled in.
  */
 const accessorySchema = z.object({
   id: z.string(),
@@ -13,6 +13,8 @@ const accessorySchema = z.object({
   price: z.string().optional(),
   image: z.string().startsWith("/images/accessoires/").optional(),
   description: z.string().optional(),
+  nameEn: z.string().optional(),
+  descriptionEn: z.string().optional(),
   order: z.number(),
 });
 export type Accessory = z.infer<typeof accessorySchema>;
@@ -22,6 +24,9 @@ export const accessories: Accessory[] = z.array(accessorySchema).parse(accessori
 /** The page and its menu links exist only once the shop has added an article. */
 export const hasAccessories = accessories.length > 0;
 export const ACCESSORIES_PATH = "/accessoires";
+
+export const localizeAccessory = (a: Accessory, locale: Locale): Accessory =>
+  locale === "en" ? { ...a, name: a.nameEn ?? a.name, description: a.descriptionEn ?? a.description } : a;
 
 type PageText = { title: string; intro: string };
 export function accessoriesPageText(locale: Locale) {
