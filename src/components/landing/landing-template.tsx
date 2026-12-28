@@ -238,17 +238,23 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
   );
 }
 
-/** "algemene voorwaarden" in CMS text links to the terms PDF (client request 2026-12-02). */
+/** In CMS text, "algemene voorwaarden" links to the terms PDF (client request 2026-12-02) and the phone number calls (2026-12-27). */
 const TERMS = /(algemene voorwaarden|terms and conditions)/i;
+const LINKS = new RegExp(`(algemene voorwaarden|terms and conditions|${site.phone.display})`, "i");
+const linkClass = "text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong";
 const linkTerms = (text: string) =>
-  TERMS.test(text)
-    ? text.split(TERMS).map((part, i) =>
-        i % 2 ? (
-          <a key={i} href={site.legal.terms} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong">
+  LINKS.test(text)
+    ? text.split(LINKS).map((part, i) =>
+        i % 2 === 0 ? (
+          checkmarks(part)
+        ) : part === site.phone.display ? (
+          <a key={i} href={site.phone.href} className={`whitespace-nowrap ${linkClass}`}>
             {part}
           </a>
         ) : (
-          checkmarks(part)
+          <a key={i} href={site.legal.terms} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            {part}
+          </a>
         ),
       )
     : checkmarks(text);
