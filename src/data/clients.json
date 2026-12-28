@@ -192,6 +192,48 @@
       "src": "/wp-content/uploads/2022/10/Anova-Seafoot.png",
       "width": 300,
       "height": 226
+    },
+    {
+      "name": "Rono IT",
+      "src": "/wp-content/uploads/2026/12/rono-it.png",
+      "width": 500,
+      "height": 192
+    },
+    {
+      "name": "MG Media",
+      "src": "/wp-content/uploads/2026/12/mg-media.png",
+      "width": 188,
+      "height": 146
+    },
+    {
+      "name": "Uitvaartverzorging Stork Maasdriel",
+      "src": "/wp-content/uploads/2026/12/stork-uitvaartverzorging.png",
+      "width": 188,
+      "height": 192
+    },
+    {
+      "name": "Rijschool Van de Griendt",
+      "src": "/wp-content/uploads/2026/12/rijschool-van-de-griendt.png",
+      "width": 332,
+      "height": 93
+    },
+    {
+      "name": "EuroPC",
+      "src": "/wp-content/uploads/2026/12/europc.png",
+      "width": 500,
+      "height": 190
+    },
+    {
+      "name": "XactMould",
+      "src": "/wp-content/uploads/2026/12/xactmould.png",
+      "width": 306,
+      "height": 126
+    },
+    {
+      "name": "SMS Parking",
+      "src": "/wp-content/uploads/2026/12/sms-parking.png",
+      "width": 500,
+      "height": 207
     }
   ]
 }
