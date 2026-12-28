@@ -16,7 +16,7 @@ priceList:
       price: From €49
       text: >-
         We diagnose your device to find out what is wrong. Turnaround is
-        2-5 working days.
+        5-10 working days.
     - name: Motherboard repair
       price: From €175
       text: >-
