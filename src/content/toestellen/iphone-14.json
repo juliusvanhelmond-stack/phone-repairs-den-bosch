@@ -18,7 +18,7 @@
   "prices": [
     {
       "label": "Scherm vervangen Premium Soft OLED",
-      "price": "€105,-",
+      "price": "€125,-",
       "repairId": "scherm-vervangen",
       "popular": true,
       "original": false,
@@ -35,7 +35,7 @@
     },
     {
       "label": "Scherm vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerde iPhone)",
-      "price": "€175,-",
+      "price": "€195,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": false,
