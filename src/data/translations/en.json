@@ -1371,7 +1371,7 @@
     "moederbord-reparatie-den-bosch": {
       "title": "Motherboard repair Den Bosch",
       "eyebrow": "For phone, tablet, MacBook and Nintendo Switch",
-      "intro": "In a motherboard repair, also called logic board repair, microscopic faults are traced and repaired at component level. Because modern motherboards are full of tiny SMD (Surface Mount Device) components and microchips, specialist equipment and extremely precise micro-soldering are required to replace them. The smallest SMD components in phones measure 0.25 × 0.125 mm. They can therefore only be examined and replaced using a high-end trinocular microscope.",
+      "intro": "In a motherboard repair, also called logic board repair, microscopic faults are traced and repaired at component level.",
       "seo": {
         "title": "Motherboard repair in Den Bosch",
         "description": "Logic board repair for phone, tablet, MacBook and Nintendo Switch. Diagnosis first, then you decide. Micro-soldering in Den Bosch."
@@ -1381,9 +1381,9 @@
           "heading": "Motherboard diagnosis rates",
           "intro": [],
           "body": [
-            "We take the time to examine your device carefully and find out what is wrong. Once we know what is going on, we explain it in plain language. We also explain what we can do for you and what the costs are, so you can decide for yourself what you want.",
-            "Motherboard repairs start from €175 incl. fitting and VAT.\nWe do not charge the diagnosis costs if you decide to have your device repaired by us.",
-            "Decide not to go ahead with the repair? Then you only pay the motherboard diagnosis costs. The diagnosis / repair time is a few working days, excluding weekends."
+            "* Diagnosis and explanation – We take the time to examine your device carefully and find out what is wrong. Once we know what is going on, we explain it in plain language. We also explain what we can do for you and what the costs are, so you can decide for yourself what you want.",
+            "* Going ahead – Motherboard repairs start from €175 incl. fitting and VAT.\nWe do not charge the diagnosis costs if you decide to have your device repaired by us. The repair takes 5-10 working days, not counting weekends and public holidays.",
+            "* Not going ahead – Decide not to go ahead with the repair? Then you only pay the motherboard diagnosis costs."
           ],
           "bullets": [],
           "steps": [],
@@ -1408,7 +1408,9 @@
         },
         {
           "heading": "Micro-soldering equipment",
-          "intro": [],
+          "intro": [
+            "Because modern motherboards are full of tiny SMD (Surface Mount Device) components and microchips, specialist equipment and extremely precise micro-soldering are required to replace them. The smallest SMD components in phones measure 0.25 × 0.125 mm. They can therefore only be examined and replaced using a high-end trinocular microscope."
+          ],
           "body": [
             "We carry out motherboard repairs under our high-end trinocular Amscope microscope. Depending on the component and the solder joint, a precision soldering iron, soldering tweezers or hot air rework station is used. With accurately controlled temperature and airflow, components can be desoldered and replaced in a targeted way.",
             "With BGA chips the solder joints are under the chip, so controlled heating and precise alignment are essential. That way a defective motherboard component can be replaced and the motherboard repaired.",

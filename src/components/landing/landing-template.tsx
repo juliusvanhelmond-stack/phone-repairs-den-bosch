@@ -1,6 +1,7 @@
 import { CleaningPrices } from "@/components/repairs/cleaning-prices";
 import { WaterResistance } from "@/components/repairs/water-resistance";
 import { Outcomes } from "@/components/repairs/outcomes";
+import { motherboardBlock } from "@/components/repairs/motherboard";
 import { Link } from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image from "next/image";
@@ -319,7 +320,14 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         </ul>
       )}
       {/* English overlays (translations/en.json) may leave out prices: they are optional there. */}
-      {/chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
+      {/moederbord diagnose|motherboard diagnosis/i.test(section.heading) && section.prices?.length > 0 ? (
+        <CleaningPrices
+          prices={section.prices}
+          locale={t("nl", "en") as "nl" | "en"}
+          turnaround={t("Reparatie 5-10 werkdagen", "Repair 5-10 working days")}
+          footnote={t("Weekenden en feestdagen niet meegeteld.", "Weekends and public holidays not included.")}
+        />
+      ) : /chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
         <CleaningPrices prices={section.prices} locale={t("nl", "en") as "nl" | "en"} />
       ) : section.prices?.length > 0 && (
         <dl className="mt-5 divide-y divide-line border-y border-line">
@@ -340,6 +348,8 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         const outcomes = starred.length === 3 && starred.every((p) => p.includes(" – ")) ? starred : [];
         // The turnaround sentence now sits in the price cards.
         const body = /chemische reiniging|chemical cleaning/i.test(section.heading) ? section.body.filter((p) => !/doorlooptijd|turnaround time/i.test(p)) : section.body;
+        const motherboard = motherboardBlock(section.heading, body, t("nl", "en") as "nl" | "en");
+        if (motherboard) return motherboard;
         return body.map((p) =>
           outcomes.includes(p) ? (
             p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
