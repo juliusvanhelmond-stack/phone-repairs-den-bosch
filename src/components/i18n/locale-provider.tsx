@@ -5,9 +5,17 @@ import { defaultLocale, localizePath, translator, type Locale } from "@/lib/i18n
 
 const LocaleContext = createContext<Locale>(defaultLocale);
 
+const AreaPathsContext = createContext<string[]>([]);
+/** Dutch paths of the area pages, which have no English version. */
+export const useAreaPaths = () => useContext(AreaPathsContext);
+
 /** Makes the active locale available to Client Components. */
-export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>;
+export function LocaleProvider({ locale, areaPaths, children }: { locale: Locale; areaPaths: string[]; children: ReactNode }) {
+  return (
+    <LocaleContext.Provider value={locale}>
+      <AreaPathsContext.Provider value={areaPaths}>{children}</AreaPathsContext.Provider>
+    </LocaleContext.Provider>
+  );
 }
 
 /** Translator and link helper for Client Components. */

@@ -37,8 +37,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog-post/
     description: ((locale === "nl" || hasEnglishBody(post.slug)) && post.seo?.description) || post.excerpt || post.title,
     path: blogPath(post.slug),
     locale,
+    image: firstImage(post.bodyHtml),
   });
 }
+
+/** The first picture in the post: its share image and the image in its structured data. */
+const firstImage = (html?: string) => html?.match(/<img[^>]*\ssrc="([^"]+)"/)?.[1];
 
 /** English bodies are written with Dutch internal paths (as in the data); point those links at the /en URLs. */
 const localizeLinks = (html: string) =>
@@ -52,7 +56,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
 
   return (
     <>
-      <JsonLd data={articleJsonLd({ title: post.title, description: post.excerpt, path: localizePath(blogPath(post.slug), locale), publishedAt: post.publishedAt, updatedAt: post.updatedAt, locale })} />
+      <JsonLd data={articleJsonLd({ title: post.title, description: post.excerpt, path: localizePath(blogPath(post.slug), locale), publishedAt: post.publishedAt, updatedAt: post.updatedAt, locale, image: firstImage(post.bodyHtml) })} />
       <PageIntro
         crumbs={[
           { name: "Blog", href: "/blog-post" },
