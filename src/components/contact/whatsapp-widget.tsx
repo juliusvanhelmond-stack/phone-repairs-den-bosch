@@ -179,8 +179,8 @@ if (!wa || !href) return null;
               ))}
             </div>
           )}
-          <p className="mt-3 mb-1 whitespace-pre-line text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
-            {t("Ik reageer meestal binnen 10 minuten.\nDagelijks bereikbaar van ", "I usually reply within 10 minutes.\nAvailable daily from ")}{t("10:00 tot 20:00 uur", "10:00 to 20:00")}.
+          <p className="mt-3 mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
+            {t("Ik reageer meestal binnen 10 minuten.", "I usually reply within 10 minutes.")}
           </p>
           <TodayHours onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]" />
         </div>
