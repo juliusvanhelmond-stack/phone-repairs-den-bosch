@@ -4,7 +4,18 @@ const isMac = (l: string) => /macbook/i.test(l);
 const icon = (l: string) => (isMac(l) ? Laptop : /foldable/i.test(l) ? TabletSmartphone : /tablet/i.test(l) ? Tablet : /switch/i.test(l) ? Gamepad2 : Smartphone);
 
 /** Cleaning price and turnaround per device; prices come from the CMS page "waterschade-reparatie-phone-repairs". */
-export function CleaningPrices({ prices, locale }: { prices: { label: string; price: string }[]; locale: "nl" | "en" }) {
+export function CleaningPrices({
+  prices,
+  locale,
+  turnaround,
+  footnote,
+}: {
+  prices: { label: string; price: string }[];
+  locale: "nl" | "en";
+  /** Same turnaround for every row (motherboard page); water damage differs per device. */
+  turnaround?: string;
+  footnote?: string;
+}) {
   const t = (nl: string, en: string) => (locale === "nl" ? nl : en);
   // MacBook always last (client request, 2026-12-27).
   const rows = [...prices].sort((a, b) => Number(isMac(a.label)) - Number(isMac(b.label)));
@@ -23,7 +34,7 @@ export function CleaningPrices({ prices, locale }: { prices: { label: string; pr
                 <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
                   <Clock className="size-3.5 shrink-0" aria-hidden />
                   {/* shortcut: turnaround lives here and in lib/repair-duration.ts, change both. */}
-                  {isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days")}
+                  {turnaround ?? (isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days"))}
                 </span>
               </span>
               <span className="shrink-0 text-2xl font-semibold text-ink tabular-nums">{r.price}</span>
@@ -32,7 +43,7 @@ export function CleaningPrices({ prices, locale }: { prices: { label: string; pr
         })}
       </ul>
       <p className="mt-3 text-sm text-muted">
-        {t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays.")}
+        {footnote ?? t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays.")}
       </p>
     </div>
   );
