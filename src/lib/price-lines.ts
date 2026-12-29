@@ -1,4 +1,4 @@
-import { chipRows, devices, foldChips, generalWarranty, localizeRepair, popularDevices, priceRows, repairs, type FinderChip } from "@/lib/catalog";
+import { chipRows, devices, devicesForBrand, foldChips, generalWarranty, getBrand, localizeRepair, popularDevices, priceRows, repairs, type FinderChip } from "@/lib/catalog";
 import { translator, type Locale } from "@/lib/i18n";
 import { qualityText } from "@/lib/quality-text";
 import { repairDuration } from "@/lib/repair-duration";
@@ -69,14 +69,15 @@ export function priceLines(device: DeviceModel, locale: Locale): PriceLine[] {
 
 export type PricedModel = { device: DeviceModel; line: PriceLine };
 
-/** Popular models with a price for one repair, iPhone and Samsung first; without any (MacBook), the newest of the category. */
+/** Popular models with a price for one repair, iPhone and Samsung first; without any (MacBook), models spread from new to old. */
 export function popularPrices(repairId: string, locale: Locale, filter: { brandId?: string; categoryId?: string; android?: boolean } = {}, limit = 10): PricedModel[] {
   const cap: Record<string, number> = filter.brandId || filter.android ? {} : limit > 6 ? { apple: 5, samsung: 3, google: 1, oppo: 1 } : { apple: 3, samsung: 2, google: 1 };
   const rank = ["apple", "samsung", "google", "oppo"];
   const matches = (d: DeviceModel) =>
     (!filter.brandId || d.brandId === filter.brandId) && (!filter.android || d.brandId !== "apple") && (!filter.categoryId || d.categoryId === filter.categoryId) && !isFold(d) && lowest(d.id, repairId) !== undefined;
   const popular = popularDevices.filter(matches);
-  const pool = popular.length ? popular : devices.filter(matches);
+  const all = devices.filter(matches).sort((a, b) => a.order - b.order);
+  const pool = popular.length ? popular : all.filter((_, i) => i % Math.max(1, Math.ceil(all.length / limit)) === 0);
   const taken: Record<string, number> = {};
   return [...pool]
     .sort((a, b) => (rank.indexOf(a.brandId) + 1 || 99) - (rank.indexOf(b.brandId) + 1 || 99) || a.order - b.order)
@@ -88,10 +89,14 @@ export function popularPrices(repairId: string, locale: Locale, filter: { brandI
 /** The model named in example sentences: an iPhone most people know, otherwise the first of the list. */
 export const exampleModel = (list: DeviceModel[]) => list.find((d) => d.slug === "iphone-15") ?? list[0];
 
-/** Lowest price of a repair over a brand's phones, tablets or laptops ("vanaf" for the brand); foldables left out. */
+/**
+ * Lowest price of a repair over a brand's phones, tablets or laptops ("vanaf" for the brand); foldables left out. None
+ * when fewer than half of the models have that price (a keyboard is priced for one MacBook only).
+ */
 export function brandFromPrice(list: DeviceModel[], repairId: string): number | undefined {
-  const prices = list.filter((d) => !isFold(d)).flatMap((d) => lowest(d.id, repairId) ?? []);
-  return prices.length ? Math.min(...prices) : undefined;
+  const models = list.filter((d) => !isFold(d));
+  const prices = models.flatMap((d) => lowest(d.id, repairId) ?? []);
+  return prices.length && prices.length * 2 >= models.length ? Math.min(...prices) : undefined;
 }
 
 /** "Scherm vervangen kost vanaf €80 en batterij vervangen vanaf €60, …": one price sentence for a brand or product line. */
@@ -140,12 +145,14 @@ export function brandQuestions(list: DeviceModel[], name: string, locale: Locale
     );
   }
   const fold = list.some(isFold);
+  const tablets = phone && !apple && devicesForBrand(list[0].brandId, "tablet").length > 0;
+  const maker = getBrand(list[0]?.brandId)?.name ?? name;
   items.push(
-    item("duur", t(`Hoe lang duurt een ${name} reparatie?`, `How long does a ${name} repair take?`), [
+    item("duur", t(`Hoe lang duurt een ${name} reparatie?`, `How long does ${name} repair take?`), [
       phone
         ? t(
-            `De meeste ${name} reparaties duren 30 minuten, terwijl je meekijkt.${fold ? " Het binnenscherm van een foldable duurt 60 minuten." : ""} Chemisch reinigen na waterschade duurt 1-2 werkdagen (uitgezonderd zon- en feestdagen).`,
-            `Most ${name} repairs take 30 minutes while you watch.${fold ? " The inner screen of a foldable takes 60 minutes." : ""} Chemical cleaning after water damage takes 1-2 working days (excluding Sundays and public holidays).`,
+            `De meeste ${name} reparaties duren 30 minuten, terwijl je meekijkt.${fold ? " Het binnenscherm van een foldable duurt 60 minuten." : ""}${tablets ? ` Een ${name} tablet duurt meestal 2 uur.` : ""} Chemisch reinigen na waterschade duurt 1-2 werkdagen (uitgezonderd zon- en feestdagen).`,
+            `Most ${name} repairs take 30 minutes while you watch.${fold ? " The inner screen of a foldable takes 60 minutes." : ""}${tablets ? ` A ${name} tablet usually takes 2 hours.` : ""} Chemical cleaning after water damage takes 1-2 working days (excluding Sundays and public holidays).`,
           )
         : laptop
           ? t(
@@ -171,8 +178,8 @@ export function brandQuestions(list: DeviceModel[], name: string, locale: Locale
     items.push(
       item("onderdelen", t(`Krijgt mijn ${name} originele onderdelen?`, `Does my ${name} get original parts?`), [
         t(
-          `Ja, je ${name} wordt gerepareerd met een origineel ${name} service pack, zoals ${name} vereist. Dat wordt direct vanuit ${name} aan ons geleverd, nieuw uit de fabrieksverpakking.`,
-          `Yes, your ${name} is repaired with an original ${name} service pack, as ${name} requires. It is supplied to us directly by ${name}, new in the factory packaging.`,
+          `Ja, je ${name} wordt gerepareerd met een origineel ${maker} service pack, zoals ${maker} vereist. Dat wordt direct vanuit ${maker} aan ons geleverd, nieuw uit de fabrieksverpakking.`,
+          `Yes, your ${name} is repaired with an original ${maker} service pack, as ${maker} requires. It is supplied to us directly by ${maker}, new in the factory packaging.`,
         ),
       ]),
     );

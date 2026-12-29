@@ -735,6 +735,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
       value={active}
       onValueChange={setPicked}
       loop
+      // Enter on a button or link inside the search is for that button: the list would otherwise take it and open its own row.
+      onKeyDownCapture={(e) => { if (e.key === "Enter" && (e.target as Element).closest("button,a")) e.stopPropagation(); }}
       // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
       shouldFilter={false}
       // Sized like the search on ntrepair.nl (client request 2026-12-13); dark in the dark theme (client request 2026-12-16).
@@ -787,6 +789,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
           ref={listRef}
+          label={t("Zoekresultaten", "Search results")}
           hidden={!showList}
           className={cn(
             "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",
@@ -933,6 +936,8 @@ function ModelRow({
     asked.push({ id: focus, nl: nl.replace(/ (vervangen|reparaties)$/, ""), en: en.replace(/ (replacement|repairs)$/, ""), multi: !!d.multi[focus] });
   }
   const quick = [...asked, ...usual.filter((r) => r.id !== focus)];
+  // The repair asked for is on the list without an amount: say so instead of leaving it out.
+  const onRequest = focus && !d.prices[focus] && d.options[focus] ? repairHeading(focus) : null;
   // "+N" for the other repairs, as on gefixt.nl (client mail 2026-12-08): their price rows (at least one each).
   const shown = new Set<string>(base.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
@@ -978,12 +983,21 @@ function ModelRow({
           </span>
         </span>
       </Command.Item>
-      {quick.length > 0 && (
+      {(quick.length > 0 || onRequest) && (
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-3">
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
           {/* One bold "Vanaf" in front of every row, in both searches (client choice 2026-12-20; before: per chip when a price is fixed). */}
-          <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>
+          {onRequest && focus && (
+            <button
+              type="button"
+              onClick={() => onSelectRepair(focus)}
+              className="h-6 rounded-md bg-accent px-2.5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {t(`${onRequest.nl.replace(/ (vervangen|reparaties)$/, "")}: prijs op aanvraag`, `${onRequest.en.replace(/ (replacement|repairs)$/, "")}: price on request`)}
+            </button>
+          )}
+          {quick.length > 0 && <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>}
           {quick.map((r) => {
             // One price row: nothing to choose, the chip goes straight to that repair on the model page (client request 2026-12-22).
             const single = (r.chip?.rows ?? d.options[r.id]) === 1;

@@ -7,14 +7,14 @@ import { matchesWord } from "@/lib/damage-search";
 const REPAIRS: Record<string, { long: string[]; exact: string[] }> = {
   "scherm-vervangen": { long: ["scherm", "beeldscherm", "display", "screen", "touchscreen", "gebarsten", "cracked"], exact: ["glas", "glass", "lcd", "oled", "barst", "barsten"] },
   "batterij-vervangen": { long: ["batterij", "battery", "batterie"], exact: ["accu", "akku", "bat", "batt"] },
-  "oplaadpoort-repareren": { long: ["oplaadpoort", "laadpoort", "opladen", "laadconnector", "charging", "charger", "connector"], exact: ["port", "poort", "laadt", "oplaad", "usb"] },
+  "oplaadpoort-repareren": { long: ["oplaadpoort", "laadpoort", "opladen", "laadconnector", "charging", "charger", "connector"], exact: ["port", "poort", "laadt", "oplaad", "oplaadpunt", "usb", "usbc"] },
   "camera-repareren": { long: ["camera", "kamera", "cameralens"], exact: ["lens"] },
   "achterkant-vervangen": { long: ["achterkant", "achterglas", "achterzijde", "backcover", "backglass"], exact: ["back", "rear"] },
   "toetsenbord-vervangen": { long: ["toetsenbord", "keyboard"], exact: [] },
   "overige-reparaties": { long: ["speaker", "luidspreker", "microfoon", "microphone"], exact: ["knop", "button"] },
 };
-const ASK = new Set("prijs prijzen kost kosten kostprijs price prices cost costs reparatie reparaties repareren repair repairs vervangen vervanging replace replacement fix kapot kapotte gebroken broken defect defecte stuk maken".split(" "));
-const FILLER = new Set("wat hoeveel is een het de van voor mijn nieuw nieuwe laten doet niet werkt aan how much does the my for of new not working cover".split(" "));
+const ASK = new Set("prijs prijzen kost kosten kostprijs price prices cost costs reparatie reparaties repareren repair repairs vervangen vervanging replace replacement fix kapot kapotte gebroken broken defect defecte stuk maken gaat valt start leeg zwart opstarten".split(" "));
+const FILLER = new Set("wat hoeveel is een het de van voor mijn nieuw nieuwe laten doet niet werkt aan how much does the my for of new not working cover in op uit er snel meer beeld".split(" "));
 
 export function repairSearch(query: string): { repairId?: string; asked: boolean; rest: string } {
   const words = query.split(/\s+/).filter(Boolean);

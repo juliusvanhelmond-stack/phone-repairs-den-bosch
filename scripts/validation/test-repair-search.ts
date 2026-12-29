@@ -28,6 +28,9 @@ for (const [q, repair, rest] of [
   ["scherm kapot", "scherm-vervangen", ""],
   ["telefoon scherm", "scherm-vervangen", ""],
   ["iphone 13", "", "iphone 13"],
+  ["iphone 12 barst in scherm", "scherm-vervangen", "iphone 12"],
+  ["iphone gaat niet aan", "", "iphone"],
+  ["iphone 12 usb-c poort", "oplaadpoort-repareren", "iphone 12"],
 ])
   expect(`"${q}"`, split(q), [repair, rest]);
 expect("half a repair word", withoutHalfRepairWord("iphone 15 pro sch"), "iphone 15 pro");

@@ -138,7 +138,8 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
           </Link>
         </div>
       </article>
-      <FinalCta />
+      {/* "Binnen 30 minuten" is for phones: not below a post about MacBooks or tablets. */}
+      <FinalCta quick={!/macbook|ipad|tablet|waterschade/i.test(found.title)} />
     </>
   );
 }

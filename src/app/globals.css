@@ -207,6 +207,13 @@
   .article td + td {
     hyphens: auto;
   }
+  /* Three columns on the narrowest phones: words may break anywhere, so the page never scrolls sideways. */
+  @media (width < 23rem) {
+    .article :is(th, td) {
+      font-size: 0.875rem;
+      overflow-wrap: anywhere;
+    }
+  }
   .article th,
   .article td:first-child {
     color: var(--color-ink);

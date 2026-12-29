@@ -110,6 +110,8 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
     .filter((c) => brand.categories.includes(c.id))
     .map((c) => ({ category: localizeCategory(c, locale), devices: devicesForBrand(brand.id, c.id) }));
   const name = brand.name;
+  // Nobody says "mijn Google": the phone is called Pixel.
+  const device = brand.id === "google" ? "Google Pixel" : name;
   const phones = devicesForBrand(brand.id, "smartphone");
   const text = brandText(brand.id, t);
   const oppo = brand.id === "oppo" && oppoText ? localizeLanding(oppoText, locale) : null;
@@ -129,7 +131,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
               `Selecteer je ${name} toestel om te zien welke reparaties mogelijk zijn. Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met ons op, dan kijken we graag met je mee.`,
               `Select your ${name} device to see which repairs are possible. Device or problem not listed? Not sure what's wrong? Get in touch and we'll gladly help you figure it out.`,
             )}
-            <span className="mt-3 block empty:hidden">{brandPriceSentence(phones.length ? phones : sections.flatMap((s) => s.devices), name, locale)}</span>
+            <span className="mt-3 block empty:hidden">{brandPriceSentence(phones.length ? phones : sections.flatMap((s) => s.devices), device, locale)}</span>
           </>
         }
       >
@@ -165,7 +167,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
       {(text || oppo) && (
         <section className="border-t border-line py-10 lg:py-14">
           <div className="container-page">
-            <h2 className="text-title font-semibold text-ink">{t(`${name} laten repareren in Den Bosch`, `Have your ${name} repaired in Den Bosch`)}</h2>
+            <h2 className="text-title font-semibold text-ink">{t(`${device} laten repareren in Den Bosch`, `Have your ${device} repaired in Den Bosch`)}</h2>
             {text && <p className="mt-4 max-w-3xl leading-relaxed text-pretty text-muted">{text}</p>}
             {oppo && (
               <>
@@ -181,10 +183,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         </section>
       )}
       {WITH_QUESTIONS.includes(brand.id) && (
-        <Faq items={brandQuestions(phones, name, locale)} title={t(`Vragen over ${name} reparatie`, `Questions about ${name} repair`)} />
+        <Faq items={brandQuestions(phones, device, locale)} title={t(`Vragen over ${device} reparatie`, `Questions about ${device} repair`)} />
       )}
       <div className="pt-4">
-        <FinalCta title={t(`Je ${name} laten repareren?`, `Have your ${name} repaired?`)} quick={phones.length > 0} />
+        <FinalCta title={t(`Je ${device} laten repareren?`, `Have your ${device} repaired?`)} quick={phones.length > 0} />
       </div>
       <JsonLd data={serviceJsonLd({ name: t(`${name} reparatie`, `${name} repair`), path: localizePath(brandPath(brand.id), locale), offers: [] })} />
     </>

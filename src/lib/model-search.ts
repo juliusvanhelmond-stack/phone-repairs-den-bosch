@@ -28,8 +28,10 @@ const IPHONE_TYPO = new RegExp(`\\b(?:${IPHONE_SPOKEN}|(?:aai|ai|i)[\\s-]+(?:pho
 const ONEPLUS_TYPO = /\b(?:1|one|won|wan|van)[\s-]*pl[ua]s{1,2}(?![a-z])/gi;
 // A brand typed without a space before the model: "iPhoneXS", "OnePlusNord", "galaxys24".
 const GLUED = /\b(iphone|ipad|macbook|oneplus|galaxy|pixel|samsung|xiaomi|huawei|oppo|google|motorola|nokia|sony|realme|asus|nintendo|surface|lenovo|poco|redmi)(?=[a-z0-9])/gi;
+/** The Switch controller has no page of its own: "joycon drift" is a search for the Switch. */
+const JOYCON = /\bjoy[\s-]*cons?\b(?:\s*drift(?:ing)?\b)?/gi;
 export const fixSpelling = (query: string) =>
-  query.replace(IPHONE_TYPO, "iphone ").replace(ONEPLUS_TYPO, "oneplus").replace(GLUED, "$1 ").replace(/\s+/g, " ").trim();
+  query.replace(JOYCON, /switch/i.test(query) ? "" : "nintendo switch").replace(IPHONE_TYPO, "iphone ").replace(ONEPLUS_TYPO, "oneplus").replace(GLUED, "$1 ").replace(/\s+/g, " ").trim();
 
 /** Restricted Damerau-Levenshtein distance (a swap of two letters counts as one), stopping early above `max`. */
 function distance(a: string, b: string, max: number): number {
@@ -359,5 +361,9 @@ export function searchDevices<T extends SearchableDevice>(devices: T[], query: s
     const found = attempt(q, loose);
     if (found.length) return found;
   }
-  return [];
+  // "iphone 12 software": a word behind the model number that no device has says what is wrong with it.
+  const terms = words(fixSpelling(query));
+  let end = terms.length;
+  while (end > 1 && !/\d/.test(terms[end - 1]) && ![...vocabulary].some((w) => w.startsWith(terms[end - 1]))) end--;
+  return end < terms.length && terms.slice(0, end).some((w) => /\d/.test(w)) ? searchDevices(devices, terms.slice(0, end).join(" ")) : [];
 }

@@ -3,6 +3,7 @@ import { KiyohCompact } from "@/components/contact/kiyoh";
 import { OpeningClock, OpeningToday } from "@/components/contact/opening-hours";
 import { GoogleBadge } from "@/components/contact/reviews-link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
+import { getI18n } from "@/lib/i18n-server";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 /**
@@ -10,9 +11,10 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
  * the Google review badge top right and, on mobile, the Kiyoh score top left. It scrolls
  * away with the page; the header below it stays sticky.
  */
-export function TopBar() {
+export async function TopBar() {
+  const { t } = await getI18n();
   return (
-    <div className="tone-dark relative isolate overflow-hidden text-sm">
+    <div role="region" aria-label={t("Openingstijden, taal en reviews", "Opening hours, language and reviews")} className="tone-dark relative isolate overflow-hidden text-sm">
       <div className="container-page relative z-10 flex min-h-14 items-center justify-between gap-2 py-2 sm:gap-3">
         <KiyohCompact className="md:hidden" />
         <Link href="/contact#openingstijden" className="hidden items-center gap-2 text-ink md:inline-flex">

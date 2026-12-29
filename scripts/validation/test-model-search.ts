@@ -2,7 +2,7 @@
  * Offline test for the model search (client request 2026-12-07), on a small synthetic list in menu order.
  * Usage: npm run test:parser (runs after the parser test)
  */
-import { orderSeries, searchDevices, type SearchableDevice } from "../../src/lib/model-search";
+import { fixSpelling, orderSeries, searchDevices, type SearchableDevice } from "../../src/lib/model-search";
 import { qualityText } from "../../src/lib/quality-text";
 import { priceRowNote, qualityOption } from "../../src/lib/utils";
 
@@ -38,6 +38,11 @@ const list = [
 const ids = (q: string) => searchDevices(list, q).map((d) => d.id);
 
 expect("base model first, then cheapest to most expensive", ids("iPhone 13"), ["13", "13m", "13p", "13pm"]);
+expect("complaint behind the model number", ids("iphone 11 software"), ["11"]);
+expect("unknown word before the number stays a miss", ids("iphone lumia 11"), []);
+expect("unknown brand stays a miss", ids("fairphone 5"), []);
+expect("joy-con means the Switch", fixSpelling("joy-con drift"), "nintendo switch");
+expect("joycon behind the Switch", fixSpelling("switch lite joycon"), "switch lite");
 expect("words in order: '13 m' is the mini, not the Pro Max", ids("iphone 13 m"), ["13m"]);
 expect("'13 p' finds Pro and Pro Max", ids("iphone 13 p"), ["13p", "13pm"]);
 expect("model typed in full comes first", ids("iphone 13 pro max")[0], "13pm");
