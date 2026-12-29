@@ -129,7 +129,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
               `Selecteer je ${name} toestel om te zien welke reparaties mogelijk zijn. Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met ons op, dan kijken we graag met je mee.`,
               `Select your ${name} device to see which repairs are possible. Device or problem not listed? Not sure what's wrong? Get in touch and we'll gladly help you figure it out.`,
             )}
-            {phones.length > 0 && <span className="mt-3 block">{brandPriceSentence(phones, name, locale)}</span>}
+            <span className="mt-3 block empty:hidden">{brandPriceSentence(phones.length ? phones : sections.flatMap((s) => s.devices), name, locale)}</span>
           </>
         }
       >

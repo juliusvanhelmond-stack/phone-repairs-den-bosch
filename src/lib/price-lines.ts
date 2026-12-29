@@ -1,4 +1,4 @@
-import { chipRows, devices, fromPrice, foldChips, generalWarranty, localizeRepair, popularDevices, priceRows, repairs, type FinderChip } from "@/lib/catalog";
+import { chipRows, devices, foldChips, generalWarranty, localizeRepair, popularDevices, priceRows, repairs, type FinderChip } from "@/lib/catalog";
 import { translator, type Locale } from "@/lib/i18n";
 import { qualityText } from "@/lib/quality-text";
 import { repairDuration } from "@/lib/repair-duration";
@@ -7,6 +7,15 @@ import type { DeviceModel, FaqItem } from "@/types/content";
 
 /** The repairs in every price summary, in the shop's order; "overige" and water damage are priced elsewhere. */
 const MAIN = ["scherm-vervangen", "batterij-vervangen", "oplaadpoort-repareren", "achterkant-vervangen", "toetsenbord-vervangen", "camera-repareren"];
+type Spec = Pick<FinderChip, "repairId" | "include" | "exclude">;
+/** A lens or camera glass is a cheaper repair than the camera itself, so it never sets the camera price. */
+const LENS = "lens|lenzen|cameraglas";
+const specFor = (repairId: string): Spec => (repairId === "camera-repareren" ? { repairId, exclude: LENS } : { repairId });
+const pricedRows = (deviceId: string, spec: Spec) => chipRows(deviceId, spec).filter((r) => r.amount !== null);
+const lowest = (deviceId: string, repairId: string) => {
+  const amounts = pricedRows(deviceId, specFor(repairId)).map((r) => r.amount!);
+  return amounts.length ? Math.min(...amounts) : undefined;
+};
 const FOLD_LABELS: Partial<Record<FinderChip["id"], [string, string]>> = {
   buiten: ["Buitenscherm", "Outer screen"],
   binnen: ["Binnenscherm", "Inner screen"],
@@ -35,16 +44,15 @@ const joinList = (items: string[], locale: Locale) => new Intl.ListFormat(locale
 
 /** A device's main repairs with their lowest price from its own price list; a foldable has one line per screen. */
 export function priceLines(device: DeviceModel, locale: Locale): PriceLine[] {
-  const chips: Pick<FinderChip, "repairId" | "include" | "exclude" | "id">[] | undefined = foldChips(device);
-  const specs = chips ?? MAIN.map((repairId) => ({ repairId }));
+  const specs: (Spec & { id?: FinderChip["id"] })[] = foldChips(device) ?? MAIN.map(specFor);
   return specs.flatMap((spec) => {
-    const rows = chipRows(device.id, spec).filter((r) => r.amount !== null);
+    const rows = pricedRows(device.id, spec);
     const repair = repairs.find((r) => r.id === spec.repairId);
     if (!rows.length || !repair) return [];
     const cheapest = rows.reduce((a, b) => (b.amount! < a.amount! ? b : a));
     const time = (r: (typeof rows)[number]) => repairDuration(device, r)?.[locale] ?? null;
-    const fold = "id" in spec && FOLD_LABELS[spec.id as FinderChip["id"]];
-    const multi = new Set(rows.map((r) => r.amount)).size > 1;
+    const fold = spec.id && FOLD_LABELS[spec.id];
+    const multi = new Set(rows.map((r) => r.amount)).size > 1 || /vanafprijs/i.test(cheapest.label);
     return [
       {
         repairId: repair.id,
@@ -66,7 +74,7 @@ export function popularPrices(repairId: string, locale: Locale, filter: { brandI
   const cap: Record<string, number> = filter.brandId || filter.android ? {} : limit > 6 ? { apple: 5, samsung: 3, google: 1, oppo: 1 } : { apple: 3, samsung: 2, google: 1 };
   const rank = ["apple", "samsung", "google", "oppo"];
   const matches = (d: DeviceModel) =>
-    (!filter.brandId || d.brandId === filter.brandId) && (!filter.android || d.brandId !== "apple") && (!filter.categoryId || d.categoryId === filter.categoryId) && !isFold(d) && fromPrice(d.id, repairId) !== undefined;
+    (!filter.brandId || d.brandId === filter.brandId) && (!filter.android || d.brandId !== "apple") && (!filter.categoryId || d.categoryId === filter.categoryId) && !isFold(d) && lowest(d.id, repairId) !== undefined;
   const popular = popularDevices.filter(matches);
   const pool = popular.length ? popular : devices.filter(matches);
   const taken: Record<string, number> = {};
@@ -82,7 +90,7 @@ export const exampleModel = (list: DeviceModel[]) => list.find((d) => d.slug ===
 
 /** Lowest price of a repair over a brand's phones, tablets or laptops ("vanaf" for the brand); foldables left out. */
 export function brandFromPrice(list: DeviceModel[], repairId: string): number | undefined {
-  const prices = list.filter((d) => !isFold(d)).flatMap((d) => fromPrice(d.id, repairId) ?? []);
+  const prices = list.filter((d) => !isFold(d)).flatMap((d) => lowest(d.id, repairId) ?? []);
   return prices.length ? Math.min(...prices) : undefined;
 }
 
@@ -116,7 +124,11 @@ export function brandQuestions(list: DeviceModel[], name: string, locale: Locale
     const from = brandFromPrice(list, repairId);
     const repair = repairs.find((r) => r.id === repairId);
     if (from === undefined || !repair) continue;
-    const examples = (popular.length ? popular : list).flatMap((device) => priceLines(device, locale).filter((l) => l.repairId === repairId).map((l) => `${device.name} ${l.price}`)).slice(0, 3);
+    const priced = (popular.length ? popular : list.filter((d) => !isFold(d))).flatMap((device) => priceLines(device, locale).filter((l) => l.repairId === repairId).map((line) => ({ device, line })));
+    // Without popular models (iPad, MacBook): the cheapest, the middle and the dearest, not the three newest.
+    const byPrice = [...priced].sort((a, b) => a.line.from - b.line.from);
+    const shown = popular.length ? priced.slice(0, 3) : [...new Set([byPrice[0], byPrice[byPrice.length >> 1], byPrice[byPrice.length - 1]])];
+    const examples = shown.map(({ device, line }) => `${device.name} ${line.price}`);
     const part = localizeRepair(repair, locale).shortName.toLowerCase();
     items.push(
       item(`prijs-${repairId}`, t(`Wat kost een ${name} ${part} vervangen?`, `What does a new ${name} ${part} cost?`), [
@@ -206,7 +218,7 @@ export function deviceQuestions(device: DeviceModel, name: string, locale: Local
   if (device.brandId === "apple" && device.categoryId === "smartphone" && !isFold(device)) {
     const choices = (["scherm-vervangen", "batterij-vervangen"] as const).flatMap((repairId) => {
       const options = new Map<string, number>();
-      for (const row of priceRows(device.id, repairId)) if (row.amount !== null) options.set(qualityText(row, true, locale).title, row.amount);
+      for (const row of priceRows(device.id, repairId)) if (row.amount !== null) options.set(qualityText(row, true, locale).title.replace(/^(Origin(?:eel|al) Apple)$/, "$1 service pack"), row.amount);
       if (options.size < 2) return [];
       const names = [...options].reverse().map(([q, amount]) => `${q} (${euro(amount, locale)})`);
       const part = repairId === "scherm-vervangen" ? t("het scherm", "the screen") : t("de batterij", "the battery");
