@@ -40,11 +40,14 @@ export function pageMetadata({
   description,
   path,
   locale,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   locale: Locale;
+  /** Own share image; without it the shop's default. */
+  image?: string;
 }): Metadata {
   const url = localizePath(path, locale);
   // A title set in the CMS is used exactly as written.
@@ -66,9 +69,9 @@ export function pageMetadata({
       siteName: site.name,
       locale: localeTag[locale].replace("-", "_"),
       type: "website",
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: site.name }],
+      images: [image ? { url: image, alt: title } : { url: OG_IMAGE, width: 1200, height: 630, alt: site.name }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [image ?? OG_IMAGE] },
     robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
@@ -114,7 +117,7 @@ export function websiteJsonLd() {
   };
 }
 
-export function articleJsonLd(a: { title: string; description?: string; path: string; publishedAt?: string; updatedAt?: string; locale: string }) {
+export function articleJsonLd(a: { title: string; description?: string; path: string; publishedAt?: string; updatedAt?: string; locale: string; image?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -123,7 +126,7 @@ export function articleJsonLd(a: { title: string; description?: string; path: st
     url: absoluteUrl(a.path),
     mainEntityOfPage: absoluteUrl(a.path),
     inLanguage: a.locale === "en" ? "en" : "nl-NL",
-    image: absoluteUrl(OG_IMAGE),
+    image: absoluteUrl(a.image ?? OG_IMAGE),
     ...(a.publishedAt ? { datePublished: a.publishedAt } : {}),
     ...(a.updatedAt || a.publishedAt ? { dateModified: a.updatedAt ?? a.publishedAt } : {}),
     author: { "@id": absoluteUrl("/#business") },
