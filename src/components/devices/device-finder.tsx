@@ -1414,7 +1414,7 @@ function FinderResult({
             )}
             <p className="mt-1 text-sm text-muted">
               {t("Inclusief montage en btw", "Including fitting and VAT")}
-              {duration && ` · ${t(`klaar binnen ${duration.nl}`, `ready within ${duration.en}`)}`}
+              {duration && ` · ${t(duration.summaryNl ?? `klaar binnen ${duration.nl}`, duration.summaryEn ?? `ready within ${duration.en}`)}`}
             </p>
             {option?.amount === null || (!option && fromPrice === undefined) ? (
               <p className="mt-3 flex gap-2 text-sm leading-relaxed text-muted">
