@@ -16,12 +16,12 @@ priceList:
       price: From €49
       text: >-
         We diagnose your device to find out what is wrong. Turnaround is
-        5-10 working days.
+        4-6 working days.
     - name: Motherboard repair
       price: From €175
       text: >-
         We repair the motherboard of your device so the data becomes
-        accessible again. Turnaround is 3-5 working days on average.
+        accessible again. Turnaround is 4-6 working days on average.
     - name: Data recovery
       price: €995
       text: >-
