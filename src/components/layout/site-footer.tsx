@@ -1,6 +1,6 @@
-import { Link } from "@/components/i18n/link";
 import { Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { PaymentLogos } from "@/components/ui/payment-methods";
+import { FooterColumn } from "@/components/layout/footer-column";
 import { SOCIAL_MARKS } from "@/components/layout/social-marks";
 import { Logo } from "@/components/layout/logo";
 import { blogPath, brandEntries, devices, getBlogPost, landingPages, localizeLanding, localizeRepair, repairPath, repairs } from "@/lib/catalog";
@@ -63,23 +63,23 @@ export async function SiteFooter() {
   );
   return (
     <footer className="relative isolate overflow-hidden bg-night text-neutral-300">
-      <div className="container-page relative z-10 grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_1fr] lg:py-20">
-        <div className="max-w-sm">
+      <div className="container-page relative z-10 grid py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_1fr] lg:py-20">
+        <div className="max-w-sm max-sm:mb-6">
           <Logo tone="light" />
           <p className="mt-5 text-[0.9375rem] leading-relaxed text-white">
             {t(
-              `Reparatie van telefoons, tablets en MacBooks in ${site.address.cityShort}. Op afspraak, meestal binnen 30 minuten klaar.`,
-              `Repair of smartphones, tablets and MacBooks in ${site.address.cityShort}. By appointment, usually ready within 30 minutes.`,
+              `Reparatie van telefoons, tablets en MacBooks in ${site.address.cityShort}. Op afspraak, telefoons zijn meestal binnen 30 minuten klaar.`,
+              `Repair of smartphones, tablets and MacBooks in ${site.address.cityShort}. By appointment, phones are usually ready within 30 minutes.`,
             )}
           </p>
-          <ul className="mt-6 space-y-3 text-[0.9375rem] text-white">
+          <ul className="mt-6 text-[0.9375rem] text-white sm:space-y-3">
             {wa && (
               <li>
                 <a
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 font-medium text-white transition-colors hover:text-accent-light"
+                  className="inline-flex items-center gap-3 max-sm:min-h-11 font-medium text-white transition-colors hover:text-accent-light"
                 >
                   <MessageCircle className="size-4 text-accent" aria-hidden />
                   WhatsApp {site.whatsapp?.display}
@@ -87,13 +87,13 @@ export async function SiteFooter() {
               </li>
             )}
             <li>
-              <a href={site.phone.href} className="inline-flex items-center gap-3 transition-colors hover:text-accent-light">
+              <a href={site.phone.href} className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light">
                 <Phone className="size-4 text-accent" aria-hidden />
                 {site.phone.display}
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 transition-colors hover:text-accent-light">
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light">
                 <Mail className="size-4 text-accent" aria-hidden />
                 {site.email}
               </a>
@@ -103,7 +103,7 @@ export async function SiteFooter() {
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
+                className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light"
               >
                 <MapPin className="size-4 text-accent" aria-hidden />
                 {fullAddress}
@@ -115,7 +115,7 @@ export async function SiteFooter() {
                   href={site.reviews.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
+                  className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light"
                 >
                   <Star className="size-4 text-accent" aria-hidden />
                   {t("Reviews op", "Reviews on")} {site.reviews.platform}
@@ -129,7 +129,7 @@ export async function SiteFooter() {
                   href={site.kiyoh.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 transition-colors hover:text-accent-light"
+                  className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light"
                 >
                   <Star className="size-4 text-accent" aria-hidden />
                   {t("Reviews op Kiyoh", "Reviews on Kiyoh")}
@@ -150,7 +150,7 @@ export async function SiteFooter() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   title={s.label}
-                  className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+                  className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
                 >
                   <svg viewBox="0 0 24 24" className="size-[1.125rem]" fill="currentColor" aria-hidden>
                     <path d={SOCIAL_MARKS[s.id]} />
@@ -225,20 +225,3 @@ export async function SiteFooter() {
 
 /** Longest label first, tapering to the shortest (client request, 2026-10-14). */
 const byLength = (links: { label: string; href: string }[]) => [...links].sort((a, b) => b.label.length - a.label.length);
-
-function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
-  return (
-    <div>
-      <p className="mb-4 text-sm font-medium text-white">{title}</p>
-      <ul className="space-y-2.5 text-[0.9375rem]">
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="transition-colors hover:text-accent-light">
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}

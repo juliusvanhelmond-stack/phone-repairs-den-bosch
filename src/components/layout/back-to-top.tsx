@@ -14,7 +14,15 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 800);
+    let last = window.scrollY;
+    // Only on the way up, so it does not cover text or fields while reading on.
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 800) setVisible(false);
+      else if (Math.abs(y - last) > 8) setVisible(y < last);
+      else return;
+      last = y;
+    };
     const frame = requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

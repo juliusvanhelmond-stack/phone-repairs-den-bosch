@@ -196,7 +196,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
       />
       <Faq items={faqItems} />
       <div className="pt-10 lg:pt-14">
-        <FinalCta message={whatsappMessage({ repair: repair.name, locale })} />
+        <FinalCta message={whatsappMessage({ repair: repair.name, locale })} quick={!water && repair.categories.includes("smartphone")} />
       </div>
       <JsonLd data={serviceJsonLd({ name: repair.name, path: localizePath(repairPath(repair.slug), locale), offers: [] })} />
     </>

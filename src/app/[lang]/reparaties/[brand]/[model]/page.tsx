@@ -254,6 +254,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
       <div className="pt-10 lg:pt-14">
         <FinalCta
           title={t(`Je ${device.name} laten repareren?`, `Have your ${device.name} repaired?`)}
+          quick={quick}
           message={whatsappMessage({ device: fullName, locale })}
         />
       </div>

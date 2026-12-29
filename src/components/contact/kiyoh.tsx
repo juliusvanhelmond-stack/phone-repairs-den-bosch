@@ -35,11 +35,6 @@ export async function KiyohBadge({ className }: { className?: string }) {
       href={kiyoh.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={
-        score
-          ? t(`Kiyoh: ${score} uit ${count} reviews. Bekijk onze reviews`, `Kiyoh: ${score} from ${count} reviews. See our reviews`)
-          : t("Bekijk onze reviews op Kiyoh", "See our reviews on Kiyoh")
-      }
       className={cn(
         "inline-flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 text-ink ring-1 ring-line transition-shadow hover:shadow-[var(--shadow-soft)]",
         className,
@@ -100,11 +95,6 @@ export async function KiyohFloat() {
       href={kiyoh.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={
-        score
-          ? t(`Kiyoh: ${score} uit ${count} reviews. Bekijk onze reviews`, `Kiyoh: ${score} from ${count} reviews. See our reviews`)
-          : t("Bekijk onze reviews op Kiyoh", "See our reviews on Kiyoh")
-      }
       className="fixed bottom-10 left-6 lg:bottom-6 z-30 hidden h-16 items-center gap-3 rounded-full bg-surface pr-6 pl-4 text-ink shadow-[var(--shadow-lift)] ring-1 ring-line transition-transform hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100 md:inline-flex"
     >
       {/* As on the current site (client screenshot, 2026-10-16): mark, "Kiyoh", score, count and a call to action.
@@ -136,11 +126,6 @@ export async function KiyohCompact({ className }: { className?: string }) {
       href={kiyoh.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={
-        score
-          ? t(`Kiyoh: ${score} uit ${count} reviews. Bekijk onze reviews`, `Kiyoh: ${score} from ${count} reviews. See our reviews`)
-          : t("Bekijk onze reviews op Kiyoh", "See our reviews on Kiyoh")
-      }
       // Always dark in the (dark) top bar, also in the light theme (client request, 2026-10-16).
       className={cn("inline-flex h-11 items-center gap-2 rounded-full [background:linear-gradient(rgb(255_255_255/0.1),rgb(255_255_255/0.1)),var(--color-night)] pr-3 pl-2 text-white ring-1 ring-white/15", className)}
     >
@@ -160,6 +145,7 @@ export async function KiyohCompact({ className }: { className?: string }) {
           <span className="block">reviews</span>
         </span>
       )}
+      <span className="sr-only">{t("Bekijk onze reviews", "See our reviews")}</span>
     </a>
   );
 }

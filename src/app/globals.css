@@ -32,7 +32,7 @@
   --color-danger: #dc2626;
 
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: ui-monospace, monospace;
 
   --radius-card: 1.5rem;
   --radius-panel: 2rem;
@@ -461,7 +461,7 @@
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry min(35%, 8rem);
     }
   }
 }

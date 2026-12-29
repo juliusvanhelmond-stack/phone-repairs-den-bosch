@@ -23,6 +23,7 @@ import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairP
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
@@ -54,6 +55,9 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
   // Sent by Martijn, e-mail 2026-12-06.
   "zakelijke-reparatie": zakelijkeReparatieIcon,
 };
+
+/** Pages about devices or jobs that take longer than 30 minutes. */
+const SLOWER_PAGES = new Set(["nintendo-switch-reparatie", "waterschade-reparatie-phone-repairs", "moederbord-reparatie-den-bosch", "data-recovery"]);
 
 /** Crumbs per page kind (page already localized); area pages hang under /werkgebied, FAQ topics under the FAQ. */
 export function landingCrumbs(page: LandingPage, t: Translate): Crumb[] {
@@ -102,6 +106,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
           `Hi Phone Repairs, I'm from ${page.place} and would like to make an appointment for my ${noun[1]}.`,
         )
       : t(`Hoi Phone Repairs, ik heb een vraag over: ${page.title.toLowerCase()}.`, `Hi Phone Repairs, I have a question about: ${page.title.toLowerCase()}.`);
+  const quick = !SLOWER_PAGES.has(page.id);
   const otherAreas = page.kind === "area" ? areasByPlace() : [];
   const imported = source.sources.some((s) => s.verification === "verified-source" && /WordPress export/.test(s.note ?? ""));
 
@@ -148,7 +153,11 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
               <Reveal
                 key={s.heading}
                 delay={i * 0.04}
-                className={page.sections.length === 1 || s.image || comparisonRows(s.bullets) ? "md:col-span-2" : undefined}
+                className={cn(
+                  (page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2",
+                  // In the first screen: shown at once instead of fading in while the visitor already reads.
+                  i < 2 && "[animation:none]",
+                )}
               >
                 <SectionCard section={s} t={t} />
               </Reveal>
@@ -206,7 +215,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         </section>
       )}
 
-      <Trust />
+      <Trust quick={quick} />
       {page.kind === "area" && <Location />}
 
       {otherAreas.length > 0 && (
@@ -234,7 +243,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
       )}
 
       <div className={otherAreas.length ? "" : "pt-10 lg:pt-14"}>
-        <FinalCta message={message} />
+        <FinalCta message={message} quick={quick} />
       </div>
     </>
   );

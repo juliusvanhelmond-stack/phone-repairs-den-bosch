@@ -7,7 +7,8 @@ import { TrustindexBadge } from "@/components/contact/trustindex-badge";
 import { KiyohReviews } from "@/components/contact/kiyoh-reviews";
 import { site } from "@/lib/site";
 
-export async function Trust() {
+/** `quick`: false leaves out the "within 30 minutes" claim, which holds for phones only. */
+export async function Trust({ quick = true }: { quick?: boolean }) {
   const { locale, t } = await getI18n();
   return (
     <section className="relative isolate overflow-hidden bg-night py-10 text-white lg:py-14">
@@ -23,7 +24,7 @@ export async function Trust() {
           />
         </Reveal>
         <ul className="mt-14 grid gap-3 max-md:hidden sm:grid-cols-2 lg:grid-cols-3">
-          {claims.map((claim) => localizeClaim(claim, locale)).map((c, i) => (
+          {claims.filter((c) => quick || c.id !== "dertig-minuten").map((claim) => localizeClaim(claim, locale)).map((c, i) => (
             <li key={c.id} className="smoky-island-dark [--corner-shape:squircle] rounded-[var(--radius-card)] p-7 lg:p-8">
               <Reveal delay={i * 0.04}>
                 <ContentIcon name={c.icon} className="size-6 text-accent-light" />

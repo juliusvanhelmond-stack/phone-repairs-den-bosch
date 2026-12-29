@@ -90,8 +90,8 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                 // Smaller outline button, "Deze reparatie inplannen" (client requests 2026-12-06/09: the filled one was too dominant).
                 className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium text-accent-strong ring-1 ring-accent/60 ring-inset transition-colors hover:bg-accent hover:text-white hover:ring-accent dark:text-accent-light"
                 aria-label={t(
-                  `${r.name} van je ${name} inplannen via ${wa ? "WhatsApp" : "telefoon"}`,
-                  `Schedule ${r.name.toLowerCase()} of your ${name} via ${wa ? "WhatsApp" : "phone"}`,
+                  `Deze reparatie inplannen: ${r.name} ${name} via ${wa ? "WhatsApp" : "telefoon"}`,
+                  `Schedule this repair: ${r.name.toLowerCase()} ${name} via ${wa ? "WhatsApp" : "phone"}`,
                 )}
               >
                 {wa ? <MessageCircle className="size-3.5" aria-hidden /> : <Phone className="size-3.5" aria-hidden />}
