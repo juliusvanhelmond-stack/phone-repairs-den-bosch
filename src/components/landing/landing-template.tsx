@@ -324,7 +324,7 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         <CleaningPrices
           prices={section.prices}
           locale={t("nl", "en") as "nl" | "en"}
-          turnaround={t("Reparatie 5-10 werkdagen", "Repair 5-10 working days")}
+          turnaround={t("Reparatie 3-5 werkdagen", "Repair 3-5 working days")}
           footnote={t("Weekenden en feestdagen niet meegeteld.", "Weekends and public holidays not included.")}
         />
       ) : /chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
