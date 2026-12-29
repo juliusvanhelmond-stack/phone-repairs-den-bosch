@@ -2,7 +2,7 @@ import { getKiyohSummary } from "@/lib/kiyoh";
 import type { Metadata } from "next";
 import type { FaqItem } from "@/types/content";
 import { localeTag, localizePath, type Locale } from "@/lib/i18n";
-import { allowIndexing, site } from "@/lib/site";
+import { allowIndexing, site, whatsappHref } from "@/lib/site";
 // Title/description per URL, edited in the CMS (src/content/seo), merged by `npm run content`.
 import seoOverridesJson from "@/data/generated/seo-overrides.json";
 import { isDutchOnly } from "@/lib/catalog";
@@ -94,6 +94,22 @@ export function localBusinessJsonLd() {
       addressCountry: site.address.country,
     },
     areaServed: ["'s-Hertogenbosch", "Rosmalen", "Vught", "Oss", "Waalwijk", "Schijndel", "Sint-Oedenrode", "Sint-Michielsgestel", "Veghel", "Uden", "Eindhoven", "Geldermalsen", "Culemborg", "Kerkdriel", "Boxtel", "Oirschot", "Best", "Ammerzoden", "Deil", "Hedel", "Veen", "Tilburg", "Vlijmen", "Nieuwkuijk", "Cromvoirt", "Drunen", "Helvoirt", "Oisterwijk", "Zaltbommel"],
+    // Same spot as the Google profile in site.reviews.url; lets assistants answer "near me" and give a route.
+    geo: { "@type": "GeoCoordinates", latitude: 51.7156804, longitude: 5.3239593 },
+    hasMap: site.navigateUrl,
+    // Booking channel for agents; reachability differs from the shop's opening hours (client 2026-12-26).
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "reservations",
+      telephone: site.phone.e164,
+      url: whatsappHref(),
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((d) => `https://schema.org/${d}`),
+        opens: "10:00",
+        closes: "20:00",
+      },
+    },
     image: absoluteUrl(OG_IMAGE),
     ...(site.logo ? { logo: absoluteUrl(site.logo.src) } : {}),
     sameAs: site.socials.map((s) => s.url),
