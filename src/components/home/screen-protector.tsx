@@ -24,8 +24,8 @@ export async function ScreenProtector() {
             <div className="max-w-3xl">
               <h2 className="text-title font-semibold text-balance text-ink">
                 {t(
-                  "Bescherm je scherm met innovatieve hydrogel technologie",
-                  "Protect your screen with innovative hydrogel technology",
+                  "Bescherm je scherm met mijn innovatieve hydrogel technologie",
+                  "Protect your screen with my innovative hydrogel technology",
                 )}
               </h2>
               <p className="mt-4 leading-relaxed text-muted">
