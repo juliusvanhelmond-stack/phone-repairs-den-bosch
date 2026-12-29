@@ -127,7 +127,7 @@ export async function KiyohCompact({ className }: { className?: string }) {
       target="_blank"
       rel="noopener noreferrer"
       // Always dark in the (dark) top bar, also in the light theme (client request, 2026-10-16).
-      className={cn("inline-flex h-11 items-center gap-2 rounded-full [background:linear-gradient(rgb(255_255_255/0.1),rgb(255_255_255/0.1)),var(--color-night)] pr-3 pl-2 text-white ring-1 ring-white/15", className)}
+      className={cn("inline-flex h-11 items-center gap-2 rounded-full [background:linear-gradient(rgb(255_255_255/0.1),rgb(255_255_255/0.1)),var(--color-night)] pr-3 pl-2 text-white ring-1 ring-white/15 max-[415px]:gap-1.5 max-[415px]:px-2", className)}
     >
       <KiyohMark className="size-6" />
       <span className="flex flex-col leading-none">
@@ -140,7 +140,7 @@ export async function KiyohCompact({ className }: { className?: string }) {
       </span>
       {/* Review count next to the score, like the Google badge (client request 2026-10-29); not on the narrowest phones, where the top bar has no room. */}
       {score && (
-        <span className="border-l border-white/15 pl-2 text-xs leading-tight text-white tabular-nums max-[389px]:hidden">
+        <span className="border-l border-white/15 pl-2 text-xs leading-tight text-white tabular-nums max-[415px]:pl-1.5 max-[389px]:hidden">
           {count}
           <span className="block">reviews</span>
         </span>

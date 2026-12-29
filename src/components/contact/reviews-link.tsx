@@ -62,7 +62,8 @@ export async function GoogleBadge() {
       href={reviews.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full [background:linear-gradient(rgb(255_255_255/0.1),rgb(255_255_255/0.1)),var(--color-night)] pr-3 pl-2.5 text-white ring-1 ring-white/15"
+      // Closer together up to 415 px, so both scores with their review counts fit beside each other on every iPhone.
+      className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full [background:linear-gradient(rgb(255_255_255/0.1),rgb(255_255_255/0.1)),var(--color-night)] pr-3 pl-2.5 text-white ring-1 ring-white/15 max-[415px]:gap-1.5 max-[415px]:px-2"
     >
       <GoogleMark className="size-5" />
       <span className="flex flex-col leading-none">
@@ -70,7 +71,7 @@ export async function GoogleBadge() {
         <span className={score ? "mt-0.5 text-base font-extrabold tabular-nums" : "mt-0.5 text-xs font-semibold"}>{score ?? "Reviews"}</span>
       </span>
       {count && (
-        <span className="border-l border-white/15 pl-2 text-xs leading-tight tabular-nums max-[389px]:hidden">
+        <span className="border-l border-white/15 pl-2 text-xs leading-tight tabular-nums max-[415px]:pl-1.5 max-[389px]:hidden">
           {count}
           <span className="block">reviews</span>
         </span>

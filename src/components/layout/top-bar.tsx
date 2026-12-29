@@ -15,13 +15,13 @@ export async function TopBar() {
   const { t } = await getI18n();
   return (
     <div role="region" aria-label={t("Openingstijden, taal en reviews", "Opening hours, language and reviews")} className="tone-dark relative isolate overflow-hidden text-sm">
-      <div className="container-page relative z-10 flex min-h-14 items-center justify-between gap-2 py-2 sm:gap-3">
+      <div className="container-page relative z-10 flex min-h-14 items-center justify-between gap-2 py-2 max-[415px]:gap-1.5 sm:gap-3">
         <KiyohCompact className="md:hidden" />
         <Link href="/contact#openingstijden" className="hidden items-center gap-2 text-ink md:inline-flex">
           <OpeningClock className="size-4" />
           <OpeningToday />
         </Link>
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 max-[415px]:gap-1.5 sm:gap-3">
           {/* Language left of the theme switch (client request, 2026-10-19); without the globe on small screens. */}
           <LanguageSwitch />
           <ThemeToggle />
