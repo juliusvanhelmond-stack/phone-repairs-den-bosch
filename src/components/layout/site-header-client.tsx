@@ -222,7 +222,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
 function MegaMenu({ nav }: { nav: NavData }) {
   const { t } = useI18n();
   return (
-    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
+    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[var(--radius-card)] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
       <div className="space-y-6 p-6">
         {nav.categories.map((cat) => (
           <div key={cat.id}>
@@ -281,7 +281,7 @@ function MegaMenu({ nav }: { nav: NavData }) {
       <NavigationMenu.Link asChild>
         <Link
           href="/#toestel-zoeken"
-          className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-[1.25rem] bg-night p-6 text-white"
+          className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-[calc(var(--radius-card)-0.5rem)] bg-night p-6 text-white"
         >
           {/* The shop's own photo of a motherboard repair (client request 2026-10-27: the card was too empty). */}
           <Image

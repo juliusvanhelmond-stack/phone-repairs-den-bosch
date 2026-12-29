@@ -194,9 +194,12 @@
   .article > :first-child {
     margin-top: 0;
   }
+  .article img {
+    border-radius: var(--radius-card);
+  }
   .article .video {
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     aspect-ratio: 16 / 9;
     background: var(--color-night);
   }
@@ -618,6 +621,11 @@ html[data-wa-nudged] .wa-nudge {
   --corner-shape: squircle;
 }
 
+
+/* Reviewer photos in the Google (Trustindex) widget are round pictures: a squircle shows their black corners. */
+.ti-widget .ti-profile-img-sprite {
+  corner-shape: round;
+}
 
 /* Short phone screens (iPhone Duo): the whole hero search clears the pinned WhatsApp/Bellen bar on load. */
 @media (width < 40rem) and (height <= 700px) {

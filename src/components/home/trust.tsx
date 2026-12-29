@@ -37,7 +37,7 @@ export async function Trust() {
           // Google reviews as the client's Trustindex widget renders them (asked for on 2026-10-15).
           // In the dark theme the card is dark too (client request 2026-10-29). The widget's own styles cannot be set
           // from here, so its colours are inverted (hue turned back) and photos and logos are inverted again.
-          <div className="tone-light mt-3 rounded max-md:mt-0-[var(--radius-card)] bg-white p-4 text-ink sm:p-6 dark:bg-surface">
+          <div className="tone-light mt-3 rounded-[var(--radius-card)] bg-white p-4 text-ink sm:p-6 dark:bg-surface">
             <TrustindexBadge
               widgetId={site.reviews.carouselId}
               className="min-h-40 dark:[filter:invert(1)_hue-rotate(180deg)] dark:[&_img]:[filter:invert(1)_hue-rotate(180deg)] dark:[&_.ti-widget-header]:!bg-transparent"

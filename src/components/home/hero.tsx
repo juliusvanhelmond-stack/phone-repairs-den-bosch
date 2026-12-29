@@ -73,7 +73,7 @@ export async function Hero() {
             unoptimized
             priority
             fetchPriority="high"
-            className="pointer-events-none absolute top-0 right-0 w-[min(clamp(9.775rem,34vw,17rem),44vw)] rounded-[0.875rem] shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
+            className="pointer-events-none absolute top-0 right-0 w-[min(clamp(9.775rem,34vw,17rem),44vw)] rounded-2xl shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           </div>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden whitespace-pre-line sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">

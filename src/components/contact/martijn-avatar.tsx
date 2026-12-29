@@ -34,12 +34,12 @@ export function MartijnAvatar({ size, className, showDot = true }: { size: numbe
   return (
     <span className={cn("relative shrink-0", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny inline photo */}
-      <img src={martijnAvatar} alt="" width={size} height={size} style={{ width: size, height: size }} className="rounded-full object-cover ring-2 ring-white" />
+      <img src={martijnAvatar} alt="" width={size} height={size} style={{ width: size, height: size }} className="rounded-full [corner-shape:round] object-cover ring-2 ring-white" />
       {showDot && online !== null && (
         <span
           aria-hidden
           className={cn(
-            "absolute top-0 right-0 size-3 rounded-full ring-2 ring-accent-strong",
+            "absolute top-0 right-0 size-3 rounded-full [corner-shape:round] ring-2 ring-accent-strong",
             online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-[#ff3b3b] shadow-[0_0_8px_2px_rgba(255,59,59,0.75)]",
           )}
         />
@@ -56,7 +56,7 @@ export function OpeningDot({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "absolute size-3 rounded-full",
+        "absolute size-3 rounded-full [corner-shape:round]",
         online ? "bg-[#50ff78] shadow-[0_0_8px_2px_rgba(80,255,120,0.75)]" : "bg-[#ff3b3b] shadow-[0_0_8px_2px_rgba(255,59,59,0.75)]",
         className,
       )}

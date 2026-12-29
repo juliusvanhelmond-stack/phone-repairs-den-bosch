@@ -22,7 +22,7 @@ export async function WhatsAppCard({
   return (
     <aside
       aria-label={wa.title}
-      className={cn("overflow-hidden rounded-[1.75rem] bg-mist shadow-[var(--shadow-soft)] ring-1 ring-line", className)}
+      className={cn("overflow-hidden rounded-[var(--radius-card)] bg-mist shadow-[var(--shadow-soft)] ring-1 ring-line", className)}
     >
       <p className="bg-accent px-6 py-5 text-lg font-semibold tracking-tight text-white">{wa.title}</p>
       <div className="p-5 sm:p-6">
