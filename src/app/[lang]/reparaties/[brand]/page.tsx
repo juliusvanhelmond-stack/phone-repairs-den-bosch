@@ -4,6 +4,7 @@ import { BrandModelSearch } from "@/components/devices/brand-model-search";
 import { DeviceTile } from "@/components/devices/device-card";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
+import { JsonLd } from "@/components/ui/json-ld";
 import {
   brandLabel,
   brandPath,
@@ -15,7 +16,8 @@ import {
 } from "@/lib/catalog";
 import { orderSeries } from "@/lib/model-search";
 import { getI18n } from "@/lib/i18n-server";
-import { pageMetadata } from "@/lib/seo";
+import { localizePath } from "@/lib/i18n";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 // All valid params are prerendered; unknown params must return a real 404,
 // so `notFound()` runs outside Suspense and navigation waits for the static page.
@@ -167,6 +169,7 @@ export default async function BrandPage({
           )}
         />
       </div>
+      <JsonLd data={serviceJsonLd({ name: t(`${name} reparatie`, `${name} repair`), path: localizePath(brandPath(brand.id), locale), offers: [] })} />
     </>
   );
 }
