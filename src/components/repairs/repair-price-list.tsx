@@ -6,7 +6,7 @@ import { fromPrice, getBrand, getPriceList, repairPath } from "@/lib/catalog";
 import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
-import { qualityText } from "@/lib/quality-text";
+import { packDelivery, qualityText } from "@/lib/quality-text";
 import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
@@ -134,6 +134,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         // A row without a known quality keeps its own wording.
         const quality = q && (q.line || q.title !== shown.label) ? q : null;
         const words = locale === "en" ? translateLabel(shown.label) : shown.label;
+        const delivery = quality ? "" : packDelivery(shown.label, locale);
         return (
           <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
             <span className="text-ink-soft" lang={locale}>
@@ -163,7 +164,8 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                   </span>
                 )}
               </span>
-              {!quality && <RowLabel row={{ ...row, label: words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />}
+              {!quality && <RowLabel row={{ ...row, label: delivery ? words.replace(/\.$/, "") : words, ...(row.waterschade || locale === "en" ? { links: [] } : {}) }} badgeHrefs={Object.values(links)} />}
+              {delivery && `. ${delivery}`}
               {quality && <span className="block text-sm text-muted">{quality.line ?? words}</span>}
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
