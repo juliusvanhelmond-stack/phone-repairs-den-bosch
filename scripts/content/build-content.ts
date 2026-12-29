@@ -246,6 +246,8 @@ const accessories = readEntries<Raw>(ROOT, ACCESSORIES_DIR)
     ...(opt(e.price) ? { price: str(e.price) } : {}),
     ...(opt(e.image) ? { image: str(e.image) } : {}),
     ...(opt(e.description) ? { description: str(e.description) } : {}),
+    ...(opt(e.nameEn) ? { nameEn: str(e.nameEn) } : {}),
+    ...(opt(e.descriptionEn) ? { descriptionEn: str(e.descriptionEn) } : {}),
     order: typeof e.order === "number" ? e.order : 100,
   }))
   .filter((a) => a.name)

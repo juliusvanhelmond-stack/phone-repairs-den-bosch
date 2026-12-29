@@ -56,7 +56,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
   const brandName = getBrand(brand)?.name ?? "";
   const fullName = device.name.startsWith(brandName) || brand === "apple" ? device.name : `${brandName} ${device.name}`;
   return pageMetadata({
-    title: (locale === "nl" && device.seo?.title) || t(`${fullName} reparatie Den Bosch`, `${fullName} repair Den Bosch`),
+    // Very long model names drop "Den Bosch" to stay within 60 characters.
+    title: (locale === "nl" && device.seo?.title) || [t(`${fullName} reparatie`, `${fullName} repair`)].map((x) => (x.length + 10 > 60 ? x : `${x} Den Bosch`))[0],
     description:
       (locale === "nl" && device.seo?.description) ||
       t(

@@ -6,7 +6,7 @@ import { MessageCircle, Package } from "lucide-react";
 import accessoiresIcon from "@/assets/page-icons/accessoires.png";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ContactActions } from "@/components/contact/contact-actions";
-import { ACCESSORIES_PATH, accessories, accessoriesPageText, hasAccessories } from "@/lib/accessories";
+import { ACCESSORIES_PATH, accessories, accessoriesPageText, hasAccessories, localizeAccessory } from "@/lib/accessories";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappHref } from "@/lib/site";
@@ -59,7 +59,8 @@ export default async function AccessoriesPage() {
       </PageIntro>
       <section className="py-10 lg:py-14">
         <ul className="container-page grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-          {accessories.map((a) => {
+          {accessories.map((item) => {
+            const a = localizeAccessory(item, locale);
             const href = ask(a.name);
             return (
               <li key={a.id} className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-surface ring-1 ring-line">

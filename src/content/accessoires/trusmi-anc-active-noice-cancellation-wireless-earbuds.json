@@ -1,7 +1,9 @@
 {
-  "name": "Trusmi ANC (Active Noice Cancellation) ENC (Environmental Noise Cancellation) Wireless Earbuds ",
+  "name": "Trusmi ANC (Active Noise Cancellation) ENC (Environmental Noise Cancellation) Wireless Earbuds ",
   "price": "€30",
   "image": "/images/accessoires/trusmi-anc-active-noice-cancellation-wireless-earbuds/image.png",
-  "description": "Trusmi ANC (Active Noice Cancellation) ENC (Environmental Noise Cancellation) Wireless Earbuds,  tot 108 uur luistergenot.",
-  "order": 14
+  "description": "Trusmi ANC (Active Noise Cancellation) ENC (Environmental Noise Cancellation) Wireless Earbuds,  tot 108 uur luistergenot.",
+  "order": 14,
+  "nameEn": "Trusmi ANC (Active Noise Cancellation) ENC (Environmental Noise Cancellation) Wireless Earbuds",
+  "descriptionEn": "Trusmi ANC (Active Noise Cancellation) ENC (Environmental Noise Cancellation) Wireless Earbuds, up to 108 hours of listening."
 }

@@ -347,6 +347,8 @@ export default config({
           publicPath: "/images/accessoires/",
         }),
         description: fields.text({ label: "Korte omschrijving (optioneel)", multiline: true }),
+        nameEn: fields.text({ label: "Engelse naam (optioneel)", description: "Voor de Engelse pagina. Leeg toont de Nederlandse naam." }),
+        descriptionEn: fields.text({ label: "Engelse omschrijving (optioneel)", multiline: true }),
         order: fields.integer({ label: "Volgorde", description: "Lager getal = eerder op de pagina.", defaultValue: 100 }),
       },
     }),

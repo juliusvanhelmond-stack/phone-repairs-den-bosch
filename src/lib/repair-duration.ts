@@ -3,7 +3,7 @@
  * water damage 1-2 working days on phones, tablets and Switch, 2 to 4 on MacBooks, Sundays and public holidays excluded (client 2026-12-27); MacBooks and tablets 2 hours (client 2026-12-20); a full iPhone back 1 hour (client 2026-12-25), the midframe
  * variants 2 hours; the inner screen of a foldable 60
  * minutes; the rest 30, including every iPhone camera and charging port (client 2026-12-25).
- * SIM card holders 5 minutes. Motherboard repairs 5-10 working days (client 2026-12-28), diagnosis 2-5.
+ * SIM card holders 5 minutes. Motherboard repairs and diagnosis 5-10 working days (client 2026-12-28).
  * Game consoles (Switch): every other repair 2 hours. Accessories get no time.
  */
 import { SIM_HOLDER } from "@/lib/utils";
@@ -18,13 +18,6 @@ const MAC_HOURS: RepairDuration = { nl: "2 uur", en: "2 hours" };
 export function repairDuration(device: Device, row: Row): RepairDuration | null {
   if (!row.repairId) return null;
   if (SIM_HOLDER.test(row.label)) return { nl: "5 minuten", en: "5 minutes" };
-  if (/^moederbord onderzoek/i.test(row.label))
-    return {
-      nl: "2-5 werkdagen",
-      en: "2-5 working days",
-      noteNl: "(exclusief weekenden en feestdagen)",
-      noteEn: "(excluding weekends and public holidays)",
-    };
   const water = row.repairId === "waterschade" || /waterschade|vochtschade|vloeistof/i.test(row.label);
   if (water) {
     const note = { noteNl: "(uitgezonderd zon- en feestdagen)", noteEn: "(excluding Sundays and public holidays)" };
