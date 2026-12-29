@@ -10,8 +10,10 @@ import { Location } from "@/components/home/location";
 import { ScreenProtector } from "@/components/home/screen-protector";
 import { Trust } from "@/components/home/trust";
 import { faqs, localizeFaq } from "@/lib/catalog";
+import { JsonLd } from "@/components/ui/json-ld";
 import { getI18n } from "@/lib/i18n-server";
-import { pageMetadata, seoOverride } from "@/lib/seo";
+import { localizePath } from "@/lib/i18n";
+import { pageMetadata, seoOverride, serviceJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const { locale } = await getI18n();
+  const { locale, t } = await getI18n();
   return (
     <>
       <Hero />
@@ -51,6 +53,7 @@ export default async function HomePage() {
       <Faq items={faqs.slice(0, 6).map((f) => localizeFaq(f, locale))} />
       <Location />
       <FinalCta />
+      <JsonLd data={serviceJsonLd({ name: t("Telefoon reparatie Den Bosch", "Phone repair Den Bosch"), path: localizePath("/", locale), offers: [] })} />
     </>
   );
 }
