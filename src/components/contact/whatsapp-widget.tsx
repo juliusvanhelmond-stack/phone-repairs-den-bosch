@@ -180,12 +180,12 @@ if (!wa || !href) return null;
             </div>
           )}
           <p className="mt-3 mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
-            {t("Ik reageer meestal binnen 10 minuten.", "I usually reply within 10 minutes.")}
+            {t("Ik reageer meestal binnen 10 minuten", "I usually reply within 10 minutes")}
           </p>
-          <TodayHours onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]" />
+          <TodayHours period={false} onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]" />
           <p className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
             {t("Maak altijd een ", "Always make an ")}
-            <a href={site.phone.href} className="font-semibold text-accent-strong underline underline-offset-2">{t("afspraak", "appointment")}</a>.
+            <a href={site.phone.href} className="font-semibold text-accent-strong underline underline-offset-2">{t("afspraak", "appointment")}</a>
           </p>
         </div>
         <div className="px-4 pt-4 pb-3">
