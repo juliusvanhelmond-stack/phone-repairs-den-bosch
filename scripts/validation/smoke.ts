@@ -9,6 +9,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { chromium, type BrowserContext, type Page } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+// The bot guard (src/lib/bot-guard.ts) refuses headless and script user agents, so the test visits as a normal Chrome.
+const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+const fetch = (url: string) => globalThis.fetch(url, { headers: { "user-agent": UA } });
 const results: { name: string; ok: boolean; detail?: string }[] = [];
 
 async function check(name: string, fn: () => Promise<void>) {
@@ -131,6 +134,8 @@ async function noHorizontalOverflow(page: Page) {
 
 async function main() {
   const browser = await chromium.launch();
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = (options) => newContext({ userAgent: UA, ...options });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await quietPrompt(context);
   const page = await context.newPage();

@@ -3,9 +3,8 @@ import { ContentIcon } from "@/components/repairs/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { claims, localizeClaim } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
-import { TrustindexBadge } from "@/components/contact/trustindex-badge";
+import { GoogleReviews } from "@/components/contact/reviews-link";
 import { KiyohReviews } from "@/components/contact/kiyoh-reviews";
-import { site } from "@/lib/site";
 
 /** `quick`: false leaves out the "within 30 minutes" claim, which holds for phones only. */
 export async function Trust({ quick = true }: { quick?: boolean }) {
@@ -34,17 +33,7 @@ export async function Trust({ quick = true }: { quick?: boolean }) {
             </li>
           ))}
         </ul>
-        {site.reviews?.carouselId && (
-          // Google reviews as the client's Trustindex widget renders them (asked for on 2026-10-15).
-          // In the dark theme the card is dark too (client request 2026-10-29). The widget's own styles cannot be set
-          // from here, so its colours are inverted (hue turned back) and photos and logos are inverted again.
-          <div className="tone-light mt-3 rounded max-md:mt-0-[var(--radius-card)] bg-white p-4 text-ink sm:p-6 dark:bg-surface">
-            <TrustindexBadge
-              widgetId={site.reviews.carouselId}
-              className="min-h-40 dark:[filter:invert(1)_hue-rotate(180deg)] dark:[&_img]:[filter:invert(1)_hue-rotate(180deg)] dark:[&_.ti-widget-header]:!bg-transparent"
-            />
-          </div>
-        )}
+        <GoogleReviews className="mt-3 max-md:mt-0" />
         <KiyohReviews className="mt-3" />
         {/* The "Wat klanten zeggen" banner was dropped from the homepage (client request 2026-12-08). */}
       </div>

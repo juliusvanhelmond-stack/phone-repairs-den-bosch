@@ -66,6 +66,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
       ),
     path: devicePath(device),
     locale,
+    image: device.shareImage,
   });
 }
 
@@ -263,6 +264,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
           name: t(`${fullName} reparatie`, `${fullName} repair`),
           path: localizePath(devicePath(device), locale),
           offers,
+          image: device.shareImage,
         })}
       />
     </>

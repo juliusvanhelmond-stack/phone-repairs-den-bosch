@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ContactDetails, MapEmbed } from "@/components/home/location";
+import { MapEmbed } from "@/components/contact/map-embed";
+import { ContactDetails } from "@/components/home/location";
 import { ReviewsLink } from "@/components/contact/reviews-link";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ContactActions } from "@/components/contact/contact-actions";
@@ -51,7 +52,7 @@ export default async function ContactPage() {
               <dd className="text-ink tabular-nums">{site.company.iban}</dd>
             </dl>
           </div>
-          <MapEmbed title={t("Phone Repairs op Google Maps", "Phone Repairs on Google Maps")} className="min-h-80" />
+          <MapEmbed className="min-h-80" />
         </div>
       </section>
     </>

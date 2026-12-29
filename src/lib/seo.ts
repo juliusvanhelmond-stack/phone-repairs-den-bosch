@@ -5,7 +5,7 @@ import { localeTag, localizePath, type Locale } from "@/lib/i18n";
 import { allowIndexing, site, whatsappHref } from "@/lib/site";
 // Title/description per URL, edited in the CMS (src/content/seo), merged by `npm run content`.
 import seoOverridesJson from "@/data/generated/seo-overrides.json";
-import { isDutchOnly } from "@/lib/catalog";
+import { isDutchOnly, priceLists } from "@/lib/catalog";
 
 type SeoOverride = { path: string; title?: string; description?: string };
 const seoOverrides = new Map((seoOverridesJson as SeoOverride[]).map((o) => [o.path, o]));
@@ -70,11 +70,26 @@ export function pageMetadata({
       siteName: site.name,
       locale: localeTag[locale].replace("-", "_"),
       type: "website",
-      images: [image ? { url: image, alt: title } : { url: OG_IMAGE, width: 1200, height: 630, alt: site.name }],
+      images: [image ? { url: image, width: 1200, height: 630, alt: title } : { url: OG_IMAGE, width: 1200, height: 630, alt: site.name }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image ?? OG_IMAGE] },
     robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   };
+}
+
+/** Owner and technician; the author of the blog posts (Martijn, 2026-12-29). */
+const martijn = {
+  "@type": "Person",
+  "@id": absoluteUrl("/over-ons#martijn"),
+  name: "Martijn Derks",
+  jobTitle: "Mobile Device Engineer",
+  url: absoluteUrl("/over-ons"),
+};
+
+/** Cheapest and dearest repair in the shop's own price lists. */
+function priceRange() {
+  const amounts = priceLists.flatMap((l) => l.rows.flatMap((r) => (r.repairId && r.amount ? [r.amount] : [])));
+  return `€${Math.floor(Math.min(...amounts))} - €${Math.ceil(Math.max(...amounts))}`;
 }
 
 export function localBusinessJsonLd() {
@@ -112,7 +127,9 @@ export function localBusinessJsonLd() {
     },
     image: absoluteUrl(OG_IMAGE),
     ...(site.logo ? { logo: absoluteUrl(site.logo.src) } : {}),
-    sameAs: site.socials.map((s) => s.url),
+    sameAs: [...site.socials.map((s) => s.url), site.reviews?.url, site.kiyoh?.url].filter(Boolean),
+    founder: martijn,
+    priceRange: priceRange(),
     openingHoursSpecification: site.openingHours.days.filter((d) => !d.closed).map((d) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: `https://schema.org/${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d.day]}`,
@@ -146,7 +163,7 @@ export function articleJsonLd(a: { title: string; description?: string; path: st
     image: absoluteUrl(a.image ?? OG_IMAGE),
     ...(a.publishedAt ? { datePublished: a.publishedAt } : {}),
     ...(a.updatedAt || a.publishedAt ? { dateModified: a.updatedAt ?? a.publishedAt } : {}),
-    author: { "@id": absoluteUrl("/#business") },
+    author: martijn,
     publisher: { "@id": absoluteUrl("/#business") },
   };
 }
@@ -191,16 +208,19 @@ export function serviceJsonLd({
   name,
   path,
   offers,
+  image = OG_IMAGE,
 }: {
   name: string;
   path: string;
+  /** Own picture of the device; without it the shop's default. */
+  image?: string;
   offers: { name: string; price: number }[];
 }) {
   const rating = kiyohRating();
   return {
     "@context": "https://schema.org",
     // Google only shows stars for some types, hence Product next to Service.
-    ...(rating ? { "@type": ["Product", "Service"], aggregateRating: rating, image: absoluteUrl(OG_IMAGE) } : { "@type": "Service" }),
+    ...(rating ? { "@type": ["Product", "Service"], aggregateRating: rating, image: absoluteUrl(image) } : { "@type": "Service" }),
     name,
     url: absoluteUrl(path),
     provider: { "@id": absoluteUrl("/#business") },

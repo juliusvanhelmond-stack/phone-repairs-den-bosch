@@ -6,7 +6,6 @@ import {
   brands,
   devicePath,
   devices,
-  getPriceList,
   isDutchOnly,
   landingPages,
   repairPath,
@@ -34,7 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPaths.flatMap((p) => entries(p, p === "/" ? 1 : 0.7)),
     ...brands.flatMap((b) => entries(brandPath(b.id), 0.8)),
     ...repairs.flatMap((r) => entries(repairPath(r.slug), 0.8)),
-    ...devices.flatMap((d) => entries(devicePath(d), 0.6, getPriceList(d.id)?.updatedAt)),
+    // No date for devices: the CMS does not keep one, and the old WordPress date is wrong after a price change.
+    ...devices.flatMap((d) => entries(devicePath(d), 0.6)),
     ...landingPages.flatMap((p) => entries(p.path, 0.6)),
     ...blogPosts.flatMap((p) => entries(blogPath(p.slug), 0.4, p.updatedAt ?? p.publishedAt)),
   ];

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "predev": "npm run content",
-    "content": "tsx scripts/content/build-content.ts && tsx scripts/content/cutout-photos.ts",
+    "content": "tsx scripts/content/build-content.ts && tsx scripts/content/cutout-photos.ts && tsx scripts/content/web-images.ts",
     "translate": "tsx scripts/translate/translate-en.ts",
     "build": "next build",
     "prebuild": "npm run content && npm run reviews:fetch && npm run validate:data",

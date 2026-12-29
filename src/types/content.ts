@@ -95,6 +95,8 @@ export const deviceModelSchema = z.object({
   art: deviceArtSchema,
   /** Own photo of the model, uploaded by the shop in the CMS (public path); otherwise the example photo of the type. */
   photo: z.string().startsWith("/").optional(),
+  /** 1200x630 JPEG of that photo for link previews, made by scripts/content/web-images.ts. */
+  shareImage: z.string().optional(),
   /** Set when `photo` is an official product photo from Open Icecat (licence: attribution required, unedited). */
   photoCredit: z.literal("icecat").optional(),
   popular: z.boolean().default(false),
@@ -242,6 +244,8 @@ export const blogArticleSchema = z.object({
   summary: z.array(z.string()).default([]),
   /** Full migrated body; empty until the post is exported from the original site. */
   bodyHtml: z.string().default(""),
+  /** 1200x630 JPEG of the first picture, made by scripts/content/web-images.ts. */
+  shareImage: z.string().optional(),
   /** Optional rate list below the post, edited in the CMS (e.g. the hydrogel prices). */
   priceList: z
     .object({

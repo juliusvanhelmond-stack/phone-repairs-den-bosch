@@ -350,6 +350,7 @@ const englishBlogFull = z
       title: z.string(),
       excerpt: z.string(),
       bodyHtml: z.string(),
+      shareImage: z.string().optional(),
       seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
       priceList: z
         .object({

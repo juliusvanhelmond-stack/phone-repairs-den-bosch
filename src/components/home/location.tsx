@@ -3,30 +3,12 @@ import { ArrowUpRight, CalendarCheck, Car, Clock, Mail, MapPin, MessageCircle, P
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getI18n } from "@/lib/i18n-server";
+import { MapEmbed } from "@/components/contact/map-embed";
 import { OpeningHoursList } from "@/components/contact/opening-hours";
 import { fullAddress, mapsUrl, site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
 import { ReviewsLink } from "@/components/contact/reviews-link";
 import { Skyline } from "@/components/ui/skyline";
-
-/**
- * The shop's Google Maps card (name, rating, route), the same embed as on the current site
- * (client request 2026-10-21: a real map instead of an illustration).
- */
-export function MapEmbed({ title, className }: { title: string; className?: string }) {
-  return (
-    <div className={`tone-light relative h-full min-h-72 overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-line ${className ?? ""}`}>
-      <iframe
-        src={site.mapEmbedUrl}
-        title={title}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
-        className="absolute inset-0 size-full border-0"
-      />
-    </div>
-  );
-}
 
 export async function ContactDetails({ className }: { className?: string }) {
   const { locale, t } = await getI18n();
@@ -93,18 +75,7 @@ export async function Location() {
         <Skyline className="mt-10 text-accent-strong/45 lg:mt-12" title={t("Skyline van Den Bosch", "Den Bosch skyline")} />
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
           <Reveal className="h-full">
-            <div className="relative h-full">
-              <MapEmbed title={t("Phone Repairs op Google Maps", "Phone Repairs on Google Maps")} />
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-surface px-4 py-2 text-sm font-medium text-ink shadow-[var(--shadow-soft)] transition-colors hover:bg-accent hover:text-white"
-              >
-                Open in Google Maps
-                <ArrowUpRight className="size-4" aria-hidden />
-              </a>
-            </div>
+            <MapEmbed />
           </Reveal>
           <Reveal delay={0.05}>
             <div className="rounded-[var(--radius-card)] bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-line sm:p-8">
