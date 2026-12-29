@@ -41,7 +41,9 @@ export default async function LandingRoute({ params }: PageProps<"/[lang]/[page]
       <TradeIn />
     ) : page.path === WATER_PAGE ? (
       // The questions of the former water damage repair page (merged 2026-12-29).
-      <Faq items={faqs.filter((f) => f.repairIds.includes("waterschade") && f.repairIds.length <= 2).map((f) => localizeFaq(f, locale))} />
+      <div className="mb-10 lg:mb-14">
+        <Faq items={faqs.filter((f) => f.repairIds.includes("waterschade") && f.repairIds.length <= 2).map((f) => localizeFaq(f, locale))} />
+      </div>
     ) : null;
   return (
     <>

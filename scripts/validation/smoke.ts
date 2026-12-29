@@ -14,7 +14,11 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const fetch = (url: string) => globalThis.fetch(url, { headers: { "user-agent": UA } });
 const results: { name: string; ok: boolean; detail?: string }[] = [];
 
+/** Only the checks whose name matches, e.g. ONLY="device finder" (to re-run what failed). */
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
+
 async function check(name: string, fn: () => Promise<void>) {
+  if (ONLY && !ONLY.test(name)) return;
   try {
     await fn();
     results.push({ name, ok: true });
@@ -103,7 +107,7 @@ const REDIRECTS: [string, string][] = [
   ["/en/telefoon-reparatie-waalwijk", "/en/service-area"],
   // Model renamed by the shop in the CMS (GT2 Pro → GT 8 Pro).
   ["/reparaties/realme/realme-gt2-pro", "/reparaties/realme/realme-gt-8-pro"],
-  ["/en/blog/iphone-diagnostic-mode", "/blog-post/iphone-diagnostic-mode"],
+  ["/en/privacyverklaring", "/privacyverklaring"],
   ["/moederbord-reparatie/", "/moederbord-reparatie-den-bosch"],
   // Old place URL not in the export (renamed page): matched by place
   ["/iphone-reparaties-vught/", "/telefoon-reparatie-vught"],
@@ -151,7 +155,7 @@ async function main() {
   const page = await context.newPage();
   const consoleErrors: string[] = [];
   page.on("console", (m) => {
-    if (m.type() === "error") consoleErrors.push(m.text());
+    if (m.type() === "error") consoleErrors.push(`${m.text()} ${m.location().url}`);
   });
   page.on("pageerror", (e) => consoleErrors.push(e.message));
 
@@ -290,14 +294,16 @@ async function main() {
   await check("device finder: full flow by clicking", async () => {
     await page.goto(BASE + "/#toestel-zoeken");
     const finder = page.locator("#toestel-zoeken");
-    await finder.getByRole("button", { name: /Telefoons/ }).click();
+    await finder.getByRole("button", { name: /^Telefoon/ }).click();
     await finder.getByRole("button", { name: /^iPhone/ }).click();
     await finder.getByPlaceholder("Zoek een iPhone model").fill("15 pro max");
     const option = finder.getByRole("option", { name: /iPhone 15 Pro Max/ });
     await option.waitFor();
     assert((await finder.getByRole("option").count()) === 1, "search did not narrow to one model");
     await option.click();
-    await finder.getByRole("button", { name: /Batterij vervangen/ }).click();
+    // A model opens its own page with all prices; the repair and price steps only show on shared links.
+    await page.waitForURL(/\/reparaties\/apple\/iphone-15-pro-max$/);
+    await page.goto(BASE + "/?model=apple-iphone-15-pro-max&reparatie=batterij-vervangen#toestel-zoeken");
     // Part options from the price list (client request 2026-10-19): choose one, the summary and message follow.
     const options = finder.getByRole("group", { name: "Kies de onderdeelkwaliteit" }).getByRole("radio");
     await options.first().waitFor();
@@ -320,7 +326,7 @@ async function main() {
     const finder = page.locator("#toestel-zoeken");
     await finder.getByRole("button", { name: "Terug", exact: true }).click();
     await finder.getByRole("heading", { name: /Wat is er mis met je iPhone 15 Pro Max/ }).waitFor();
-    await finder.getByRole("navigation", { name: "Jouw keuze" }).getByRole("button", { name: "Telefoons" }).click();
+    await finder.getByRole("navigation", { name: "Jouw keuze" }).getByRole("button", { name: "Telefoon" }).click();
     await finder.getByRole("heading", { name: /Welk merk telefoon/ }).waitFor();
   });
 
@@ -341,7 +347,7 @@ async function main() {
     const input = page.getByPlaceholder("Zoek je merk, model of modelnummer");
     await input.fill("s23 ultra");
     await page.keyboard.press("Enter");
-    await page.locator("#toestel-zoeken").getByRole("heading", { name: /Wat is er mis met je (Samsung )?Galaxy S23 Ultra/ }).waitFor();
+    await page.waitForURL(/\/reparaties\/samsung\/.*s23-ultra/);
     await page.goto(BASE + "/#toestel-zoeken", { waitUntil: "networkidle" });
     // Terms match from the start of a word: no iPhone 11 or 7 for "iPhone 16" (client report 2026-10-19).
     await page.getByPlaceholder("Zoek je merk, model of modelnummer").fill("iPhone 16");
@@ -461,7 +467,7 @@ async function main() {
     assert(!/alleen op afspraak/i.test(html), "'alleen op afspraak' still on the homepage");
     assert(/op afspraak/i.test(html), "'op afspraak' missing");
     await page.getByRole("button", { name: /Reparaties/ }).first().click();
-    const menu = page.locator("header").getByText("Telefoons", { exact: true }).locator("xpath=..");
+    const menu = page.locator("header").getByText("Telefoon", { exact: true }).locator("xpath=..");
     const names = (await menu.getByRole("link").allTextContents()).map((s) => s.trim());
     const expected = ["iPhone", "Samsung", "Google", "OPPO", "OnePlus", "Motorola", "Xiaomi", "Poco", "Huawei", "Honor", "Nokia", "Sony", "Realme", "Asus"];
     // The client's order for these brands; brands added or deleted in the CMS later (Vivo, Redmi) don't break it.
@@ -488,13 +494,13 @@ async function main() {
     assert(/<iframe[^>]+forms\.zohopublic\.eu[^>]+pc=XZZWU/.test(recovery), "data recovery form missing");
   });
 
-  await check("mail 7: on mobile the WhatsApp panel does not open by itself, a bullet shows instead", async () => {
+  await check("mail 7: on mobile the WhatsApp panel does not open by itself", async () => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
     const m = await ctx.newPage();
     await m.goto(BASE + "/reparaties");
     await m.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    const bar = m.getByRole("navigation", { name: "Snel contact" });
-    await bar.getByText("nieuw bericht", { exact: false }).waitFor({ state: "attached" });
+    await m.getByRole("navigation", { name: "Snel contact" }).waitFor();
+    await m.waitForTimeout(1500);
     assert((await m.getByRole("dialog").count()) === 0 || !(await m.getByRole("dialog").isVisible()), "panel opened on mobile");
     await ctx.close();
   });
@@ -529,13 +535,14 @@ async function main() {
     }
   });
 
-  await check("whatsapp: never opens by itself; a bullet on the launcher, panel with the original copy", async () => {
+  await check("whatsapp: never opens by itself, panel with the original copy", async () => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     await p.goto(BASE + "/reparaties/apple/iphone-15-pro", { waitUntil: "networkidle" });
     await p.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
     const launcher = p.getByRole("button", { name: "WhatsApp met Phone Repairs" });
-    await launcher.getByText("nieuw bericht", { exact: false }).waitFor({ state: "attached" });
+    await launcher.waitFor();
+    await p.waitForTimeout(1500);
     const dialog = p.getByRole("dialog", { name: "WhatsApp met Phone Repairs" });
     assert(!(await dialog.isVisible()), "panel opened by itself");
     await launcher.click();
@@ -612,7 +619,7 @@ async function main() {
   }
 
   await check("no console errors during run", async () => {
-    const relevant = consoleErrors.filter((e) => !e.includes("Download the React DevTools"));
+    const relevant = consoleErrors.filter((e) => !e.includes("Download the React DevTools") && !/ERR_TUNNEL_CONNECTION_FAILED/.test(e));
     assert(relevant.length === 0, relevant.slice(0, 3).join(" | "));
   });
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { ModelTiles } from "@/components/devices/model-tiles";
 import { ContactActions } from "@/components/contact/contact-actions";
-import { KiyohReviews } from "@/components/contact/kiyoh-reviews";
+import { CustomerReviews } from "@/components/contact/kiyoh-reviews";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
@@ -89,12 +89,7 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
         </div>
       </section>
       <Faq items={brandQuestions(devices, name, locale)} title={t(`Vragen over ${name} reparatie`, `Questions about ${name} repair`)} />
-      <section className="bg-mist py-10 lg:py-14">
-        <div className="container-page">
-          <h2 className="mb-6 text-title font-semibold text-ink">{t("Reviews van klanten", "Customer reviews")}</h2>
-          <KiyohReviews />
-        </div>
-      </section>
+      <CustomerReviews />
       <div className="pt-10 lg:pt-14">
         <FinalCta title={t(`Je ${name} laten repareren?`, `Have your ${name} repaired?`)} quick={phone} message={message} />
       </div>

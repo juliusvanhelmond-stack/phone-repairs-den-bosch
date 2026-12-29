@@ -73,7 +73,7 @@ export async function AppleChooser() {
           })}
         </ul>
       </section>
-      <FinalCta title={t(`Je ${name} laten repareren?`, `Have your ${name} repaired?`)} quick={false} />
+      <FinalCta quick={false} />
       <JsonLd data={serviceJsonLd({ name: t(`${name} reparatie`, `${name} repair`), path: localizePath(brandPath("apple"), locale), offers: [] })} />
     </>
   );

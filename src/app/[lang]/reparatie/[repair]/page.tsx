@@ -8,7 +8,7 @@ import { HowItWorks } from "@/components/home/how-it-works";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ContentIcon } from "@/components/repairs/icon";
 import { ContactActions } from "@/components/contact/contact-actions";
-import { KiyohReviews } from "@/components/contact/kiyoh-reviews";
+import { CustomerReviews } from "@/components/contact/kiyoh-reviews";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { PriceTable } from "@/components/repairs/price-table";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -216,12 +216,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
           </div>
         </section>
       )}
-      <section className="bg-mist py-10 lg:py-14">
-        <div className="container-page">
-          <h2 className="text-title mb-6 font-semibold text-ink">{t("Reviews van klanten", "Customer reviews")}</h2>
-          <KiyohReviews />
-        </div>
-      </section>
+      <CustomerReviews />
       <div className="pt-10 lg:pt-14">
         <FinalCta message={whatsappMessage({ repair: repair.name, locale })} quick={quick} />
       </div>

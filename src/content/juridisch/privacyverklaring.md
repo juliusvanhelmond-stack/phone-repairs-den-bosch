@@ -196,7 +196,7 @@ Voor onze administratie en dienstverlening gelden de volgende bewaartermijnen:
 | Tijdelijke kopieën bij data recovery | Niet langer dan noodzakelijk, maximaal 7 dagen na afhalen |
 | Website- en beveiligingslogs | Maximaal 24 maanden |
 | Marketinggegevens | Tot intrekking van toestemming of totdat verdere verwerking niet meer gerechtvaardigd is |
-| Instellingen in je browser | Zie het overzicht bij punt 9 |
+| Keuze voor lichte of donkere weergave | Alleen in je eigen browser, zie punt 9 |
 
 Wanneer gegevens nodig zijn voor een lopend geschil of een wettelijke verplichting, kunnen zij langer worden bewaard voor zover dat noodzakelijk en toegestaan is.
 
@@ -204,12 +204,7 @@ Na afloop van de toepasselijke bewaartermijn verwijderen of anonimiseren wij geg
 
 ## 9. Cookies en vergelijkbare technieken
 
-Onze website plaatst zelf geen cookies en gebruikt geen statistieken, reclame of volgsoftware. Daarom zie je ook geen cookiemelding. In je eigen browser worden alleen deze twee instellingen onthouden. Ze worden niet naar ons verstuurd.
-
-| Naam | Waarvoor | Hoelang |
-| --- | --- | --- |
-| pr-theme | Onthoudt of je de lichte of de donkere weergave koos | Tot je de keuze terugzet of je browsergegevens wist |
-| pr-whatsapp-prompt | Onthoudt dat je het bolletje bij WhatsApp al hebt gezien | Tot je het tabblad sluit |
+Onze website plaatst zelf geen cookies en gebruikt geen statistieken, reclame of volgsoftware. Daarom zie je ook geen cookiemelding. Kies je zelf voor de lichte of de donkere weergave, dan onthoudt je eigen browser die keuze (onder de naam "pr-theme") tot je hem terugzet of je browsergegevens wist. Die keuze wordt niet naar ons verstuurd.
 
 Sommige onderdelen komen van een ander bedrijf. Die kunnen zelf cookies plaatsen en ontvangen je IP-adres. Kaart, reviews en video's laden pas als je ze opent.
 

@@ -75,7 +75,7 @@ export function DeviceTile({ device, locale, className }: { device: DeviceModel;
         <span className="mt-auto text-xs leading-snug text-muted tabular-nums">
           {prices.map((l) => (
             <span key={l.short} className="block">
-              {l.short} {l.price}
+              {l.short} <span className="whitespace-nowrap">{l.price}</span>
             </span>
           ))}
         </span>
