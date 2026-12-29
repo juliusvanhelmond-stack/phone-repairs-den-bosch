@@ -19,7 +19,7 @@
       "price": "€250,-",
       "repairId": "scherm-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
@@ -28,7 +28,7 @@
       "price": "€195,-",
       "repairId": "batterij-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
@@ -37,7 +37,7 @@
       "price": "€195,-",
       "repairId": "oplaadpoort-repareren",
       "popular": false,
-      "original": false,
+      "original": true,
       "softOled": false,
       "links": []
     },
