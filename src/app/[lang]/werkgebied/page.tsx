@@ -89,7 +89,7 @@ export default async function AreaIndexPage() {
             </p>
             {nearbyPlaces.map((ring) => (
               <div key={ring.max} className="mt-6">
-                <h3 className="font-semibold text-ink">{t(`Tot ongeveer ${ring.max} km`, `Within about ${ring.max} km`)}</h3>
+                <h3 className="font-semibold text-ink">{t(`Tot ongeveer ${ring.max} km hemelsbreed`, `Within about ${ring.max} km as the crow flies`)}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{ring.places.filter((p) => !own.has(p)).join(", ")}</p>
               </div>
             ))}
