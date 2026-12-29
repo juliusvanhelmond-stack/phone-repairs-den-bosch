@@ -329,8 +329,8 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         <CleaningPrices
           prices={section.prices}
           locale={t("nl", "en") as "nl" | "en"}
-          turnaround={t("Reparatie 4-6 werkdagen", "Repair 4-6 working days")}
-          footnote={t("Doorlooptijd voor de meeste moederbordreparaties: 4-6 werkdagen. Weekenden en feestdagen niet meegeteld.", "Most motherboard repairs take 4-6 working days. Weekends and public holidays not included.")}
+          turnaround={t("Reparatie 3-5 werkdagen", "Repair 3-5 working days")}
+          footnote={t("Doorlooptijd voor de meeste moederbordreparaties: 3-5 werkdagen. Weekenden en feestdagen niet meegeteld.", "Most motherboard repairs take 3-5 working days. Weekends and public holidays not included.")}
         />
       ) : /chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
         <CleaningPrices prices={section.prices} locale={t("nl", "en") as "nl" | "en"} />
