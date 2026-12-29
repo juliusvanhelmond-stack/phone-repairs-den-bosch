@@ -38,6 +38,7 @@ import blogJson from "@/data/generated/blog.json";
 import blogEnJson from "@/data/generated/blog-en.json";
 import enJson from "@/data/translations/en.json";
 import type { Locale } from "@/lib/i18n";
+import { isLegalPath } from "@/lib/legal-paths";
 
 // Data is validated once at module load, so a malformed record fails the build.
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
@@ -397,9 +398,10 @@ export const localizeBlog = (p: z.infer<typeof blogArticleSchema>, locale: Local
  */
 export function isDutchOnly(path: string): boolean {
   return (
+    isLegalPath(path) ||
     landingPages.some((p) => p.kind === "area" && p.path === path) ||
     blogPosts.some((p) => blogPath(p.slug) === path && !englishContent.blog[p.slug] && !hasEnglishBody(p.slug))
   );
 }
 /** Where the English URL of a Dutch-only page goes. */
-export const dutchOnlyEnglishTarget = (path: string) => (path.startsWith("/blog-post/") ? path : "/en/service-area");
+export const dutchOnlyEnglishTarget = (path: string) => (path.startsWith("/blog-post/") || isLegalPath(path) ? path : "/en/service-area");

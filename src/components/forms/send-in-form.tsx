@@ -291,7 +291,7 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
           </p>
         )}
         <a href={termsHref} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-accent-strong underline underline-offset-4 hover:text-accent">
-          {t("Algemene voorwaarden (pdf)", "Terms and conditions (pdf, Dutch)")}
+          {t("Lees de algemene voorwaarden", "Read the terms and conditions (Dutch)")}
         </a>
         {errors.consent && <FieldError id="si-consent-error" message={errors.consent.message} />}
       </fieldset>

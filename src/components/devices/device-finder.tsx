@@ -35,7 +35,6 @@ import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { qualityText } from "@/lib/quality-text";
 import { repairDuration } from "@/lib/repair-duration";
-import { translateLabel } from "@/lib/translate-label";
 import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn, formatEuro, isApple, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices, orderSeries } from "@/lib/model-search";

@@ -79,4 +79,4 @@ These symptoms can point to a worn or faulty battery, but they can also have oth
 
 Have you tried all the tips above, but your MacBook battery still drains quickly? Then it may be time to have the battery replaced. With a new battery you can largely restore the original battery life of a worn-out battery and work longer again without constantly depending on your charger.
 
-Whether you have a MacBook Air or a MacBook Pro, we are happy to help you diagnose and solve your battery problems. Curious about the cost of a MacBook battery replacement? Take a look at our [repair options](/reparaties/apple#laptop) or get in touch with us without obligation.
+Whether you have a MacBook Air or a MacBook Pro, we are happy to help you diagnose and solve your battery problems. Curious about the cost of a MacBook battery replacement? Take a look at our [repair options](/macbook-reparatie-den-bosch) or get in touch with us without obligation.

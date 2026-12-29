@@ -1,5 +1,6 @@
 import hoursJson from "@/content/openingstijden.json";
 import type { Locale } from "@/lib/i18n";
+import { LEGAL_PATHS } from "@/lib/legal-paths";
 import { SOURCE_URLS } from "@/lib/sources";
 
 /**
@@ -100,12 +101,11 @@ export const site = {
     note: hoursJson.opmerking.trim(),
   },
   /**
-   * Terms and privacy statement: the client's current PDFs, kept on their original paths
-   * in /public (linked from the footer of the current site, 2026-10-13).
+   * Terms and privacy statement: pages since 2026-12-30 (text in src/content/juridisch). The PDFs keep their
+   * original addresses in /public and are offered there as a download.
    */
   legal: {
-    terms: "/wp-content/uploads/2026/10/Algemene-voorwaarden-iPhone-Service-Den-Bosch-_-Phone-Repairs.pdf",
-    privacy: "/wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf",
+    ...LEGAL_PATHS,
     /** Open Icecat's Open Content License, linked next to the notice for the official product photos. */
     icecatLicense: "https://iceclog.com/open-content-license-opl/",
   },

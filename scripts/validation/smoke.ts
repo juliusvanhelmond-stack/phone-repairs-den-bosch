@@ -199,10 +199,14 @@ async function main() {
     await page.goto(BASE + "/");
     await page.getByText(/op afspraak/).first().waitFor();
     const footer = page.locator("footer");
-    for (const name of ["algemene voorwaarden", "privacy policy"]) {
+    // Pages since 2026-12-30; the PDFs keep their old addresses as the download.
+    for (const name of ["algemene voorwaarden", "privacyverklaring"]) {
       const href = await footer.getByRole("link", { name }).getAttribute("href");
       const res = await page.request.get(BASE + href);
-      assert(res.ok() && res.headers()["content-type"]?.includes("pdf"), `${name}: ${res.status()}`);
+      const pdf = (await res.text()).match(/href="(\/wp-content[^"]+\.pdf)"/)?.[1];
+      assert(res.ok() && pdf, `${name}: ${res.status()}, pdf ${pdf}`);
+      const file = await page.request.get(BASE + pdf);
+      assert(file.ok() && file.headers()["content-type"]?.includes("pdf"), `${pdf}: ${file.status()}`);
     }
     assert((await footer.getByRole("link", { name: "Toetsenbord vervangen" }).count()) === 0, "keyboard repair still in footer");
     for (const label of ["iPhone", "iPad", "MacBook"]) await footer.getByRole("link", { name: label, exact: true }).waitFor();
@@ -505,15 +509,15 @@ async function main() {
     assert(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2], `order ${links.join(" | ")}`);
   });
 
-  await check("google reviews: Trustindex badge in the top bar and a reviews link on the homepage", async () => {
+  await check("google reviews: links on the homepage, the carousel loads after a tap only", async () => {
     await page.goto(BASE + "/");
     // The "Wat klanten zeggen" banner was dropped (client request 2026-12-08); the location block links to the reviews.
     const links = page.locator('a[href^="https://www.google.com/maps/place/Phone+Repairs/"]');
     assert((await links.count()) > 0, "reviews link");
-    // The badge itself is rendered by Trustindex (external) once it scrolls into view; here we
-    // check that the embed is in place, not the third-party service.
-    assert((await page.locator('[data-reviews-badge="2b08aab83f291770e106912ec94"]').count()) === 1, "trustindex embed missing");
-    assert((await page.locator('[data-reviews-badge="18acda436031150bd03607a064c"]').count()) === 1, "review carousel embed missing");
+    // Client's choice 2026-12-29: nothing from Trustindex or Google before the visitor asks for it.
+    assert((await page.locator("[data-reviews-badge], iframe[src*=google]").count()) === 0, "third-party widget before a tap");
+    await page.getByRole("button", { name: "Toon Google-reviews" }).first().click();
+    assert((await page.locator('[data-reviews-badge="18acda436031150bd03607a064c"]').count()) === 1, "review carousel missing after the tap");
   });
 
   await check("kiyoh: review links on home and contact, feed key never in the page", async () => {

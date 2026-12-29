@@ -191,6 +191,25 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .article :is(th, td) {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .article th,
+  .article td:first-child {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
   .article > :first-child {
     margin-top: 0;
   }

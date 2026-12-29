@@ -183,12 +183,12 @@ export async function SiteFooter() {
             )}{" "}
             {/* One running paragraph, no blank line in between (client request 2026-10-21). */}
             {t("Gebruik van onze website en/of onze (digitale) diensten betekent dat je onze ", "By using our website and/or our (digital) services you accept our ")}
-            <a href={site.legal.terms} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent-light">
-              {t("algemene voorwaarden", "terms and conditions")}
+            <a href={site.legal.terms} hrefLang="nl" className="underline underline-offset-4 hover:text-accent-light">
+              {t("algemene voorwaarden", "terms and conditions (Dutch)")}
             </a>
             {t(" en ", " and ")}
-            <a href={site.legal.privacy} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent-light">
-              {t("privacy policy", "privacy policy")}
+            <a href={site.legal.privacy} hrefLang="nl" className="underline underline-offset-4 hover:text-accent-light">
+              {t("privacyverklaring", "privacy statement (Dutch)")}
             </a>
             {t(" accepteert.", ".")}
           {/* Open Icecat licence (Open Content License): copyright notice, warranty disclaimer and a copy of the licence. */}

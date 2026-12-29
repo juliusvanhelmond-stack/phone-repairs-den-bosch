@@ -71,7 +71,7 @@ The term "waterproof" can be somewhat misleading when it comes to smartphones. M
 **What to do with moisture damage?**\
 Prevention remains the best advice: keep your smartphone away from liquids and steam as much as possible. Has your device got wet after all? Switch it off straight away, dry the outside well, do not charge it and contact us immediately. The faster we professionally remove the liquid, the greater the chance of full recovery.
 
-Apple, for example, says this about the [iPhone 17 Pro](/reparaties/apple/iphone-17-pro) and [iPhone 17 Pro Max](/reparaties/apple/iphone-18-pro-max):
+Apple, for example, says this about the [iPhone 17 Pro](/reparaties/apple/iphone-17-pro) and [iPhone 17 Pro Max](/reparaties/apple/iphone-17-pro-max):
 
 *iPhone 17 Pro and iPhone 18 Pro Max are splash, water and dust resistant and meet the IP68 rating under IEC standard 60529 (up to 30 minutes and 2 metres deep, tested under controlled conditions). Splash, water and dust resistance may decrease over time as a result of normal wear. Do not attempt to charge a wet iPhone. Refer to the user guide for cleaning and drying instructions. Liquid damage is not covered by the warranty.*
 

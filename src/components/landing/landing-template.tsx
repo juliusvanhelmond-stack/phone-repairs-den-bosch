@@ -392,7 +392,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-1 font-medium text-accent-strong hover:underline"
         >
-          {t("Bekijk de algemene voorwaarden (PDF)", "View the terms and conditions (PDF, Dutch)")}
+          {t("Bekijk de algemene voorwaarden", "View the terms and conditions (Dutch)")}
           <ArrowUpRight className="size-4" aria-hidden />
         </a>
       )}
