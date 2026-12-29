@@ -197,7 +197,7 @@ if (!wa || !href) return null;
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? t("WhatsApp-venster sluiten", "Close WhatsApp window") : wa.title}
+        aria-label={open ? t("WhatsApp-venster sluiten", "Close WhatsApp window") : `${t("Hulp nodig? Afspraak maken?", "Need help? Book an appointment?")} ${wa.title}`}
         onClick={() => {
           if (open) return close(false);
           setOpen(true);

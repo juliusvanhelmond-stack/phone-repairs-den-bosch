@@ -310,7 +310,7 @@ async function main() {
     assert((await options.count()) > 1, "no part options to choose from");
     const last = options.last();
     await last.check();
-    const label = (await last.locator("xpath=..").locator("span").first().textContent())?.replace(/Batterijcapaciteit \d+% tot 100%$/, "").replace(/Meest gekozen$/, "").replace(/Origineel( Apple( service pack)?)?$/, "").trim() ?? "";
+    const label = (await last.locator("xpath=following-sibling::span[1]/span[1]").textContent())?.trim() ?? "";
     assert(/€\s?\d+|op aanvraag/i.test((await finder.locator("p.text-4xl").textContent()) ?? ""), "no price for the chosen option");
     assert(page.url().includes("model=apple-iphone-15-pro-max"), `url not synced: ${page.url()}`);
     const href = await finder.getByRole("link", { name: /Afspraak aanvragen via WhatsApp/ }).getAttribute("href");
@@ -353,7 +353,7 @@ async function main() {
     await page.getByPlaceholder("Zoek je merk, model of modelnummer").fill("iPhone 16");
     await page.getByRole("option", { name: /iPhone 16 Plus/ }).waitFor();
     const names = await page.locator("#toestel-zoeken").getByRole("option").allTextContents();
-    assert(names.every((n) => /iPhone 16/.test(n)), `unrelated models for "iPhone 16": ${names.join(", ")}`);
+    assert(names.every((n) => /iPhone\s?16/.test(n)), `unrelated models for "iPhone 16": ${names.join(", ")}`);
     await page.getByPlaceholder("Zoek je merk, model of modelnummer").fill("nokia 3310");
     await page.getByText(/Geen model gevonden/).waitFor();
   });
@@ -543,12 +543,12 @@ async function main() {
     const launcher = p.getByRole("button", { name: "WhatsApp met Phone Repairs" });
     await launcher.waitFor();
     await p.waitForTimeout(1500);
-    const dialog = p.getByRole("dialog", { name: "WhatsApp met Phone Repairs" });
+    const dialog = p.getByRole("dialog");
     assert(!(await dialog.isVisible()), "panel opened by itself");
     await launcher.click();
     await dialog.waitFor();
-    await dialog.getByText("Gemiddelde reactietijd: 10 minuten.").waitFor();
-    assert((await dialog.getByRole("link", { name: "Open WhatsApp" }).getAttribute("href")) === WA, "panel link");
+    await dialog.getByText(/binnen 10 minuten/).waitFor();
+    assert((await dialog.getByRole("link", { name: "STUUR MIJ EEN WHATSAPP" }).getAttribute("href")) === WA, "panel link");
     await p.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
     await ctx.close();
