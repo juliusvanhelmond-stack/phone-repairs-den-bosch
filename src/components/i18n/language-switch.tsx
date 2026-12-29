@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useId } from "react";
-import { useI18n } from "@/components/i18n/locale-provider";
+import { useAreaPaths, useI18n } from "@/components/i18n/locale-provider";
 import { localizePath, parsePublicPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +46,10 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
   const { locale } = useI18n();
   const pathname = usePathname();
   const target = locale === "nl" ? "en" : "nl";
-  const href = localizePath(parsePublicPath(pathname).nlPath, target);
+  const { nlPath } = parsePublicPath(pathname);
+  // Area pages are Dutch only: link straight to where the English URL would redirect (no 301 in between).
+  const toServiceArea = useAreaPaths().includes(nlPath) && target === "en";
+  const href = localizePath(toServiceArea ? "/werkgebied" : nlPath, target);
   const chip = "inline-flex h-8 flex-1 items-center justify-center gap-2 rounded-full px-2 text-sm font-medium md:h-9 md:px-3";
   const current = (
     <span aria-current="true" className={cn(chip, "text-ink ring-1 ring-line max-sm:hidden")}>

@@ -16,6 +16,7 @@ import { Squircles } from "@/components/theme/squircles";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { JsonLd } from "@/components/ui/json-ld";
 import { locales, translator } from "@/lib/i18n";
+import { landingPages } from "@/lib/catalog";
 import { getLocale } from "@/lib/i18n-server";
 import { localBusinessJsonLd, TITLE_SUFFIX, websiteJsonLd } from "@/lib/seo";
 import { allowIndexing, site } from "@/lib/site";
@@ -63,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <ThemeScript />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <LocaleProvider locale={locale}>
+        <LocaleProvider locale={locale} areaPaths={landingPages.filter((p) => p.kind === "area").map((p) => p.path)}>
           <a
             href="#inhoud"
             className="sr-only z-[60] rounded-full bg-night px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
