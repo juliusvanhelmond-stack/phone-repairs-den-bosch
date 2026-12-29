@@ -12,11 +12,15 @@ import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
+  const places = areasByPlace()
+    .filter((g) => g.placeKind === "plaats")
+    .map((g) => g.place);
+  const list = (and: string) => `${places.slice(0, 5).join(", ")} ${and} ${t("meer", "more")}`;
   return pageMetadata({
-    title: t("iPhone reparatie Den Bosch en omgeving", "iPhone repair in Den Bosch and surroundings"),
+    title: t("Telefoonreparatie in Den Bosch en omgeving", "Phone repair in Den Bosch and surroundings"),
     description: t(
-      "iPhone of andere telefoon kapot? Phone Repairs in Den Bosch repareert op afspraak voor Rosmalen, Vught, Oss, Waalwijk en alle plaatsen tot zo'n 30 km.",
-      "Phone Repairs in Den Bosch repairs iPhones and other phones by appointment for Rosmalen, Vught, Oss, Waalwijk and every town within about 30 km.",
+      `Phone Repairs zit in Den Bosch en repareert ook voor klanten uit ${list("en")}. Op afspraak.`,
+      `Phone Repairs is in Den Bosch and also repairs for customers from ${list("and")}. By appointment.`,
     ),
     path: "/werkgebied",
     locale,
