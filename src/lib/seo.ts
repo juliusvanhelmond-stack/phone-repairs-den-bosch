@@ -1,3 +1,4 @@
+import { getKiyohSummary } from "@/lib/kiyoh";
 import type { Metadata } from "next";
 import type { FaqItem } from "@/types/content";
 import { localeTag, localizePath, type Locale } from "@/lib/i18n";
@@ -159,6 +160,16 @@ export function faqJsonLd(items: FaqItem[]) {
   };
 }
 
+/**
+ * Kiyoh score for the stars in Google (client request 2026-12-29). Same numbers as the badge on the
+ * page, never typed in. Google's guidelines do not allow a shop to mark up its own score; the client
+ * chose this knowing that. Remove this function to undo.
+ */
+function kiyohRating() {
+  const k = getKiyohSummary();
+  return k?.count ? { "@type": "AggregateRating", ratingValue: k.score, bestRating: 10, worstRating: 1, reviewCount: k.count } : null;
+}
+
 /** Service schema; offers are only included for verified prices. */
 export function serviceJsonLd({
   name,
@@ -169,9 +180,11 @@ export function serviceJsonLd({
   path: string;
   offers: { name: string; price: number }[];
 }) {
+  const rating = kiyohRating();
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
+    // Google only shows stars for some types, hence Product next to Service.
+    ...(rating ? { "@type": ["Product", "Service"], aggregateRating: rating, image: absoluteUrl(OG_IMAGE) } : { "@type": "Service" }),
     name,
     url: absoluteUrl(path),
     provider: { "@id": absoluteUrl("/#business") },
