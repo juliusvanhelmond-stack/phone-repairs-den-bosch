@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Link } from "@/components/i18n/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DemoNote } from "@/components/devices/demo-note";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
 import { blogPath, blogPosts, getBlogPost, hasEnglishBody, localizeBlog } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
-import { localizePath } from "@/lib/i18n";
+import { localeTag, localizePath } from "@/lib/i18n";
+import { blogPriceBlock } from "@/lib/blog-repairs";
+import { PriceTable } from "@/components/repairs/price-table";
 import { articleJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
 import { embedVideos } from "@/lib/video-embed";
@@ -50,6 +52,9 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
   const found = getBlogPost((await params).slug);
   if (!found) notFound();
   const post = localizeBlog(found, locale);
+  // One fitting price block; posts with their own price list already have one.
+  const block = post.priceList ? null : blogPriceBlock(found.title, locale);
+  const date = (iso: string) => new Date(iso).toLocaleDateString(localeTag[locale], { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <>
@@ -61,7 +66,22 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
         ]}
         eyebrow="Blog"
         title={post.title}
-        intro={post.excerpt}
+        intro={
+          <>
+            {post.excerpt}
+            <span className="mt-4 block text-base">
+              {t("Door ", "By ")}
+              <Link href="/over-ons" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+                Martijn
+              </Link>
+              {t(", reparateur", ", repair technician")}
+              {post.publishedAt && <> · <time dateTime={post.publishedAt}>{date(post.publishedAt)}</time></>}
+              {post.updatedAt && post.publishedAt && post.updatedAt > post.publishedAt && (
+                <> · {t("bijgewerkt op ", "updated on ")}<time dateTime={post.updatedAt}>{date(post.updatedAt)}</time></>
+              )}
+            </span>
+          </>
+        }
         aside={
           POST_ICONS[post.slug] && (
             <div className="tone-light mx-auto grid size-40 place-items-center rounded-[var(--radius-panel)] bg-white p-4 shadow-[var(--shadow-lift)] sm:size-48 lg:size-56">
@@ -99,6 +119,19 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
             </>
           )}
           {post.priceList && <BlogPriceList list={post.priceList} className="mt-12" />}
+          {block && (
+            <PriceTable
+              className="mt-12"
+              title={block.title}
+              rows={block.rows}
+              footer={
+                <Link href={block.more.href} className="inline-flex items-center gap-1.5 font-medium text-accent-strong hover:text-accent">
+                  {block.more.label}
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              }
+            />
+          )}
           <Link href="/blog-post" className="mt-12 inline-flex items-center gap-2 font-medium text-accent-strong hover:text-accent">
             <ArrowLeft className="size-4" aria-hidden />
             {t("Alle berichten", "All posts")}

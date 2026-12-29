@@ -40,11 +40,15 @@ export function AccordionContent({
   ...props
 }: ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
+    // Always in the HTML, so search engines and AI assistants can read the closed answers too (2026-12-29).
     <AccordionPrimitive.Content
-      className="overflow-hidden data-[state=closed]:animate-[collapse_0.25s_ease-out] data-[state=open]:animate-[expand_0.3s_ease-out]"
+      forceMount
+      className="grid transition-[grid-template-rows,visibility] duration-300 ease-out data-[state=closed]:invisible data-[state=closed]:grid-rows-[0fr] data-[state=open]:grid-rows-[1fr] motion-reduce:transition-none noscript:data-[state=closed]:visible noscript:data-[state=closed]:grid-rows-[1fr]"
       {...props}
     >
-      <div className={cn("max-w-2xl pb-6 text-[0.975rem] leading-relaxed text-muted", className)}>{children}</div>
+      <div className="min-h-0 overflow-hidden">
+        <div className={cn("max-w-2xl pb-6 text-[0.975rem] leading-relaxed text-muted", className)}>{children}</div>
+      </div>
     </AccordionPrimitive.Content>
   );
 }

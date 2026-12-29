@@ -31,8 +31,8 @@ function entries(path: string, priority: number, lastModified?: string): Metadat
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPaths.flatMap((p) => entries(p, p === "/" ? 1 : 0.7)),
-    ...brands.flatMap((b) => entries(brandPath(b.id), 0.8)),
-    ...repairs.flatMap((r) => entries(repairPath(r.slug), 0.8)),
+    // Brands and repairs whose page is one of the pages below (Nintendo Switch, water damage) are listed there.
+    ...[...brands.map((b) => brandPath(b.id)), ...repairs.map((r) => repairPath(r.slug))].filter((p) => /^\/reparaties?\//.test(p)).flatMap((p) => entries(p, 0.8)),
     // No date for devices: the CMS does not keep one, and the old WordPress date is wrong after a price change.
     ...devices.flatMap((d) => entries(devicePath(d), 0.6)),
     ...landingPages.flatMap((p) => entries(p.path, 0.6)),

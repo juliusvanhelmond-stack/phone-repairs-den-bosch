@@ -9,6 +9,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 import { DemoNote } from "@/components/devices/demo-note";
 import { DeviceCard } from "@/components/devices/device-card";
+import { ModelTiles } from "@/components/devices/model-tiles";
 import { FinalCta } from "@/components/home/final-cta";
 import { Location } from "@/components/home/location";
 import { Trust } from "@/components/home/trust";
@@ -22,6 +23,7 @@ import type { Crumb } from "@/components/ui/breadcrumbs";
 import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath } from "@/lib/catalog";
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
+import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
@@ -68,10 +70,6 @@ export function landingCrumbs(page: LandingPage, t: Translate): Crumb[] {
 }
 
 function focusDevices(page: LandingPage, t: Translate): { title: string; devices: DeviceModel[] } | null {
-  // The Nintendo Switch page lists the Switch models with their price lists (client request, 2026-10-16).
-  if (page.path === "/nintendo-switch-reparatie") {
-    return { title: t("Kies je Nintendo Switch", "Choose your Nintendo Switch"), devices: devicesForBrand("nintendo") };
-  }
   switch (page.focus) {
     case undefined:
       return null;
@@ -146,6 +144,16 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         </DemoNote>
       </PageIntro>
 
+      {/* The Switch page is the brand page too (2026-12-29): models and prices first, then the text. */}
+      {page.path === SWITCH_PAGE && (
+        <section id="modellen" className="pt-10 lg:pt-14">
+          <div className="container-page">
+            <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
+            <ModelTiles devices={devicesForBrand("nintendo")} />
+          </div>
+        </section>
+      )}
+
       {page.sections.length > 0 && (
         <section className="py-10 lg:py-14">
           <div className="container-page grid gap-3 md:grid-cols-2">
@@ -207,8 +215,11 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
                 </li>
               ))}
             </ul>
-            <Link href="/reparaties" className="mt-8 inline-flex items-center gap-2 font-medium text-accent-strong hover:text-accent">
-              {t("Alle toestellen", "All devices")}
+            <Link
+              href={page.focus === "iphone" ? APPLE_PAGES.smartphone : page.focus === "ipad" ? APPLE_PAGES.tablet : "/reparaties"}
+              className="mt-8 inline-flex items-center gap-2 font-medium text-accent-strong hover:text-accent"
+            >
+              {page.focus === "iphone" ? t("Alle iPhones en prijzen", "All iPhones and prices") : page.focus === "ipad" ? t("Alle iPads en prijzen", "All iPads and prices") : t("Alle toestellen", "All devices")}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
@@ -270,7 +281,7 @@ const linkTerms = (text: string) =>
       )
     : checkmarks(text);
 
-function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
+export function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
   const after = section.image?.after && section.image.after <= section.intro.length ? section.image.after : undefined;
   const image = section.image && (
         <a href={section.image.src} target="_blank" rel="noopener" className={`mx-auto mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>

@@ -1,14 +1,25 @@
+import { Fragment } from "react";
+import { Link } from "@/components/i18n/link";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { DeviceFinder } from "@/components/devices/device-finder";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { brandLabel, brands, categories, localizeCategory, localizeRepair, repairs } from "@/lib/catalog";
+import { brandLabel, brands, categories, devicePath, localizeCategory, localizeRepair, repairs } from "@/lib/catalog";
+import { exampleModel, popularPrices } from "@/lib/price-lines";
 import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
 import { Aura } from "@/components/ui/aura";
 
 export async function FinderSection() {
   const { locale, t } = await getI18n();
+  // Three real prices under the finder, from the price lists (2026-12-29).
+  const screens = popularPrices("scherm-vervangen", locale);
+  const iphone = exampleModel(screens.map((m) => m.device));
+  const examples = [
+    screens.find((m) => m.device === iphone),
+    popularPrices("batterij-vervangen", locale).find((m) => m.device !== iphone && m.device.brandId === "apple"),
+    screens.find((m) => m.device.brandId === "samsung"),
+  ].filter((m) => m !== undefined);
   return (
     <section id="toestel-zoeken" className="relative isolate lg:-scroll-mt-[4.5rem] overflow-hidden bg-mist py-10 lg:py-14">
       <Aura variant="center" />
@@ -49,6 +60,20 @@ export async function FinderSection() {
             }}
           />
         </Reveal>
+        {examples.length > 0 && (
+          <p className="mt-6 text-center text-sm leading-relaxed text-pretty text-muted">
+            {t("Bijvoorbeeld:", "For example:")}{" "}
+            {examples.map(({ device, line }, i) => (
+              <Fragment key={device.id}>
+                {i > 0 && ", "}
+                <Link href={`${devicePath(device)}#prijs-${line.repairId}`} className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+                  {`${device.name} ${line.label.toLowerCase()} ${line.price}`}
+                </Link>
+              </Fragment>
+            ))}
+            .
+          </p>
+        )}
       </div>
     </section>
   );

@@ -39,7 +39,10 @@ const ROUTES = [
   "/waterschade-reparatie-phone-repairs",
   "/verzekering",
   "/reparatie/scherm-vervangen",
-  "/reparatie/waterschade",
+  "/iphone-reparatie-den-bosch",
+  "/ipad-reparatie-den-bosch",
+  "/macbook-reparatie-den-bosch",
+  "/en/iphone-repair-den-bosch",
   "/werkwijze",
   "/over-ons",
   "/veelgestelde-vragen",
@@ -87,7 +90,14 @@ const REDIRECTS: [string, string][] = [
   ["/iphone-reparaties-oirschot/", "/telefoon-reparatie-oirschot"],
   // SEO audit HV Media (2026-10-13): old series and utility pages
   ["/pixel-9-serie/", "/reparaties/google"],
-  ["/iphone-16-serie/", "/reparaties/apple"],
+  ["/iphone-16-serie/", "/iphone-reparatie-den-bosch"],
+  ["/telefoon-reparatie-den-bosch/", "/iphone-reparatie-den-bosch"],
+  ["/ipad-air-reparatie/", "/ipad-reparatie-den-bosch"],
+  ["/macbook-pro-reparatie/", "/macbook-reparatie-den-bosch"],
+  ["/oppo-reparatie-den-bosch/", "/reparaties/oppo"],
+  ["/reparaties/nintendo", "/nintendo-switch-reparatie"],
+  ["/reparatie/waterschade", "/waterschade-reparatie-phone-repairs"],
+  ["/en/repair/water-damage", "/en/waterschade-reparatie-phone-repairs"],
   ["/telefoon-reparatie-eindhoven-2/", "/telefoon-reparatie-eindhoven"],
   // Dutch-only pages (HV Media, 2026-12-03): no English area pages or untranslated posts.
   ["/en/telefoon-reparatie-waalwijk", "/en/service-area"],
@@ -409,7 +419,7 @@ async function main() {
     await card.waitFor();
     assert((await card.getByRole("columnheader").count()) === 4 && (await card.getByRole("rowheader").count()) === 4, "table incomplete");
     assert(!/€/.test((await card.textContent()) ?? ""), "price in the comparison table");
-    assert((await card.getByRole("link").getAttribute("href")) === "/reparaties/apple#smartphone", "button target");
+    assert((await card.getByRole("link").getAttribute("href")) === "/iphone-reparatie-den-bosch", "button target");
   });
 
   await check("seo: server HTML has correct language links, one H1 and clean titles", async () => {

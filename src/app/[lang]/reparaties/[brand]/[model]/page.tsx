@@ -14,11 +14,9 @@ import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { ReviewsLink } from "@/components/contact/reviews-link";
 import { JsonLd } from "@/components/ui/json-ld";
 import {
-  brandPath,
+  linePath,
   devicePath,
   devices,
-  faqs,
-  localizeFaq,
   localizeRepair,
   generalWarranty,
   brandLabel,
@@ -31,6 +29,7 @@ import {
 import { PaymentFact } from "@/components/ui/payment-methods";
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath, type Translate } from "@/lib/i18n";
+import { deviceQuestions } from "@/lib/price-lines";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { translateLabel } from "@/lib/translate-label";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
@@ -105,15 +104,12 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
 
   const repairs = repairsForDevice(device).map((r) => localizeRepair(r, locale));
   const related = relatedDevices(device);
-  const repairIds = new Set(repairs.map((r) => r.id));
-  const deviceFaqs = faqs
-    .filter((f) => f.repairIds.length === 0 || f.repairIds.some((id) => repairIds.has(id)))
-    .slice(0, 6)
-    .map((f) => localizeFaq(f, locale));
   const priceList = getPriceList(device.id);
   // Each published row with an amount is an Offer, under its label in the page's language.
   const offers = (priceList?.rows ?? []).flatMap((r) => (r.amount === null ? [] : [{ name: translateLabel(r.label, locale), price: r.amount }]));
   const fullName = device.name.startsWith(brand.name) || brand.id === "apple" ? device.name : `${brand.name} ${device.name}`;
+  // Three questions from this model's own price list; the general ones have their own page.
+  const deviceFaqs = deviceQuestions(device, device.name, locale);
   const wide = device.art === "laptop";
   const medium = device.art.startsWith("tablet") || device.art === "phone-foldable";
 
@@ -124,7 +120,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
           { name: t("Reparaties", "Repairs"), href: "/reparaties" },
           {
             name: brandLabel(brand.id, device.categoryId),
-            href: brand.id === "apple" ? `${brandPath(brand.id)}#${device.categoryId}` : brandPath(brand.id),
+            href: linePath(brand.id, device.categoryId),
           },
           { name: device.name, href: devicePath(device) },
         ]}
@@ -251,7 +247,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
         </section>
       )}
 
-      <Faq items={deviceFaqs} title={t(`Vragen over je ${device.name}`, `Questions about your ${device.name}`)} />
+      {deviceFaqs.length > 0 && <Faq items={deviceFaqs} title={t(`Vragen over je ${device.name}`, `Questions about your ${device.name}`)} />}
       <div className="pt-10 lg:pt-14">
         <FinalCta
           title={t(`Je ${device.name} laten repareren?`, `Have your ${device.name} repaired?`)}

@@ -4,7 +4,7 @@ import { MarqueeSpeed } from "@/components/home/marquee-speed";
 import { BrandMark } from "@/components/devices/brand-mark";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { Link } from "@/components/i18n/link";
-import { brandLabel, brandPath, brands } from "@/lib/catalog";
+import { brandLabel, brandPath, brands, linePath } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 
 /**
@@ -79,7 +79,7 @@ export async function Clients() {
             key: `apple-${c}`,
             id: apple.id,
             name: brandLabel(apple.id, c),
-            href: `${brandPath(apple.id)}#${c}`,
+            href: linePath(apple.id, c),
           })),
       ]
     : [];

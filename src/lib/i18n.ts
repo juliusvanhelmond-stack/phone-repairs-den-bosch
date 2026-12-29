@@ -27,6 +27,9 @@ const topLevel: Record<string, string> = {
   werkgebied: "service-area",
   "blog-post": "blog",
   accessoires: "accessories",
+  "iphone-reparatie-den-bosch": "iphone-repair-den-bosch",
+  "ipad-reparatie-den-bosch": "ipad-repair-den-bosch",
+  "macbook-reparatie-den-bosch": "macbook-repair-den-bosch",
 };
 
 /** Second segment under a translated first segment, Dutch → English. */

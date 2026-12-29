@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { LandingTemplate } from "@/components/landing/landing-template";
 import { DataRecoveryForm } from "@/components/partners/data-recovery-form";
 import { TradeIn } from "@/components/partners/trade-in";
-import { getLandingPage, localizeLanding, landingPages } from "@/lib/catalog";
+import { Faq } from "@/components/home/faq";
+import { faqs, getLandingPage, localizeFaq, localizeLanding, landingPages } from "@/lib/catalog";
+import { WATER_PAGE } from "@/lib/moved-paths";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getLocale } from "@/lib/i18n-server";
 import { localizePath } from "@/lib/i18n";
@@ -31,8 +33,16 @@ export default async function LandingRoute({ params }: PageProps<"/[lang]/[page]
   const page = getLandingPage(`/${(await params).page}`);
   if (!page || page.path.split("/").length !== 2) notFound();
   // Partner blocks of the current site (client, e-mail 2026-10-14).
-  const extra = page.id === "data-recovery" ? <DataRecoveryForm /> : page.id === "pre-owned-toestellen" ? <TradeIn /> : null;
   const locale = await getLocale();
+  const extra =
+    page.id === "data-recovery" ? (
+      <DataRecoveryForm />
+    ) : page.id === "pre-owned-toestellen" ? (
+      <TradeIn />
+    ) : page.path === WATER_PAGE ? (
+      // The questions of the former water damage repair page (merged 2026-12-29).
+      <Faq items={faqs.filter((f) => f.repairIds.includes("waterschade") && f.repairIds.length <= 2).map((f) => localizeFaq(f, locale))} />
+    ) : null;
   return (
     <>
       <LandingTemplate page={page}>{extra}</LandingTemplate>

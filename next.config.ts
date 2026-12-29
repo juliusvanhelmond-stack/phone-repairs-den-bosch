@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveLegacyTarget } from "./src/lib/legacy-targets";
+import { locales, localizePath } from "./src/lib/i18n";
+import { MOVED } from "./src/lib/moved-paths";
 import { staticPaths } from "./src/lib/routes";
 
 type InventoryRecord = { url: string; targetPath: string | null; redirect: boolean };
@@ -78,7 +80,11 @@ const nextConfig: NextConfig = {
         destination: "/keystatic/branch/claude%2Fvigilant-archimedes-gadg6d/:path*",
         permanent: false,
       },
-      { source: "/oppporeparatiedenbosch", destination: "/oppo-reparatie-den-bosch", permanent: true },{ source: "/en/oppporeparatiedenbosch", destination: "/en/oppo-reparatie-den-bosch", permanent: true },{ source: "/en/repairs/oneplus/:model(oneplus-nord|oneplus-nord-(?:2|2t|3|ce|ce2|ce2-lite|ce3-lite|ce4-lite|n10|n100))", destination: "/en/repairs/oneplus", statusCode: 301 },
+      // One page per subject (client's choice 2026-12-29), both languages, with or without the old trailing slash.
+      ...Object.entries(MOVED).flatMap(([from, to]) =>
+        locales.map((l) => ({ source: `${localizePath(from, l)}{/}?`, destination: localizePath(to, l), statusCode: 301 as const })),
+      ),
+      { source: "/en/repairs/oneplus/:model(oneplus-nord|oneplus-nord-(?:2|2t|3|ce|ce2|ce2-lite|ce3-lite|ce4-lite|n10|n100))", destination: "/en/repairs/oneplus", statusCode: 301 },
       ...legacyRedirects(),
     ];
   },

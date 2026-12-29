@@ -43,7 +43,7 @@ export function ScreenComparison({ rows: [head, ...rows], label, button }: { row
           ))}
         </tbody>
       </table>
-      <Link href="/reparaties/apple#smartphone" className={cn(buttonVariants({ size: "lg" }), "mt-5 h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-center text-base font-semibold text-balance sm:text-lg")}>
+      <Link href="/iphone-reparatie-den-bosch" className={cn(buttonVariants({ size: "lg" }), "mt-5 h-auto min-h-14 w-full whitespace-normal px-3 py-3 text-center text-base font-semibold text-balance sm:text-lg")}>
         {button}
         <ArrowRight aria-hidden />
       </Link>

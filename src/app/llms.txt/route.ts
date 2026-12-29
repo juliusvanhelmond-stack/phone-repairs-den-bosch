@@ -1,4 +1,4 @@
-import { brandLabel, brands } from "@/lib/catalog";
+import { brandEntries } from "@/lib/catalog";
 import { getGoogleSummary } from "@/lib/google-reviews";
 import { getKiyohSummary } from "@/lib/kiyoh";
 import { absoluteUrl } from "@/lib/seo";
@@ -52,7 +52,7 @@ ${link("Warranty terms", "/garantie")}
 
 ## Brands
 
-${brands.map((b) => link(b.id === "apple" ? "iPhone, iPad and MacBook" : brandLabel(b.id), `/reparaties/${b.id}`)).join("\n")}
+${brandEntries().map((b) => link(b.label, b.href)).join("\n")}
 ${link("Rare and less common brands", "/bijzondere-merken-reparatie")}
 
 ## Repairs
@@ -62,7 +62,7 @@ ${link("Battery replacement", "/reparatie/batterij-vervangen")}
 ${link("Charging port repair", "/reparatie/oplaadpoort-repareren")}
 ${link("Back cover replacement", "/reparatie/achterkant-vervangen")}
 ${link("Camera repair", "/reparatie/camera-repareren")}
-${link("Water damage repair", "/reparatie/waterschade")}
+${link("Water damage repair", "/waterschade-reparatie-phone-repairs")}
 ${link("Motherboard repair", "/moederbord-reparatie-den-bosch")}
 ${link("Data recovery (no cure, no pay)", "/data-recovery")}
 ${link("Nintendo Switch repair", "/nintendo-switch-reparatie")}
