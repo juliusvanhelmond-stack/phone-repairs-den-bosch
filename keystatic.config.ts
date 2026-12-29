@@ -516,7 +516,7 @@ export default config({
           fields.object({
             heading: fields.text({ label: "Kop", validation: { isRequired: true } }),
             intro: lines("Alinea's vóór de lijst"),
-            bullets: lines("Opsommingstekens", "Begin een regel met ✕ voor een rood kruisje in plaats van een vinkje."),
+            bullets: lines("Opsommingstekens", "Begin een regel met ✕ voor een rood kruisje in plaats van een vinkje. Elke regel als \"naam | a | b | c\" wordt een vergelijkingstabel; de eerste regel bevat de kolomkoppen."),
             steps: lines("Genummerde stappen"),
             prices: fields.array(
               fields.object({

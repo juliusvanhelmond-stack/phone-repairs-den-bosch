@@ -1470,10 +1470,25 @@
       },
       "sections": [
         {
+          "heading": "Which screen suits you?",
+          "intro": [
+            "For iPhone screen repairs you can, depending on your model, choose from three screen qualities."
+          ],
+          "body": [],
+          "bullets": [
+            "Quality | Original Apple service pack | Original Apple pulled | Premium Soft OLED",
+            "What is it? | New Apple screen in the factory packaging | Apple screen from a dismantled iPhone | High-quality alternative, not made by Apple",
+            "What your iPhone shows | Genuine | Used | Unknown",
+            "Can be calibrated (from iPhone 12) | Yes | Yes | No",
+            "Choose this if you want | a new, original screen | an original for less money | the lowest price"
+          ],
+          "steps": [],
+          "prices": []
+        },
+        {
           "heading": "We use original service pack parts",
           "intro": [
-            "We use original service pack parts, for all brands. Supplied to us directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
-            "For iPhone screen repairs you can, depending on your model, choose from three screen qualities:"
+            "We use original service pack parts, for all brands. Supplied to us directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question."
           ],
           "body": [
             "For iPhone battery replacements we offer three quality options in three price ranges:",
@@ -1481,11 +1496,7 @@
             "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
             "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%)."
           ],
-          "bullets": [
-            "Apple Service Pack screen: brand-new, original Apple parts that we buy directly from Apple. New from the factory packaging, with the quality you may expect from Apple.",
-            "Original pulled screen: original Apple parts that we carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price.",
-            "Premium Soft OLED screen: a high-quality, non-original alternative OLED screen."
-          ],
+          "bullets": [],
           "steps": [],
           "prices": []
         },

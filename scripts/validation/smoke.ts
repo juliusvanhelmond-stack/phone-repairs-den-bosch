@@ -397,6 +397,16 @@ async function main() {
     assert(await page.getByRole("heading", { name: "Wanneer geldt de garantie niet?" }).isVisible(), "missing exclusions");
   });
 
+  await check("screen comparison: table without prices, reached from iPhones with a choice of screens", async () => {
+    await page.goto(`${BASE}/reparaties/apple/iphone-15-pro`);
+    await page.getByRole("link", { name: "Welk scherm past bij jou?" }).click();
+    const card = page.locator("#schermen-vergelijken");
+    await card.waitFor();
+    assert((await card.getByRole("columnheader").count()) === 4 && (await card.getByRole("rowheader").count()) === 4, "table incomplete");
+    assert(!/€/.test((await card.textContent()) ?? ""), "price in the comparison table");
+    assert((await card.getByRole("link").getAttribute("href")) === "/reparaties/apple#smartphone", "button target");
+  });
+
   await check("seo: server HTML has correct language links, one H1 and clean titles", async () => {
     // Raw HTML as a crawler sees it (no JavaScript).
     const device = await (await fetch(BASE + "/reparaties/apple/iphone-15-pro")).text();

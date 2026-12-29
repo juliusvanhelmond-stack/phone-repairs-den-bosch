@@ -1,6 +1,7 @@
 import { CleaningPrices } from "@/components/repairs/cleaning-prices";
 import { WaterResistance } from "@/components/repairs/water-resistance";
 import { Outcomes } from "@/components/repairs/outcomes";
+import { ScreenComparison, comparisonRows } from "@/components/repairs/screen-comparison";
 import { motherboardBlock } from "@/components/repairs/motherboard";
 import { Link } from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
@@ -147,7 +148,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
               <Reveal
                 key={s.heading}
                 delay={i * 0.04}
-                className={page.sections.length === 1 || s.image ? "md:col-span-2" : undefined}
+                className={page.sections.length === 1 || s.image || comparisonRows(s.bullets) ? "md:col-span-2" : undefined}
               >
                 <SectionCard section={s} t={t} />
               </Reveal>
@@ -277,8 +278,10 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
   // Alleen een korte tekst boven een afbeelding wordt gecentreerd; secties met lijsten of veel tekst blijven links.
   const center = !!section.image && section.intro.length < 2 && !section.body.length && !section.bullets.length && !section.steps.length;
   const mentionsTerms = [...section.intro, ...section.body, ...section.bullets, ...section.steps].some((x) => TERMS.test(x));
+  const comparison = comparisonRows(section.bullets);
   return (
-    <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9">
+    // The id is the jump target of the screen block on the iPhone pages.
+    <div id={comparison ? "schermen-vergelijken" : undefined} className={`h-full rounded-[var(--radius-card)] bg-surface ring-1 ring-line lg:p-9 ${comparison ? "scroll-mt-24 p-5 sm:p-7" : "p-7"}`}>
       <h2 className={`text-title font-semibold text-ink ${center ? "text-center" : ""}`}>{section.heading}</h2>
       {section.intro.map((p, i) => (
         <Fragment key={p}>
@@ -301,6 +304,8 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
       )}
       {/waterdicht\?|waterproof/.test(section.heading) && section.bullets.length === 10 ? (
         <WaterResistance bullets={section.bullets} locale={t("nl", "en") as "nl" | "en"} />
+      ) : comparison ? (
+        <ScreenComparison rows={comparison} label={section.heading} button={t("Bekijk de prijs voor jouw iPhone", "See the price for your iPhone")} />
       ) : section.bullets.length > 0 && (
         <ul className="mt-5 space-y-2.5">
           {section.bullets.map((b) => {

@@ -39,9 +39,12 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
         const several = new Set(rows.flatMap((row) => (row.amount === null ? [] : [row.amount]))).size > 1;
         const wa = whatsappHref(whatsappMessage({ device: name, repair: r.name, locale }));
         // iPhone battery rows explain the battery replacement on its own page (mail 2026-10-19).
-        const explainer =
-          r.id === "batterij-vervangen" && device.brandId === "apple" && device.categoryId === "smartphone"
-            ? { href: "/iphone-batterij-vervanging", label: t("Uitleg over iPhone batterij vervanging", "About iPhone battery replacement") }
+        const battery = r.id === "batterij-vervangen" && device.brandId === "apple" && device.categoryId === "smartphone";
+        const explainer = battery
+          ? { href: "/iphone-batterij-vervanging", label: t("Uitleg over iPhone batterij vervanging", "About iPhone battery replacement") }
+          : // iPhones with a choice of screens point to the comparison table (client request 2026-12-29).
+            r.id === "scherm-vervangen" && rows.some((row) => row.softOled)
+            ? { href: "/originele-onderdelen-phone-repairs#schermen-vergelijken", label: t("Welk scherm past bij jou?", "Which screen suits you?") }
             : null;
         return (
           <section
@@ -58,7 +61,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                 </span>
                 <div>
                   <h3 id={`titel-${r.id}`} className="font-medium text-ink">
-                    <Link href={explainer?.href ?? repairPath(r.slug)} className="hover:text-accent">
+                    <Link href={battery ? "/iphone-batterij-vervanging" : repairPath(r.slug)} className="hover:text-accent">
                       {r.name}
                     </Link>{" "}
                     {name}
