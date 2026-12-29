@@ -14,11 +14,14 @@
   "prices": [
     {
       "label": "Scherm vervangen",
-      "price": "€250,-",
+      "price": "€325,-",
       "repairId": "scherm-vervangen",
       "popular": false,
-      "original": false,
+      "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -27,7 +30,10 @@
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -36,7 +42,10 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -45,7 +54,9 @@
       "repairId": "waterschade",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
       "links": []
     },
@@ -55,7 +66,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     }
   ],
