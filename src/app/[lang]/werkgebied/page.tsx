@@ -6,6 +6,7 @@ import { Location } from "@/components/home/location";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Reveal } from "@/components/motion/reveal";
 import { areasByPlace, localizeLanding } from "@/lib/catalog";
+import { nearbyPlaces } from "@/data/nearby-places";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 
@@ -29,6 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AreaIndexPage() {
   const { locale, t } = await getI18n();
   const groups = areasByPlace();
+  // Places without their own page are listed here once: a page per village would be a doorway page to Google.
+  const own = new Set(groups.map((g) => g.place));
   return (
     <>
       <PageIntro
@@ -75,6 +78,27 @@ export default async function AreaIndexPage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="pb-10 lg:pb-14">
+        <div className="container-page">
+          <div className="rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9">
+            <h2 className="text-title font-semibold text-ink">
+              {t("iPhone reparatie voor alle steden en dorpen rond Den Bosch", "iPhone repair for every town and village around Den Bosch")}
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted">
+              {t(
+                "Woon je in een van deze plaatsen? Je iPhone of andere telefoon laat je op afspraak repareren aan de Ploossche Hof in Den Bosch. Opsturen kan ook.",
+                "Do you live in one of these places? Have your iPhone or other phone repaired by appointment at Ploossche Hof in Den Bosch. Sending it in is possible too.",
+              )}
+            </p>
+            {nearbyPlaces.map((ring) => (
+              <div key={ring.max} className="mt-6">
+                <h3 className="font-semibold text-ink">{t(`Tot ongeveer ${ring.max} km hemelsbreed`, `Within about ${ring.max} km as the crow flies`)}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{ring.places.filter((p) => !own.has(p)).join(", ")}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
       <Location />
       <FinalCta />

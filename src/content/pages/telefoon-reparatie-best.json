@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-best",
+  "path": "/telefoon-reparatie-best",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Best",
+  "eyebrow": "Voor Best",
+  "intro": "iPhone repareren vanuit Best? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Best. Je komt op afspraak, met de auto of de trein.",
+  "seo": {
+    "title": "iPhone reparatie Best | Phone Repairs",
+    "description": "iPhone repareren vanuit Best? Op afspraak bij Phone Repairs in Den Bosch, meestal binnen 30 minuten klaar."
+  },
+  "place": "Best",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Best",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Barst in je scherm, batterij die te snel leeg is of een camera die wazig blijft: je kijkt mee terwijl het wordt gemaakt. De meeste reparaties zijn binnen 30 minuten klaar."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Van Best naar Den Bosch",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Met de auto rijd je via de A2 in ongeveer 25 minuten naar de Ploossche Hof. Met de trein reis je van station Best naar 's-Hertogenbosch en neem je daar Arriva-lijn 6, die in onze straat stopt."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

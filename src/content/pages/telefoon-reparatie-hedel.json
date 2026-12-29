@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-hedel",
+  "path": "/telefoon-reparatie-hedel",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Hedel",
+  "eyebrow": "Voor Hedel",
+  "intro": "iPhone kapot in Hedel? Je bent er zo: Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Hedel.",
+  "seo": {
+    "title": "iPhone reparatie Hedel | Phone Repairs",
+    "description": "iPhone repareren vanuit Hedel? Ongeveer 10 minuten rijden naar Phone Repairs in Den Bosch. Op afspraak."
+  },
+  "place": "Hedel",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Hedel",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Vanuit Hedel is het maar een klein eind, ongeveer 8 kilometer. Handig als je even tussendoor je scherm of batterij wilt laten vervangen: meestal wacht je er op en ben je binnen een half uurtje klaar."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Afspraak en parkeren",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "App of bel 073 822 0013 en noem je model. Bij de Ploossche Hof parkeer je gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

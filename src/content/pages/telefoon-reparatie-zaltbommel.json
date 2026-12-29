@@ -4,15 +4,26 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Zaltbommel",
   "eyebrow": "Voor Zaltbommel",
-  "intro": "Kom je uit Zaltbommel of de rest van de Bommelerwaard en is je telefoon of tablet gevallen? Phone Repairs in Den Bosch repareert hem en helpt je met de papieren voor je verzekering.",
+  "intro": "Kom je uit Zaltbommel of de rest van de Bommelerwaard en is je iPhone, andere telefoon of tablet gevallen? Phone Repairs in Den Bosch repareert hem en helpt je met de papieren voor je verzekering.",
   "seo": {
     "title": "Telefoon reparatie Zaltbommel en verzekering | Phone Repairs",
     "description": "Telefoon gevallen in Zaltbommel? Reparatie in Den Bosch op afspraak, met kosteloos schaderapport of offerte voor je verzekering."
   },
   "place": "Zaltbommel",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Zaltbommel",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Voor een iPhone uit Zaltbommel vervangen we onder andere het scherm, de batterij, de oplaadpoort en de camera. Gaat de schade via je verzekering, vraag dan om het schaderapport of de offerte."
+      ],
+      "image": {}
+    },
     {
       "heading": "Schade door een val? Kijk naar je verzekering",
       "intro": [],

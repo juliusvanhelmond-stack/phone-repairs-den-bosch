@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-deil",
+  "path": "/telefoon-reparatie-deil",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Deil",
+  "eyebrow": "Voor Deil",
+  "intro": "iPhone repareren vanuit Deil? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Deil. Je komt op afspraak of je stuurt je toestel op.",
+  "seo": {
+    "title": "iPhone reparatie Deil | Phone Repairs",
+    "description": "iPhone repareren vanuit Deil? Via de A2 naar Phone Repairs in Den Bosch, of stuur je toestel op."
+  },
+  "place": "Deil",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Deil",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Scherm, batterij, oplaadpoort, camera of achterkant van je iPhone: noem je model bij de afspraak, dan weet je vooraf waar je aan toe bent. De meeste reparaties zijn binnen 30 minuten klaar."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Over de A2 of per post",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Met de auto ben je buiten de spits in ongeveer 20 minuten bij ons en parkeer je gratis. Kun je overdag niet weg, stuur je iPhone dan aangetekend op. Retour binnen Nederland kost € 12 via PostNL."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

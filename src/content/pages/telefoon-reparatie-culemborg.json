@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-culemborg",
+  "path": "/telefoon-reparatie-culemborg",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Culemborg",
+  "eyebrow": "Voor Culemborg",
+  "intro": "iPhone kapot in Culemborg? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Culemborg. Je kunt op afspraak langskomen of je toestel opsturen.",
+  "seo": {
+    "title": "iPhone reparatie Culemborg | Phone Repairs",
+    "description": "iPhone repareren vanuit Culemborg? Kom op afspraak naar Den Bosch of stuur je toestel op. Ook moederbordreparatie."
+  },
+  "place": "Culemborg",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Culemborg",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Vanuit Culemborg is opsturen vaak handig: verpak je iPhone stevig, verstuur hem aangetekend zonder hoesje of kabels en je krijgt hem verzekerd terug via PostNL. De retourzending binnen Nederland kost € 12."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Toch zelf langskomen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Via de A2 ben je met de auto in ongeveer 30 minuten bij ons en parkeer je gratis. Met de trein reis je naar station 's-Hertogenbosch en neem je daar Arriva-lijn 6. De meeste reparaties zijn binnen 30 minuten klaar."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

@@ -4,15 +4,26 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Schijndel",
   "eyebrow": "Voor Schijndel",
-  "intro": "Woon je in Schijndel (gemeente Meierijstad) en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Schijndel. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Schijndel (gemeente Meierijstad) en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Schijndel. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
     "title": "Telefoon reparatie Schijndel | Phone Repairs Den Bosch",
     "description": "Telefoon kapot in Schijndel? Phone Repairs in Den Bosch, zo'n 20 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
   },
   "place": "Schijndel",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Schijndel",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Heeft je iPhone een gebarsten scherm of haalt de batterij het einde van de dag niet meer? Vanuit Schijndel kom je op afspraak langs en meestal ga je binnen een half uurtje met een werkende telefoon weer naar huis. Bij je model zie je vooraf welke onderdelen er zijn en wat ze kosten."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],
