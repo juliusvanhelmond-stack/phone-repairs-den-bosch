@@ -2,17 +2,28 @@
   "id": "telefoon-reparatie-vlijmen",
   "path": "/telefoon-reparatie-vlijmen",
   "kind": "area",
-  "title": "Telefoon reparatie voor Vlijmen",
+  "title": "iPhone en telefoon reparatie voor Vlijmen",
   "eyebrow": "Voor Vlijmen",
-  "intro": "Woon je in Vlijmen (gemeente Heusden) en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Vlijmen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Vlijmen (gemeente Heusden) en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Vlijmen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
-    "title": "Telefoon reparatie Vlijmen | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Vlijmen? Phone Repairs in Den Bosch, zo'n 15 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "iPhone reparatie Vlijmen | Phone Repairs",
+    "description": "iPhone repareren vanuit Vlijmen? Op afspraak bij Phone Repairs in Den Bosch, zo'n 15 minuten rijden. Meekijken of opsturen kan."
   },
   "place": "Vlijmen",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Vlijmen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Vanuit Vlijmen of Haarsteeg ben je over de A59 snel bij ons. Gebarsten scherm of een batterij die het niet meer volhoudt: maak een afspraak en wacht er meestal gewoon op."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],

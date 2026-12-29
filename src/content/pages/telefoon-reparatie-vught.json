@@ -2,17 +2,28 @@
   "id": "telefoon-reparatie-vught",
   "path": "/telefoon-reparatie-vught",
   "kind": "area",
-  "title": "Telefoon reparatie voor Vught",
+  "title": "iPhone en telefoon reparatie voor Vught",
   "eyebrow": "Voor Vught",
-  "intro": "Telefoon in het water gevallen of koffie over je toetsenbord? Vanuit Vught is het ongeveer 15 tot 20 minuten rijden naar Phone Repairs aan de Ploossche Hof 13 in Den Bosch. Bij vocht telt elk uur.",
+  "intro": "iPhone repareren vanuit Vught? Het is ongeveer 15 tot 20 minuten rijden naar Phone Repairs aan de Ploossche Hof 13 in Den Bosch. Ook als je telefoon in het water is gevallen: bij vocht telt elk uur.",
   "seo": {
-    "title": "Waterschade telefoon Vught | Phone Repairs",
-    "description": "Waterschade aan je telefoon in Vught? Zet hem uit en kom op afspraak naar Phone Repairs in Den Bosch voor reiniging en onderzoek."
+    "title": "iPhone reparatie Vught | Phone Repairs",
+    "description": "iPhone repareren vanuit Vught? Scherm, batterij, camera of waterschade: op afspraak bij Phone Repairs in Den Bosch."
   },
   "place": "Vught",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Vughtenaren",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Voor een nieuw scherm of een nieuwe batterij hoef je vanuit Vught niet ver. De meeste reparaties zijn binnen 30 minuten klaar, dus je wacht er gewoon op en rijdt daarna weer terug. Je komt op afspraak en op een nieuw scherm krijg je 12 maanden garantie."
+      ],
+      "image": {}
+    },
     {
       "heading": "Eerst dit: zet je toestel uit",
       "intro": [],

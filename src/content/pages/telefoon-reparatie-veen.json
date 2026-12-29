@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-veen",
+  "path": "/telefoon-reparatie-veen",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Veen",
+  "eyebrow": "Voor Veen",
+  "intro": "iPhone repareren vanuit Veen of elders in Altena? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Veen. Je komt op afspraak of je stuurt je toestel op.",
+  "seo": {
+    "title": "iPhone reparatie Veen | Phone Repairs",
+    "description": "iPhone repareren vanuit Veen? Op afspraak in Den Bosch of per post. Ook moederbordreparatie en microsolderen."
+  },
+  "place": "Veen",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Veen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Een gewone schermreparatie of batterij is meestal binnen 30 minuten gedaan. Doet je iPhone helemaal niets meer, dan onderzoekt Martijn het moederbord onder de microscoop."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Komen of opsturen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Met de auto is het ongeveer een half uur naar Den Bosch. Opsturen kan ook: verpak je toestel stevig en verstuur het aangetekend. De retourzending binnen Nederland kost € 12."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

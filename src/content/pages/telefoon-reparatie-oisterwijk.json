@@ -2,17 +2,28 @@
   "id": "telefoon-reparatie-oisterwijk",
   "path": "/telefoon-reparatie-oisterwijk",
   "kind": "area",
-  "title": "Telefoon reparatie voor Oisterwijk",
+  "title": "iPhone en telefoon reparatie voor Oisterwijk",
   "eyebrow": "Voor Oisterwijk",
-  "intro": "Woon je in Oisterwijk en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Oisterwijk. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Oisterwijk en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Oisterwijk. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
-    "title": "Telefoon reparatie Oisterwijk | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Oisterwijk? Phone Repairs in Den Bosch, zo'n 30 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "iPhone reparatie Oisterwijk | Phone Repairs",
+    "description": "iPhone repareren vanuit Oisterwijk? Op afspraak bij Phone Repairs in Den Bosch, zo'n 30 minuten rijden. Meekijken of opsturen kan."
   },
   "place": "Oisterwijk",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Oisterwijk",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Rijd je vanuit Oisterwijk, dan wil je niet voor niets komen. Daarom werken we op afspraak: je iPhone-model staat genoteerd en de meeste reparaties zijn binnen 30 minuten klaar."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],

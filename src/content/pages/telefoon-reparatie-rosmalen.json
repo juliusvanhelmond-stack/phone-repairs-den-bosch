@@ -2,17 +2,28 @@
   "id": "telefoon-reparatie-rosmalen",
   "path": "/telefoon-reparatie-rosmalen",
   "kind": "area",
-  "title": "Telefoon reparatie voor Rosmalen",
+  "title": "iPhone en telefoon reparatie voor Rosmalen",
   "eyebrow": "Voor Rosmalen",
-  "intro": "Vanuit Rosmalen ben je zo bij ons. Phone Repairs zit aan de Ploossche Hof 13 in Den Bosch, ongeveer 4 kilometer rijden. Handig als je telefoonbatterij het opgeeft en je niet lang zonder toestel wilt.",
+  "intro": "iPhone repareren in de buurt van Rosmalen? Phone Repairs zit aan de Ploossche Hof 13 in Den Bosch, ongeveer 4 kilometer rijden. Handig als je scherm gebarsten is of je batterij het opgeeft en je niet lang zonder telefoon wilt.",
   "seo": {
-    "title": "Telefoon batterij vervangen bij Rosmalen | Phone Repairs",
-    "description": "Vanuit Rosmalen op 10 minuten: batterij of scherm vervangen op afspraak, meestal binnen 30 minuten, terwijl je wacht in Den Bosch."
+    "title": "iPhone reparatie Rosmalen | Phone Repairs",
+    "description": "iPhone repareren vanuit Rosmalen? Scherm, batterij, oplaadpoort of camera, op afspraak in Den Bosch, meestal binnen 30 minuten klaar."
   },
   "place": "Rosmalen",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Rosmalen: wat we doen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Een gebarsten scherm, een zwakke batterij, een oplaadpoort die niet meer werkt, een kapotte camera of achterkant: kom je uit Rosmalen, dan kun je er bij ons voor terecht. Een nieuwe camera of oplaadpoort in je iPhone is binnen een half uurtje klaar. Op een nieuw scherm krijg je 12 maanden garantie. Ook andere merken zoals Samsung repareren we."
+      ],
+      "image": {}
+    },
     {
       "heading": "Batterij snel leeg? Even langs vanuit Rosmalen",
       "intro": [],

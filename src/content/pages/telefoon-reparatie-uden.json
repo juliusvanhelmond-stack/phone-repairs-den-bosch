@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-uden",
+  "path": "/telefoon-reparatie-uden",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Uden",
+  "eyebrow": "Voor Uden",
+  "intro": "iPhone repareren vanuit Uden? Phone Repairs zit aan de Ploossche Hof 13 in Den Bosch, ongeveer 30 kilometer rijden. Er is geen winkel in Uden. Je komt op afspraak, zodat je de rit niet voor niets maakt.",
+  "seo": {
+    "title": "iPhone reparatie Uden | Phone Repairs",
+    "description": "iPhone repareren vanuit Uden? Scherm of batterij op afspraak in Den Bosch, meestal binnen 30 minuten klaar."
+  },
+  "place": "Uden",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Uden",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Noem bij je afspraak je iPhone-model en wat er stuk is. Scherm, batterij, oplaadpoort, camera of achterkant: wij vertellen je vooraf wat het kost, en meestal is het binnen 30 minuten gedaan."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Van Uden naar de Ploossche Hof",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Met de auto rijd je buiten de spits ongeveer een half uur en parkeer je gratis. Liever niet rijden? Stuur je toestel dan aangetekend op. De retourzending binnen Nederland kost € 12."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

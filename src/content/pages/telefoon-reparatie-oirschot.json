@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-oirschot",
+  "path": "/telefoon-reparatie-oirschot",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Oirschot",
+  "eyebrow": "Voor Oirschot",
+  "intro": "iPhone kapot in Oirschot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Oirschot. Je komt op afspraak langs of je stuurt je toestel op.",
+  "seo": {
+    "title": "iPhone reparatie Oirschot | Phone Repairs",
+    "description": "iPhone repareren vanuit Oirschot? Scherm of batterij op afspraak in Den Bosch, of stuur je toestel op."
+  },
+  "place": "Oirschot",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Oirschot",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Vanuit Oirschot wil je niet twee keer rijden. Geef bij je afspraak je iPhone-model en de klacht door. Een nieuw scherm of een nieuwe batterij is meestal binnen 30 minuten klaar, en op een nieuw scherm krijg je 12 maanden garantie."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Route vanuit Oirschot",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Het is ongeveer 30 kilometer, met de auto buiten de spits zo'n half uur. Bij ons parkeer je gratis voor de deur. Liever niet rijden? Verstuur je toestel aangetekend; de retourzending binnen Nederland kost € 12."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

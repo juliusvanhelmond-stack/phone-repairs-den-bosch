@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-ammerzoden",
+  "path": "/telefoon-reparatie-ammerzoden",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Ammerzoden",
+  "eyebrow": "Voor Ammerzoden",
+  "intro": "iPhone kapot in Ammerzoden? Net over de Maas: Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Ammerzoden.",
+  "seo": {
+    "title": "iPhone reparatie Ammerzoden | Phone Repairs",
+    "description": "iPhone repareren vanuit Ammerzoden? Scherm, batterij of waterschade, op afspraak bij Phone Repairs in Den Bosch."
+  },
+  "place": "Ammerzoden",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Ammerzoden",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Voor een iPhone met een kapot scherm, een zwakke batterij of een defecte oplaadpoort hoef je niet ver. Je maakt een afspraak, komt langs en neemt je telefoon meestal binnen een half uurtje weer mee."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Telefoon nat geworden?",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Zet hem uit, laad hem niet op en leg hem niet in rijst. Bel 073 822 0013 om zo snel mogelijk langs te komen. Het is ongeveer 12 kilometer, zo'n 20 minuten met de auto. Op waterschade zit geen garantie."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

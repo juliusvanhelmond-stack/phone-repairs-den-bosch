@@ -81,11 +81,11 @@ const REDIRECTS: [string, string][] = [
   ["/over-phone-repairs/", "/over-ons"],
   ["/afspraak-maken/", "/afspraak"],
   // Place pages merged by HV Media (2026-12-03): small places without their own page go to /werkgebied.
-  ["/iphone-reparaties-oirschot/", "/werkgebied"],
+  ["/iphone-reparaties-oirschot/", "/telefoon-reparatie-oirschot"],
   // SEO audit HV Media (2026-10-13): old series and utility pages
   ["/pixel-9-serie/", "/reparaties/google"],
   ["/iphone-16-serie/", "/reparaties/apple"],
-  ["/telefoon-reparatie-eindhoven-2/", "/werkgebied"],
+  ["/telefoon-reparatie-eindhoven-2/", "/telefoon-reparatie-eindhoven"],
   // Dutch-only pages (HV Media, 2026-12-03): no English area pages or untranslated posts.
   ["/en/telefoon-reparatie-waalwijk", "/en/service-area"],
   // Model renamed by the shop in the CMS (GT2 Pro → GT 8 Pro).

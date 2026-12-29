@@ -2,17 +2,28 @@
   "id": "telefoon-reparatie-veghel",
   "path": "/telefoon-reparatie-veghel",
   "kind": "area",
-  "title": "Telefoon reparatie voor Veghel",
+  "title": "iPhone en telefoon reparatie voor Veghel",
   "eyebrow": "Voor Veghel",
-  "intro": "Woon je in Veghel (gemeente Meierijstad) en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Veghel. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Veghel (gemeente Meierijstad) en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Veghel. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
-    "title": "Telefoon reparatie Veghel | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Veghel? Phone Repairs in Den Bosch, zo'n 25 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "iPhone reparatie Veghel | Phone Repairs",
+    "description": "iPhone repareren vanuit Veghel? Op afspraak bij Phone Repairs in Den Bosch, zo'n 25 minuten rijden. Meekijken of opsturen kan."
   },
   "place": "Veghel",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Veghel",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Rijd je vanuit Veghel over de N279, dan sta je in ongeveer 25 minuten bij ons. Kies vooraf je iPhone-model op de site, dan weet je wat een nieuw scherm of een nieuwe batterij kost voordat je in de auto stapt."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],

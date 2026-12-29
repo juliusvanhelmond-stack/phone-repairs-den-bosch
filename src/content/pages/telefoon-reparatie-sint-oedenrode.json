@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-sint-oedenrode",
+  "path": "/telefoon-reparatie-sint-oedenrode",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Sint-Oedenrode",
+  "eyebrow": "Voor Sint-Oedenrode",
+  "intro": "iPhone kapot in Sint-Oedenrode? Phone Repairs repareert hem aan de Ploossche Hof 13 in Den Bosch. Er is geen winkel in Sint-Oedenrode. Je komt op afspraak langs of je stuurt je toestel op.",
+  "seo": {
+    "title": "iPhone reparatie Sint-Oedenrode | Phone Repairs",
+    "description": "iPhone repareren vanuit Sint-Oedenrode? Scherm, batterij of waterschade, op afspraak bij Phone Repairs in Den Bosch."
+  },
+  "place": "Sint-Oedenrode",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Sint-Oedenrode",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Gebarsten scherm, lege batterij of een iPhone die niet meer oplaadt: de meeste reparaties zijn binnen 30 minuten klaar, dus je wacht er gewoon op. Op een nieuw scherm krijg je 12 maanden garantie."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Van Rooi naar Den Bosch",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Reken met de auto op ongeveer 25 tot 30 minuten. Je parkeert gratis voor de deur. Kom je met het openbaar vervoer, reis dan via station 's-Hertogenbosch en neem daar Arriva-lijn 6."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

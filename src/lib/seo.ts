@@ -93,7 +93,7 @@ export function localBusinessJsonLd() {
       ...(site.address.postalCode ? { postalCode: site.address.postalCode } : {}),
       addressCountry: site.address.country,
     },
-    areaServed: ["'s-Hertogenbosch", "Rosmalen"],
+    areaServed: ["'s-Hertogenbosch", "Rosmalen", "Vught", "Oss", "Waalwijk", "Schijndel", "Sint-Oedenrode", "Sint-Michielsgestel", "Veghel", "Uden", "Eindhoven", "Geldermalsen", "Culemborg", "Kerkdriel", "Boxtel", "Oirschot", "Best", "Ammerzoden", "Deil", "Hedel", "Veen", "Tilburg", "Vlijmen", "Nieuwkuijk", "Cromvoirt", "Drunen", "Helvoirt", "Oisterwijk", "Zaltbommel"],
     image: absoluteUrl(OG_IMAGE),
     ...(site.logo ? { logo: absoluteUrl(site.logo.src) } : {}),
     sameAs: site.socials.map((s) => s.url),

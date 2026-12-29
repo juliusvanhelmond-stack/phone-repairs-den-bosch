@@ -2,17 +2,28 @@
   "id": "telefoon-reparatie-geldermalsen",
   "path": "/telefoon-reparatie-geldermalsen",
   "kind": "area",
-  "title": "Telefoon reparatie voor Geldermalsen",
+  "title": "iPhone en telefoon reparatie voor Geldermalsen",
   "eyebrow": "Voor Geldermalsen",
-  "intro": "Woon je in Geldermalsen (gemeente West Betuwe) en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Geldermalsen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Geldermalsen (gemeente West Betuwe) en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Geldermalsen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
-    "title": "Telefoon reparatie Geldermalsen | Phone Repairs Den Bosch",
-    "description": "Telefoon kapot in Geldermalsen? Phone Repairs in Den Bosch, zo'n 30 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
+    "title": "iPhone reparatie Geldermalsen | Phone Repairs",
+    "description": "iPhone repareren vanuit Geldermalsen? Op afspraak bij Phone Repairs in Den Bosch, zo'n 30 minuten rijden. Meekijken of opsturen kan."
   },
   "place": "Geldermalsen",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Geldermalsen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Is je iPhone kapot in Geldermalsen? Je kunt langskomen of hem aangetekend opsturen. Kom je zelf, dan is een nieuw scherm of een nieuwe batterij meestal binnen 30 minuten gedaan en rijd je daarna over de A2 weer terug."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],
