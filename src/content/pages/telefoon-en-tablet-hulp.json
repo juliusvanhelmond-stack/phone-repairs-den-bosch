@@ -76,28 +76,28 @@
       "steps": [],
       "prices": [
         {
-          "label": "Nieuwe telefoon of tablet instellen",
+          "label": "Nieuwe telefoon of tablet professioneel instellen",
           "price": "€30"
         },
         {
-          "label": "Software updaten naar de nieuwste versie",
+          "label": "Software professioneel updaten naar de nieuwste versie",
           "price": "€25"
         },
         {
-          "label": "Software herstellen",
+          "label": "Software professioneel herstellen",
           "price": "€30"
         },
         {
-          "label": "Een bricked Android toestel herstellen",
+          "label": "Een bricked Android toestel professioneel herstellen",
           "price": "€50",
           "note": "Is herstellen niet mogelijk? Dan betaal je €20 voor de tijd die we eraan hebben besteed."
         },
         {
-          "label": "E-mailaccount instellen (per account)",
+          "label": "E-mailaccount professioneel instellen (per account)",
           "price": "€20"
         },
         {
-          "label": "Data overzetten naar een nieuwe telefoon of tablet",
+          "label": "Data professioneel overzetten naar een nieuwe telefoon of tablet",
           "price": "€30"
         }
       ],
