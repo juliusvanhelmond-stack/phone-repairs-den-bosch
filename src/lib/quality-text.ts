@@ -8,6 +8,16 @@ const EN_INFO: Record<string, string> = {
 };
 
 /**
+ * The delivery sentence behind another brand's service pack part, naming the maker from the row's own pack note
+ * (client request 2026-12-29, as on iPhone). Empty for every other row.
+ */
+export function packDelivery(label: string, locale: "nl" | "en") {
+  const maker = /service pack, zoals ([^)]+?) vereist\)/i.exec(label)?.[1];
+  if (!maker) return "";
+  return locale === "en" ? `Supplied to us directly by ${maker}, new in the factory packaging.` : `Direct vanuit ${maker} aan ons geleverd, nieuw uit de fabrieksverpakking.`;
+}
+
+/**
  * Name, part and explanation of a part quality as shown on the site, in the finder and in the device page's price
  * list (client request 2026-12-25: the same wording in both).
  */
@@ -57,7 +67,7 @@ export function qualityText(
   if (q.title !== "Origineel Apple" && (info || q.title === "Origineel Refurbished")) {
     if (q.title === "Origineel") {
       // Other brands: the label already carries "(origineel <merk> service pack, …)" behind the part name.
-      line = `${(en ? translateLabel(row.label) : row.label).replace(/\.$/, "")}.`;
+      line = `${(en ? translateLabel(row.label) : row.label).replace(/\.$/, "")}. ${packDelivery(row.label, locale)}`.trim();
     } else {
       const name = q.title === "Origineel pulled" && apple ? "origineel Apple pulled" : q.title.replace(/^Origineel/, "origineel");
       const shownName = en ? `, ${name.replace(/^origineel/, "original").replace("Premium batterij", "Premium battery")}` : ` ${name}`;
