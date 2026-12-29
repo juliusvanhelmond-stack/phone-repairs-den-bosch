@@ -5,7 +5,9 @@ import { useState } from "react";
 import { DamageLinks } from "@/components/devices/damage-links";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { ClearSearch } from "@/components/ui/clear-search";
+import { Link } from "@/components/i18n/link";
 import { damageSearch } from "@/lib/damage-search";
+import { repairSearch, withoutHalfRepairWord } from "@/lib/repair-search";
 import { fixSpelling, fixTypos, matchesCompact, matchesModelNumber } from "@/lib/model-search";
 import { normalizeSearch } from "@/lib/utils";
 
@@ -28,8 +30,10 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
     const items = [...root.querySelectorAll<HTMLElement>("[data-model-search]")];
     // Typos and spaces as in the device finder (client request 2026-12-16).
     const vocabulary = new Set(items.flatMap((item) => normalizeSearch(item.dataset.modelSearch ?? "").split(" ")));
-    // Water damage and motherboard words filter nothing: they show their pages below.
-    const terms = fixTypos(fixSpelling(damageSearch(value).rest), vocabulary).split(" ").filter(Boolean);
+    // Water damage and motherboard words filter nothing: they show their pages below. Repair words ("scherm") neither.
+    const asked = repairSearch(damageSearch(value).rest).rest;
+    const device = withoutHalfRepairWord(asked) ?? asked;
+    const terms = fixTypos(fixSpelling(device), vocabulary).split(" ").filter(Boolean);
     let shown = 0;
     items.forEach((item) => {
       const words = normalizeSearch(item.dataset.modelSearch ?? "").split(" ");
@@ -37,7 +41,7 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
       const match =
         terms.every((term) => words.some((w) => w.startsWith(term))) ||
         matchesCompact(terms, words) ||
-        matchesModelNumber(damageSearch(value).rest, codes, [brandName]);
+        matchesModelNumber(device, codes, [brandName]);
       item.hidden = !match;
       if (match) shown++;
     });
@@ -71,7 +75,14 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
         {count === null || (links.length > 0 && !rest)
           ? ""
           : count === 0
-            ? t("Geen model gevonden. Neem contact op, dan kijken we graag mee.", "No model found. Get in touch and we'll gladly take a look.")
+            ? (
+                <>
+                  {t("Geen model gevonden. De kans is groot dat we je toch kunnen helpen.", "No model found. There's a good chance we can still help you.")}{" "}
+                  <Link href="/bijzondere-merken-reparatie" className="font-medium text-accent-strong underline underline-offset-4">
+                    {t("Bekijk bijzondere merken", "See other brands")}
+                  </Link>
+                </>
+              )
             : t(`${count} ${count === 1 ? "model" : "modellen"} gevonden`, `${count} ${count === 1 ? "model" : "models"} found`)}
       </p>
     </div>

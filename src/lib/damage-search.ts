@@ -32,7 +32,8 @@ function near(a: string, b: string, max: number): boolean {
   return rows[a.length][b.length] <= max;
 }
 
-const hits = (word: string, long: string[], exact: string[]) =>
+/** Whole short words, or long words by their start, their longer forms ("schermreparatie") and small typos. */
+export const matchesWord = (word: string, long: string[], exact: string[]) =>
   exact.includes(word) ||
   (word.length >= 4 && long.some((k) => k.startsWith(word) || (k.length >= 5 && word.startsWith(k)) || (word.length >= 5 && k.length >= 5 && near(word, k, word.length >= 9 ? 2 : 1))));
 
@@ -46,11 +47,11 @@ export function damageSearch(query: string): { links: DamageLink[]; rest: string
     const pair = i + 1 < words.length ? word + words[i + 1] : "";
     for (const [w, indexes] of [[word, [i]], [pair, [i, i + 1]]] as const) {
       if (!w) continue;
-      const isBoard = hits(w, BOARD, BOARD_EXACT);
-      const isWater = !isBoard && hits(w, WATER, WATER_EXACT);
+      const isBoard = matchesWord(w, BOARD, BOARD_EXACT);
+      const isWater = !isBoard && matchesWord(w, WATER, WATER_EXACT);
       if (!isBoard && !isWater) continue;
       // A pair only counts when neither half already did, so "iphone water" keeps "iphone".
-      if (indexes.length === 2 && indexes.some((n) => hits(words[n], [...WATER, ...BOARD], [...WATER_EXACT, ...BOARD_EXACT]))) continue;
+      if (indexes.length === 2 && indexes.some((n) => matchesWord(words[n], [...WATER, ...BOARD], [...WATER_EXACT, ...BOARD_EXACT]))) continue;
       board ||= isBoard;
       water ||= isWater;
       indexes.forEach((n) => used.add(n));
