@@ -6,6 +6,8 @@
  * change CMS content are skipped, and the daily cron (/api/cron/publish, 10:00 Amsterdam time; 13:00 until 2026-12-02) calls
  * the deploy hook, whose build runs inside the publish window below and so picks them all up.
  * Code changes still build right away; "[publiceer]" in the commit message forces a build.
+ * Preview deployments (non-production branches) are skipped since 2026-12-29 (Vercel costs: ~50
+ * deploys a day); "[preview]" in the commit message forces one.
  */
 import { execFileSync } from "node:child_process";
 
@@ -25,7 +27,12 @@ const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
 const { VERCEL_ENV, VERCEL_GIT_COMMIT_SHA: head, VERCEL_GIT_PREVIOUS_SHA: prev, VERCEL_GIT_COMMIT_MESSAGE: message = "" } = process.env;
 
-if (VERCEL_ENV !== "production") build("not production");
+// Preview builds (every push to a side branch such as claude/*) cost build minutes and storage too:
+// since 2026-12-29 they are skipped unless the commit message asks for one with "[preview]".
+if (VERCEL_ENV !== "production") {
+  if (/\[preview\]/i.test(message)) build("[preview] in the commit message");
+  skip("preview builds are off; add [preview] to the commit message to get one");
+}
 if (/\[publiceer\]/i.test(message)) build("[publiceer] in the commit message");
 if (head && prev && head === prev) skip("nothing new since the last production build");
 
