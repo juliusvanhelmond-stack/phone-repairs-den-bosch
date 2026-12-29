@@ -108,7 +108,7 @@ export async function Hero() {
               .filter((c) => !HERO_POINT_CLAIMS.includes(c.id))
               .map((c) => localizeClaim(c, locale))
               .map((c) => (
-                <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl smoky-island [--corner-shape:squircle] px-1.5 py-3 text-center">
+                <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl smoky-island px-1.5 py-3 text-center">
                   <ContentIcon name={c.icon} className="size-6 text-accent" />
                   <span className="text-[0.75rem] leading-tight font-semibold text-ink">{c.title}</span>
                 </li>

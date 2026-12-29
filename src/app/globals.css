@@ -67,7 +67,8 @@
 
 @layer base {
   /* Squircle corners on every rounded element (client request 2026-12-04). Browsers without
-     corner-shape (Safari, Firefox in 2026) keep the normal round corners. */
+     corner-shape (Safari before 27.3, Firefox before 165) keep the normal round corners.
+     Real circles (photo of Martijn, status dots) get [corner-shape:round]. */
   /* A squircle needs a larger radius to look as soft as a round corner (iOS-style), so the radii
      grow by 1.6x only where squircles are drawn. */
   @supports (corner-shape: squircle) {
@@ -194,12 +195,13 @@
   .article > :first-child {
     margin-top: 0;
   }
+  /* Not larger: some pictures are tables with text close to the corner. */
   .article img {
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-2xl);
   }
   .article .video {
     overflow: hidden;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-2xl);
     aspect-ratio: 16 / 9;
     background: var(--color-night);
   }
@@ -384,7 +386,7 @@
  * lit rim and a diagonal sheen give the reflection, and in Chromium the backdrop is really refracted through the
  * shared #liquid-glass SVG filter (LiquidGlassFilter in the layout; it also splits red, green and blue slightly).
  * Safari and Firefox ignore url() in backdrop-filter and keep the blur, saturation and reflection.
- * The rim is a blurred inner glow, not a hard line. Put [--corner-shape:squircle] on every element that uses it.
+ * The rim is a blurred inner glow, not a hard line.
  * --lg-tint sets how much of the surface colour shows through (default 42%).
  */
 @utility liquid-glass {
@@ -606,21 +608,6 @@ html[data-wa-nudged] .wa-nudge {
     display: none;
   }
 }
-
-/*
- * Squircle corners on the whole site (client request 2026-12-15): native corner-shape in Chrome,
- * Edge and Android; the hyperellipse polyfill (components/theme/squircles.tsx) draws them in
- * Safari and Firefox. Pills and circles (rounded-full) stay round. Inset rings and elements with
- * a shadow are left out of the polyfill: it cannot draw inset rings, and with a shadow it stops
- * clipping photos inside the element; those keep their normal round corners in Safari.
- */
-:where([class*="rounded"]:not([class*="rounded-full"])) {
-  corner-shape: squircle;
-}
-:where([class*="rounded"]:not([class*="rounded-full"], [class*="ring-inset"], [class*="shadow"])) {
-  --corner-shape: squircle;
-}
-
 
 /* Reviewer photos in the Google (Trustindex) widget are round pictures: a squircle shows their black corners. */
 .ti-widget .ti-profile-img-sprite {

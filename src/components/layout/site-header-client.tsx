@@ -95,7 +95,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                     <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180" aria-hidden />
                   </Link>
                   <div className="invisible absolute top-full left-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
-                    <ul className="liquid-glass [--lg-tint:84%] [--corner-shape:squircle] w-64 rounded-2xl p-2">
+                    <ul className="liquid-glass [--lg-tint:84%] w-64 rounded-2xl p-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
@@ -182,7 +182,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />
       </button>
       <div className="invisible absolute top-full right-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/more:visible group-hover/more:opacity-100 group-focus-within/more:visible group-focus-within/more:opacity-100">
-        <ul className="liquid-glass [--lg-tint:84%] [--corner-shape:squircle] w-72 rounded-2xl p-2">
+        <ul className="liquid-glass [--lg-tint:84%] w-72 rounded-2xl p-2">
           {items.map((l) => (
             <li key={l.href}>
               <Link

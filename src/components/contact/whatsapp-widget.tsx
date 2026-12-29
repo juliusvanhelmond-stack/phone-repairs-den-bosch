@@ -125,7 +125,7 @@ if (!wa || !href) return null;
         aria-labelledby={titleId}
         hidden={!open}
         className={cn(
-          "pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right max-h-[calc(100dvh-65px-env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto rounded-t-[var(--radius-card)] md:rounded-[var(--radius-card)] liquid-glass [--lg-tint:55%] [--corner-shape:squircle]",
+          "pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right max-h-[calc(100dvh-65px-env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto rounded-t-[var(--radius-card)] md:rounded-[var(--radius-card)] liquid-glass [--lg-tint:55%]",
           "animate-[fade-up_0.2s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none",
         )}
       >

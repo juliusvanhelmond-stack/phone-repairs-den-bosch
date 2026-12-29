@@ -6,7 +6,7 @@ import { useAreaPaths, useI18n } from "@/components/i18n/locale-provider";
 import { localizePath, parsePublicPath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-// The squircle is drawn in the SVG itself: the corner-shape polyfill left the flags blank in Safari.
+// The squircle is drawn in the SVG itself, so the flags have it in every browser.
 function Flag({ code }: { code: "nl" | "en" }) {
   const clip = useId();
   return (
