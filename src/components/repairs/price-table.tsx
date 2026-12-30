@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@/components/i18n/link";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn } from "@/lib/utils";
 
 /** Short price list: name (with a note below), price, each row linking to that price on the device page. */
@@ -31,7 +32,7 @@ export function PriceTable({
                 </Link>
                 {r.note && <span className="block text-sm font-normal text-muted">{r.note}</span>}
               </th>
-              <td className="py-2.5 pr-5 text-right font-bold whitespace-nowrap tabular-nums sm:pr-6">{r.price}</td>
+              <td className="py-2.5 pr-5 text-right font-bold whitespace-nowrap tabular-nums sm:pr-6"><RaisedEuro price={r.price} /></td>
             </tr>
           ))}
         </tbody>

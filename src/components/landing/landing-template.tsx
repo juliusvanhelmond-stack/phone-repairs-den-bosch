@@ -1,4 +1,5 @@
 import { CleaningPrices } from "@/components/repairs/cleaning-prices";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { WaterResistance } from "@/components/repairs/water-resistance";
 import { Outcomes } from "@/components/repairs/outcomes";
 import { ScreenComparison, comparisonRows } from "@/components/repairs/screen-comparison";
@@ -364,7 +365,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
                 {r.label}
                 {r.note && <span className="mt-0.5 block text-sm text-muted">{r.note}</span>}
               </dt>
-              <dd className="shrink-0 font-semibold text-ink tabular-nums">{/^(prijs )?op aanvraag$/i.test(r.price.trim()) ? "Prijs op aanvraag" : r.price}</dd>
+              <dd className="shrink-0 font-semibold text-ink tabular-nums"><RaisedEuro price={/^(prijs )?op aanvraag$/i.test(r.price.trim()) ? "Prijs op aanvraag" : r.price} /></dd>
             </div>
           ))}
         </dl>

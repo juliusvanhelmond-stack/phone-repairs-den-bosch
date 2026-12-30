@@ -1,4 +1,5 @@
 import { Clock, Gamepad2, Laptop, Smartphone, Tablet, TabletSmartphone } from "lucide-react";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { tidy } from "@/lib/utils";
 
 const isMac = (l: string) => /macbook/i.test(l);
@@ -38,7 +39,7 @@ export function CleaningPrices({
                   {tidy(turnaround ?? (isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days")))}
                 </span>
               </span>
-              <span className="shrink-0 text-price font-bold text-ink tabular-nums">{r.price}</span>
+              <span className="shrink-0 text-price font-bold text-ink tabular-nums"><RaisedEuro price={r.price} /></span>
             </li>
           );
         })}
