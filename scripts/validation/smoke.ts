@@ -346,6 +346,9 @@ async function main() {
     await page.goto(BASE + "/?model=apple-iphone-15-pro-max&reparatie=batterij-vervangen#toestel-zoeken");
     const finder = page.locator("#toestel-zoeken");
     await finder.getByText("De onderdeelkwaliteiten konden niet worden geladen.").waitFor();
+    // The browser logs the failure this test causes itself.
+    const own = consoleErrors.findIndex((e) => e.includes("/api/prijzen/"));
+    if (own >= 0) consoleErrors.splice(own, 1);
     down = false;
     await finder.getByRole("button", { name: "Opnieuw proberen" }).click();
     await finder.getByRole("group", { name: "Kies de onderdeelkwaliteit" }).waitFor();
@@ -559,8 +562,8 @@ async function main() {
     // The "Wat klanten zeggen" banner was dropped (client request 2026-12-08); the location block links to the reviews.
     const links = page.locator('a[href^="https://www.google.com/maps/place/Phone+Repairs/"]');
     assert((await links.count()) > 0, "reviews link");
-    // Client's choice 2026-12-29: no Google Maps before a tap. The reviews show by themselves (2026-12-30), not on page load.
-    assert((await page.locator("iframe[src*=google]").count()) === 0, "map before a tap");
+    // The map and the reviews show by themselves (client request 2026-12-30), not on page load.
+    assert((await page.locator('iframe[src*="google.com/maps/embed"][loading=lazy]').count()) === 1, "map without a tap");
     const box = page.locator('[data-reviews-badge="18acda436031150bd03607a064c"]');
     assert((await box.locator("script").count()) === 0, "review carousel loads with the page");
     // Scrolled by script, so without the mouse, touch or wheel events the loader waits for.
