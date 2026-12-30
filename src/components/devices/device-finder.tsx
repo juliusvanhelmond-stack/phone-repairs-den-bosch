@@ -459,7 +459,7 @@ export function DeviceFinder({
                     {t("Ik weet niet wat er defect is", "I don't know what's broken")}
                   </span>
                   <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:leading-snug">
-                    {t("Neem contact met ons op, we denken graag met je mee.", "Get in touch with us, we're happy to help you find out.")}
+                    {t("Neem contact met me op, ik denk graag met je mee.", "Get in touch with me, I'm happy to help you find out.")}
                   </span>
                   <span className="mt-auto flex flex-wrap gap-2 pt-4 max-sm:pt-3">
                     {whatsappLink(contact, "") && (
@@ -467,7 +467,7 @@ export function DeviceFinder({
                         href={whatsappLink(
                           contact,
                           t(
-                            `Hoi Phone Repairs, ik weet niet wat er defect is aan mijn ${device.name}. Kunnen jullie meekijken?`,
+                            `Hoi Phone Repairs, ik weet niet wat er defect is aan mijn ${device.name}. Kun je meekijken?`,
                             `Hi Phone Repairs, I don't know what's wrong with my ${device.name}. Can you help?`,
                           ),
                         )!}
@@ -828,8 +828,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
             </p>
             <p className="mt-1 max-w-sm text-sm text-muted">
               {t(
-                "Staat je toestel er niet tussen? De kans is groot dat we je toch kunnen helpen.",
-                "Device not listed? There's a good chance we can still help you.",
+                "Staat je toestel er niet tussen? De kans is groot dat ik je toch kan helpen.",
+                "Device not listed? There's a good chance I can still help you.",
               )}{" "}
               <Link href="/bijzondere-merken-reparatie" className="font-medium text-accent-strong underline underline-offset-4 hover:text-accent">
                 {t("Bekijk bijzondere merken", "See other brands")}
@@ -841,7 +841,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
                   <a
                     href={whatsappLink(
                       contact,
-                      t(`Hoi Phone Repairs, kunnen jullie mijn ${query} repareren?`, `Hi Phone Repairs, can you repair my ${query}?`),
+                      t(`Hoi Phone Repairs, kun je mijn ${query} repareren?`, `Hi Phone Repairs, can you repair my ${query}?`),
                     )!}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -857,7 +857,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               </Button>
               <Button asChild size="sm" variant="ghost">
                 <a href={`mailto:${contact.email}`}>
-                  <Mail aria-hidden /> {t("Mail ons", "E-mail us")}
+                  <Mail aria-hidden /> {t("Mail me", "E-mail me")}
                 </a>
               </Button>
             </div>
@@ -904,7 +904,7 @@ function LoadError({ text, onRetry, contact }: { text: string; onRetry: () => vo
     <div role="alert" className="px-4 py-6 text-center">
       <p className="font-medium text-ink">{text}</p>
       <p className="mt-1 text-sm text-muted">
-        {t("Kijk of je internet hebt en probeer het opnieuw, of vraag de prijs aan ons.", "Check your internet connection and try again, or ask us for the price.")}
+        {t("Kijk of je internet hebt en probeer het opnieuw, of vraag de prijs aan mij.", "Check your internet connection and try again, or ask me for the price.")}
       </p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         <Button type="button" onClick={onRetry}>
@@ -1541,7 +1541,7 @@ function FinderResult({
                 <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {t(
                   "Voor deze onderdeelkwaliteit geldt geen vaste prijs. De actuele prijs hoor je via WhatsApp, telefonisch of per e-mail.",
-                  "There is no fixed price for this option. Ask us for the current price via WhatsApp, phone or e-mail.",
+                  "There is no fixed price for this option. Ask me for the current price via WhatsApp, phone or e-mail.",
                 )}
               </p>
             ) : null}
@@ -1577,8 +1577,8 @@ function FinderResult({
           <Timer className="mt-0.5 size-4 shrink-0 text-accent-strong" aria-hidden />
           {t(
             // Client's wording (mail 2026-12-11).
-            "Samen vinden we een moment dat bij jou past. Zodra je onze bevestiging binnen hebt, is je afspraak officieel ingepland. Tot snel.",
-            "Together we find a time that suits you. As soon as you have our confirmation, your appointment is officially booked. See you soon.",
+            "Samen vinden we een moment dat bij jou past. Zodra je mijn bevestiging binnen hebt, is je afspraak officieel ingepland. Tot snel.",
+            "Together we find a time that suits you. As soon as you have my confirmation, your appointment is officially booked. See you soon.",
           )}
         </p>
 

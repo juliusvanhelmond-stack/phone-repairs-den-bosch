@@ -66,7 +66,7 @@ export async function Location() {
   return (
     <section className="overflow-hidden py-10 lg:py-14">
       <div className="container-page">
-        <SectionHeading title={t("Kom bij ons langs op afspraak in Den Bosch", "Visit us by appointment in Den Bosch")} />
+        <SectionHeading title={t("Kom bij mij langs op afspraak in Den Bosch", "Visit me by appointment in Den Bosch")} />
         <Skyline className="mt-10 text-accent-strong/45 lg:mt-12" title={t("Skyline van Den Bosch", "Den Bosch skyline")} />
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
           <MapEmbed />

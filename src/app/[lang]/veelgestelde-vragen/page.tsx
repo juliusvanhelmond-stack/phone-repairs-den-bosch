@@ -31,8 +31,8 @@ export default async function FaqPage() {
         title={t("Veelgestelde vragen", "Frequently asked questions")}
         // Martijn Derks, e-mail 2 December 2026: his wording.
         intro={t(
-          "Wil je weten hoe je een afspraak maakt, hoelang een reparatie duurt of welke onderdelen we gebruiken? Hier vind je antwoorden op veelgestelde vragen, zodat je weet wat je kunt verwachten. Staat je vraag er niet bij of twijfel je welke reparatie nodig is? Stuur ons een WhatsApp bericht of bel ons. We denken met je mee en helpen je verder.",
-          "Want to know how to make an appointment, how long a repair takes or which parts we use? Here you will find answers to frequently asked questions, so you know what to expect. Is your question not listed, or are you not sure which repair you need? Send us a WhatsApp message or give us a call. We will think along with you and help you further.",
+          "Wil je weten hoe je een afspraak maakt, hoelang een reparatie duurt of welke onderdelen ik gebruik? Hier vind je antwoorden op veelgestelde vragen, zodat je weet wat je kunt verwachten. Staat je vraag er niet bij of twijfel je welke reparatie nodig is? Stuur me een WhatsApp bericht of bel me. Ik denk met je mee en help je verder.",
+          "Want to know how to make an appointment, how long a repair takes or which parts I use? Here you will find answers to frequently asked questions, so you know what to expect. Is your question not listed, or are you not sure which repair you need? Send me a WhatsApp message or give me a call. I will think along with you and help you further.",
         )}
       />
       <section className="py-10 lg:py-14">

@@ -76,7 +76,7 @@ export async function GoogleBadge() {
           <span className="block">reviews</span>
         </span>
       )}
-      <span className="sr-only">{t("Bekijk onze reviews", "See our reviews")}</span>
+      <span className="sr-only">{t("Bekijk de reviews", "See the reviews")}</span>
     </a>
   );
 }

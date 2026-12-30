@@ -6,9 +6,9 @@ seoDescription: "Avoid losing your photos and files. Read step by step how to ba
 ---
 ![](/images/blog/een-back-up-maken-van-je-iphone-of-android-telefoon-lees-hier-hoe/b9b468e3-74b6-4e6f-ab43-07e3d0a14c74.png)
 
-Our smartphone handles almost our whole life these days, and the data on it is priceless. Want to avoid losing your precious photos or important files? Then good preparation is half the work. A regular backup saves you a lot of stress. In this article we show you how to quickly and easily back up your iPhone or Android device.
+Our smartphone handles almost our whole life these days, and the data on it is priceless. Want to avoid losing your precious photos or important files? Then good preparation is half the work. A regular backup saves you a lot of stress. In this article I show you how to quickly and easily back up your iPhone or Android device.
 
-We cover:
+I cover:
 
 - Backing up your iPhone
 - Even more storage!

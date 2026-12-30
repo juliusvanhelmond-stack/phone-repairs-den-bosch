@@ -126,13 +126,13 @@ export default config({
     }),
     // The text of /over-ons (client request 2026-10-29). Paragraphs are separated by a blank line.
     overOns: singleton({
-      label: "Over ons",
+      label: "Over mij",
       path: "src/content/over-ons",
       format: { data: "json" },
       schema: {
         title: fields.text({ label: "Titel bovenaan", validation: { isRequired: true } }),
         intro: fields.text({ label: "Introductie onder de titel", multiline: true }),
-        storyEyebrow: fields.text({ label: "Klein kopje boven het verhaal", description: "Bijv. 'Ons verhaal'." }),
+        storyEyebrow: fields.text({ label: "Klein kopje boven het verhaal", description: "Bijv. 'Mijn verhaal'." }),
         storyTitle: fields.text({ label: "Kop van het verhaal", validation: { isRequired: true } }),
         story: fields.text({
           label: "Verhaal",
@@ -176,7 +176,7 @@ export default config({
       format: { data: "json" },
       schema: {
         active: fields.checkbox({ label: "Tonen op de website", defaultValue: false }),
-        text: fields.text({ label: "Tekst", description: "Kort en duidelijk, bijv. 'Van 20 t/m 27 december zijn we gesloten.'", multiline: true }),
+        text: fields.text({ label: "Tekst", description: "Kort en duidelijk, bijv. 'Van 20 t/m 27 december ben ik gesloten.'", multiline: true }),
         linkLabel: fields.text({ label: "Linktekst (optioneel)", description: "Bijv. 'Meer informatie'." }),
         linkHref: fields.text({ label: "Link (optioneel)", description: "Een pad op de site, bijv. /contact, of een volledige URL." }),
       },
@@ -426,7 +426,7 @@ export default config({
         }),
         priceList: fields.object(
           {
-            heading: fields.text({ label: "Kop", description: "Bijv. Onze Hydrogel Toppers. Leeg = geen prijslijst." }),
+            heading: fields.text({ label: "Kop", description: "Bijv. Mijn Hydrogel Toppers. Leeg = geen prijslijst." }),
             subheading: fields.text({ label: "Regel onder de kop (optioneel)", description: "Bijv. Inclusief professionele plaatsing." }),
             items: fields.array(
               fields.object({

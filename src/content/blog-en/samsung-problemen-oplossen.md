@@ -16,7 +16,7 @@ Your Samsung Galaxy keeps getting slower, the battery barely lasts a day or the 
 
 Problems like these can have various causes. Sometimes it is down to a setting, an app or outdated software. In other cases a part is damaged or worn and repair is needed.
 
-In this guide we cover 12 common Samsung problems. You will read how to find the cause, which solutions you can try yourself and when repair is wise.
+In this guide I cover 12 common Samsung problems. You will read how to find the cause, which solutions you can try yourself and when repair is wise.
 
 The explanation suits many Samsung Galaxy S, A, Z and Note models. Keep in mind that settings can differ per model and One UI version. Cannot work it out yourself? At Phone Repairs in Den Bosch you can go for investigation and repair of your Samsung.
 

@@ -14,7 +14,7 @@ Longer use also means a new device is needed less quickly. That postpones the de
 
 Repairing can be financially attractive too. A screen or battery replacement often costs considerably less than buying a comparable new device. That way you get more out of the phone you already have, and you may put off a new purchase for years.
 
-By first looking at whether repair is possible, you make a conscious choice for a longer life for your smartphone. Below we explain why repairing, maintaining and reusing can contribute to less electronic waste and more sustainable use of our smartphones.
+By first looking at whether repair is possible, you make a conscious choice for a longer life for your smartphone. Below I explain why repairing, maintaining and reusing can contribute to less electronic waste and more sustainable use of our smartphones.
 
 #### The environmental impact of electronics
 
@@ -46,16 +46,16 @@ With your own smartphone, too, you can handle electronics more consciously:
 
 More sustainable use of electronics starts above all with using what you already have for longer. A cracked screen or worn-out battery by no means always means you need a new smartphone.
 
-At Phone Repairs Den Bosch we therefore first look at what can be repaired. By replacing a faulty part in a targeted way, your trusted device can often keep going for a long time. That not only saves buying a new phone, but also helps keep electronics in use for longer.
+At Phone Repairs Den Bosch I therefore first look at what can be repaired. By replacing a faulty part in a targeted way, your trusted device can often keep going for a long time. That not only saves buying a new phone, but also helps keep electronics in use for longer.
 
 Repair first, replace later. That way you get more out of your smartphone and contribute to less electronic waste.
 
 #### Hand in your old devices responsibly at Phone Repairs
 
-Do you have an old smartphone, tablet or other small electronic device you no longer use? Do not simply throw it away, but hand it in responsibly. At Phone Repairs Den Bosch you can leave discarded electronic devices with us, so they can be processed in the right way.
+Do you have an old smartphone, tablet or other small electronic device you no longer use? Do not simply throw it away, but hand it in responsibly. At Phone Repairs Den Bosch you can leave discarded electronic devices with me, so they can be processed in the right way.
 
 Why is that important? Electronic devices contain various valuable materials that can be recovered and reused. Correct processing also prevents electronic waste from unnecessarily ending up in general waste.
 
-That is why at Phone Repairs we first look at whether a device can still be repaired or reused. If that is no longer possible, responsible recycling is the next step. That way devices and raw materials stay in the loop for as long as possible.
+That is why at Phone Repairs I first look at whether a device can still be repaired or reused. If that is no longer possible, responsible recycling is the next step. That way devices and raw materials stay in the loop for as long as possible.
 
 **In short:** is there still an old phone or tablet lying in a drawer at home? Feel free to bring it to Phone Repairs. Together we make sure old electronics get a new destination in a responsible way.

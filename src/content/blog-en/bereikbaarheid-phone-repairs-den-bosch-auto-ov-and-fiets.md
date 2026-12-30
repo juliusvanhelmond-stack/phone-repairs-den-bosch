@@ -8,15 +8,15 @@ seoDescription: "Phone Repairs Den Bosch is easy to reach by car, bike, bus and 
 
 ### Getting to Phone Repairs Den Bosch: by car, bike, bus or train
 
-A broken phone screen, a worn-out battery or a faulty tablet? At Phone Repairs in Den Bosch you can go for professional repairs to smartphones, tablets and MacBooks. Our repair workshop at the Ploossche Hof in 's-Hertogenbosch-Noord is easy to reach by various means of transport. Whether you come from Den Bosch itself or from a surrounding municipality, you do not have to go into the busy city centre first.
+A broken phone screen, a worn-out battery or a faulty tablet? At Phone Repairs in Den Bosch you can go for professional repairs to smartphones, tablets and MacBooks. My repair workshop at the Ploossche Hof in 's-Hertogenbosch-Noord is easy to reach by various means of transport. Whether you come from Den Bosch itself or from a surrounding municipality, you do not have to go into the busy city centre first.
 
 From December 2026, access by public transport has also improved thanks to the renewed timetable of Arriva and NS.
 
 #### By car to Phone Repairs: free parking at the door
 
-A big advantage of our location is that you can park for free right in front of the door. So you do not have to use paid car parks in the centre.
+A big advantage of my location is that you can park for free right in front of the door. So you do not have to use paid car parks in the centre.
 
-Via the A2 and A59 we are easy to reach from, among others, Rosmalen, Oss, Vught, Boxtel, Vlijmen, Waalwijk, Eindhoven and Zaltbommel.
+Via the A2 and A59 I am easy to reach from, among others, Rosmalen, Oss, Vught, Boxtel, Vlijmen, Waalwijk, Eindhoven and Zaltbommel.
 
 Enter the following address in your satnav:
 
@@ -41,7 +41,7 @@ For visitors to Phone Repairs, bus lines 3 and 4 are the most interesting.
 
 Line 4 runs four times an hour during the day on the shared route towards Rosmalen. The Den Bosch city lines also run every evening until after midnight.
 
-Use our postcode 5233 HA or the full visiting address in the journey planner to find the nearest bus stop and current departure times.
+Use the postcode 5233 HA or the full visiting address in the journey planner to find the nearest bus stop and current departure times.
 
 - [Arriva timetable](https://www.arriva.nl/plan-je-reis/dienstregeling/) (in Dutch)
 - [Den Bosch's renewed bus network](https://bravo.info/vernieuwd-busnetwerk-s-hertogenbosch) (in Dutch)
@@ -65,7 +65,7 @@ From the station you can continue by bus, bike or taxi.
 
 Do you live in Den Bosch, Rosmalen, Empel or one of the surrounding neighbourhoods? Then a bike or electric bike is a practical, affordable and sustainable alternative to the car.
 
-Our location can be reached without cycling through the historic city centre. You can also easily reach us from neighbourhoods such as De Rompert, Maaspoort, De Haren, De Donk and De Reit.
+My location can be reached without cycling through the historic city centre. You can also easily reach me from neighbourhoods such as De Rompert, Maaspoort, De Haren, De Donk and De Reit.
 
 If you live nearby, you can of course also walk over.
 
@@ -73,13 +73,13 @@ With the [ANWB route planner](https://www.anwb.nl/verkeer/routeplanner) (in Dutc
 
 #### Opening hours and making an appointment
 
-At Phone Repairs we work by appointment, so we can start on your repair straight away. Most repairs are done within 30 minutes, while you watch.
+At Phone Repairs I work by appointment, so I can start on your repair straight away. Most repairs are done within 30 minutes, while you watch.
 
 - **Monday to Thursday:** 10:00 – 20:00
 - **Friday and Saturday:** 10:00 – 17:00
 - **Sunday and public holidays:** 11:00 – 17:00
 
-We can be reached seven days a week by phone and WhatsApp from 10:00 to 20:00.
+I can be reached seven days a week by phone and WhatsApp from 10:00 to 20:00.
 
 **Phone and WhatsApp:** 073 822 0013\
 **Email:** [info@phonerepairs.nl](mailto:info@phonerepairs.nl)

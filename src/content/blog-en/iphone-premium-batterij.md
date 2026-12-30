@@ -34,11 +34,11 @@ A Premium battery is an alternative battery and does not come from Apple. That i
 
 ### Choose the battery quality that suits you
 
-Besides the Premium battery we also offer original pulled batteries (from a dismantled iPhone, battery capacity 95% to 100%) and new original Apple Service Pack batteries for suitable iPhone models. See the [prices per iPhone model](/iphone-reparatie-den-bosch) and [more about battery replacement](/iphone-batterij-vervanging).
+Besides the Premium battery I also offer original pulled batteries (from a dismantled iPhone, battery capacity 95% to 100%) and new original Apple Service Pack batteries for suitable iPhone models. See the [prices per iPhone model](/iphone-reparatie-den-bosch) and [more about battery replacement](/iphone-batterij-vervanging).
 
-✔ **Ready in 30 minutes:** We carry out most repairs (such as a screen or battery replacement) straight away.
+✔ **Ready in 30 minutes:** I carry out most repairs (such as a screen or battery replacement) straight away.
 
-✔ **Transparent way of working:** You simply watch while our expert repairs your device.
+✔ **Transparent way of working:** You simply watch while I repair your device.
 
 ✔ **Your data stays safe:** Your photos, messages and apps stay safely on your device.
 

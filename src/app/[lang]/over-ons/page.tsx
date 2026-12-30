@@ -73,7 +73,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageIntro
-        crumbs={[{ name: t("Over ons", "About us"), href: "/over-ons" }]}
+        crumbs={[{ name: t("Over mij", "About me"), href: "/over-ons" }]}
         title={text.title}
         intro={text.intro}
         aside={

@@ -25,7 +25,7 @@ export function LinkedText({ text }: { text: string }) {
   const wa = whatsappHref();
   const rules: { re: RegExp; href: string | null; external?: boolean }[] = [
     { re: /\bWhatsApp\b/, href: wa, external: true },
-    { re: /\b(telefonisch|by phone|bel ons|call us)\b|073[ -]?822[ -]?0013|073-8220013/i, href: site.phone.href },
+    { re: /\b(telefonisch|by phone|bel (?:me|ons)|call (?:me|us))\b|073[ -]?822[ -]?0013|073-8220013/i, href: site.phone.href },
     { re: /\b(per e-mail|by e-mail)\b|info@phonerepairs\.nl/i, href: `mailto:${site.email}` },
   ];
   const parts: ReactNode[] = [];

@@ -19,9 +19,9 @@ Water damage calls for **immediate action**. The longer moisture stays in your d
 
 ### Have your device checked as soon as possible
 
-With moisture damage, **time is important**. So preferably bring your phone, tablet or MacBook to us as soon as possible. The sooner we can examine and treat the device, the greater the chance that further damage stays limited. We can professionally clean the device and check it for moisture, corrosion and other damage to, among other things, the motherboard (PCB). **Call us now for an appointment on 073 822 0013**
+With moisture damage, **time is important**. So preferably bring your phone, tablet or MacBook to me as soon as possible. The sooner I can examine and treat the device, the greater the chance that further damage stays limited. I can professionally clean the device and check it for moisture, corrosion and other damage to, among other things, the motherboard (PCB). **Call me now for an appointment on 073 822 0013**
 
-**The standard water damage treatment costs from {prijs:waterschade|€60} (incl. VAT and fitting)**. A different rate applies to certain devices, such as MacBooks — feel free to ask us about it.\
+**The standard water damage treatment costs from {prijs:waterschade|€60} (incl. VAT and fitting)**. A different rate applies to certain devices, such as MacBooks — feel free to ask me about it.\
 This fee covers specialist labour time, chemicals and the use of the equipment, and applies whether or not the device can be repaired. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays).
 
 ### Good to know about water damage
@@ -34,17 +34,17 @@ No device is completely waterproof. Even when a smartphone or other device has a
 
 Has your smartphone, tablet, MacBook or Nintendo Switch suffered moisture damage? Phone Repairs Den Bosch thoroughly cleans your device to counter corrosion and further damage and to save your data.
 
-**Our step-by-step plan:**
+**My step-by-step plan:**
 
-- **Immediate disassembly:** As soon as you hand in the device, we take it completely apart straight away.
+- **Immediate disassembly:** As soon as you hand in the device, I take it completely apart straight away.
 - **Ultrasonic cleaning:** All the individual parts are treated in a professional ultrasonic bath. Special fluids and sound waves remove limescale, moisture and incipient corrosion down to the smallest corners.
-- **Microscopic inspection:** We inspect the motherboard under a stereoscopic microscope. If soldering or a component repair turns out to be needed, we always discuss it with you first.
-- **Reassembly and test round:** After drying, we put the device back together and test all functions to establish any residual damage.
+- **Microscopic inspection:** I inspect the motherboard under a stereoscopic microscope. If soldering or a component repair turns out to be needed, I always discuss it with you first.
+- **Reassembly and test round:** After drying, I put the device back together and test all functions to establish any residual damage.
 
-The primary goal is always to get the device working so your important data can be secured. Keep in mind that with moisture damage a device can function partly or temporarily; later faults can never be completely ruled out. We therefore give no warranty at all on water damage. So make a backup of your data straight after collecting your device!
+The primary goal is always to get the device working so your important data can be secured. Keep in mind that with moisture damage a device can function partly or temporarily; later faults can never be completely ruled out. I therefore give no warranty at all on water damage. So make a backup of your data straight after collecting your device!
 
 **Why speed counts:**\
-The sooner the device reaches us, the greater the chance of success:
+The sooner the device reaches me, the greater the chance of success:
 
 - Within 1 to 6 hours: 90% chance of success
 - After 6 to 12 hours: 70% chance of success
@@ -52,7 +52,7 @@ The sooner the device reaches us, the greater the chance of success:
 - Longer than 48 hours: <5% chance of success
 
 **Costs and turnaround time**\
-The standard water damage treatment costs from {prijs:waterschade|€60} (incl. VAT and fitting). A different rate applies to certain devices, such as MacBooks — feel free to ask us about it.\
+The standard water damage treatment costs from {prijs:waterschade|€60} (incl. VAT and fitting). A different rate applies to certain devices, such as MacBooks — feel free to ask me about it.\
 This fee covers specialist labour time, chemicals and the use of the equipment, and applies whether or not the device can be repaired. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays).
 
 #### **But my device is waterproof, isn't it?**
@@ -69,14 +69,14 @@ The term "waterproof" can be somewhat misleading when it comes to smartphones. M
 - **Liquid Damage Indicator (LDI):** this indicator sits inside your device and changes colour when it gets damp, and your manufacturer's warranty is then no longer valid.
 
 **What to do with moisture damage?**\
-Prevention remains the best advice: keep your smartphone away from liquids and steam as much as possible. Has your device got wet after all? Switch it off straight away, dry the outside well, do not charge it and contact us immediately. The faster we professionally remove the liquid, the greater the chance of full recovery.
+Prevention remains the best advice: keep your smartphone away from liquids and steam as much as possible. Has your device got wet after all? Switch it off straight away, dry the outside well, do not charge it and contact me immediately. The faster I professionally remove the liquid, the greater the chance of full recovery.
 
 Apple, for example, says this about the [iPhone 17 Pro](/reparaties/apple/iphone-17-pro) and [iPhone 17 Pro Max](/reparaties/apple/iphone-17-pro-max):
 
 *iPhone 17 Pro and iPhone 18 Pro Max are splash, water and dust resistant and meet the IP68 rating under IEC standard 60529 (up to 30 minutes and 2 metres deep, tested under controlled conditions). Splash, water and dust resistance may decrease over time as a result of normal wear. Do not attempt to charge a wet iPhone. Refer to the user guide for cleaning and drying instructions. Liquid damage is not covered by the warranty.*
 
-With water damage there may be faults on the motherboard, in which case our rates for [motherboard repairs](/moederbord-reparatie-den-bosch) apply. You can find those rates here.
+With water damage there may be faults on the motherboard, in which case my rates for [motherboard repairs](/moederbord-reparatie-den-bosch) apply. You can find those rates here.
 
 #### **No warranty on water damage**
 
-Manufacturers, and we too, never give a warranty on water damage and drop damage. Water damage can easily be established by a repairer because all mobile devices contain indicators that change colour on contact with moisture. Using our website and/or our (digital) services means you accept our [terms and conditions](/wp-content/uploads/2026/10/Algemene-voorwaarden-iPhone-Service-Den-Bosch-_-Phone-Repairs.pdf) and [privacy policy](/wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf) (both in Dutch).
+Manufacturers never give a warranty on water damage and drop damage, and neither do I. Water damage can easily be established by a repairer because all mobile devices contain indicators that change colour on contact with moisture. Using my website and/or my (digital) services means you accept my [terms and conditions](/wp-content/uploads/2026/10/Algemene-voorwaarden-iPhone-Service-Den-Bosch-_-Phone-Repairs.pdf) and [privacy policy](/wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf) (both in Dutch).

@@ -35,7 +35,7 @@ export async function SiteFooter() {
   const wa = whatsappHref(locale === "en" ? whatsappMessage({ locale }) : undefined);
   const companyLinks = [
     { label: t("Werkwijze", "How it works"), href: "/werkwijze" },
-    { label: t("Over ons", "About us"), href: "/over-ons" },
+    { label: t("Over mij", "About me"), href: "/over-ons" },
     { label: t("Veelgestelde vragen", "FAQ"), href: "/veelgestelde-vragen" },
     { label: "Contact", href: "/contact" },
     { label: t("Afspraak maken", "Make an appointment"), href: "/afspraak" },
@@ -140,7 +140,7 @@ export async function SiteFooter() {
           {/* Payment methods (client request 2026-12-02). */}
           <PaymentLogos />
           {/* Social media (client request 2026-12-02). */}
-          <p className="mt-6 text-sm font-medium text-white">{t("Volg ons", "Follow us")}</p>
+          <p className="mt-6 text-sm font-medium text-white">{t("Volg me", "Follow me")}</p>
           <ul className="mt-3 flex gap-2.5">
             {site.socials.map((s) => (
               <li key={s.id}>
@@ -178,11 +178,11 @@ export async function SiteFooter() {
           <p>
             Copyright © {process.env.BUILD_YEAR} {site.name} | {t("Alle rechten voorbehouden", "All rights reserved")} |{" "}
             {t(
-              `Alle merknamen, logo's en productnamen zijn eigendom van hun respectievelijke eigenaren. Ze worden op deze website alleen gebruikt om aan te geven welke toestellen wij repareren. ${site.name} is niet verbonden aan deze merken.`,
-              `All brand names, logos and product names are property of their respective owners. They are used on this website only to identify the devices we repair. ${site.name} is not affiliated with these brands.`,
+              `Alle merknamen, logo's en productnamen zijn eigendom van hun respectievelijke eigenaren. Ze worden op deze website alleen gebruikt om aan te geven welke toestellen ik repareer. ${site.name} is niet verbonden aan deze merken.`,
+              `All brand names, logos and product names are property of their respective owners. They are used on this website only to identify the devices I repair. ${site.name} is not affiliated with these brands.`,
             )}{" "}
             {/* One running paragraph, no blank line in between (client request 2026-10-21). */}
-            {t("Gebruik van onze website en/of onze (digitale) diensten betekent dat je onze ", "By using our website and/or our (digital) services you accept our ")}
+            {t("Gebruik van mijn website en/of mijn (digitale) diensten betekent dat je mijn ", "By using my website and/or my (digital) services you accept my ")}
             <a href={site.legal.terms} hrefLang="nl" className="underline underline-offset-4 hover:text-accent-light">
               {t("algemene voorwaarden", "terms and conditions (Dutch)")}
             </a>

@@ -21,10 +21,10 @@ export async function FinalCta({
   title ??= t("Wil je je toestel laten repareren?", "Would you like to have your device repaired?");
   body ??= quick
     ? t(
-        "Stuur ons een WhatsApp of bel voor een afspraak. De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt.",
-        "Send us a WhatsApp or call for an appointment. Most repairs are done within 30 minutes while you watch.",
+        "Stuur me een WhatsApp of bel voor een afspraak. De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt.",
+        "Send me a WhatsApp or call for an appointment. Most repairs are done within 30 minutes while you watch.",
       )
-    : t("Stuur ons een WhatsApp of bel voor een afspraak.", "Send us a WhatsApp or call for an appointment.");
+    : t("Stuur me een WhatsApp of bel voor een afspraak.", "Send me a WhatsApp or call for an appointment.");
   return (
     <section className="px-4 pb-10 sm:px-6 lg:px-8 lg:pb-14">
         <div className="relative isolate mx-auto max-w-[76rem] overflow-hidden rounded-[var(--radius-panel)] bg-night px-6 py-16 text-center sm:px-12 lg:py-24">

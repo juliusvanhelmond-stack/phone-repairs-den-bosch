@@ -73,7 +73,7 @@ Do not use damaged charging accessories and do not force the plug. Have stuck di
 
 ### When is repair needed?
 
-Charging only at a certain angle fits a contact problem, but does not prove which part is faulty. First have the cable and connector checked before having a battery or charging port replaced. For an iPhone 15 you will find the available repairs on our page on [iPhone 15 repair](/reparaties/apple/iphone-15).
+Charging only at a certain angle fits a contact problem, but does not prove which part is faulty. First have the cable and connector checked before having a battery or charging port replaced. For an iPhone 15 you will find the available repairs on the page on [iPhone 15 repair](/reparaties/apple/iphone-15).
 
 ## 4. The iPhone stops charging at 80 percent
 

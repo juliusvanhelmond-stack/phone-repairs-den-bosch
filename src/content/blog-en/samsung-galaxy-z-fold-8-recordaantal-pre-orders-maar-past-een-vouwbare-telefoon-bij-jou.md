@@ -8,7 +8,7 @@ seoDescription: "Record pre-orders for the Galaxy Z Fold 8, but is a foldable ph
 
 A phone that fits in your pocket and offers extra screen space when unfolded: the idea behind a foldable smartphone remains attractive. Interest in Samsung's newest Fold models is therefore high. But what do sales records actually say about everyday use? And what should you look out for if you buy or have such a device repaired?
 
-At Phone Repairs in Den Bosch you can bring your questions about your foldable Samsung. In this article we look at the popularity of the Galaxy Z Fold 8, its care and the options in case of damage.
+At Phone Repairs in Den Bosch you can bring your questions about your foldable Samsung. In this article I look at the popularity of the Galaxy Z Fold 8, its care and the options in case of damage.
 
 **What exactly do the record figures say?**
 
@@ -30,7 +30,7 @@ A foldable screen calls for careful use. Samsung advises, among other things, no
 
 Do you see a film coming loose, a dark spot or a line in the picture? Then first have it assessed what is going on. Pulling at the protective layer yourself or pressing firmly on a damaged spot is not a good way to find the cause.
 
-Having problems with your device? On our page for [Samsung Galaxy Z Fold 8 repair](/reparaties/samsung/galaxy-z-fold-8) you will find more information about the repair options at Phone Repairs.
+Having problems with your device? On the page for [Samsung Galaxy Z Fold 8 repair](/reparaties/samsung/galaxy-z-fold-8) you will find more information about the repair options at Phone Repairs.
 
 **What does a Galaxy Z Fold 8 repair cost?**
 
@@ -38,7 +38,7 @@ There is no fixed price that applies to every screen complaint. A problem with t
 
 When asking for a quote, ask about the total cost, the parts used and the expected repair time. For the Galaxy Z Fold 8, Phone Repairs uses original Samsung service packs. Via the [repair page for your Fold 8](/reparaties/samsung/galaxy-z-fold-8) you can ask about the options and the current price for your issue.
 
-Do you suspect moisture damage? Say so straight away when you get in touch. Also take a look at our information about [water damage to your phone](/waterschade-reparatie-phone-repairs), so you know where to go for investigation.
+Do you suspect moisture damage? Say so straight away when you get in touch. Also take a look at the information about [water damage to your phone](/waterschade-reparatie-phone-repairs), so you know where to go for investigation.
 
 **Personal contact with Martijn**
 

@@ -42,4 +42,4 @@ Avoid extreme temperatures, do not let your battery run completely flat all the 
 
 Every battery loses capacity over time. Although the tips above help limit energy use and wear, they cannot restore a worn-out battery.
 
-Do you have to charge your phone several times a day, or does it shut down unexpectedly? Then a battery replacement may be the solution. At Phone Repairs we are happy to help make your Android phone last longer, without you having to buy a new device straight away.
+Do you have to charge your phone several times a day, or does it shut down unexpectedly? Then a battery replacement may be the solution. At Phone Repairs I am happy to help make your Android phone last longer, without you having to buy a new device straight away.

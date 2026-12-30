@@ -77,7 +77,7 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
           : count === 0
             ? (
                 <>
-                  {t("Geen model gevonden. De kans is groot dat we je toch kunnen helpen.", "No model found. There's a good chance we can still help you.")}{" "}
+                  {t("Geen model gevonden. De kans is groot dat ik je toch kan helpen.", "No model found. There's a good chance I can still help you.")}{" "}
                   <Link href="/bijzondere-merken-reparatie" className="font-medium text-accent-strong underline underline-offset-4">
                     {t("Bekijk bijzondere merken", "See other brands")}
                   </Link>

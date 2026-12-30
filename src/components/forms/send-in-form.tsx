@@ -217,8 +217,8 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
           {field("passcode", t("Toegangscode (optioneel)", "Passcode (optional)"), { autoComplete: "off" })}
           <p className="mt-2 text-sm text-muted">
             {t(
-              "De code gebruiken we om je telefoon te testen. Liever niet online? Laat het leeg en schrijf de code of teken je patroon op de afdruk.",
-              "We use the code to test your phone. Rather not online? Leave it empty and write the code or draw your pattern on the printout.",
+              "De code gebruik ik om je telefoon te testen. Liever niet online? Laat het leeg en schrijf de code of teken je patroon op de afdruk.",
+              "I use the code to test your phone. Rather not online? Leave it empty and write the code or draw your pattern on the printout.",
             )}
           </p>
         </div>
@@ -304,7 +304,7 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
 
       <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted">
-          {t("* Verplicht veld. We gebruiken je gegevens alleen voor je reparatie.", "* Required field. We only use your details for your repair.")}
+          {t("* Verplicht veld. Ik gebruik je gegevens alleen voor je reparatie.", "* Required field. I only use your details for your repair.")}
         </p>
         <Button type="submit" size="lg" disabled={isSubmitting}>
           {isSubmitting ? t("Bezig met versturen…", "Sending…") : t("Formulier versturen", "Send form")}

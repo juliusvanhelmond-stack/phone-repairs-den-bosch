@@ -137,7 +137,7 @@ export async function Clients() {
             id="klanten-titel"
             className="text-center text-sm font-semibold tracking-wide text-muted uppercase"
           >
-            {t("Wij repareren o.a. voor:", "Among others, we repair for:")}
+            {t("Ik repareer o.a. voor:", "Among others, I repair for:")}
           </h2>
           <MarqueeSpeed />
         </div>
@@ -157,7 +157,7 @@ export async function Clients() {
       {/* Brands we repair: white marks on a dark band, running the other way. */}
       <section
         className="tone-dark border-y border-white/10 bg-night"
-        aria-label={t("Merken die we repareren", "Brands we repair")}
+        aria-label={t("Merken die ik repareer", "Brands I repair")}
       >
         <div
           className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:scroll-px-12 motion-reduce:overflow-x-auto"

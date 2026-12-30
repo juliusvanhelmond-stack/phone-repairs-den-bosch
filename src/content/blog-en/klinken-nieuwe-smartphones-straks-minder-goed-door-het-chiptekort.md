@@ -10,7 +10,7 @@ seoDescription: "Could memory pressure from AI lead to simpler audio components 
 
 You buy a brand-new smartphone and expect an improvement in almost every area. A faster processor, better cameras, a brighter screen and, of course, good sound. Yet it is precisely that last one that could come under pressure on some future smartphones. Because of the sharply increased worldwide demand for memory chips for, among other things, AI data centres, the availability and price of memory are under pressure. Smartphone manufacturers therefore have to look critically at the cost of their devices. Components that are less visible to the consumer can also come under the microscope.
 
-And that is where it gets interesting: will audio soon be one of the parts manufacturers start saving on? In this article we explain what is going on, what you might notice as a smartphone user and why using your current phone for longer may become more attractive.
+And that is where it gets interesting: will audio soon be one of the parts manufacturers start saving on? In this article I explain what is going on, what you might notice as a smartphone user and why using your current phone for longer may become more attractive.
 
 ### **Why are memory chips suddenly so important?**
 
@@ -54,9 +54,9 @@ A new battery can, for example, make a device that barely lasts a day much more 
 
 ### **Using it for longer is often an attractive choice**
 
-Smartphones are expensive and technically complex devices. Yet they are regularly replaced because of one part that is worn out or damaged. At Phone Repairs Den Bosch we look at that differently.
+Smartphones are expensive and technically complex devices. Yet they are regularly replaced because of one part that is worn out or damaged. At Phone Repairs Den Bosch I look at that differently.
 
-Is your smartphone otherwise still working as you want? Then we prefer to first look at whether repair is a sensible option. Think of, for example:
+Is your smartphone otherwise still working as you want? Then I prefer to first look at whether repair is a sensible option. Think of, for example:
 
 - replacing a worn-out battery;
 - repairing a broken display;
@@ -70,4 +70,4 @@ That way you replace only what is actually faulty or worn out, instead of the co
 
 In the end that choice depends on the age and technical condition of your smartphone, the repair costs and of course your own wishes. But a faulty screen or bad battery certainly does not automatically mean you are due a new phone.
 
-So have your device assessed before you decide to replace it. At Phone Repairs we are happy to look with you at the technical condition, the repair options and the costs. After all, in a world where smartphones are constantly changing, it can sometimes be surprisingly sensible to hold on a little longer to the device you already have.
+So have your device assessed before you decide to replace it. At Phone Repairs I am happy to look with you at the technical condition, the repair options and the costs. After all, in a world where smartphones are constantly changing, it can sometimes be surprisingly sensible to hold on a little longer to the device you already have.

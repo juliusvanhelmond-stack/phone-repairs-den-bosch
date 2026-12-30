@@ -10,7 +10,7 @@ seoDescription: "Discover how Apple's in-house chips work, what you notice in pr
 
 Opening an app, taking a photo or making a video call: behind all those actions there is computing. Apple uses its own chips for that. Names such as A19, M4 and H2 sound technical, but mainly say something about the task a chip was made for. What do you notice of that in daily use? And if your iPhone gets slower, is it down to the processor?
 
-In this PhoneRepairs guide we explain it in plain terms. With an overview of the most important chip families, concrete examples and attention to the condition of your device.
+In this PhoneRepairs guide I explain it in plain terms. With an overview of the most important chip families, concrete examples and attention to the condition of your device.
 
 *Four well-known chip families. The letters indicate a family; they do not form a joint ranking of speed.*
 
@@ -74,4 +74,4 @@ Investigate the cause first. Battery health, storage and temperature are useful 
 
 Is your iPhone slow, does it shut down or does the battery drain fast? **PhoneRepairs in Den Bosch** can help you have the problem investigated and discuss the repair options.
 
-[See the repair options at PhoneRepairs](/) or call 073 822 0013. You will find us at **Ploossche Hof 13, 5233 HA Den Bosch**.
+[See the repair options at PhoneRepairs](/) or call 073 822 0013. You will find me at **Ploossche Hof 13, 5233 HA Den Bosch**.

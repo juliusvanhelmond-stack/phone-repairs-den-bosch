@@ -204,8 +204,8 @@ export function qualityOption(row: { label: string; original?: boolean; softOled
     .replace(/(phone repairs )?(premium )?soft oled\+?|premium batterij|(origineel )?(pulled|refurbished)|\borigine(el|le)\b/gi, "")
     .replace(/\s+/g, " ")
     .trim();
-  const info = title === "Premium Soft OLED" ? "Ons alternatieve scherm. Premium Soft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs"
-    : title === "Premium batterij" ? "Onze alternatieve Premium batterij biedt betrouwbare prestaties, een lange gebruiksduur en bijna originele kwaliteit voor een scherpe prijs"
+  const info = title === "Premium Soft OLED" ? "Het alternatieve scherm. Premium Soft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs"
+    : title === "Premium batterij" ? "De alternatieve Premium batterij biedt betrouwbare prestaties, een lange gebruiksduur en bijna originele kwaliteit voor een scherpe prijs"
     : (note ?? pack ?? "");
   return {
     // Apple devices (iPhone, iPad, MacBook) name the maker: "Origineel Apple", "Origineel Apple pulled" (client request 2026-12-24).

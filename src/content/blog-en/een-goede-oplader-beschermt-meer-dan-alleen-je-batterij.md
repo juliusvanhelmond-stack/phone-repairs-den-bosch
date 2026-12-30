@@ -1,12 +1,12 @@
 ---
 title: "A good charger protects more than just your battery"
-excerpt: "Faulty chargers and cables can damage your smartphone. Choose reliable accessories that suit your device. With us you will find original Apple chargers and MFi-certified cables, with personal advice on the right choice."
+excerpt: "Faulty chargers and cables can damage your smartphone. Choose reliable accessories that suit your device. With me you will find original Apple chargers and MFi-certified cables, with personal advice on the right choice."
 seoTitle: "A good charger protects more than your battery | Blog"
 seoDescription: "Bad chargers and cables can damage your motherboard and charging chips. Discover the risks of counterfeits and what to look for when choosing a charger."
 ---
 ![](/images/blog/een-goede-oplader-beschermt-meer-dan-alleen-je-batterij/8aeb4b02-e55b-4597-b193-f3278bb3995f.png)
 
-A charging cable or charger seems like a simple accessory, but it is the connection to the delicate electronics in your smartphone. Poor-quality fakes can cause more than slow charging: damage to the motherboard is possible too. That is why we sell good chargers and cables, including original Apple chargers and cables and MFi-certified cables. That way you can choose accessories that suit your device.
+A charging cable or charger seems like a simple accessory, but it is the connection to the delicate electronics in your smartphone. Poor-quality fakes can cause more than slow charging: damage to the motherboard is possible too. That is why I sell good chargers and cables, including original Apple chargers and cables and MFi-certified cables. That way you can choose accessories that suit your device.
 
 The adapter converts mains voltage into a suitable direct voltage. In your smartphone, various chips then manage the power supply, charging communication and battery charging. Texas Instruments describes how faulty or non-compliant adapters can put too high a voltage on a USB-C connection. If that voltage exceeds the protection and the maximum component ratings, permanent damage can occur. Depending on the circuit design, the charging IC on the motherboard can also be affected. Built-in protections limit this risk, but they cannot catch every electrical fault.
 
@@ -18,7 +18,7 @@ Does a good charger always have to be from Apple? No. Apple also allows suitable
 
 Do not use cheap chargers and cables from, for example, Lidl, Aldi, Action or petrol stations. They are of poor quality and can damage your device's motherboard. Always choose good quality, and your expensive device will last much longer.
 
-With us you will find good chargers and cables, original Apple accessories and MFi-certified cables. We are happy to help you choose a suitable combination for your device. Also look out for damage: replace a worn cable or damaged adapter straight away. A reliable origin, suitable specifications and careful use matter more than a low purchase price alone. With the right accessories you consciously choose reliable charging and limit avoidable risks to your device and your own safety.
+With me you will find good chargers and cables, original Apple accessories and MFi-certified cables. I am happy to help you choose a suitable combination for your device. Also look out for damage: replace a worn cable or damaged adapter straight away. A reliable origin, suitable specifications and careful use matter more than a low purchase price alone. With the right accessories you consciously choose reliable charging and limit avoidable risks to your device and your own safety.
 
 Apple strongly advises against using counterfeit or uncertified chargers and cables. Apple recommends using only original Apple accessories or certified third-party accessories with an **MFi badge** (*Made for iPhone/iPad/Apple Watch*).
 
