@@ -1,6 +1,6 @@
 ---
 title: Privacyverklaring
-version: Laatst bijgewerkt op 31 december 2026
+version: Laatst bijgewerkt op 30 december 2026
 pdf: /wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf
 description: "Welke persoonsgegevens Phone Repairs in Den Bosch gebruikt, waarom, hoe lang ze bewaard blijven en welke rechten je hebt. Met cookieoverzicht."
 ---
