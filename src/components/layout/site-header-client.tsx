@@ -24,7 +24,7 @@ import repairPhoto from "@/assets/photos/martijn-microscope.jpg";
 function NavLabel({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (
     <span className="flex items-center gap-3">
-      <Icon className="size-[1.375rem] shrink-0 text-accent-strong drop-shadow-[0_2px_6px_color-mix(in_srgb,var(--color-accent)_45%,transparent)] group-active:scale-95" strokeWidth={1.75} aria-hidden />
+      <Icon className="size-[1.375rem] shrink-0 text-accent-strong group-active:scale-95" strokeWidth={1.75} aria-hidden />
       {children}
     </span>
   );
@@ -297,13 +297,13 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-night/10 backdrop-blur-[2px] data-[state=open]:animate-[fade-up_0.2s_ease-out]" />
         <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[78%] max-w-[19rem] flex-col outline-none data-[state=open]:animate-[slide-in_0.45s_cubic-bezier(0.16,1,0.3,1)]">
-          {/* Smoky fade instead of a solid panel (client request 2026-12-18): surface colour fading out to the left, with a faint accent haze top right. */}
+          {/* Smoky fade instead of a solid panel (client request 2026-12-18): surface colour fading out to the left. */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-y-0 -left-16 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-[1.8]"
             style={{
               background:
-                "radial-gradient(90% 45% at 100% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%), linear-gradient(to left, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 78%, transparent) 62%, color-mix(in srgb, var(--color-surface) 40%, transparent) 88%, transparent 100%)",
+                "linear-gradient(to left, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 78%, transparent) 62%, color-mix(in srgb, var(--color-surface) 40%, transparent) 88%, transparent 100%)",
               maskImage: "linear-gradient(to left, #000 80%, transparent)",
               WebkitMaskImage: "linear-gradient(to left, #000 80%, transparent)",
             }}

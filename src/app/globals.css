@@ -310,7 +310,7 @@
   }
 }
 
-/* Stage behind device photos (client request 2026-12-16): white in the light theme, dark with a green glow in the dark theme. */
+/* Stage behind device photos (client request 2026-12-16): white in the light theme, dark grey in the dark theme (no green glow, client request 2026-12-30). */
 @layer components {
   .photo-stage {
     background: #ffffff;
@@ -320,9 +320,7 @@
     filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28)) drop-shadow(0 8px 16px rgb(0 0 0 / 0.12));
   }
   :root[data-theme="dark"] .photo-stage {
-    background:
-      radial-gradient(60% 55% at 50% 50%, rgb(16 111 49 / 0.42) 0%, rgb(16 111 49 / 0) 75%),
-      radial-gradient(110% 85% at 50% 40%, #2a2e2c 0%, #1e2120 60%, #171918 100%);
+    background: radial-gradient(110% 85% at 50% 40%, #2a2e2c 0%, #1e2120 60%, #171918 100%);
     --color-line: rgb(255 255 255 / 0.1);
   }
 }
@@ -398,7 +396,7 @@
     --glass-drop:
       0 0 0 1px rgb(255 255 255 / 0.7),
       0 1px 2px rgb(34 34 34 / 0.04),
-      0 18px 40px -18px rgb(16 111 49 / 0.14);
+      0 18px 40px -18px rgb(34 34 34 / 0.14);
   }
 }
 

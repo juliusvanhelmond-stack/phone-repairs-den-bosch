@@ -3,7 +3,6 @@ import Image from "next/image";
 import heroPhoto from "@/assets/photos/martijn-workplace.jpg";
 import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
-import { Aura } from "@/components/ui/aura";
 import { HERO_ICONS } from "@/components/home/hero-icons";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { ContentIcon } from "@/components/repairs/icon";
@@ -31,7 +30,6 @@ export async function Hero() {
   const icons = pointIcons();
   return (
     <section className="relative isolate -mt-16 overflow-clip pt-16 lg:-mt-[4.5rem] lg:min-h-[calc(100svh-11.5rem)] lg:pt-[4.5rem]">
-      <Aura variant="hero" />
       {/* Desktop: text beside the framed photo. The hero fills the first screen so the dark brands band peeks in 7rem with the Kiyoh and chat badges centred in it, brand buttons just below the fold (client request 2026-12-21, back on 2026-12-30). */}
       {/* Centred by a fixed offset (33.5rem is the height of the content), not by justify-center: the photo would jump when search results open. */}
       <div className="container-page hero-grid pt-4 pb-10 sm:pt-10 lg:mt-[max(0px,calc((100svh-49.5rem)/2))] lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-start lg:gap-10 lg:pt-6 lg:pb-6">
