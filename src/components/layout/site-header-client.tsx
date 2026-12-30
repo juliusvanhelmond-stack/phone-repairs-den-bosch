@@ -153,7 +153,8 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
           {whatsapp ? (
             <Button asChild size="sm" className="hidden h-10 px-[1.125rem] font-semibold sm:inline-flex [&_svg]:size-[1.125rem]">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                <WhatsAppLogo className="wa-hop" />
+                {/* Below md the pinned bar moves already. */}
+                <WhatsAppLogo className="wa-hop max-md:animate-none!" />
                 {t("WhatsApp ons", "WhatsApp us")}
               </a>
             </Button>

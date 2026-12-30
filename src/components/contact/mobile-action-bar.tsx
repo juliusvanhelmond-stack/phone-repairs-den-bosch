@@ -20,12 +20,12 @@ export async function MobileActionBar() {
         className="hide-while-typing fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-surface px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:px-6 md:hidden"
       >
         {/* Squircle buttons (client request 2026-12-15). */}
-        {/* Bellen left, WhatsApp right (client request 2026-12-16). */}
+        {/* Bellen left, WhatsApp right (client request 2026-12-16). Green outline and moving icons as in the header, instead of the old pulse (client choice 2026-12-30). */}
         <a
           href={site.phone.href}
-          className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-line-strong font-semibold text-ink ${wa ? "" : "col-span-2"}`}
+          className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl font-semibold text-ink ring-[1.5px] ring-accent-strong ring-inset ${wa ? "" : "col-span-2"}`}
         >
-          <Phone className="size-5" aria-hidden />
+          <Phone className="phone-ring size-5 text-accent-strong" aria-hidden />
           {t("Bellen", "Call")}
         </a>
         {wa && (
@@ -34,10 +34,10 @@ export async function MobileActionBar() {
             data-whatsapp-open
             target="_blank"
             rel="noopener noreferrer"
-            className="wa-nudge relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold whitespace-nowrap text-white max-[22rem]:text-sm shadow-sm active:bg-accent-strong"
+            className="relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold whitespace-nowrap text-white max-[22rem]:text-sm shadow-sm active:bg-accent-strong"
           >
             {/* WhatsApp logo here; Martijn's face only shows once the window opens (client request 2026-12-16). */}
-            <WhatsAppLogo className="size-6" />
+            <WhatsAppLogo className="wa-hop size-6" />
             {t("WhatsApp ons", "WhatsApp us")}
             {/* Green during opening hours, red outside them; badge on the top-right corner of the button, like an iPhone notification badge (client request 2026-12-16). */}
             <OpeningDot className="top-0 right-0" />
