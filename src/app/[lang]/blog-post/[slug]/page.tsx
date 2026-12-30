@@ -14,6 +14,7 @@ import { blogPriceBlock } from "@/lib/blog-repairs";
 import { PriceTable } from "@/components/repairs/price-table";
 import { articleJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/json-ld";
+import { checkmarksHtml } from "@/components/ui/linked-text";
 import { embedVideos } from "@/lib/video-embed";
 import { BlogPriceList } from "@/components/blog/blog-price-list";
 import hydrogelIcon from "@/assets/page-icons/blog-hydrogel.png";
@@ -90,7 +91,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
         <div className="container-page max-w-[42rem]">
           {/* bodyHtml was sanitised at import (scripts/migration/wordpress/content.ts): text, headings, lists and links only. */}
           {post.bodyHtml && (locale === "nl" || hasEnglishBody(post.slug)) ? (
-            <div className="article" dangerouslySetInnerHTML={{ __html: embedVideos(locale === "nl" ? post.bodyHtml : localizeLinks(post.bodyHtml)).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
+            <div className="article" dangerouslySetInnerHTML={{ __html: checkmarksHtml(embedVideos(locale === "nl" ? post.bodyHtml : localizeLinks(post.bodyHtml))) }} />
           ) : (
             <>
               <div className="space-y-5 text-base leading-relaxed text-muted">
@@ -102,7 +103,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
                 <section className="mt-12 border-t border-line pt-10">
                   <h2 className="text-title font-semibold text-ink">Full article (in Dutch)</h2>
                   <p className="mt-2 text-sm text-muted">The summary above is a translation; the full post is available in Dutch only.</p>
-                  <div lang="nl" className="article mt-6" dangerouslySetInnerHTML={{ __html: embedVideos(post.bodyHtml).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
+                  <div lang="nl" className="article mt-6" dangerouslySetInnerHTML={{ __html: checkmarksHtml(embedVideos(post.bodyHtml)) }} />
                 </section>
               ) : (
                 <DemoNote className="mt-10">

@@ -34,6 +34,7 @@ import { useFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { qualityText } from "@/lib/quality-text";
+import { checkmarks } from "@/components/ui/linked-text";
 import { repairDuration } from "@/lib/repair-duration";
 import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn, formatEuro, isApple, priceRowNote, qualityOption } from "@/lib/utils";
@@ -355,7 +356,7 @@ export function DeviceFinder({
             {step === "category" && (
               <div className="space-y-8">
                 <div>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {categories.map((c) => {
                     return (
                       <ChoiceCard
@@ -1098,7 +1099,7 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
       {dur && (
         <span className="block text-sm font-medium uppercase text-accent-strong">
           {t(dur.nl, dur.en)}
-          {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
+          {dur.noteNl && <span className="font-normal normal-case text-muted"> {checkmarks(t(dur.noteNl, dur.noteEn ?? ""))}</span>}
         </span>
       )}
       {q.line && <span className="mt-0.5 block text-sm text-muted">{q.line}</span>}
@@ -1534,7 +1535,7 @@ function FinderResult({
             )}
             <p className="mt-1 text-sm text-muted">
               {t("Inclusief montage en btw", "Including fitting and VAT")}
-              {duration && ` · ${t(duration.summaryNl ?? `klaar binnen ${duration.nl}`, duration.summaryEn ?? `ready within ${duration.en}`)}`}
+              {duration && checkmarks(` · ${t(duration.summaryNl ?? `klaar binnen ${duration.nl}`, duration.summaryEn ?? `ready within ${duration.en}`)}`)}
             </p>
             {option?.amount === null || (!option && fromPrice === undefined) ? (
               <p className="mt-3 flex gap-2 text-base leading-relaxed text-muted">

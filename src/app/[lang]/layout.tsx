@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { KiyohFloat } from "@/components/contact/kiyoh";
@@ -22,6 +23,14 @@ import "../globals.css";
 
 // House typeface of Phone Repairs.
 const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-open-sans", display: "swap" });
+// Only the euro sign, small and raised in every price and sentence (Martijn, 2026-12-30); made by scripts/fonts/euro.py.
+const euroSign = localFont({
+  src: "../../assets/fonts/euro.woff2",
+  variable: "--font-euro",
+  weight: "300 800",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20AC" }],
+});
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -57,7 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const t = translator(locale);
   return (
     // data-theme is set by ThemeScript before hydration, hence suppressHydrationWarning.
-    <html lang={locale} className={`${openSans.variable} antialiased`} suppressHydrationWarning>
+    <html lang={locale} className={`${openSans.variable} ${euroSign.variable} antialiased`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

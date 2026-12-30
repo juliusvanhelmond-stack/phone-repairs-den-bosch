@@ -8,7 +8,7 @@
     "tablet": {
       "name": "Tablet",
       "plural": "Tablets",
-      "description": "iPad and Samsung Galaxy Tab"
+      "description": "iPad, Samsung Galaxy Tab, Lenovo and Microsoft Surface"
     },
     "laptop": {
       "name": "MacBook",
@@ -88,7 +88,7 @@
           "heading": "How chemical cleaning works",
           "body": [
             "I take your device apart and chemically clean all internal parts, including the logic board. This removes leftover moisture, salt, limescale, minerals and corrosion. Then I dry the device carefully and test the parts.",
-            "A phone, tablet or Nintendo Switch is ready in 1-2 working days on average. A MacBook takes 2 to 4 working days on average (excluding Sundays and public holidays).",
+            "A phone or tablet is ready in 1-2 working days on average. A MacBook takes 2 to 4 working days on average and a Nintendo Switch 1-2 working days (excluding Sundays and public holidays).",
             "There are then three possible outcomes:"
           ],
           "bullets": [
@@ -1429,7 +1429,7 @@
           "heading": "Chemical cleaning costs",
           "intro": [],
           "body": [
-            "Your device is chemically cleaned. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays).",
+            "Your device is chemically cleaned. For phones and tablets the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days and for the Nintendo Switch on average 1-2 working days (excluding Sundays and public holidays).",
             "To limit damage from water, steam and moisture, I recommend having the device chemically cleaned as soon as possible. During this cleaning I take the device apart and chemically clean all internal parts, such as the logic board. This removes leftover moisture, salt, limescale, minerals and the corrosion that has formed. Then I carefully dry the device.\n\nAfter the chemical cleaning the device can be switched on safely and all parts can be tested. Put simply, there are three possible outcomes:",
             "* Full recovery – After cleaning, the device works fully again and no further repairs are needed.",
             "* Further repair required – Cleaning and diagnosis show that one or more parts are permanently damaged. These need to be replaced for the device to work fully, for example the screen or the battery.",
@@ -1451,12 +1451,12 @@
               "price": "€80"
             },
             {
-              "label": "Nintendo Switch chemical cleaning",
-              "price": "€60"
-            },
-            {
               "label": "MacBook chemical cleaning",
               "price": "€150"
+            },
+            {
+              "label": "Nintendo Switch chemical cleaning",
+              "price": "€60"
             }
           ]
         },

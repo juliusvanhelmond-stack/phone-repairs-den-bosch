@@ -13,6 +13,7 @@ import { ContactActions } from "@/components/contact/contact-actions";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { ReviewsLink } from "@/components/contact/reviews-link";
 import { JsonLd } from "@/components/ui/json-ld";
+import { checkmarks } from "@/components/ui/linked-text";
 import {
   linePath,
   devicePath,
@@ -211,10 +212,10 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
               {generalWarranty?.verified && generalWarranty.durationMonths ? (
                 <>
                   <p className="mt-2 text-base leading-relaxed text-muted">
-                    {t(
+                    {checkmarks(t(
                       `${generalWarranty.durationMonths} maanden garantie op de werking van het vervangen onderdeel. Voor moederbordreparaties geldt 60 dagen; bij waterschade is er geen garantie.`,
                       `${generalWarranty.durationMonths} months warranty on the working of the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
-                    )}
+                    ))}
                   </p>
                   <Link href="/garantie" className="mt-3 inline-flex text-sm font-medium text-accent-strong hover:text-accent">
                     {t("Alles over de garantie", "All about the warranty")}
