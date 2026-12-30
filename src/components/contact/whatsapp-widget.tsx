@@ -7,6 +7,7 @@ import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
 import { TodayHours } from "@/components/contact/today-hours";
+import { WhatsAppLogo } from "@/components/contact/whatsapp-logo";
 
 /**
  * Floating WhatsApp button with the chat prompt from the current site.
@@ -82,14 +83,14 @@ export function WhatsAppWidget() {
   useEffect(() => {
     const root = document.documentElement;
     const onEnd = (e: AnimationEvent) => {
-      if (e.animationName.startsWith("wa-nudge")) root.setAttribute("data-wa-nudged", "");
+      if (e.target instanceof Element && e.target.classList.contains("wa-nudge")) root.setAttribute("data-wa-nudged", "");
     };
     // Coming back through the browser's back button restores the old page: that is a new visit too.
     const onShow = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
       root.removeAttribute("data-wa-nudged");
-      // The icons in the header and the pinned bar move again too (client request 2026-12-30).
-      for (const icon of document.querySelectorAll<SVGElement>(".phone-ring, .wa-hop")) {
+      // The icons in the header, the pinned bar and this button move again (client request 2026-12-30).
+      for (const icon of document.querySelectorAll<SVGElement>(".phone-ring, .wa-hop, .wa-nudge")) {
         icon.style.animation = "none";
         icon.getBoundingClientRect();
         icon.style.animation = "";
@@ -213,15 +214,16 @@ if (!wa || !href) return null;
         // Hidden while the window is open: its own ✕ closes it (client request 2026-12-16).
         className={`group pointer-events-auto hidden items-center gap-3 ${open ? "" : "md:flex"}`}
       >
-        {/* "Hulp nodig?" left of the balloon (client request 2026-11-03); hidden while the window is open. */}
+        {/* "Hulp nodig?" left of the button (client request 2026-11-03), white with a green outline like the header's phone button
+            (client choice 2026-12-30); hidden while the window is open. */}
         {!open && (
-          <span className="relative rounded-3xl bg-accent px-4 py-2 text-center text-sm leading-tight font-semibold text-white shadow-[var(--shadow-lift)] transition-colors group-hover:bg-[#0c5a27]">
+          <span className="relative rounded-3xl bg-surface px-4 py-2 text-center text-sm leading-tight font-semibold text-ink shadow-[var(--shadow-lift)] ring-[1.5px] ring-accent-strong ring-inset transition-colors group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
             {t("Hulp nodig?", "Need help?")}
             <span className="block text-xs font-medium">{t("Afspraak maken?", "Book an appointment?")}</span>
           </span>
         )}
-        <span className="wa-nudge relative grid size-14 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-lift)] ring-4 ring-accent transition-[transform,background-color] group-hover:scale-105 group-hover:bg-accent-strong motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-          {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-7" aria-hidden />}
+        <span className="relative grid size-14 place-items-center rounded-full bg-accent text-white shadow-[var(--shadow-lift)] ring-4 ring-accent transition-[transform,background-color,color] group-hover:scale-105 group-hover:bg-white group-hover:text-accent motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          {open ? <X className="size-6" aria-hidden /> : <WhatsAppLogo className="wa-nudge size-7.5" />}
           {!open && <OpeningDot className="-top-1 -right-1" />}
         </span>
       </button>
