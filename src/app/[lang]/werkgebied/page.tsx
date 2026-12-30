@@ -42,38 +42,44 @@ export default async function AreaIndexPage() {
         )}
       />
       <section className="py-10 lg:py-14">
-        <ul className="container-page grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((g) => (
-            <li key={g.place}>
-                <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line">
-                  {g.placeKind && (
-                    <p className="text-sm text-muted">
-                      {g.placeKind === "wijk" ? t("Wijk in Den Bosch", "Neighbourhood in Den Bosch") : t("Plaats", "Town")}
-                    </p>
-                  )}
-                  <h2 className="mt-1 text-title font-semibold text-ink">{g.place}</h2>
-                  <ul className="mt-5 space-y-2">
-                    {g.pages.map((page) => localizeLanding(page, locale)).map((p) => (
-                      <li key={p.id}>
-                        {locale === "en" ? (
-                          // Area pages are Dutch only (SEO advice HV Media, 2026-12-03).
-                          <a href={p.path} hrefLang="nl" className="group inline-flex items-center gap-2 text-accent-strong hover:text-accent">
-                            {p.title} <span className="text-sm text-muted">(Dutch)</span>
-                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                          </a>
-                        ) : (
-                          <Link href={p.path} className="group inline-flex items-center gap-2 text-accent-strong hover:text-accent">
-                            {p.title}
-                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                          </Link>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-            </li>
-          ))}
-        </ul>
+        <div className="container-page">
+          <h2 className="text-title font-semibold text-ink">{t("Kies je plaats", "Choose your town")}</h2>
+          {/* Area pages are Dutch only (SEO advice HV Media, 2026-12-03). */}
+          {locale === "en" && <p className="mt-2 text-base text-ink-soft">These pages are in Dutch.</p>}
+          {/* A compact list of place names instead of a card per place (Martijn, 2026-12-30). */}
+          <ul className="mt-6 grid grid-cols-2 gap-x-6 max-[22rem]:grid-cols-1 border-t border-line sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-10">
+            {groups.flatMap((g) =>
+              g.pages.map((page) => {
+                const { id, path, title } = localizeLanding(page, locale);
+                // The place alone is enough to read; the full page title stays the name of the link.
+                const at = g.pages.length === 1 ? title.indexOf(g.place) : 0;
+                const text = (
+                  <>
+                    <span>
+                      {at > 0 && <span className="sr-only">{title.slice(0, at)}</span>}
+                      {at > 0 ? title.slice(at) : title}
+                    </span>
+                    <ArrowRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent-strong" aria-hidden />
+                  </>
+                );
+                const className = "group flex min-h-12 items-center justify-between gap-2 border-b border-line py-2 font-medium text-ink hover:text-accent";
+                return (
+                  <li key={id}>
+                    {locale === "en" ? (
+                      <a href={path} hrefLang="nl" className={className}>
+                        {text}
+                      </a>
+                    ) : (
+                      <Link href={path} className={className}>
+                        {text}
+                      </Link>
+                    )}
+                  </li>
+                );
+              }),
+            )}
+          </ul>
+        </div>
       </section>
       <section className="pb-10 lg:pb-14">
         <div className="container-page">

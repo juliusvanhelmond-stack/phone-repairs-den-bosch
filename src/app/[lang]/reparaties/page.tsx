@@ -17,6 +17,7 @@ import {
 } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
@@ -52,13 +53,14 @@ export default async function RepairsOverviewPage() {
       </PageIntro>
 
       <section className="py-10 lg:py-14">
-        <div className="container-page grid gap-4 lg:grid-cols-3">
+        <div className="container-page grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* The phone brands take the full width, the three short lists sit below it (Martijn, 2026-12-30). */}
           {categories.map((cat) => localizeCategory(cat, locale)).map((c) => (
-            <div key={c.id} id={c.id} className="rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line">
+            <div key={c.id} id={c.id} className={cn("rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line", c.id === "smartphone" ? "sm:col-span-2 lg:col-span-4" : c.id === "tablet" && "sm:col-span-2")}>
               <h2 className="text-title font-semibold text-ink">{c.name}</h2>
-              <ul className="mt-6 divide-y divide-line border-t border-line">
+              <ul className={cn("mt-6 border-t border-line", c.id === "smartphone" ? "sm:columns-2 sm:gap-10 lg:columns-3" : c.id === "tablet" && "sm:columns-2 sm:gap-10")}>
                 {brandEntries(c.id).map((b) => (
-                  <li key={b.key}>
+                  <li key={b.key} className="break-inside-avoid border-b border-line">
                     <Link href={b.href} className="group flex h-14 items-center justify-between font-medium text-ink hover:text-accent">
                       <BrandLabel brandId={b.brandId} name={b.label} mark={BRAND_MARKS[b.brandId]} />
                       <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent-strong" aria-hidden />

@@ -64,7 +64,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Werkt je scherm nog genoeg, maak dan voor je komt een back-up via iCloud, Google of je computer. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
+        "Werkt je scherm nog genoeg, maak dan voor je komt een back-up via iCloud, Google of je computer. Je afspraak kan {openingstijden}."
       ],
       "image": {}
     }

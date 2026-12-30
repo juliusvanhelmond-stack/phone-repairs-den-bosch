@@ -64,7 +64,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Een gebarsten scherm, een slechte batterij of een oplaadpoort die niet meer werkt kan ook. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
+        "Een gebarsten scherm, een slechte batterij of een oplaadpoort die niet meer werkt kan ook. Je afspraak kan {openingstijden}."
       ],
       "image": {}
     }

@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandLabel, BrandLogo } from "@/components/devices/brand-logo";
+import { MarkIcon } from "@/components/devices/brand-mark";
 import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
@@ -38,7 +39,8 @@ import { checkmarks } from "@/components/ui/linked-text";
 import { repairDuration } from "@/lib/repair-duration";
 import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn, formatEuro, isApple, priceRowNote, qualityOption } from "@/lib/utils";
-import { searchDevices, orderSeries } from "@/lib/model-search";
+import { notRepaired, searchDevices, orderSeries } from "@/lib/model-search";
+import { NotRepaired } from "@/components/devices/not-repaired";
 import { DamageLinks } from "@/components/devices/damage-links";
 import { damageSearch } from "@/lib/damage-search";
 import { repairSearch, withoutHalfRepairWord } from "@/lib/repair-search";
@@ -663,20 +665,21 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   );
   const damage = useMemo(() => damageSearch(query), [query]);
   const wanted = useMemo(() => repairSearch(damage.rest), [damage]);
+  const refused = notRepaired(query);
   const results = useMemo(() => {
     if (dismissed) return null;
     if (!query.trim()) return showLatest ? latest : null;
-    if (!wanted.rest) return [];
+    if (!wanted.rest || refused) return [];
     const found = searchDevices(searchable, wanted.rest);
     const start = found.length ? null : withoutHalfRepairWord(wanted.rest);
     return start ? searchDevices(searchable, start) : found;
-  }, [searchable, query, wanted, dismissed, showLatest, latest]);
+  }, [searchable, query, wanted, refused, dismissed, showLatest, latest]);
   const showList = !dropdown || results !== null;
   // A new query starts at the best match: the highlighted row (and so the scroll position) of the previous query
   // must not carry over, or the list opens halfway down and hides the first results.
   const [picked, setPicked] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
-  const links = results === null ? [] : damage.links;
+  const links = results === null || refused ? [] : damage.links;
   const firstId = links[0]?.path ?? results?.[0]?.id ?? "";
   const active = links.some((l) => l.path === picked) || results?.some((r) => r.id === picked) ? picked : firstId;
   const typed = (v: string) => {
@@ -822,7 +825,12 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               )}
             </div>
           )}
-          {devices.length > 0 && !(wanted.asked && !wanted.rest) && <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
+          {devices.length > 0 && refused && (
+            <Command.Empty role="status" className="px-6 py-8 text-center text-sm text-muted">
+              <NotRepaired device={refused} />
+            </Command.Empty>
+          )}
+          {devices.length > 0 && !refused && !(wanted.asked && !wanted.rest) && <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
             <SearchX className="size-8 text-line-strong" aria-hidden />
             <p className="mt-3 font-medium text-ink">
               {t("Geen model gevonden voor", "No model found for")} “{wanted.rest || query}”
@@ -994,9 +1002,7 @@ function ModelRow({
                 </BrandLogo>
               </span>
             ) : mark && (
-              <svg viewBox="0 0 24 24" aria-hidden className={cn("size-5 shrink-0 fill-current", markColor)}>
-                <path d={mark} />
-              </svg>
+              <MarkIcon src={mark} className={markColor} />
             )}
             {/* The logo already shows the name for these brands (client request 2026-12-18). */}
             {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-base tracking-wide", markImage ? "font-medium" : "font-bold", !markImage && markColor)}>{brand}</span>}

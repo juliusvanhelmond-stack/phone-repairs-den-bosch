@@ -98,7 +98,10 @@ export function priceRowDisplay(label: string, original?: boolean): { label: str
 /**
  * Services without a part: no service pack note.
  */
-export const NO_PART = /software|reinig|schoonmaken|moederbord onderzoek|andere reparaties|^melding|^koelpasta/i;
+export const NO_PART = /software|reinig|schoonmaken|moederbord onderzoek|andere reparaties|^melding|^koelpasta|vergrendeling|gegevens overzetten/i;
+
+/** A quality with a badge of its own. */
+const OTHER_QUALITY = /pulled|refurbished|soft oled|premium batterij/i;
 
 /**
  * Every part of a non-Apple device reads "... (origineel <merk> service pack, zoals <merk> vereist)" (client
@@ -133,7 +136,9 @@ export function priceRowsDisplay<T extends { label: string; original?: boolean; 
   return shown.map((r, i) => {
     const frameRow = names[i] === "Scherm vervangen" && /\bframe\b/i.test(rows[i].label) && names.some((n, j) => j !== i && n === "Scherm vervangen");
     const label = frameRow ? r.label.replace("Scherm vervangen", "Scherm en frame vervangen") : r.label;
-    return { ...r, label: servicePackLabel(label, r.repairId, brand) };
+    const named = servicePackLabel(label, r.repairId, brand);
+    // A row that names the maker's service pack always carries the "Origineel" badge, also when the CMS switch is off (Martijn, 2026-12-30).
+    return { ...r, label: named, original: r.original || (brand.id !== "apple" && /service pack/i.test(named) && !OTHER_QUALITY.test(label)) };
   });
 }
 

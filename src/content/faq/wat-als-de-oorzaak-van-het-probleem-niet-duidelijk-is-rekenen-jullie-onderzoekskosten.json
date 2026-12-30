@@ -2,6 +2,7 @@
   "question": "Wat als de oorzaak van het probleem niet duidelijk is, reken je onderzoekskosten?",
   "answer": "Eerst duidelijkheid, dan de reparatie\n\nBij mij weet je altijd waar je aan toe bent. Ik start iedere reparatie met een korte controle terwijl je wacht. In veel gevallen kan ik direct vaststellen wat er aan de hand is.\n\nIs er uitgebreider onderzoek nodig? Dan bespreek ik dit altijd vooraf met je, inclusief eventuele onderzoekskosten. Zo kom je nooit voor onverwachte kosten te staan. Kies je ervoor om niet te repareren? Dan betaal je uitsluitend het vooraf afgesproken diagnosebedrag voor het uitgevoerde onderzoek.\n\nTransparant, eerlijk en zonder verrassingen achteraf.",
   "order": 26,
+  "group": "prijs",
   "repairIds": [
     "scherm-vervangen",
     "batterij-vervangen",

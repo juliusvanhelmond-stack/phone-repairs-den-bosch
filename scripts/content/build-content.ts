@@ -174,6 +174,7 @@ const blogPosts = readdirSync(join(ROOT, BLOG_DIR))
       title: str(front.title),
       ...(date(front.publishedAt) ? { publishedAt: date(front.publishedAt) } : {}),
       ...(date(front.updatedAt) ? { updatedAt: date(front.updatedAt) } : {}),
+      ...(opt(front.topic) ? { topic: str(front.topic) } : {}),
       // No summary typed in the CMS: the start of the text.
       excerpt:
         str(front.excerpt) ||
@@ -232,6 +233,7 @@ const faqs = readEntries<Raw>(ROOT, FAQ_DIR)
     answer: str(e.answer).split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean),
     order: typeof e.order === "number" ? e.order : 500,
     topics: list(e.topics),
+    ...(opt(e.group) ? { group: str(e.group) } : {}),
     repairIds: list(e.repairIds),
     sources: Array.isArray(e.sources) && e.sources.length
       ? e.sources

@@ -364,6 +364,7 @@ const englishBlogFull = z
       excerpt: z.string(),
       bodyHtml: z.string(),
       shareImage: z.string().optional(),
+      cardImage: z.string().optional(),
       seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
       priceList: z
         .object({

@@ -2,6 +2,7 @@
   "question": "Wanneer ben je open?",
   "answer": "Phone Repairs is zeven dagen per week geopend, ook in de avond, en op zon- en feestdagen. Op feestdagen gelden de openingstijden van zondag. Omdat er op afspraak wordt gewerkt, spreek ik samen met jou af op een moment dat het jou uitkomt.",
   "order": 2,
+  "group": "afspraak",
   "repairIds": [],
   "topics": [
     "locatie",

@@ -2,6 +2,7 @@
   "question": "Hoe lang duurt een telefoonreparatie?",
   "answer": "De meeste reparaties duren niet langer dan 30 minuten. Sommige reparaties duren langer, de duur staat bij elke reparatie vermeld. Tijdens de meeste reparaties kun je gewoon meekijken hoe je toestel vakkundig gerepareerd wordt. Je ziet wat ik doe met jouw telefoon en je privacy blijft zo gewaarborgd.",
   "order": 28,
+  "group": "afspraak",
   "repairIds": [
     "scherm-vervangen",
     "batterij-vervangen",

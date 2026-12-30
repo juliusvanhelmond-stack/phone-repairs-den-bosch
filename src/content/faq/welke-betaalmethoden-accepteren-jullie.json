@@ -2,6 +2,7 @@
   "question": "Welke betaalmethoden accepteer je?",
   "answer": "Ik probeer het jou zo makkelijk mogelijk te maken met betalen. Bij mij kun je afrekenen met pinpas maar ook contactloos via je telefoon (bijv. Apple Pay of Google Pay). Directe bankoverschrijving, betaalverzoek of contant betalen kan uiteraard ook, al heeft digitaal mijn voorkeur.\n\nIk accepteer geen andere betaalmethoden zoals VVV-bonnen, op afbetaling of acceptgiro.",
   "order": 24,
+  "group": "prijs",
   "repairIds": [
     "scherm-vervangen",
     "batterij-vervangen",

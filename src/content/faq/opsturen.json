@@ -2,6 +2,7 @@
   "question": "Kan ik mijn toestel ook opsturen?",
   "answer": "Ja. Neem eerst contact op, zodat gecontroleerd kan worden of het onderdeel op voorraad is en je weet wat de reparatie kost. Daarna stuur je je toestel goed verpakt en aangetekend op.",
   "order": 220,
+  "group": "afspraak",
   "repairIds": [],
   "topics": [
     "opsturen"
