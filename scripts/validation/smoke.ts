@@ -218,6 +218,11 @@ async function main() {
     }
     assert((await footer.getByRole("link", { name: "Toetsenbord vervangen" }).count()) === 0, "keyboard repair still in footer");
     for (const label of ["iPhone", "iPad", "MacBook"]) await footer.getByRole("link", { name: label, exact: true }).waitFor();
+    // Nintendo Switch always last (Martijn, 2026-12-30): in the brands and in the "Meer" column.
+    for (const name of ["Nintendo", "Nintendo Switch reparatie"]) {
+      const last = await footer.getByRole("link", { name, exact: true }).evaluate((a) => !a.closest("li")?.nextElementSibling);
+      assert(last, `${name} is not last in its footer list`);
+    }
     assert(!/\b\d+\s+modellen\b/.test((await page.locator("main").textContent()) ?? ""), "model counts shown");
     await page.goto(BASE + "/contact");
     await page.locator("#openingstijden").getByText("Zondag", { exact: true }).waitFor();

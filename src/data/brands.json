@@ -325,7 +325,7 @@
       "console"
     ],
     "popular": false,
-    "order": 17,
+    "order": 19,
     "legacyUrls": [],
     "sources": []
   },
@@ -336,7 +336,7 @@
       "tablet"
     ],
     "popular": false,
-    "order": 18,
+    "order": 17,
     "legacyUrls": [],
     "sources": []
   },
@@ -347,7 +347,7 @@
       "tablet"
     ],
     "popular": false,
-    "order": 19,
+    "order": 18,
     "legacyUrls": [],
     "sources": []
   }
