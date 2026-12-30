@@ -139,6 +139,17 @@ function photoFields(slug: string, cmsPhoto: string, root: string) {
   return cmsPhoto ? { photo: cmsPhoto } : {};
 }
 
+/**
+ * The label without the delivery sentence the site adds itself (`qualityText`). The shop types it into some rows
+ * (iPads, 2026-12-30), which then showed it twice, with a second "origineel Apple" before it.
+ */
+export function plainLabel(label: string) {
+  return label
+    .trim()
+    .replace(/[.\s]*Direct vanuit [^.]+ geleverd, nieuw uit de fabrieksverpakking\.?$/i, "")
+    .replace(/origineel Apple(?: service pack)?\.?\s+(?=origineel Apple service pack$)/i, "");
+}
+
 /** CMS file → the site's device and price list records. Errors name the device and row. */
 export function fromEntry(slug: string, e: DeviceEntry, errors: string[], root = process.cwd()) {
   const id = `${e.brandId}-${slug}`;
@@ -154,7 +165,7 @@ export function fromEntry(slug: string, e: DeviceEntry, errors: string[], root =
         errors.push(`toestel ${e.name} (${slug}): prijs "${p.price}" bij "${p.label}" is niet te lezen (gebruik bijv. €130,- of "op aanvraag")`);
         return [];
       }
-      const label = p.label.trim();
+      const label = plainLabel(p.label);
       const repairId = p.repairId === ACCESSORY ? null : p.repairId === AUTO || !p.repairId ? repairForLabel(label) : p.repairId;
       const links = (p.links ?? []).filter((l) => l.text?.trim() && l.href?.trim() && label.includes(l.text));
       return [
