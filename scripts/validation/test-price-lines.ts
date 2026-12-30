@@ -5,6 +5,7 @@ import { resolveLegacyTarget } from "../../src/lib/legacy-targets";
 import { brandIntro, popularPrices, priceLines, tilePrice } from "../../src/lib/price-lines";
 import { hoursText } from "../../src/lib/text-hours";
 import { withPrices } from "../../src/lib/text-prices";
+import { APPLE_SCREEN_PAGE, badgeLinks } from "../../src/lib/utils";
 
 let cameras = 0;
 for (const device of devices) {
@@ -66,3 +67,13 @@ const waterCodes = ["telefoon", "foldable", "tablet", "macbook", "switch"].map((
 assert.deepEqual(withPrices(waterCodes).sort(), waterRows.map((r) => r.price).sort());
 assert.deepEqual(withPrices(["kost € 12,50 of €\u00a015", "in €"]), ["kost €12,50 of €15", "in €"]);
 assert.doesNotMatch(JSON.stringify([faqs, landingPages, oppoText, blogPosts, blogPosts.map((p) => localizeBlog(p, "en")), englishContent]), /\{(prijs:|openingstijden)/);
+
+// Badges "Origineel Apple" and "Origineel Apple pulled": screens go to their own page, other parts and refurbished screens do not.
+const badgeRow = { repairId: "scherm-vervangen", label: "Scherm vervangen", original: true, links: [{ text: "origineel Apple service pack", href: "/iphone-onderdelen-kalibreren" }] };
+const iphone = { brandId: "apple", categoryId: "smartphone" };
+assert.equal(badgeLinks(badgeRow, iphone).original, APPLE_SCREEN_PAGE);
+assert.equal(badgeLinks({ ...badgeRow, original: false, originalPulled: true }, iphone).originalPulled, APPLE_SCREEN_PAGE);
+assert.equal(badgeLinks({ ...badgeRow, repairId: "batterij-vervangen", links: [] }, iphone).original, "/iphone-batterij-vervanging");
+assert.equal(badgeLinks({ ...badgeRow, label: "Scherm unit vervangen origineel refurbished", links: [] }, { brandId: "apple", categoryId: "laptop" }).original, "/iphone-onderdelen-kalibreren");
+assert.equal(badgeLinks({ ...badgeRow, links: [] }, { brandId: "samsung", categoryId: "smartphone" }).original, "/originele-onderdelen-phone-repairs");
+assert(landingPages.some((p) => p.path === APPLE_SCREEN_PAGE), "the badges need their page");

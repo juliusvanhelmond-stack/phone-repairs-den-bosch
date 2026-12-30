@@ -257,7 +257,7 @@ async function main() {
     // Apple rows are named as in the search, the name itself being the link (client request 2026-12-25).
     const pulled = page.locator("#prijs-scherm-vervangen li").filter({ hasText: "Origineel Apple pulled" });
     assert((await pulled.getByRole("link").count()) === 1, "one link per quality, no repeated badge");
-    assert((await pulled.getByRole("link", { name: "Origineel Apple pulled" }).getAttribute("href")) === "/iphone-onderdelen-kalibreren", "quality link");
+    assert((await pulled.getByRole("link", { name: "Origineel Apple pulled" }).getAttribute("href")) === "/iphone-origineel-apple-scherm", "quality link");
   });
 
   await check("canonical + JSON-LD on device page", async () => {

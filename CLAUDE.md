@@ -72,6 +72,8 @@ version differs from older training data — check `node_modules/next/dist/docs/
 
 - Client request 2026-12-22: on the site every part of a non-Apple device reads "… (origineel <merk> service pack, zoals <merk> vereist)" (Poco: "zoals Xiaomi vereist"). Added at display time (`servicePackLabel` in `src/lib/utils.ts`), so CMS labels need not type it; services (software, cleaning, board diagnosis) get none.
 
+- Original Apple screens (Martijn, 2026-12-31): `/iphone-origineel-apple-scherm` explains service pack and pulled; the badges "Origineel Apple" and "Origineel Apple pulled" of every iPhone, iPad and MacBook screen go there (`APPLE_SCREEN_PAGE` in `badgeLinks`, over the row's own link), batteries and other parts keep their own explanation page. Here and on the Premium Soft OLED page Martijn's comparison picture sits at the top, beside the title: image place 0 in the CMS.
+
 - Choices from the third audit (items 77-89, Martijn, 2026-12-30; 86, photos on the pre-owned page, was a no):
   - Devices the shop does not repair (AirPods, Apple Watch) get the FAQ's answer in every model search (`notRepaired` in `model-search.ts`, `NotRepaired`), never "not found".
   - A price row gets the green "Origineel" label by itself when it is a service pack part of a non-Apple brand; services (reset, data transfer, software, cleaning) get no part text and no label (`NO_PART` and `priceRowsDisplay` in `utils.ts`).

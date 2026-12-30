@@ -331,8 +331,8 @@ export const landingImageSchema = z.object({
   alt: z.string().min(1),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** Shown right after this intro paragraph (1-based); missing = at the end of the block (client request 2026-12-06). */
-  after: z.number().int().positive().optional(),
+  /** Shown right after this intro paragraph (1-based); 0 = at the top of the page, beside the title; missing = at the end of the block (client requests 2026-12-06, 2026-12-31). */
+  after: z.number().int().nonnegative().optional(),
 });
 export type LandingImage = z.infer<typeof landingImageSchema>;
 

@@ -147,10 +147,12 @@ export function priceRowsDisplay<T extends { label: string; original?: boolean; 
  * OLED"): since the client request of 2026-12-02 they are not underlined in the label; the "Origineel" and
  * "Premium Soft OLED" badges link to the explanation page instead.
  */
-export const QUALITY_LINK = /^(origineel (pulled|apple service pack)|(phone repairs )?(premium )?soft oled\+?|premium oled|premium batterij)$/i;
+export const QUALITY_LINK = /^((origineel )?(pulled|apple service pack)|(phone repairs )?(premium )?soft oled\+?|premium oled|premium batterij)$/i;
 /** Non-Apple iPhone battery option (client request 2026-12-24): the CMS switch, or its label. */
 export const PREMIUM_BATTERY = /premium batterij/i;
 export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
+/** New (service pack) and pulled Apple screens explained. */
+export const APPLE_SCREEN_PAGE = "/iphone-origineel-apple-scherm";
 /** Explanation page for water damage repairs (kept on its original URL). */
 export const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
 
@@ -160,10 +162,12 @@ export const isApple = (device: { brandId: string }) => device.brandId === "appl
 /**
  * Link of each badge a price row shows ("Waterschade", "Origineel", "Premium Soft OLED"), the same on the device page
  * and in the search (client requests 2026-12-14/15): the row's own quality link first, else the explanation page.
+ * Apple screens, new and pulled, always go to their own page (Martijn, 2026-12-31); a refurbished one is neither.
  */
 export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId: string }) {
   const quality = (which: RegExp) =>
     row.links?.find((l) => QUALITY_LINK.test(l.text) && which.test(l.text))?.href.replace(/^https:\/\/www\.phonerepairs\.nl/, "");
+  const appleScreen = isApple(device) && row.repairId === "scherm-vervangen" && !/refurbished/i.test(row.label) ? APPLE_SCREEN_PAGE : undefined;
   const originalPage =
     device.brandId !== "apple"
       ? "/originele-onderdelen-phone-repairs"
@@ -173,8 +177,8 @@ export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId:
   return {
     apple: isApple(device),
     waterschade: row.waterschade ? WATER_DAMAGE_PAGE : undefined,
-    original: row.original ? (quality(/^origineel/i) ?? originalPage) : undefined,
-    originalPulled: row.originalPulled ? (quality(/^origineel/i) ?? originalPage) : undefined,
+    original: row.original ? (appleScreen ?? quality(/^origineel/i) ?? originalPage) : undefined,
+    originalPulled: row.originalPulled ? (appleScreen ?? quality(/^origineel/i) ?? originalPage) : undefined,
     softOled: row.softOled ? (quality(/oled/i) ?? SOFT_OLED_PAGE) : undefined,
     premiumBattery: row.premiumBattery ? "/iphone-batterij-vervanging" : undefined,
   };
