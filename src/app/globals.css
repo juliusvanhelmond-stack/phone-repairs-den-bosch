@@ -577,6 +577,32 @@
   }
 }
 
+/* Header: the phone icon rings, then the WhatsApp icon hops; twice after the page loads, done before the floating
+   button starts its own nudge at 6 s (client request 2026-12-30, "subtiel"). The buttons themselves stand still. */
+@keyframes phone-ring {
+  0%, 44%, 100% { transform: none; }
+  6% { transform: rotate(-14deg); }
+  11% { transform: rotate(12deg); }
+  17% { transform: rotate(-11deg); }
+  22% { transform: rotate(9deg); }
+  28% { transform: rotate(-6deg); }
+  36% { transform: rotate(3deg); }
+}
+@keyframes wa-hop {
+  0%, 50%, 100% { transform: none; }
+  64% { transform: translateY(-3px) scale(1.12); }
+  78% { transform: scale(0.97); }
+  89% { transform: translateY(-1px) scale(1.03); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phone-ring {
+    animation: phone-ring 2.1s ease-in-out 1.6s 2;
+  }
+  .wa-hop {
+    animation: wa-hop 2.1s ease-in-out 1.6s 2;
+  }
+}
+
 /* No nudge while the chat window is open (2026-12-17); outside WhatsApp hours it does play (2026-12-24). */
 html[data-wa-open] .wa-nudge,
 html[data-wa-nudged] .wa-nudge {
