@@ -37,7 +37,7 @@ export function OriginalBadge({ label, href, small }: { label: string; href: str
   );
 }
 
-/** Price with a small raised euro sign, as on ntrepair.nl (client request 2026-12-13), in the search and on the device page (2026-12-24). */
+/** Price with a small raised euro sign, as on ntrepair.nl (client request 2026-12-13), in the search, on the device page (2026-12-24) and on the model tiles (2026-12-30). */
 export function RaisedEuro({ price }: { price: string }) {
   return (
     <>
