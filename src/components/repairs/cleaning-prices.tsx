@@ -46,7 +46,7 @@ export function CleaningPrices({
           );
         })}
       </ul>
-      <p className="mt-3 max-w-read text-sm text-muted">
+      <p className="mt-3 max-w-read text-sm text-pretty hyphens-none whitespace-pre-line text-muted">
         {tidy(footnote ?? t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays."))}
       </p>
     </div>
