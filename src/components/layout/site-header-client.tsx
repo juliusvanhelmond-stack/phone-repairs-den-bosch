@@ -10,6 +10,7 @@ import { Logo } from "@/components/layout/logo";
 import type { NavData } from "@/components/layout/nav-data";
 
 import { ContentIcon } from "@/components/repairs/icon";
+import { WhatsAppLogo } from "@/components/contact/whatsapp-logo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n/locale-provider";
@@ -35,6 +36,9 @@ const NAV_ICONS: Record<string, LucideIcon> = {
   "/contact": Phone,
 };
 
+const CALL_BUTTON = "group h-10 font-semibold ring-[1.5px] ring-accent-strong ring-inset hover:ring-accent";
+const CALL_ICON = "phone-ring text-accent-strong transition-colors group-hover:text-white";
+
 type Props = { nav: NavData; phone: { display: string; href: string }; whatsapp: string | null; email: string };
 
 export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
@@ -58,7 +62,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
           : "bg-surface/0",
       )}
     >
-      <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-[4.5rem] 2xl:gap-6">
+      <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
         <Logo />
 
         <NavigationMenu.Root className="static hidden lg:block [&>div]:!static" aria-label={t("Hoofdmenu", "Main menu")}>
@@ -66,7 +70,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
             <NavigationMenu.Item>
               <NavigationMenu.Trigger
                 className={cn(
-                  "group flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white data-[state=open]:bg-accent data-[state=open]:text-white",
+                  "group flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors hover:bg-accent hover:text-white data-[state=open]:bg-accent data-[state=open]:text-white",
                   pathname.startsWith("/reparatie") && "text-ink",
                 )}
               >
@@ -87,7 +91,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white group-hover/sub:bg-accent group-hover/sub:text-white group-focus-within/sub:bg-accent group-focus-within/sub:text-white",
+                      "flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors hover:bg-accent hover:text-white group-hover/sub:bg-accent group-hover/sub:text-white group-focus-within/sub:bg-accent group-focus-within/sub:text-white",
                       pathname === item.href && "text-ink",
                     )}
                   >
@@ -118,7 +122,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                 <NavigationMenu.Link asChild active={pathname === item.href}>
                   <Link
                     href={item.href}
-                    className="flex h-10 items-center rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft 2xl:px-4 transition-colors hover:bg-accent hover:text-white data-[active]:text-ink data-[active]:hover:text-white"
+                    className="flex h-10 items-center rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors hover:bg-accent hover:text-white data-[active]:text-ink data-[active]:hover:text-white"
                   >
                     {t(item.label, item.labelEn)}
                   </Link>
@@ -132,26 +136,24 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
         </NavigationMenu.Root>
 
         <div className="flex items-center gap-2">
-          <a
-            href={phone.href}
-            // Green on hover (client request 2026-11-03).
-            className="hidden h-10 items-center gap-2 rounded-full px-3 text-base whitespace-nowrap text-ink-soft transition-colors hover:bg-accent hover:text-white xl:flex"
-          >
-            <Phone className="size-4" aria-hidden />
-            {phone.display}
-          </a>
-          {/* Tablets (md to lg): the pinned WhatsApp/Bellen bar is mobile-only (client request 2026-12-06); from lg the menu needs the room. */}
-          <Button asChild size="sm" variant="secondary" className="hidden h-10 px-4 md:inline-flex lg:hidden">
+          {/* Both buttons stand out: green, and their icons move briefly after the page loads (client request 2026-12-30). */}
+          <Button asChild size="sm" variant="secondary" className={cn(CALL_BUTTON, "hidden px-3 text-base xl:inline-flex")}>
             <a href={phone.href}>
-              <Phone aria-hidden />
+              <Phone className={CALL_ICON} aria-hidden />
+              {phone.display}
+            </a>
+          </Button>
+          {/* Tablets (md to lg): the pinned WhatsApp/Bellen bar is mobile-only (client request 2026-12-06); from lg the menu needs the room. */}
+          <Button asChild size="sm" variant="secondary" className={cn(CALL_BUTTON, "hidden px-4 md:inline-flex lg:hidden")}>
+            <a href={phone.href}>
+              <Phone className={CALL_ICON} aria-hidden />
               {t("Bel ons", "Call us")}
             </a>
           </Button>
-          {/* Quiet on purpose: the green WhatsApp button is the one in the page itself (site audit 65, 2026-12-30). */}
           {whatsapp ? (
-            <Button asChild size="sm" variant="secondary" className="hidden h-10 px-5 sm:inline-flex">
+            <Button asChild size="sm" className="hidden h-10 px-[1.125rem] font-semibold sm:inline-flex [&_svg]:size-[1.125rem]">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                <MessageCircle aria-hidden />
+                <WhatsAppLogo className="wa-hop" />
                 {t("WhatsApp ons", "WhatsApp us")}
               </a>
             </Button>
@@ -177,7 +179,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
     <NavigationMenu.Item className="group/more relative">
       <button
         type="button"
-        className="flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors 2xl:px-4 group-hover/more:bg-accent group-hover/more:text-white group-focus-within/more:bg-accent group-focus-within/more:text-white"
+        className="flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors group-hover/more:bg-accent group-hover/more:text-white group-focus-within/more:bg-accent group-focus-within/more:text-white"
       >
         {t("Meer", "More")}
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />
