@@ -8,10 +8,13 @@ the set can be added the same way.
 
 | File | Original | Used in | Description |
 | --- | --- | --- | --- |
-| `martijn-workplace.jpg` | RVM 810_6381 (3) | Homepage hero | Martijn at his workbench, looking into the camera |
+| `martijn-workplace.jpg` | RVM 810_6381 (3) | Homepage hero, /over-ons | Martijn at his workbench, looking into the camera |
 | `martijn-portrait.jpg` | RVM 810_6382 (4) | About section (home) | Portrait of Martijn |
 | `martijn-banner.jpg`, `martijn-home.jpg` | New photo from Martijn (2026-12-20) | Header of /over-ons | Martijn in front of the shop banner |
 | `martijn-microscope.jpg` | RVM 810_6528 (14) | "Zo werkt het" photo band | Martijn soldering under the microscope |
+| `yuki.jpg` | RVM 810_6553 (18) | /over-ons, "Persoonlijke service" | The office dog |
+| `werkplaats-laser.jpg` | RVM 810_6505 (13) | /over-ons, "Professioneel gereedschap" | Laser machine in the workshop |
+| `martijn-soldering.jpg` | RVM 810_6551 (17) | /over-ons, "Meekijken mag" | Martijn soldering under the microscope, seen from the side |
 | `martijn-diagnostics.jpg` | RVM 810_6417 (7) | Final call-to-action background | Hands testing a phone on a diagnostic board |
 
 The Adobe Stock photos used before (735790954, 257975054, 300745045, 299326526) were removed on 2026-10-16.
