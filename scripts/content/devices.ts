@@ -140,14 +140,15 @@ function photoFields(slug: string, cmsPhoto: string, root: string) {
 }
 
 /**
- * The label without the delivery sentence the site adds itself (`qualityText`). The shop types it into some rows
- * (iPads, 2026-12-30), which then showed it twice, with a second "origineel Apple" before it.
+ * The label as `qualityText` expects it. The shop types the shown text into some rows (iPads, 2026-12-30): the
+ * delivery sentence then showed twice, and the pulled explanation outside its brackets stayed Dutch in English.
  */
 export function plainLabel(label: string) {
   return label
     .trim()
     .replace(/[.\s]*Direct vanuit [^.]+ geleverd, nieuw uit de fabrieksverpakking\.?$/i, "")
-    .replace(/origineel Apple(?: service pack)?\.?\s+(?=origineel Apple service pack$)/i, "");
+    .replace(/origineel Apple(?: service pack)?\.?\s+(?=origineel Apple service pack$)/i, "")
+    .replace(/origineel Apple pulled\. (originee?le?) Apple ([a-z']+ afkomstig [^.()]+)\.?$/i, "origineel pulled ($1 $2)");
 }
 
 /** CMS file → the site's device and price list records. Errors name the device and row. */
