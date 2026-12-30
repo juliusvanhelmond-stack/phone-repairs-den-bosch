@@ -101,7 +101,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
               {post.bodyHtml ? (
                 <section className="mt-12 border-t border-line pt-10">
                   <h2 className="text-title font-semibold text-ink">Full article (in Dutch)</h2>
-                  <p className="mt-2 text-sm text-muted">The summary above is our translation; the full post is available in Dutch only.</p>
+                  <p className="mt-2 text-sm text-muted">The summary above is a translation; the full post is available in Dutch only.</p>
                   <div lang="nl" className="article mt-6" dangerouslySetInnerHTML={{ __html: embedVideos(post.bodyHtml).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
                 </section>
               ) : (

@@ -22,7 +22,7 @@ export function GET() {
 > Repair shop in Den Bosch (the Netherlands) for smartphones, tablets, MacBooks and Nintendo consoles. By appointment only, and the customer can watch the repair. Prices include fitting and 21% VAT.
 
 - Address: ${fullAddress}. Free parking in front of the shop.
-- Phone / WhatsApp: ${site.phone.display} (${site.phone.e164}); WhatsApp is the fastest way to reach us
+- Phone / WhatsApp: ${site.phone.display} (${site.phone.e164}); WhatsApp is the fastest way to reach me
 - Email: ${site.email}
 - Reachable by WhatsApp and phone: 7 days a week, 10:00-20:00
 - Shop opening hours (by appointment only; Sunday hours apply on public holidays): ${hours}
@@ -81,7 +81,7 @@ ${link("Frequently asked questions", "/veelgestelde-vragen")}
 ${link("Customer service", "/klantenservice-phone-repairs")}
 ${link("Contact", "/contact")}
 ${link("Pre-owned devices", "/pre-owned-toestellen")}
-${link("About us", "/over-ons")}
+${link("About me", "/over-ons")}
 ${link("Blog", "/blog-post")}
 `;
   return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8" } });

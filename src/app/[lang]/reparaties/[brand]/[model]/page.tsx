@@ -126,8 +126,8 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
         ]}
         title={t(`${fullName} reparatie`, `${fullName} repair`)}
         intro={t(
-          `Is je ${device.name} kapot? Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd. ${quick ? "De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt. " : ""}Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met ons op, dan kijken we graag met je mee.`,
-          `Is your ${device.name} broken? At Phone Repairs in Den Bosch it is repaired by appointment. ${quick ? "Most repairs are done within 30 minutes while you watch. " : ""}Device or problem not listed? Not sure what's wrong? Get in touch and we'll gladly help you figure it out.`,
+          `Is je ${device.name} kapot? Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd. ${quick ? "De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt. " : ""}Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met me op, dan kijk ik graag met je mee.`,
+          `Is your ${device.name} broken? At Phone Repairs in Den Bosch it is repaired by appointment. ${quick ? "Most repairs are done within 30 minutes while you watch. " : ""}Device or problem not listed? Not sure what's wrong? Get in touch and I'll gladly help you figure it out.`,
         )}
         aside={
           <figure className="relative flex h-44 flex-col sm:h-auto sm:aspect-[4/3.4] tone-light photo-stage overflow-hidden rounded-[var(--radius-panel)] ring-1 ring-line">
@@ -167,7 +167,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
             <h2 className="text-title font-semibold text-balance text-ink">{tidy(t(`Reparaties en prijzen ${fullName}`, `Repairs and prices ${fullName}`))}</h2>
             <p className="mt-2 text-muted">{t("Alle prijzen zijn inclusief montage en 21% btw.", "All prices include fitting and 21% VAT.")}</p>
             {locale === "en" && (
-              <p className="mt-2 text-sm text-muted">Repair descriptions are translated from our Dutch price list; the prices are the same.</p>
+              <p className="mt-2 text-sm text-muted">Repair descriptions are translated from my Dutch price list; the prices are the same.</p>
             )}
             {priceList ? (
               <DemoNote className="mt-6">

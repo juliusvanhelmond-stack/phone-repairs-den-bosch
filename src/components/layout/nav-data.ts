@@ -55,7 +55,7 @@ export const mainNav = [
     ],
   },
   { label: "Veelgestelde vragen", labelEn: "FAQ", href: "/veelgestelde-vragen" },
-  { label: "Over ons", labelEn: "About", href: "/over-ons" },
+  { label: "Over mij", labelEn: "About me", href: "/over-ons" },
   { label: "Contact", labelEn: "Contact", href: "/contact" },
 ] as const;
 

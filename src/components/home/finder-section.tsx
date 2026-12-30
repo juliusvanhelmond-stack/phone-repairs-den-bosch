@@ -7,7 +7,6 @@ import { brandLabel, brands, categories, devicePath, localizeCategory, localizeR
 import { exampleModel, popularPrices } from "@/lib/price-lines";
 import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
-import { Aura } from "@/components/ui/aura";
 
 export async function FinderSection() {
   const { locale, t } = await getI18n();
@@ -21,7 +20,6 @@ export async function FinderSection() {
   ].filter((m) => m !== undefined);
   return (
     <section id="toestel-zoeken" className="relative isolate lg:-scroll-mt-[4.5rem] overflow-hidden bg-mist py-10 lg:py-14">
-      <Aura variant="center" />
       <div className="container-page">
           <SectionHeading
             title={t("Wat kost mijn reparatie?", "What does my repair cost?")}

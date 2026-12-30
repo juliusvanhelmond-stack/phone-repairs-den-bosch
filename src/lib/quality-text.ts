@@ -3,8 +3,8 @@ import { NO_PART, qualityOption } from "@/lib/utils";
 
 const EN_INFO: Record<string, string> = {
   "Premium Soft OLED":
-    "Our alternative screen. Premium Soft OLED offers deep blacks, high contrast and almost original picture quality at a sharp price",
-  "Premium batterij": "Our alternative Premium battery offers reliable performance, long battery life and almost original quality at a sharp price",
+    "The alternative screen. Premium Soft OLED offers deep blacks, high contrast and almost original picture quality at a sharp price",
+  "Premium batterij": "The alternative Premium battery offers reliable performance, long battery life and almost original quality at a sharp price",
 };
 
 /**
@@ -14,7 +14,7 @@ const EN_INFO: Record<string, string> = {
 export function packDelivery(label: string, locale: "nl" | "en") {
   const maker = /service pack, zoals ([^)]+?) vereist\)/i.exec(label)?.[1];
   if (!maker) return "";
-  return locale === "en" ? `Supplied to us directly by ${maker}, new in the factory packaging.` : `Direct vanuit ${maker} aan ons geleverd, nieuw uit de fabrieksverpakking.`;
+  return locale === "en" ? `Supplied to me directly by ${maker}, new in the factory packaging.` : `Direct vanuit ${maker} aan mij geleverd, nieuw uit de fabrieksverpakking.`;
 }
 
 /**
@@ -52,7 +52,7 @@ export function qualityText(
     const [, part1 = partName, from = ""] = /^(.*?)( \((?:vanafprijs|from price)\))$/i.exec(partName) ?? [];
     line = `${part1.charAt(0).toUpperCase()}${part1.slice(1)} ${en ? "replacement" : "vervangen"}${from}${pack}${complaint ? ` (${complaint})` : ""}. ${
       // Client request 2026-12-27: behind every original Apple service pack repair.
-      en ? "Supplied to us directly by Apple, new in the factory packaging." : "Direct vanuit Apple aan ons geleverd, nieuw uit de fabrieksverpakking."
+      en ? "Supplied to me directly by Apple, new in the factory packaging." : "Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking."
     }`;
   }
   // Client request 2026-12-27: every pulled Apple part is named as an Apple part.

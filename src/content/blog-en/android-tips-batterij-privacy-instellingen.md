@@ -84,7 +84,7 @@ Check this via Settings > Google > All services > Backup.
 
 For photos and videos you can switch on automatic backups via Google Photos.
 
-Keep in mind that not all apps keep their full data via the standard Android backup. So check important apps, such as WhatsApp, separately. A backup is only really useful when it has completed successfully and you know how to restore the data. Want to know exactly how to go about it? Then also read our article on [backing up your iPhone or Android phone](/blog-post/een-back-up-maken-van-je-iphone-of-android-telefoon-lees-hier-hoe).
+Keep in mind that not all apps keep their full data via the standard Android backup. So check important apps, such as WhatsApp, separately. A backup is only really useful when it has completed successfully and you know how to restore the data. Want to know exactly how to go about it? Then also read my article on [backing up your iPhone or Android phone](/blog-post/een-back-up-maken-van-je-iphone-of-android-telefoon-lees-hier-hoe).
 
 ## 7. Quickly share photos and files with Quick Share
 

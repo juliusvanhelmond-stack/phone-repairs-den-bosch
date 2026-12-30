@@ -8,7 +8,7 @@ seoDescription: "The chip shortage caused by AI data centres is making smartphon
 
 ## **Chip shortage makes smartphones and laptops more expensive: what you need to know**
 
-Is your phone broken, or is your laptop starting to stutter more and more often? Then it can be tempting to buy a new device. Yet over the coming years that will probably get a lot more expensive. According to [NU.nl](https://www.nu.nl/tech/6414689/telefoons-en-laptops-steeds-duurder-tekort-aan-chips-houdt-tot-zeker-2028-aan.html) (in Dutch), the shortage of memory chips will last until at least 2028 and the effects can already be felt in the shops. We explain how this shortage came about, who is hit hardest and how you can avoid unnecessary costs.
+Is your phone broken, or is your laptop starting to stutter more and more often? Then it can be tempting to buy a new device. Yet over the coming years that will probably get a lot more expensive. According to [NU.nl](https://www.nu.nl/tech/6414689/telefoons-en-laptops-steeds-duurder-tekort-aan-chips-houdt-tot-zeker-2028-aan.html) (in Dutch), the shortage of memory chips will last until at least 2028 and the effects can already be felt in the shops. I explain how this shortage came about, who is hit hardest and how you can avoid unnecessary costs.
 
 ## **What is going on with the chip shortage?**
 
@@ -20,7 +20,7 @@ That is a different kind of shortage from the one during the coronavirus pandemi
 
 Building a new chip factory takes years, and until that extra capacity is running, demand stays larger than supply. According to the NOS, chipmaker Micron expects shortages until at least 2028. SK hynix has already sold its entire production for this year, and Samsung's customers are already stating how many chips they will need in 2027.
 
-According to the same article, Microsoft expects working memory to become twice as expensive again by the autumn of 2027. So it will get more expensive before it gets better. And it affects more than just the price: we previously wrote about how the [RAM shortage even affects the sound quality of new phones](/blog-post/klinken-nieuwe-smartphones-straks-minder-goed-door-het-chiptekort).
+According to the same article, Microsoft expects working memory to become twice as expensive again by the autumn of 2027. So it will get more expensive before it gets better. And it affects more than just the price: I previously wrote about how the [RAM shortage even affects the sound quality of new phones](/blog-post/klinken-nieuwe-smartphones-straks-minder-goed-door-het-chiptekort).
 
 #### **What does this mean for your next purchase?**
 
@@ -42,7 +42,7 @@ A few concrete steps:
 
 - **Check your battery.** If your phone drains faster than it used to, it feels like new again with a new battery. On an iPhone that is usually done within 30 minutes, with a 12-month warranty.
 - **Have a cracked screen replaced.** A new screen costs much less than a new device, and you get a 12-month warranty on it.
-- **Protect what you have.** A case and a screen protector prevent the repairs we see most often.
-- **Check the price first.** With our [device finder](/werkwijze#toestel-zoeken) you can see per model what a repair costs, before you buy something new.
+- **Protect what you have.** A case and a screen protector prevent the repairs I see most often.
+- **Check the price first.** With the [device finder](/werkwijze#toestel-zoeken) you can see per model what a repair costs, before you buy something new.
 
-Our own repair data shows that screen repairs accounted for around 63% of our repairs over the past year, and battery replacements for around 22 percent. Most of the problems people walk in with can therefore be solved perfectly well without a new, more expensive device.
+My own repair data shows that screen repairs accounted for around 63% of my repairs over the past year, and battery replacements for around 22 percent. Most of the problems people walk in with can therefore be solved perfectly well without a new, more expensive device.

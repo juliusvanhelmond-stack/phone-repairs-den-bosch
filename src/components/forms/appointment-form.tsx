@@ -291,7 +291,7 @@ export function AppointmentForm({
 
       <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted">
-          {t("We gebruiken je gegevens alleen om je afspraak in te plannen.", "We only use your details to schedule your appointment.")}
+          {t("Ik gebruik je gegevens alleen om je afspraak in te plannen.", "I only use your details to schedule your appointment.")}
         </p>
         <Button type="submit" size="lg" disabled={isSubmitting}>
           {t("Afspraak maken", "Make an appointment")}

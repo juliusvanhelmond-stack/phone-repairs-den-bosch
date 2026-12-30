@@ -46,13 +46,13 @@ export async function KiyohBadge({ className }: { className?: string }) {
         {score ? (
           <span className="text-2xl font-extrabold tabular-nums">{score}</span>
         ) : (
-          <span className="text-sm font-semibold">{t("Bekijk onze reviews", "See our reviews")}</span>
+          <span className="text-sm font-semibold">{t("Bekijk de reviews", "See the reviews")}</span>
         )}
       </span>
       {score && (
         <span className="flex flex-col text-left leading-tight">
           <span className="text-xs text-muted tabular-nums">{t(`${count} reviews`, `${count} reviews`)}</span>
-          <span className="text-sm font-semibold">{t("Bekijk onze reviews", "See our reviews")}</span>
+          <span className="text-sm font-semibold">{t("Bekijk de reviews", "See the reviews")}</span>
         </span>
       )}
     </a>
@@ -106,11 +106,11 @@ export async function KiyohFloat() {
           <span className="text-2xl font-extrabold tabular-nums">{score}</span>
           <span className="flex flex-col leading-tight">
             <span className="text-xs text-muted tabular-nums">{t(`${count} reviews`, `${count} reviews`)}</span>
-            <span className="text-sm font-semibold">{t("Bekijk onze reviews", "See our reviews")}</span>
+            <span className="text-sm font-semibold">{t("Bekijk de reviews", "See the reviews")}</span>
           </span>
         </>
       ) : (
-        <span className="text-sm font-semibold">{t("Bekijk onze reviews", "See our reviews")}</span>
+        <span className="text-sm font-semibold">{t("Bekijk de reviews", "See the reviews")}</span>
       )}
     </a>
   );
@@ -145,7 +145,7 @@ export async function KiyohCompact({ className }: { className?: string }) {
           <span className="block">reviews</span>
         </span>
       )}
-      <span className="sr-only">{t("Bekijk onze reviews", "See our reviews")}</span>
+      <span className="sr-only">{t("Bekijk de reviews", "See the reviews")}</span>
     </a>
   );
 }

@@ -10,7 +10,7 @@ seoDescription: "Find out how to activate iPhone Diagnostic Mode and check your 
 
 Is the touchscreen not working properly, is Face ID stuttering or do you doubt whether your iPhone's camera is faulty? With Apple Diagnostic Mode you can check various parts of your iPhone without opening the device. This built-in diagnostic feature helps you track down technical problems and can also come in handy after a repair.
 
-In this guide we explain exactly what iPhone Diagnostic Mode is, how to activate diagnostic mode, which parts you can test and what the results mean.
+In this guide I explain exactly what iPhone Diagnostic Mode is, how to activate diagnostic mode, which parts you can test and what the results mean.
 
 ### What is iPhone Diagnostic Mode?
 

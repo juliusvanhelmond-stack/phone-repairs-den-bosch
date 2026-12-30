@@ -5,11 +5,11 @@ pdf: /wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf
 description: "Welke persoonsgegevens Phone Repairs in Den Bosch gebruikt, waarom, hoe lang ze bewaard blijven en welke rechten je hebt. Met cookieoverzicht."
 ---
 
-## 1. Wie zijn wij?
+## 1. Wie ben ik?
 
-Phone Repairs respecteert de privacy van klanten en bezoekers van onze website. Wij behandelen persoonsgegevens zorgvuldig en verwerken deze overeenkomstig de Algemene verordening gegevensbescherming (AVG) en andere toepasselijke wetgeving.
+Phone Repairs respecteert de privacy van klanten en bezoekers van mijn website. Ik behandel persoonsgegevens zorgvuldig en verwerk deze overeenkomstig de Algemene verordening gegevensbescherming (AVG) en andere toepasselijke wetgeving.
 
-Deze privacyverklaring legt uit welke persoonsgegevens wij verwerken, waarom wij dat doen, hoe lang wij gegevens bewaren en welke rechten je hebt.
+Deze privacyverklaring legt uit welke persoonsgegevens ik verwerk, waarom ik dat doe, hoe lang ik gegevens bewaar en welke rechten je hebt.
 
 Verwerkingsverantwoordelijke: Phone Repairs / iPhone Service Den Bosch
 
@@ -22,9 +22,9 @@ Verwerkingsverantwoordelijke: Phone Repairs / iPhone Service Den Bosch
 
 Voor vragen over privacy kun je contact opnemen via [info@phonerepairs.nl](mailto:info@phonerepairs.nl).
 
-## 2. Welke persoonsgegevens verwerken wij?
+## 2. Welke persoonsgegevens verwerk ik?
 
-Afhankelijk van de manier waarop je onze diensten gebruikt, kunnen wij de volgende persoonsgegevens verwerken.
+Afhankelijk van de manier waarop je mijn diensten gebruikt, kan ik de volgende persoonsgegevens verwerken.
 
 ### 2.1 Contact- en klantgegevens
 
@@ -33,7 +33,7 @@ Afhankelijk van de manier waarop je onze diensten gebruikt, kunnen wij de volgen
 - E-mailadres
 - Telefoonnummer
 - Eventuele bedrijfsgegevens
-- Informatie die je zelf aan ons verstrekt
+- Informatie die je zelf aan mij verstrekt
 
 ### 2.2 Reparatiegegevens
 
@@ -50,41 +50,41 @@ Afhankelijk van de manier waarop je onze diensten gebruikt, kunnen wij de volgen
 
 Bij sommige reparaties kan het nodig zijn om functies van een apparaat te testen.
 
-Daarvoor kunnen wij je vragen het apparaat zelf te ontgrendelen of, wanneer noodzakelijk, tijdelijk een toegangscode beschikbaar te stellen.
+Daarvoor kan ik je vragen het apparaat zelf te ontgrendelen of, wanneer noodzakelijk, tijdelijk een toegangscode beschikbaar te stellen.
 
-Wij vragen alleen om toegang die nodig is voor de afgesproken werkzaamheden. Een toegangscode is geen toestemming om persoonlijke bestanden of andere informatie voor niet-gerelateerde doeleinden te bekijken.
+Ik vraag alleen om toegang die nodig is voor de afgesproken werkzaamheden. Een toegangscode is geen toestemming om persoonlijke bestanden of andere informatie voor niet-gerelateerde doeleinden te bekijken.
 
 ### 2.4 Data recovery en gegevens op apparaten
 
-Wanneer je ons opdracht geeft om gegevens te herstellen, kunnen wij tijdens de uitvoering toegang krijgen tot bestanden die op het apparaat staan.
+Wanneer je me opdracht geeft om gegevens te herstellen, kan ik tijdens de uitvoering toegang krijgen tot bestanden die op het apparaat staan.
 
 Dit kunnen onder andere foto's, documenten, contactgegevens en andere persoonlijke bestanden zijn.
 
 Bij data recovery kan het technisch noodzakelijk zijn om tijdelijk een kopie van bepaalde gegevens te maken.
 
-Wij gebruiken dergelijke gegevens uitsluitend voor het overeengekomen hersteldoel, beperken de toegang daartoe en verwijderen tijdelijke kopieën volgens de vooraf gemaakte afspraken en onze bewaartermijnen.
+Ik gebruik dergelijke gegevens uitsluitend voor het overeengekomen hersteldoel, beperk de toegang daartoe en verwijder tijdelijke kopieën volgens de vooraf gemaakte afspraken en mijn bewaartermijnen.
 
 ### 2.5 Betalingsgegevens
 
-Wij kunnen betalingsgegevens verwerken die noodzakelijk zijn voor de financiële afhandeling, zoals:
+Ik kan betalingsgegevens verwerken die noodzakelijk zijn voor de financiële afhandeling, zoals:
 
 - Betaald bedrag
 - Betaaldatum
 - Factuurnummer
 - Betaalstatus
-- Transactiegegevens die door een bank of betaalprovider aan ons worden verstrekt
+- Transactiegegevens die door een bank of betaalprovider aan mij worden verstrekt
 
-Wij verwerken niet meer betaalgegevens dan noodzakelijk.
+Ik verwerk niet meer betaalgegevens dan noodzakelijk.
 
 ### 2.6 Communicatie
 
-Wanneer je contact met ons opneemt via telefoon, e-mail, WhatsApp of een formulier op de website, verwerken wij de gegevens die nodig zijn om je vraag te beantwoorden of je opdracht uit te voeren.
+Wanneer je contact met me opneemt via telefoon, e-mail, WhatsApp of een formulier op de website, verwerk ik de gegevens die nodig zijn om je vraag te beantwoorden of je opdracht uit te voeren.
 
 Daaronder kunnen ook de inhoud van berichten en bijlagen vallen.
 
 ### 2.7 Websitegegevens
 
-Bij gebruik van onze website kunnen de volgende gegevens worden verwerkt om de website te tonen en te beveiligen:
+Bij gebruik van mijn website kunnen de volgende gegevens worden verwerkt om de website te tonen en te beveiligen:
 
 - IP-adres
 - Browser en apparaattype
@@ -92,11 +92,11 @@ Bij gebruik van onze website kunnen de volgende gegevens worden verwerkt om de w
 - Bezochte pagina's
 - Technische foutmeldingen
 
-Wij houden geen bezoekersstatistieken bij en volgen je niet over andere websites.
+Ik houd geen bezoekersstatistieken bij en volg je niet over andere websites.
 
-## 3. Waarom verwerken wij persoonsgegevens?
+## 3. Waarom verwerk ik persoonsgegevens?
 
-Wij verwerken persoonsgegevens alleen wanneer daarvoor een geldige wettelijke grondslag bestaat.
+Ik verwerk persoonsgegevens alleen wanneer daarvoor een geldige wettelijke grondslag bestaat.
 
 | Doel | AVG-grondslag |
 | --- | --- |
@@ -110,63 +110,63 @@ Wij verwerken persoonsgegevens alleen wanneer daarvoor een geldige wettelijke gr
 | Vrijwillige beoordelingen verzamelen | Gerechtvaardigd belang of toestemming, afhankelijk van de wijze van benaderen en de toepasselijke regels |
 | Reclame en aanbiedingen versturen | Toestemming of een toepasselijke wettelijke uitzondering voor bestaande klanten |
 
-Bij verwerkingen op basis van een gerechtvaardigd belang wegen wij ons belang af tegen de rechten en belangen van betrokkenen.
+Bij verwerkingen op basis van een gerechtvaardigd belang weeg ik mijn belang af tegen de rechten en belangen van betrokkenen.
 
-Wij gebruiken persoonsgegevens niet voor doeleinden die onverenigbaar zijn met het doel waarvoor zij oorspronkelijk zijn verzameld.
+Ik gebruik persoonsgegevens niet voor doeleinden die onverenigbaar zijn met het doel waarvoor zij oorspronkelijk zijn verzameld.
 
-## 4. Hoe gaan wij om met gegevens op jouw apparaat?
+## 4. Hoe ga ik om met gegevens op jouw apparaat?
 
-Wij begrijpen dat een smartphone, tablet of computer vertrouwelijke informatie kan bevatten.
+Ik begrijp dat een smartphone, tablet of computer vertrouwelijke informatie kan bevatten.
 
 Daarom gelden de volgende uitgangspunten:
 
-1. Wij bekijken persoonlijke gegevens niet zonder functionele noodzaak voor de afgesproken werkzaamheden.
-1. Wij beperken de toegang tot klantgegevens en apparaten tot personen die deze toegang voor hun werkzaamheden nodig hebben.
-1. Wij gebruiken toegangscodes uitsluitend voor het noodzakelijke reparatie- of testdoel.
-1. Wij bewaren toegangscodes niet langer dan noodzakelijk en verwijderen deze uit onze reparatieadministratie zodra ze niet meer nodig zijn.
-1. Wij maken geen kopieën van persoonlijke bestanden, behalve wanneer dit noodzakelijk is voor de overeengekomen dienstverlening, bijvoorbeeld bij data recovery.
+1. Ik bekijk persoonlijke gegevens niet zonder functionele noodzaak voor de afgesproken werkzaamheden.
+1. Ik beperk de toegang tot klantgegevens en apparaten tot personen die deze toegang voor hun werkzaamheden nodig hebben.
+1. Ik gebruik toegangscodes uitsluitend voor het noodzakelijke reparatie- of testdoel.
+1. Ik bewaar toegangscodes niet langer dan noodzakelijk en verwijder deze uit mijn reparatieadministratie zodra ze niet meer nodig zijn.
+1. Ik maak geen kopieën van persoonlijke bestanden, behalve wanneer dit noodzakelijk is voor de overeengekomen dienstverlening, bijvoorbeeld bij data recovery.
 1. Tijdelijke kopieën worden beveiligd en verwijderd zodra de overeengekomen bewaartermijn is verstreken.
-1. Wij gebruiken gegevens op apparaten niet voor reclame, profilering of andere doeleinden die geen verband houden met de opdracht.
+1. Ik gebruik gegevens op apparaten niet voor reclame, profilering of andere doeleinden die geen verband houden met de opdracht.
 
-Wij adviseren klanten om, indien mogelijk, vooraf een back-up te maken en onnodige persoonlijke toegang tot het apparaat te beperken.
+Ik adviseer klanten om, indien mogelijk, vooraf een back-up te maken en onnodige persoonlijke toegang tot het apparaat te beperken.
 
-Wanneer wij werkzaamheden uitvoeren voor een zakelijke klant en daarbij namens die klant persoonsgegevens verwerken, beoordelen wij of aanvullende afspraken, waaronder een verwerkersovereenkomst, nodig zijn.
+Wanneer ik werkzaamheden uitvoer voor een zakelijke klant en daarbij namens die klant persoonsgegevens verwerk, beoordeel ik of aanvullende afspraken, waaronder een verwerkersovereenkomst, nodig zijn.
 
-## 5. Met wie delen wij persoonsgegevens?
+## 5. Met wie deel ik persoonsgegevens?
 
-Wij verkopen geen persoonsgegevens aan derden.
+Ik verkoop geen persoonsgegevens aan derden.
 
-Wanneer dit noodzakelijk is voor onze dienstverlening of wettelijk verplicht is, kunnen wij gegevens verstrekken aan de volgende ontvangers:
+Wanneer dit noodzakelijk is voor mijn dienstverlening of wettelijk verplicht is, kan ik gegevens verstrekken aan de volgende ontvangers:
 
-- Vercel, dat onze website host
+- Vercel, dat mijn website host
 - Apple, voor e-mail, agenda en facturen (Mail, Agenda en Numbers)
 - Leveranciers van e-mail, ook voor het opstuurformulier op de website
 - WhatsApp (Meta), wanneer je dat kanaal gebruikt
 - Stellar, wanneer je het aanmeldformulier voor data recovery invult
-- Trustindex (Hongarije), dat de Google-reviews op onze website toont en daarbij je IP-adres kan ontvangen
+- Trustindex (Hongarije), dat de Google-reviews op mijn website toont en daarbij je IP-adres kan ontvangen
 - Google, wanneer je op een pagina bij de Google-reviews of de kaart komt of een video opent
 - Banken en betaalproviders
 - Boekhoudkundige en administratieve dienstverleners
 - Pakketvervoerders wanneer een apparaat wordt verzonden
 - IT- en beveiligingsdienstverleners
 - Beoordelingsplatforms, wanneer je daar zelf een beoordeling plaatst
-- Overheidsinstanties wanneer wij wettelijk verplicht zijn gegevens te verstrekken
+- Overheidsinstanties wanneer ik wettelijk verplicht ben gegevens te verstrekken
 
-Waar een partij namens ons persoonsgegevens verwerkt, sluiten wij een verwerkersovereenkomst wanneer de AVG dit vereist.
+Waar een partij namens mij persoonsgegevens verwerkt, sluit ik een verwerkersovereenkomst wanneer de AVG dit vereist.
 
-Wij delen uitsluitend gegevens die noodzakelijk zijn voor het betreffende doel.
+Ik deel uitsluitend gegevens die noodzakelijk zijn voor het betreffende doel.
 
 ## 6. WhatsApp en externe communicatiediensten
 
 Phone Repairs biedt WhatsApp aan als contactmogelijkheid.
 
-Wanneer je via WhatsApp contact met ons opneemt, worden persoonsgegevens verwerkt door de betrokken WhatsApp- en Meta-diensten overeenkomstig hun toepasselijke privacyvoorwaarden en de rol die zij bij de verwerking vervullen.
+Wanneer je via WhatsApp contact met me opneemt, worden persoonsgegevens verwerkt door de betrokken WhatsApp- en Meta-diensten overeenkomstig hun toepasselijke privacyvoorwaarden en de rol die zij bij de verwerking vervullen.
 
-Wij gebruiken WhatsApp-communicatie voor het beantwoorden van vragen, het maken van afspraken en het bespreken van reparaties.
+Ik gebruik WhatsApp-communicatie voor het beantwoorden van vragen, het maken van afspraken en het bespreken van reparaties.
 
-Wij adviseren om via WhatsApp geen wachtwoorden, volledige toegangscodes, identiteitsdocumenten of andere bijzonder gevoelige informatie te versturen wanneer dat niet noodzakelijk is.
+Ik adviseer om via WhatsApp geen wachtwoorden, volledige toegangscodes, identiteitsdocumenten of andere bijzonder gevoelige informatie te versturen wanneer dat niet noodzakelijk is.
 
-Voor het versturen van commerciële WhatsApp-berichten houden wij ons aan de toepasselijke regels voor elektronische marketing.
+Voor het versturen van commerciële WhatsApp-berichten houd ik me aan de toepasselijke regels voor elektronische marketing.
 
 ## 7. Internationale doorgifte van persoonsgegevens
 
@@ -183,11 +183,11 @@ Het EU-US Data Privacy Framework is een adequaatheidsbesluit van de Europese Com
 
 Je kunt hierover informatie opvragen via [info@phonerepairs.nl](mailto:info@phonerepairs.nl).
 
-## 8. Hoelang bewaren wij persoonsgegevens?
+## 8. Hoelang bewaar ik persoonsgegevens?
 
-Wij bewaren persoonsgegevens niet langer dan noodzakelijk voor het doel waarvoor ze zijn verzameld, tenzij een wettelijke bewaarplicht of andere rechtsgeldige reden een langere termijn rechtvaardigt.
+Ik bewaar persoonsgegevens niet langer dan noodzakelijk voor het doel waarvoor ze zijn verzameld, tenzij een wettelijke bewaarplicht of andere rechtsgeldige reden een langere termijn rechtvaardigt.
 
-Voor onze administratie en dienstverlening gelden de volgende bewaartermijnen:
+Voor mijn administratie en dienstverlening gelden de volgende bewaartermijnen:
 
 | Gegevens | Bewaartermijn |
 | --- | --- |
@@ -202,11 +202,11 @@ Voor onze administratie en dienstverlening gelden de volgende bewaartermijnen:
 
 Wanneer gegevens nodig zijn voor een lopend geschil of een wettelijke verplichting, kunnen zij langer worden bewaard voor zover dat noodzakelijk en toegestaan is.
 
-Na afloop van de toepasselijke bewaartermijn verwijderen of anonimiseren wij gegevens op passende wijze.
+Na afloop van de toepasselijke bewaartermijn verwijder of anonimiseer ik gegevens op passende wijze.
 
 ## 9. Cookies en vergelijkbare technieken
 
-Onze website plaatst zelf geen cookies en gebruikt geen statistieken, reclame of volgsoftware. Daarom zie je ook geen cookiemelding. Kies je zelf voor de lichte of de donkere weergave, dan onthoudt je eigen browser die keuze (onder de naam "pr-theme") tot je hem terugzet of je browsergegevens wist. Die keuze wordt niet naar ons verstuurd.
+Mijn website plaatst zelf geen cookies en gebruikt geen statistieken, reclame of volgsoftware. Daarom zie je ook geen cookiemelding. Kies je zelf voor de lichte of de donkere weergave, dan onthoudt je eigen browser die keuze (onder de naam "pr-theme") tot je hem terugzet of je browsergegevens wist. Die keuze wordt niet naar mij verstuurd.
 
 Sommige onderdelen komen van een ander bedrijf. Die kunnen zelf cookies plaatsen en ontvangen je IP-adres. Video's laden pas als je ze opent. De kaart en de Google-reviews laden vanzelf als je er op een pagina in de buurt komt.
 
@@ -221,17 +221,17 @@ Je kunt instellingen en cookies altijd zelf wissen in je browser. De website bli
 
 ## 10. Marketing en beoordelingen
 
-Wij kunnen klanten vragen om hun ervaring met Phone Repairs te beoordelen.
+Ik kan klanten vragen om hun ervaring met Phone Repairs te beoordelen.
 
-Wanneer wij hiervoor persoonsgegevens gebruiken, doen wij dat op basis van een passende AVG-grondslag en met inachtneming van de regels voor elektronische communicatie.
+Wanneer ik hiervoor persoonsgegevens gebruik, doe ik dat op basis van een passende AVG-grondslag en met inachtneming van de regels voor elektronische communicatie.
 
-Wij kunnen commerciële berichten sturen wanneer daarvoor geldige toestemming bestaat of wanneer een toepasselijke wettelijke uitzondering dit toestaat.
+Ik kan commerciële berichten sturen wanneer daarvoor geldige toestemming bestaat of wanneer een toepasselijke wettelijke uitzondering dit toestaat.
 
 Je kunt je op ieder moment afmelden voor direct marketing.
 
-Wanneer je bezwaar maakt tegen het gebruik van jouw persoonsgegevens voor direct marketing, stoppen wij met die verwerking.
+Wanneer je bezwaar maakt tegen het gebruik van jouw persoonsgegevens voor direct marketing, stop ik met die verwerking.
 
-Wij gebruiken klantgegevens niet zonder geldige grondslag voor gerichte advertenties of marketingprofielen.
+Ik gebruik klantgegevens niet zonder geldige grondslag voor gerichte advertenties of marketingprofielen.
 
 ## 11. Beveiliging van persoonsgegevens
 
@@ -239,17 +239,17 @@ Phone Repairs neemt passende technische en organisatorische maatregelen om perso
 
 De maatregelen worden afgestemd op de aard en gevoeligheid van de gegevens en de risico's van de verwerking.
 
-Wij beperken de toegang tot persoonsgegevens en beoordelen periodiek welke gegevens noodzakelijk zijn voor onze dienstverlening.
+Ik beperk de toegang tot persoonsgegevens en beoordeel periodiek welke gegevens noodzakelijk zijn voor mijn dienstverlening.
 
-Wanneer sprake is van een datalek, beoordelen wij de risico's en voldoen wij aan eventuele wettelijke meldings- en informatieverplichtingen.
+Wanneer sprake is van een datalek, beoordeel ik de risico's en voldoe ik aan eventuele wettelijke meldings- en informatieverplichtingen.
 
-Geen enkel digitaal systeem kan absolute veiligheid garanderen. Dit doet niet af aan onze verplichting om passende beveiligingsmaatregelen te treffen.
+Geen enkel digitaal systeem kan absolute veiligheid garanderen. Dit doet niet af aan mijn verplichting om passende beveiligingsmaatregelen te treffen.
 
 ## 12. Welke privacyrechten heb je?
 
 Op grond van de AVG kun je, afhankelijk van de omstandigheden, de volgende rechten uitoefenen:
 
-- **Recht op inzage:** opvragen welke persoonsgegevens wij van je verwerken.
+- **Recht op inzage:** opvragen welke persoonsgegevens ik van je verwerk.
 - **Recht op rectificatie:** onjuiste of onvolledige gegevens laten corrigeren.
 - **Recht op verwijdering:** verzoeken om persoonsgegevens te verwijderen wanneer daarvoor een wettelijke grond bestaat.
 - **Recht op beperking:** in bepaalde situaties vragen om de verwerking tijdelijk te beperken.
@@ -259,9 +259,9 @@ Op grond van de AVG kun je, afhankelijk van de omstandigheden, de volgende recht
 
 Je kunt een verzoek sturen naar [info@phonerepairs.nl](mailto:info@phonerepairs.nl).
 
-Wij reageren in beginsel binnen één maand. Bij complexe verzoeken kan deze termijn overeenkomstig de AVG worden verlengd. Daarover informeren wij je tijdig.
+Ik reageer in beginsel binnen één maand. Bij complexe verzoeken kan deze termijn overeenkomstig de AVG worden verlengd. Daarover informeer ik je tijdig.
 
-Wanneer dit noodzakelijk is, kunnen wij aanvullende informatie vragen om je identiteit te controleren. Wij vragen daarbij niet meer gegevens dan nodig.
+Wanneer dit noodzakelijk is, kan ik aanvullende informatie vragen om je identiteit te controleren. Ik vraag daarbij niet meer gegevens dan nodig.
 
 Een verzoek is in beginsel kosteloos.
 
@@ -271,15 +271,15 @@ Phone Repairs neemt geen besluiten over klanten die uitsluitend zijn gebaseerd o
 
 ## 14. Gegevens van minderjarigen
 
-Onze dienstverlening is niet specifiek gericht op het verzamelen van persoonsgegevens van kinderen.
+Mijn dienstverlening is niet specifiek gericht op het verzamelen van persoonsgegevens van kinderen.
 
-Wanneer wij persoonsgegevens van minderjarigen verwerken, doen wij dit uitsluitend wanneer daarvoor een geldige grondslag bestaat en houden wij rekening met eventuele aanvullende wettelijke vereisten.
+Wanneer ik persoonsgegevens van minderjarigen verwerk, doe ik dit uitsluitend wanneer daarvoor een geldige grondslag bestaat en houd ik rekening met eventuele aanvullende wettelijke vereisten.
 
 ## 15. Klachten over privacy
 
-Heb je vragen of klachten over de verwerking van jouw persoonsgegevens? Neem dan contact met ons op via [info@phonerepairs.nl](mailto:info@phonerepairs.nl).
+Heb je vragen of klachten over de verwerking van jouw persoonsgegevens? Neem dan contact met me op via [info@phonerepairs.nl](mailto:info@phonerepairs.nl).
 
-Wij proberen eventuele problemen zorgvuldig op te lossen.
+Ik probeer eventuele problemen zorgvuldig op te lossen.
 
 Je hebt daarnaast het recht om een klacht in te dienen bij de [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl).
 
@@ -287,8 +287,8 @@ Je kunt ook gebruikmaken van de rechtsmiddelen die de AVG biedt.
 
 ## 16. Wijzigingen van deze privacyverklaring
 
-Phone Repairs kan deze privacyverklaring aanpassen wanneer onze dienstverlening, gegevensverwerking of de toepasselijke wetgeving verandert.
+Phone Repairs kan deze privacyverklaring aanpassen wanneer mijn dienstverlening, gegevensverwerking of de toepasselijke wetgeving verandert.
 
 De meest recente versie wordt gepubliceerd op www.phonerepairs.nl.
 
-Bij wijzigingen waarvoor aanvullende informatie of toestemming vereist is, zullen wij aan de betreffende wettelijke verplichtingen voldoen.
+Bij wijzigingen waarvoor aanvullende informatie of toestemming vereist is, zal ik aan de betreffende wettelijke verplichtingen voldoen.

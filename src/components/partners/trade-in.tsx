@@ -16,7 +16,7 @@ export async function TradeIn() {
               <Recycle className="size-7" aria-hidden />
             </span>
             <div>
-              <h2 className="text-title font-semibold text-ink">{t("Verkoop je toestel snel via ons", "Sell your device quickly through us")}</h2>
+              <h2 className="text-title font-semibold text-ink">{t("Verkoop je toestel snel via mij", "Sell your device quickly through me")}</h2>
               <p className="mt-2 leading-relaxed text-muted">
                 {t(
                   "Verdien snel geld met je ‘oude’ toestel. Snel en zonder moeite via Trade-in.",

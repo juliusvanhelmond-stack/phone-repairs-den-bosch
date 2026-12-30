@@ -24,6 +24,7 @@ const SYSTEM = `You translate website texts of Phone Repairs, a phone repair sho
 Rules:
 - Keep the tone ("je" becomes "you"), keep meaning and facts exactly. Never add, remove or change prices, numbers, phone numbers, URLs or claims. Copy codes such as {prijs:waterschade|€60} unchanged.
 - Keep brand and model names (iPhone, Samsung Galaxy, WhatsApp, ...), "Phone Repairs" and "Den Bosch" as they are.
+- The shop is one person, Martijn, writing in the first person: "I", "my", "me", never "we", "our", "us" for the shop. A general "we" (everybody) stays.
 - In repairs, "back" / "achterkant" is always "back cover".
 - Markdown: keep the structure, image links and link targets (internal links keep their Dutch path) unchanged; translate only the visible text.
 - Keep headings without a full stop at the end.

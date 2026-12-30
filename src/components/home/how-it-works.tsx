@@ -20,7 +20,7 @@ const stepsFor = (t: Translate) => [
     title: t("Plan je afspraak", "Plan your appointment"),
     body: t(
       "Stuur een WhatsApp-bericht of bel even, dan plannen we samen een afspraak in op een moment dat het jou uitkomt.",
-      "Send a WhatsApp message or give us a call, and together we will schedule an appointment at a time that suits you.",
+      "Send a WhatsApp message or give me a call, and together we will schedule an appointment at a time that suits you.",
     ),
   },
   {

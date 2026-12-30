@@ -8,7 +8,7 @@ seoDescription: "Screen or back rising because of a bulging battery? Read what t
 
 Is the back of your phone or your screen lifting? Does your laptop no longer close properly or does your device suddenly wobble on a flat table? Those can be signs of a swollen battery. Your device does not have to be written off, but it is important to act straight away.
 
-**Stop using your device and stop charging it!**&nbsp;A swollen battery is damaged and can cause a fire. So have your device assessed by a specialist. [Make an appointment](/afspraak) and get free advice from us.
+**Stop using your device and stop charging it!**&nbsp;A swollen battery is damaged and can cause a fire. So have your device assessed by a specialist. [Make an appointment](/afspraak) and get free advice.
 
 ## How do you recognise a swollen battery?
 
@@ -71,4 +71,4 @@ Is your battery draining faster and faster, does your device shut down unexpecte
 
 With a swollen battery, waiting is not an option: stop using and charging it and contact a specialist. Acting in time can help prevent further damage to, for example, your screen, trackpad or casing.
 
-Do you doubt the state of your battery? Make [an appointment](/afspraak). Our specialists will look at your device and advise you free of charge on the options.
+Do you doubt the state of your battery? Make [an appointment](/afspraak). I will look at your device and advise you free of charge on the options.

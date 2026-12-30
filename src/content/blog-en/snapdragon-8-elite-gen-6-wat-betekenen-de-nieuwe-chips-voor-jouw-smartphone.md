@@ -100,7 +100,7 @@ Yes. See the explanation on [sending in your phone for repair](/veelgestelde-vra
 
 ## Can your phone go another round?
 
-Do you have damage or a technical problem? Have it investigated what is possible. At Phone Repairs we help you make a targeted choice.
+Do you have damage or a technical problem? Have it investigated what is possible. At Phone Repairs I help you make a targeted choice.
 
 [Phone repair in Den Bosch →](/) · [Send in your phone](/veelgestelde-vragen/reparatie-opsturen)
 

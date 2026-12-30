@@ -1,6 +1,6 @@
 {
-  "question": "Voeren jullie ook reparaties onder fabrieksgarantie uit?",
-  "answer": "Nee, wij repareren niet onder de fabrieksgarantie. Je dient altijd zelf te betalen voor een reparatie bij ons.",
+  "question": "Voer je ook reparaties onder fabrieksgarantie uit?",
+  "answer": "Nee, ik repareer niet onder de fabrieksgarantie. Je dient altijd zelf te betalen voor een reparatie bij mij.",
   "order": 500,
   "repairIds": [
     "scherm-vervangen",

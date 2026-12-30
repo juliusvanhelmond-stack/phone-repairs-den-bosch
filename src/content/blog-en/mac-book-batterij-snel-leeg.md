@@ -10,7 +10,7 @@ seoDescription: "MacBook battery draining fast? Reduce energy use and extend you
 
 Is your MacBook battery draining faster than you are used to? Do you need to look for a power socket more and more often while working, studying or on the go? That is annoying, of course. Fortunately there are several ways to reduce your MacBook's energy use and extend its battery life.
 
-In this article we explain the possible causes, what you can do yourself and when it makes sense to have your MacBook battery replaced.
+In this article I explain the possible causes, what you can do yourself and when it makes sense to have your MacBook battery replaced.
 
 #### Why does my MacBook battery drain so fast?
 
@@ -79,4 +79,4 @@ These symptoms can point to a worn or faulty battery, but they can also have oth
 
 Have you tried all the tips above, but your MacBook battery still drains quickly? Then it may be time to have the battery replaced. With a new battery you can largely restore the original battery life of a worn-out battery and work longer again without constantly depending on your charger.
 
-Whether you have a MacBook Air or a MacBook Pro, we are happy to help you diagnose and solve your battery problems. Curious about the cost of a MacBook battery replacement? Take a look at our [repair options](/macbook-reparatie-den-bosch) or get in touch with us without obligation.
+Whether you have a MacBook Air or a MacBook Pro, I am happy to help you diagnose and solve your battery problems. Curious about the cost of a MacBook battery replacement? Take a look at my [repair options](/macbook-reparatie-den-bosch) or get in touch with me without obligation.
