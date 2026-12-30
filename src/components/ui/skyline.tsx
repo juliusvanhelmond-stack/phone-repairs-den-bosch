@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Fine-line skyline of 's-Hertogenbosch, roughly west → east: Drakenfontein, gabled houses,
- * De Moriaan, the town hall, Sint-Janskathedraal seen from the south, Jheronimus Bosch Art
+ * Fine-line skyline of 's-Hertogenbosch, left → right: gabled houses, De Moriaan,
+ * the Drakenfontein, the town hall, Sint-Janskathedraal seen from the south, Jheronimus Bosch Art
  * Center, the water tower and a drawbridge over the Dieze. Drawn after photos of the real
  * buildings. Decorative only.
  */
@@ -100,25 +100,25 @@ const paths: string[] = [
   stepGable(8, 30, 72, 3),
   bellGable(40, 28, 74),
 
-  // Drakenfontein: basin, pedestal, column and the winged dragon on top
-  `M74 ${BASE} L77 191 H123 L126 ${BASE} M74 191 H126 M90 191 V182 H110 V191 M93 182 L95 170 H105 L107 182 M92 170 H108`,
-  `M97 170 L98 130 M103 170 L102 130 M95 130 H105 L104 126 H96 Z`,
-  // body, head and the tail curled round the column
-  `M96 126 Q91 118 97 111 Q102 107 104 103 Q106 99 110 98.5 L109 94.5 L114 98 L121 101 L119.5 104 L112 105 Q113 111 109 115 Q105 119 106 126`,
-  `M97 122 Q90 124 93 131 Q97 137 106 136 Q110 140 104 145 Q98 147 95 144`,
-  // bat wing
-  `M99 110 L97 83 L76 82 Q83 89 80 98 Q88 99 87 109 Q93 107 96 112 M97 83 L80 98 M97 83 L87 109`,
-
   // Houses towards the Markt
-  bellGable(134, 28, 66),
-  stepGable(164, 32, 92, 3),
-  bellGable(198, 26, 68),
+  bellGable(72, 28, 66),
+  stepGable(102, 32, 92, 3),
+  bellGable(136, 26, 68),
 
   // De Moriaan: half-timbered house, stepped brick gable, stair turret with its slate cone
-  `M227 ${BASE} V148 H248 V${BASE} M225 149 L237.5 131 L248 146 M227 163 H248 M227 178 H248 M232.5 148 V178 M237.5 148 V178 M242.5 148 V178`,
-  `M248 148 V138 h5 v-9 h5 v-9 h5 v-9 h13 v9 h5 v9 h3 v5 M291 156 V${BASE}`,
-  `${circle(269.5, 118, 2)} ${circle(262, 130, 2)} ${circle(277, 130, 2)} ${gothic(269.5, 156, 10, 20)} M269.5 156 V142 ${rect(256, 178, 27, 13)} M265 178 V165 M274 178 V165 ${round(281, 200, 11, 15)} ${rect(255, 200, 9, 15)}`,
-  `M286 134 V150 Q287 155 291 156 M296 134 V150 Q295 155 291 156 M284.5 134 H297.5 L291 110 Z M291 110 V105 M291 140 V145`,
+  `M165 ${BASE} V148 H186 V${BASE} M163 149 L175.5 131 L186 146 M165 163 H186 M165 178 H186 M170.5 148 V178 M175.5 148 V178 M180.5 148 V178`,
+  `M186 148 V138 h5 v-9 h5 v-9 h5 v-9 h13 v9 h5 v9 h3 v5 M229 156 V${BASE}`,
+  `${circle(207.5, 118, 2)} ${circle(200, 130, 2)} ${circle(215, 130, 2)} ${gothic(207.5, 156, 10, 20)} M207.5 156 V142 ${rect(194, 178, 27, 13)} M203 178 V165 M212 178 V165 ${round(219, 200, 11, 15)} ${rect(193, 200, 9, 15)}`,
+  `M224 134 V150 Q225 155 229 156 M234 134 V150 Q233 155 229 156 M222.5 134 H235.5 L229 110 Z M229 110 V105 M229 140 V145`,
+
+  // Drakenfontein: basin, pedestal, column and the winged dragon on top
+  `M247 ${BASE} L250 191 H296 L299 ${BASE} M247 191 H299 M263 191 V182 H283 V191 M266 182 L268 170 H278 L280 182 M265 170 H281`,
+  `M270 170 L271 130 M276 170 L275 130 M268 130 H278 L277 126 H269 Z`,
+  // body, head and the tail curled round the column
+  `M269 126 Q264 118 270 111 Q275 107 277 103 Q279 99 283 98.5 L282 94.5 L287 98 L294 101 L292.5 104 L285 105 Q286 111 282 115 Q278 119 279 126`,
+  `M270 122 Q263 124 266 131 Q270 137 279 136 Q283 140 277 145 Q271 147 268 144`,
+  // bat wing
+  `M272 110 L270 83 L249 82 Q256 89 253 98 Q261 99 260 109 Q266 107 269 112 M270 83 L253 98 M270 83 L260 109`,
 
   // Town hall: hipped roof with chimneys, pediment on pilasters, clock and bell turret
   `M314 ${BASE} V134 H398 V${BASE} M311 134 H401 M314 172 H398`,
@@ -193,11 +193,11 @@ const paths: string[] = [
   // Dieze: waterline, boat and reflections
   `M0 ${BASE} H1126 V212 M1182 212 V${BASE} H1200 M1132 208 H1150 M1156 212 H1176`,
   `M560 ${BASE + 14} h56 l-6 8 h-44 Z M578 ${BASE + 14} v-6 h18 v6`,
-  `M40 ${BASE + 12} h70 M180 ${BASE + 18} h40 M300 ${BASE + 10} h90 M430 ${BASE + 20} h60 M660 ${BASE + 12} h80 M820 ${BASE + 20} h50 M910 ${BASE + 10} h60 M1040 ${BASE + 18} h60`,
+  `M40 ${BASE + 12} h70 M160 ${BASE + 18} h60 M312 ${BASE + 10} h84 M430 ${BASE + 20} h60 M660 ${BASE + 12} h80 M812 ${BASE + 20} h46 M910 ${BASE + 10} h60 M1040 ${BASE + 18} h60`,
 ];
 
 export function Skyline({ className, title = "Skyline van Den Bosch" }: { className?: string; title?: string }) {
-  // On narrow screens the drawing is shown at double width, centred on the cathedral.
+  // Phones show x 243–874 of the drawing: Drakenfontein up to the Art Center (Martijn, 2026-12-30).
   return (
     <div className={cn("overflow-hidden", className)}>
       <svg
@@ -205,7 +205,7 @@ export function Skyline({ className, title = "Skyline van Den Bosch" }: { classN
         preserveAspectRatio="xMidYMax meet"
         role="img"
         aria-label={title}
-        className="skyline h-auto w-[200%] max-w-none -translate-x-1/4 sm:w-full sm:translate-x-0"
+        className="skyline h-auto w-[190%] max-w-none -translate-x-[20.25%] sm:w-full sm:translate-x-0"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.1}
