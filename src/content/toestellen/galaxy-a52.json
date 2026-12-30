@@ -129,7 +129,7 @@
       "price": "Prijs op aanvraag",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": true,
+      "original": false,
       "originalPulled": false,
       "softOled": false,
       "waterschade": false,
