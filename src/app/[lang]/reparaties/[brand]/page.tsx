@@ -4,6 +4,7 @@ import { AppleChooser } from "@/components/devices/apple-chooser";
 import { BrandLabel } from "@/components/devices/brand-logo";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { BrandModelSearch } from "@/components/devices/brand-model-search";
+import { DeviceStage } from "@/components/devices/device-stage";
 import { ModelTiles } from "@/components/devices/model-tiles";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
@@ -22,11 +23,12 @@ import {
   localizeCategory,
   localizeLanding,
   oppoText,
+  showcaseDevice,
 } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath, type Translate } from "@/lib/i18n";
 import { SWITCH_PAGE } from "@/lib/moved-paths";
-import { brandPriceSentence, brandQuestions } from "@/lib/price-lines";
+import { brandIntro, brandQuestions } from "@/lib/price-lines";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 // All valid params are prerendered; unknown params must return a real 404,
@@ -126,15 +128,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
           { name, href: brandPath(brand.id) },
         ]}
         title={t(`${name} reparatie`, `${name} repair`)}
-        intro={
-          <>
-            {t(
-              `Selecteer je ${name} toestel om te zien welke reparaties mogelijk zijn. Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met me op, dan kijk ik graag met je mee.`,
-              `Select your ${name} device to see which repairs are possible. Device or problem not listed? Not sure what's wrong? Get in touch and I'll gladly help you figure it out.`,
-            )}
-            <span className="mt-3 block empty:hidden">{brandPriceSentence(phones.length ? phones : sections.flatMap((s) => s.devices), device, locale)}</span>
-          </>
-        }
+        beside="not-on-phones"
+        aside={<DeviceStage device={showcaseDevice(sections[0].devices)} lazy />}
+        // The tablets are called Surface, not Microsoft.
+        intro={brandIntro(sections.flatMap((s) => s.devices), brand.id === "microsoft" ? "Microsoft Surface" : device, locale)}
       >
         <BrandModelSearch brandName={name} />
         {sections.length > 1 && (
@@ -156,10 +153,11 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         {sections.map((s, i) => (
           <section key={s.category.id} id={s.category.id} data-model-group className={i % 2 ? "bg-mist py-10 lg:py-14" : "py-10 lg:py-14"}>
             <div className="container-page">
-              {/* The brand's own logo in place of its name (Martijn, 2026-12-30); lowercase after the brand (client request 2026-12-02).
-                  Google: the G with "Google Pixel" written out instead of the Pixel wordmark (Martijn, 2026-12-30). */}
+              {/* "Kies je iPhone" at every brand, with the brand's own logo in place of its name; telefoon or tablet only where the brand alone
+                  is not clear. Google: the G with "Google Pixel" written out instead of the Pixel wordmark (Martijn, 2026-12-30). */}
               <h2 className="flex flex-wrap items-center gap-x-[0.35em] text-title font-semibold text-ink">
-                <BrandLabel brandId={brand.id === "google" ? "google-pixel" : brand.id} name={device} mark={BRAND_MARKS[brand.id]} /> {s.category.plural.toLowerCase()}
+                {t("Kies je", "Choose your")} <BrandLabel brandId={brand.id === "google" ? "google-pixel" : brand.id} name={brand.id === "microsoft" ? "Microsoft Surface" : device} mark={BRAND_MARKS[brand.id]} />
+                {(sections.length > 1 || brand.id === "lenovo") && ` ${s.category.name.toLowerCase()}`}
               </h2>
               <ModelTiles devices={s.devices} />
             </div>

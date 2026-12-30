@@ -8,12 +8,15 @@ import { Link } from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image from "next/image";
 import { Fragment } from "react";
+import { BrandLabel } from "@/components/devices/brand-logo";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { DemoNote } from "@/components/devices/demo-note";
 import { DeviceCard } from "@/components/devices/device-card";
 import { ModelTiles } from "@/components/devices/model-tiles";
 import { FinalCta } from "@/components/home/final-cta";
 import { Location } from "@/components/home/location";
 import { Trust } from "@/components/home/trust";
+import { DeviceStage } from "@/components/devices/device-stage";
 import { PageIntro } from "@/components/layout/page-intro";
 import { IconTile } from "@/components/ui/icon-tile";
 import { ContactActions } from "@/components/contact/contact-actions";
@@ -21,11 +24,10 @@ import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { checkmarks } from "@/components/ui/linked-text";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Crumb } from "@/components/ui/breadcrumbs";
-import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath } from "@/lib/catalog";
+import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath, showcaseDevice } from "@/lib/catalog";
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
-import { brandPriceSentence } from "@/lib/price-lines";
 import { site } from "@/lib/site";
 import { cn, tidy } from "@/lib/utils";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
@@ -127,8 +129,13 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
+        beside={page.path === SWITCH_PAGE && "not-on-phones"}
         aside={
-          PAGE_ICONS[page.id] && <IconTile src={PAGE_ICONS[page.id]} />
+          page.path === SWITCH_PAGE ? (
+            <DeviceStage device={showcaseDevice(devicesForBrand("nintendo"))} lazy />
+          ) : (
+            PAGE_ICONS[page.id] && <IconTile src={PAGE_ICONS[page.id]} />
+          )
         }
       >
         <ContactActions message={message} />
@@ -156,10 +163,9 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
       {page.path === SWITCH_PAGE && (
         <section id="modellen" className="pt-10 lg:pt-14">
           <div className="container-page">
-            <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
-            <p className="mt-3 max-w-read text-ink-soft">
-              {brandPriceSentence(devicesForBrand("nintendo"), "Nintendo Switch", locale)} {t("Een reparatie duurt meestal 2 uur.", "A repair usually takes 2 hours.")}
-            </p>
+            <h2 className="flex flex-wrap items-center gap-x-[0.35em] text-title font-semibold text-ink">
+              {t("Kies je", "Choose your")} <BrandLabel brandId="nintendo" name="Nintendo Switch" mark={BRAND_MARKS.nintendo} />
+            </h2>
             <ModelTiles devices={devicesForBrand("nintendo")} />
           </div>
         </section>
