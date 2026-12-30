@@ -551,11 +551,13 @@
   }
 }
 
-/* Nudge on the WhatsApp buttons: two clear pulses (grow + fading green ring) 6 s after the page loads (client request 2026-12-16). */
+/* Nudge on the WhatsApp button in the pinned bar: two clear pulses (grow + fading green ring) 6 s after the page loads
+   (client request 2026-12-16). In pixels, not scale(): at most 7px, inside the bar's 8px gap and padding, so it never
+   touches Bellen or the screen edge at any width (client request 2026-12-30). */
 @keyframes wa-nudge {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgb(80 255 120 / 0.85); }
-  35% { transform: scale(1.12); }
-  70%, 100% { transform: scale(1); box-shadow: 0 0 0 16px rgb(80 255 120 / 0); }
+  0% { box-shadow: 0 0 0 0 var(--color-accent), 0 0 0 0 rgb(80 255 120 / 0.85); }
+  35% { box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 7px rgb(80 255 120 / 0.85); }
+  70%, 100% { box-shadow: 0 0 0 0 var(--color-accent), 0 0 0 7px rgb(80 255 120 / 0); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .wa-nudge {
@@ -698,13 +700,15 @@ html[data-wa-nudged] .wa-nudge {
   corner-shape: round;
 }
 
-/* Short phone screens (iPhone Duo): the whole hero search clears the pinned WhatsApp/Bellen bar on load. */
+/* Short phone screens (iPhone Duo): the whole hero search clears the pinned WhatsApp/Bellen bar on load, and the
+   points under it start behind the bar, not as half letters above it (client request 2026-12-30). */
 @media (width < 40rem) and (height <= 700px) {
   .hero-grid {
     padding-top: 0.375rem;
   }
   .hero-search {
     margin-top: 0.75rem;
+    padding-bottom: 0.75rem;
   }
 }
 
