@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { Link } from "@/components/i18n/link";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { DeviceFinder } from "@/components/devices/device-finder";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -59,7 +60,8 @@ export async function FinderSection() {
               <Fragment key={device.id}>
                 {i > 0 && ", "}
                 <Link href={`${devicePath(device)}#prijs-${line.repairId}`} className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
-                  {`${device.name} ${line.label.toLowerCase()} ${line.price}`}
+                  {`${device.name} ${line.label.toLowerCase()} `}
+                  <RaisedEuro price={line.price} />
                 </Link>
               </Fragment>
             ))}

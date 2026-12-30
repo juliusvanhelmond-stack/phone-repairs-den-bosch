@@ -4,6 +4,7 @@ import { CompactDeviceSearch } from "@/components/devices/compact-device-search"
 import { FinalCta } from "@/components/home/final-cta";
 import { Link } from "@/components/i18n/link";
 import { PageIntro } from "@/components/layout/page-intro";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { JsonLd } from "@/components/ui/json-ld";
 import { brandLabel, brandPath, devicesForBrand, linePath } from "@/lib/catalog";
 import { localizePath } from "@/lib/i18n";
@@ -60,7 +61,7 @@ export async function AppleChooser() {
                       <span className="block text-title font-semibold text-ink">{t(`${label} reparatie`, `${label} repair`)}</span>
                       {from !== undefined && (
                         <span className="mt-1 block text-sm text-muted">
-                          {l.repairId === "scherm-vervangen" ? t("Scherm vanaf", "Screen from") : t("Batterij vanaf", "Battery from")} {euro(from, locale)}
+                          {l.repairId === "scherm-vervangen" ? t("Scherm vanaf", "Screen from") : t("Batterij vanaf", "Battery from")} <RaisedEuro price={euro(from, locale)} />
                         </span>
                       )}
                     </span>
