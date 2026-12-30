@@ -340,6 +340,29 @@ async function main() {
     await finder.getByRole("heading", { name: "Wat wil je laten repareren?" }).waitFor();
   });
 
+  await check("device finder: a price list that does not load says so and can be retried", async () => {
+    let down = true;
+    await page.route("**/api/prijzen/**", (route) => (down ? route.abort() : route.continue()));
+    await page.goto(BASE + "/?model=apple-iphone-15-pro-max&reparatie=batterij-vervangen#toestel-zoeken");
+    const finder = page.locator("#toestel-zoeken");
+    await finder.getByText("De onderdeelkwaliteiten konden niet worden geladen.").waitFor();
+    down = false;
+    await finder.getByRole("button", { name: "Opnieuw proberen" }).click();
+    await finder.getByRole("group", { name: "Kies de onderdeelkwaliteit" }).waitFor();
+    await page.unroute("**/api/prijzen/**");
+  });
+
+  await check("device finder: the price step fits a 360px phone", async () => {
+    // The panel clips its content, so the page-wide overflow check does not see this.
+    const size = page.viewportSize()!;
+    await page.setViewportSize({ width: 360, height: 800 });
+    const out = await page
+      .locator("#toestel-zoeken dl")
+      .evaluate((dl) => [...dl.closest(".grid.gap-6")!.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth - 30).length);
+    await page.setViewportSize(size);
+    assert(out === 0, `${out} elements stick out of the panel`);
+  });
+
   await check("device finder: deep link restores selection", async () => {
     await page.goto(BASE + "/?model=samsung-galaxy-s23&reparatie=scherm-vervangen#toestel-zoeken");
     await page.locator("#toestel-zoeken").getByRole("heading", { name: /Scherm vervangen voor je (Samsung )?Galaxy S23/ }).waitFor();

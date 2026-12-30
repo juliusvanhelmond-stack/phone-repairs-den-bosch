@@ -308,7 +308,7 @@ export function DeviceFinder({
                   {content}
                 </span>
               )}
-              {i < steps.length - 1 && <span className="h-px w-4 bg-line" aria-hidden />}
+              {i < steps.length - 1 && <span className="h-px w-2 bg-line lg:w-4" aria-hidden />}
             </li>
             );
           })}
@@ -913,10 +913,10 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   );
 }
 
-/** A list that did not load: what went wrong, try again, or ask the shop. */
-function LoadError({ text, onRetry, contact }: { text: string; onRetry: () => void; contact: FinderContact }) {
+/** A list that did not load: what went wrong, try again, or ask the shop (no contact: the step has its own WhatsApp button). */
+function LoadError({ text, onRetry, contact }: { text: string; onRetry: () => void; contact?: FinderContact }) {
   const { t } = useI18n();
-  const wa = whatsappLink(contact, t("Hoi Phone Repairs, wat kost de reparatie van mijn ", "Hi Phone Repairs, what does it cost to repair my "));
+  const wa = contact && whatsappLink(contact, t("Hoi Phone Repairs, wat kost de reparatie van mijn ", "Hi Phone Repairs, what does it cost to repair my "));
   return (
     <div role="alert" className="px-4 py-6 text-center">
       <p className="font-medium text-ink">{text}</p>
@@ -1391,6 +1391,7 @@ function FinderResult({
   const [chosen, setChosen] = useState<number | null>(null);
 
   useEffect(() => {
+    if (failed) return;
     let live = true;
     loadPrices(device.id)
       .then((all) => {
@@ -1405,7 +1406,7 @@ function FinderResult({
     return () => {
       live = false;
     };
-  }, [device.id, repair.id, initialOption]);
+  }, [failed, device.id, repair.id, initialOption]);
 
   const option = rows && chosen !== null ? rows[chosen] : undefined;
   const duration = repairDuration(device, option ?? { repairId: repair.id, label: "" });
@@ -1445,7 +1446,7 @@ function FinderResult({
   const whatsapp = whatsappLink(contact, message);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.8fr_1.2fr]">
       <div className="relative flex min-h-64 items-center justify-center tone-light photo-stage overflow-hidden rounded-[var(--radius-card)] px-8 pt-14 pb-8 ring-1 ring-line lg:self-start">
         <div className="relative h-52 w-full">
           <DevicePhoto
@@ -1515,11 +1516,17 @@ function FinderResult({
             <div className="skeleton h-16" />
           </div>
         )}
+        {failed && (
+          <LoadError
+            text={t("De onderdeelkwaliteiten konden niet worden geladen.", "The part qualities could not be loaded.")}
+            onRetry={() => setFailed(false)}
+          />
+        )}
 
         {/* Summary: what goes into the WhatsApp message. */}
         <div className={cn("rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line", rows && rows.length > 1 && "mt-5")}>
           <p className="text-sm font-medium text-muted">{t("Jouw aanvraag", "Your request")}</p>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-base">
+          <dl className="mt-3 grid gap-x-4 text-base sm:grid-cols-[auto_1fr] sm:gap-y-1.5 max-sm:[&_dd:not(:last-child)]:mb-2 max-sm:[&_dt]:text-sm">
             <dt className="text-muted">{t("Toestel", "Device")}</dt>
             <dd className="text-ink">{name}</dd>
             <dt className="text-muted">{t("Reparatie", "Repair")}</dt>
@@ -1594,10 +1601,14 @@ function FinderResult({
 
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {whatsapp ? (
-            <Button asChild size="lg">
+            // Two lines on narrow phones: on one line it is wider than the panel, which cuts it off.
+            <Button asChild size="lg" className="max-sm:px-4 max-[26rem]:h-15 max-[26rem]:text-center max-[26rem]:leading-snug">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 <MessageCircle aria-hidden />
-                {t("Afspraak aanvragen via WhatsApp", "Request via WhatsApp")}
+                <span>
+                  {t("Afspraak aanvragen", "Request")} {locale === "nl" && <br className="min-[26rem]:hidden" />}
+                  via WhatsApp
+                </span>
               </a>
             </Button>
           ) : (
