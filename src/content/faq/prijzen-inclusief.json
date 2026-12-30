@@ -2,6 +2,7 @@
   "question": "Zijn de prijzen inclusief btw en montage?",
   "answer": "Ja, al mijn prijzen zijn inclusief montage en 21% btw.",
   "order": 180,
+  "group": "prijs",
   "repairIds": [],
   "topics": [
     "prijzen"

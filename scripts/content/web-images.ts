@@ -1,12 +1,16 @@
 /**
  * Light versions of the shop's pictures, made before every build next to the originals (git-ignored):
  * - pictures in blog posts: WebP in two widths, with their size in the HTML (no jumping text);
+ * - a 640x360 WebP of the first picture for the blog overview;
  * - a 1200x630 JPEG share image per blog post and per device photo, which WhatsApp and Facebook accept.
+ * - a small WebP per client logo on the homepage.
  * Runs after cutout-photos.ts. The originals keep their address; a picture that cannot be read stays as it is.
  */
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
+import clientsJson from "../../src/data/clients.json";
+import { smallLogo } from "../../src/lib/small-logo";
 import { GENERATED_DIR } from "./files";
 
 const WIDTHS = [800, 1600];
@@ -27,6 +31,20 @@ async function share(src: string, height: number): Promise<string | undefined> {
     return out;
   } catch (e) {
     console.warn(`! geen deelafbeelding voor ${src}: ${(e as Error).message}`);
+  }
+}
+
+/** Small 16:9 picture for the blog overview; a very wide one (a comparison table) keeps its sides. */
+async function card(src: string): Promise<string | undefined> {
+  const out = variant(src, ".w640x360.webp");
+  try {
+    if (!fresh(file(out), file(src))) {
+      const { width, height } = await sharp(file(src)).metadata();
+      await sharp(file(src)).resize({ width: 640, height: 360, fit: width / height > 2 ? "contain" : "cover", background: "#fff" }).webp({ quality: 76 }).toFile(file(out));
+    }
+    return out;
+  } catch (e) {
+    console.warn(`! geen kleine afbeelding voor ${src}: ${(e as Error).message}`);
   }
 }
 
@@ -53,11 +71,12 @@ async function light(tag: string, first: boolean): Promise<string> {
   }
 }
 
-type Post = { bodyHtml?: string; shareImage?: string };
+type Post = { bodyHtml?: string; shareImage?: string; cardImage?: string };
 async function lightPost(post: Post) {
   const parts = (post.bodyHtml ?? "").split(/(<img [^>]*>)/);
   const src = /\ssrc="(\/[^"]+)"/.exec(parts[1] ?? "")?.[1];
   if (src && !post.shareImage) post.shareImage = await share(src, 630);
+  if (src && !post.cardImage) post.cardImage = await card(src);
   post.bodyHtml = (await Promise.all(parts.map((p, i) => (i % 2 ? light(p, i === 1) : p)))).join("");
 }
 
@@ -69,6 +88,13 @@ async function main() {
   await Promise.all(blog.map(lightPost));
   await Promise.all(Object.values(blogEn).map(lightPost));
   await Promise.all(devices.map(async (d) => { if (d.photo) d.shareImage = await share(d.photo, 560); }));
+  // Client logos of the homepage: at most 192x64 on screen, twice that for sharp screens.
+  await Promise.all(
+    clientsJson.clients.map(async ({ src }) => {
+      const out = smallLogo(src);
+      if (!fresh(file(out), file(src))) await sharp(file(src)).resize({ width: 384, height: 128, fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toFile(file(out));
+    }),
+  );
   save("blog.json", blog);
   save("blog-en.json", blogEn);
   save("devices.json", devices);

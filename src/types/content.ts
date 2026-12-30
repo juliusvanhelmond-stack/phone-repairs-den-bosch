@@ -232,6 +232,8 @@ export const faqItemSchema = z.object({
   question: z.string(),
   answer: z.array(z.string()).min(1),
   topics: z.array(z.string()).default([]),
+  /** Subject on the FAQ page (`FAQ_GROUPS`). */
+  group: z.string().optional(),
   /** Device/repair scoping; empty means general. */
   repairIds: z.array(slugSchema).default([]),
   sources: z.array(sourceRefSchema).default([]),
@@ -262,8 +264,11 @@ export const blogArticleSchema = z.object({
   summary: z.array(z.string()).default([]),
   /** Full migrated body; empty until the post is exported from the original site. */
   bodyHtml: z.string().default(""),
-  /** 1200x630 JPEG of the first picture, made by scripts/content/web-images.ts. */
+  /** Subject in the overview's filter (`BLOG_TOPICS`). */
+  topic: z.string().optional(),
+  /** 1200x630 JPEG of the first picture and a small 640x360 one for the overview, made by scripts/content/web-images.ts. */
   shareImage: z.string().optional(),
+  cardImage: z.string().optional(),
   /** Optional rate list below the post, edited in the CMS (e.g. the hydrogel prices). */
   priceList: z
     .object({

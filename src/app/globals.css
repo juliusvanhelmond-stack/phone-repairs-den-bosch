@@ -28,8 +28,8 @@
   --color-accent-light: #86d19e;
   --color-night: #1d1d1f;
   --color-night-soft: #2d2d2f;
-  /* The dark grey bands. */
-  --color-graphite: #515151;
+  /* The second kind of dark band: ink black too (Martijn, 2026-12-30), dark grey in the dark theme. */
+  --color-graphite: #1d1d1f;
   --color-line: #d2d2d7;
   --color-line-strong: #c1c1c6;
   /* Border of input fields: at least 3:1 against every surface in both themes (WCAG 1.4.11). */
@@ -287,7 +287,7 @@
 }
 
 /*
- * Tone scopes: a dark (#1d1d1f) or grey (#515151) band. They redefine the text and line
+ * Tone scopes: a dark (#1d1d1f) or graphite (ink black in the light theme, #3b3b3b in the dark one) band. They redefine the text and line
  * tokens, so components inside switch to light text without changes; white cards inside
  * get the light-surface tokens back.
  */
@@ -302,7 +302,8 @@
     --eyebrow-color: #ffffff;
     color: var(--color-ink);
   }
-  .tone-dark {
+  .tone-dark,
+  .tone-grey {
     background-color: var(--color-night);
     --color-muted: #c4c8c6;
     --color-mist: #2e2e2e;
@@ -310,7 +311,12 @@
   }
   .tone-grey {
     background-color: var(--color-graphite);
-    --color-muted: #e4e6e5;
+  }
+  /* Two dark bands in a row have the same colour: a line keeps them apart. */
+  :is(.tone-dark, .tone-grey) + section:is(.tone-dark, .tone-grey) {
+    border-top: 1px solid var(--color-line);
+  }
+  :root[data-theme="dark"] .tone-grey {
     --color-mist: #5e5e5e;
     --color-accent-strong: #b4e6c3;
   }
@@ -738,7 +744,7 @@ html[data-wa-nudged] .wa-nudge {
   animation: none;
 }
 
-/* Logo marquee ("Wij repareren o.a. voor"): the track holds the list twice and slides one copy. */
+/* Logo marquee ("Ik repareer o.a. voor"): `Marquee` fills the track with two equal halves; it slides one half. */
 @keyframes marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -827,7 +833,7 @@ html[data-wa-nudged] .wa-nudge {
   color: var(--color-accent-deep);
 }
 /* The house green is too dark for text on a dark surface; buttons turn white on hover and keep it. */
-:is(:root[data-theme="dark"], .tone-dark) .hover\:text-accent:not(.hover\:bg-white):hover {
+:is(:root[data-theme="dark"], .tone-dark, .tone-grey) .hover\:text-accent:not(.hover\:bg-white):hover {
   color: var(--color-accent-strong);
 }
 :root[data-theme="dark"] .glass {
@@ -897,6 +903,16 @@ html[data-wa-nudged] .wa-nudge {
 }
 [data-reviews-badge] .ti-widget .ti-read-more span:hover {
   color: var(--color-accent) !important;
+}
+/* Names, texts and dates follow the site's own colours: the widget uses pure black and a grey that is too light. */
+:root:not([data-theme="dark"])
+  [data-reviews-badge]
+  .ti-widget.ti-widget.ti-widget
+  :is(.ti-name, .ti-review-text-container, .ti-load-more-reviews-container .ti-load-more-reviews-button) {
+  color: var(--color-ink) !important;
+}
+[data-reviews-badge] .ti-widget .ti-date {
+  color: #6e6e73 !important;
 }
 /* The dark theme inverts the whole widget: these two turn into Kiyoh's light greens on screen. */
 :root[data-theme="dark"] [data-reviews-badge] .ti-widget .ti-read-more span {

@@ -64,7 +64,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "App of bel 073 822 0013. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
+        "App of bel 073 822 0013. Je afspraak kan {openingstijden}."
       ],
       "image": {}
     }

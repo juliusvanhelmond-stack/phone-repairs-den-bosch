@@ -53,7 +53,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Je maakt een afspraak via WhatsApp, telefoon (073 822 0013) of de afspraakpagina. Van maandag tot en met donderdag kan dat tot 20:00 uur, op vrijdag, zaterdag en zondag tot 17:00 uur. Het vooronderzoek is gratis en je hoort vooraf wat de reparatie kost. Lukt de reparatie niet, dan betaal je niets. Tijdens de reparatie kijk je mee, met een kop koffie of thee erbij. Wil je liever niet langskomen, dan kun je je toestel opsturen. De retourzending binnen Nederland kost € 12 en gaat aangetekend en verzekerd via PostNL. Is het onderdeel op voorraad, dan is de reparatie meestal binnen 1 tot 2 werkdagen klaar."
+        "Je maakt een afspraak via WhatsApp, telefoon (073 822 0013) of de afspraakpagina. Dat kan {openingstijden}. Het vooronderzoek is gratis en je hoort vooraf wat de reparatie kost. Lukt de reparatie niet, dan betaal je niets. Tijdens de reparatie kijk je mee, met een kop koffie of thee erbij. Wil je liever niet langskomen, dan kun je je toestel opsturen. De retourzending binnen Nederland kost € 12 en gaat aangetekend en verzekerd via PostNL. Is het onderdeel op voorraad, dan is de reparatie meestal binnen 1 tot 2 werkdagen klaar."
       ],
       "image": {}
     }
