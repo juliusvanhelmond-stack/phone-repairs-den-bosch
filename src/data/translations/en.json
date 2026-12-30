@@ -8,7 +8,7 @@
     "tablet": {
       "name": "Tablet",
       "plural": "Tablets",
-      "description": "iPad and Samsung Galaxy Tab"
+      "description": "iPad, Samsung Galaxy Tab, Lenovo and Microsoft Surface"
     },
     "laptop": {
       "name": "MacBook",
