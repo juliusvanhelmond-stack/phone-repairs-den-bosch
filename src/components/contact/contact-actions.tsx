@@ -36,7 +36,7 @@ export async function ContactActions({
           <Button asChild size={size} variant={dark ? "light" : "primary"}>
             <a href={wa} target="_blank" rel="noopener noreferrer">
               <MessageCircle aria-hidden />
-              {whatsappLabel ?? t("WhatsApp ons", "WhatsApp us")}
+              {whatsappLabel ?? "WhatsApp me"}
             </a>
           </Button>
         )}

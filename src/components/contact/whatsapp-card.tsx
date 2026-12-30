@@ -45,7 +45,7 @@ export async function WhatsAppCard({
             rel="noopener noreferrer"
             className="inline-flex h-12 flex-auto items-center whitespace-nowrap justify-center gap-3 rounded-full bg-accent pr-4 pl-6 font-semibold text-white transition-colors hover:bg-white hover:text-accent hover:ring-1 hover:ring-accent hover:ring-inset"
           >
-            {t("WhatsApp ons", "WhatsApp us")}
+            WhatsApp me
             <MessageCircle className="size-5" aria-hidden />
           </a>
         </div>

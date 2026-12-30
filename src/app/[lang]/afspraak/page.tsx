@@ -94,7 +94,7 @@ export default async function AppointmentPage() {
                   <li>
                     <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition-colors hover:bg-accent">
                       <MessageCircle className="size-4 text-accent-light" aria-hidden />
-                      {t("WhatsApp ons", "WhatsApp us")}
+                      WhatsApp me
                     </a>
                   </li>
                 )}

@@ -507,7 +507,7 @@ async function main() {
     const m = await ctx.newPage();
     await m.goto(BASE + "/reparaties/apple/iphone-15-pro");
     // The WhatsApp card (aside) has always kept its own button on phones; it carries the same name since 2026-12-30.
-    const inPage = await m.locator("main a:not(aside a)").filter({ hasText: /^\s*(WhatsApp ons|Bel 073)/, visible: true }).count();
+    const inPage = await m.locator("main a:not(aside a)").filter({ hasText: /^\s*(WhatsApp me|Bel 073)/, visible: true }).count();
     assert(inPage === 0, `${inPage} WhatsApp/Bel buttons in the page on mobile`);
     await ctx.close();
   });
@@ -538,7 +538,7 @@ async function main() {
 
   await check("whatsapp: header CTA and contact order on contact page", async () => {
     await page.goto(BASE + "/contact");
-    const header = await page.locator("header").getByRole("link", { name: "WhatsApp ons" }).getAttribute("href");
+    const header = await page.locator("header").getByRole("link", { name: "WhatsApp me" }).getAttribute("href");
     assert(header === WA, `header ${header}`);
     const intro = page.locator("main section").first();
     const links = await intro.getByRole("link").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));

@@ -82,7 +82,7 @@ export async function SiteFooter() {
                   className="inline-flex items-center gap-3 max-lg:min-h-11 font-medium text-white transition-colors hover:text-accent-light"
                 >
                   <MessageCircle className="size-4 shrink-0 text-accent-light" aria-hidden />
-                  {t("WhatsApp ons", "WhatsApp us")}
+                  WhatsApp me
                 </a>
               </li>
             )}

@@ -81,7 +81,7 @@ export default async function AccessoriesPage() {
                       className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-accent-strong hover:underline"
                     >
                       <MessageCircle className="size-4" aria-hidden />
-                      {t("WhatsApp ons", "WhatsApp us")}<span className="sr-only"> {t("over", "about")} {a.name}</span>
+                      WhatsApp me<span className="sr-only"> {t("over", "about")} {a.name}</span>
                     </a>
                   )}
                 </div>
