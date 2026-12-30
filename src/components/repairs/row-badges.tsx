@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Link } from "@/components/i18n/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Translate } from "@/lib/i18n";
@@ -37,12 +38,19 @@ export function OriginalBadge({ label, href, small }: { label: string; href: str
   );
 }
 
-/** Price with a small raised euro sign, as on ntrepair.nl (client request 2026-12-13), in the search, on the device page (2026-12-24) and on the model tiles (2026-12-30). */
+/** Price with a small raised euro sign, as on ntrepair.nl (client request 2026-12-13), in the search, on the device page (2026-12-24), on the model tiles and in every other price list (2026-12-30); prices inside a sentence stay plain. */
 export function RaisedEuro({ price }: { price: string }) {
   return (
     <>
-      <span className="mr-px align-top text-[0.78em]">€</span>
-      {price.replace(/€\s?/, "")}
+      {/* Raised where it stands: a price can read "vanaf €60" or "Op aanvraag". */}
+      {price.split("€").map((part, i) =>
+        i === 0 ? part : (
+          <Fragment key={i}>
+            <span className="mr-px align-top text-[0.78em]">€</span>
+            {part.trimStart()}
+          </Fragment>
+        ),
+      )}
     </>
   );
 }

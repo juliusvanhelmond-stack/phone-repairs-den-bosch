@@ -7,6 +7,7 @@ import accessoiresIcon from "@/assets/page-icons/accessoires.png";
 import { PageIntro } from "@/components/layout/page-intro";
 import { IconTile } from "@/components/ui/icon-tile";
 import { ContactActions } from "@/components/contact/contact-actions";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { ACCESSORIES_PATH, accessories, accessoriesPageText, hasAccessories, localizeAccessory } from "@/lib/accessories";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
@@ -71,7 +72,7 @@ export default async function AccessoriesPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-3 sm:p-5">
                   <h2 className="font-semibold wrap-break-word text-ink">{a.name}</h2>
-                  <p className="mt-1 text-title font-bold text-ink tabular-nums">{a.price ?? t("Prijs op aanvraag", "Price on request")}</p>
+                  <p className="mt-1 text-title font-bold text-ink tabular-nums"><RaisedEuro price={a.price ?? t("Prijs op aanvraag", "Price on request")} /></p>
                   {a.description && <p className="mt-2 text-base leading-relaxed whitespace-pre-line text-muted">{a.description}</p>}
                   {href && (
                     <a

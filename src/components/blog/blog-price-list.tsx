@@ -1,4 +1,5 @@
 import type { BlogArticle } from "@/types/content";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { getI18n } from "@/lib/i18n-server";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ export async function BlogPriceList({ list, className }: { list: NonNullable<Blo
                 {text && <span className="mt-1 block text-base leading-relaxed text-muted">{text}</span>}
               </span>
               <span className="shrink-0 text-right font-semibold text-ink tabular-nums">
-                {/^(prijs )?op aanvraag$/i.test(item.price.trim()) ? t("Prijs op aanvraag", "Price on request") : t(item.price, item.price.replace(/^vanaf/i, "From"))}
+                <RaisedEuro price={/^(prijs )?op aanvraag$/i.test(item.price.trim()) ? t("Prijs op aanvraag", "Price on request") : t(item.price, item.price.replace(/^vanaf/i, "From"))} />
               </span>
             </li>
           );

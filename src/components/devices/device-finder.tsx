@@ -1485,7 +1485,7 @@ function FinderResult({
                     })()}
                   </span>
                   <span className={r.amount !== null ? "shrink-0 text-base font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
-                    {priceLabel(r)}
+                    <RaisedEuro price={priceLabel(r)} />
                   </span>
                 </label>
               ))}
@@ -1523,11 +1523,11 @@ function FinderResult({
           </dl>
           <div className="mt-4 border-t border-line pt-4">
             {option ? (
-              <p className="text-4xl font-semibold tracking-tight text-ink tabular-nums">{priceLabel(option)}</p>
+              <p className="text-4xl font-semibold tracking-tight text-ink tabular-nums"><RaisedEuro price={priceLabel(option)} /></p>
             ) : fromPrice !== undefined ? (
               <p className="text-4xl font-semibold tracking-tight text-ink tabular-nums">
                 {device.multi[repair.id] && <span className="mr-2 text-title font-medium text-muted">{t("vanaf", "from")}</span>}
-                {formatEuro(fromPrice, locale)}
+                <RaisedEuro price={formatEuro(fromPrice, locale)} />
               </p>
             ) : (
               <p className="text-3xl font-semibold tracking-tight text-ink">{t("Prijs op aanvraag", "Price on request")}</p>
