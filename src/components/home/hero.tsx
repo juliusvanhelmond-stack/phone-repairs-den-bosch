@@ -115,7 +115,7 @@ export async function Hero() {
           </ul>
         </div>
 
-        {/* Desktop only: the framed photo with two cards. Phones and upright tablets get the growing photo below. */}
+        {/* Desktop only: the framed photo with two cards. Phones and upright tablets get the full-width photo below. */}
         <div className="relative pl-6 max-lg:hidden">
           <div className="relative aspect-[6/5] overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line">
             <Image
@@ -158,23 +158,20 @@ export async function Hero() {
           )}
         </div>
       </div>
-      {/* Phones and upright tablets: the shop's own photo grows to the full width while scrolling (Martijn, 2026-12-30,
-          proposal 1; not on desktop, Martijn asked for the framed photo back the same day). See .hero-photo in globals.css. */}
-      <div className="hero-photo lg:hidden">
-        <div className="relative h-[min(75vw,92svh)] overflow-clip bg-mist">
-          <Image
-            src={heroPhoto}
-            alt={t(
-              "Martijn van Phone Repairs aan zijn werkplek met reparatiegereedschap",
-              "Martijn of Phone Repairs at his workbench with repair tools",
-            )}
-            fill
-            fetchPriority="high"
-            placeholder="blur"
-            sizes="100vw"
-            className="object-cover object-[32%_0%]"
-          />
-        </div>
+      {/* Phones and upright tablets: the shop's own photo at full width, standing still (Martijn, 2026-12-30: no animation). */}
+      <div className="relative h-[min(75vw,92svh)] overflow-clip bg-mist lg:hidden">
+        <Image
+          src={heroPhoto}
+          alt={t(
+            "Martijn van Phone Repairs aan zijn werkplek met reparatiegereedschap",
+            "Martijn of Phone Repairs at his workbench with repair tools",
+          )}
+          fill
+          fetchPriority="high"
+          placeholder="blur"
+          sizes="100vw"
+          className="object-cover object-[32%_0%]"
+        />
       </div>
     </section>
   );
