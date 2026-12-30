@@ -3,14 +3,14 @@ import { blogPath, blogPosts, brands, devices, dutchOnlyEnglishTarget, isDutchOn
 import { hasUntranslatedSegment, localizePath, parsePublicPath } from "@/lib/i18n";
 import { staticPaths } from "@/lib/routes";
 import { isBlockedBot } from "@/lib/bot-guard";
+import { INTERNAL_404, notFoundResponse } from "@/lib/not-found-response";
 
 /**
  * Routing for both languages.
  * - Dutch keeps the original, unprefixed URLs; English lives under /en with translated segments.
  * - Public URLs are rewritten to the internal `app/[lang]/…` pages (Dutch folder names).
  * - Unknown URLs get a real HTTP 404 instead of a soft 404 from a streamed dynamic route.
- *   The static 404 page is fetched internally and returned with status 404, because a
- *   rewrite to a prerendered page keeps that page's 200 status in production.
+ *   Unknown URLs with a dot skip this proxy (see the matcher): next.config.ts sends them to /api/niet-gevonden.
  * Legacy 301s from next.config.ts run before this proxy.
  */
 const known = new Set<string>([
@@ -34,9 +34,6 @@ const placePageFor = (path: string) => {
   const slug = AREA_URL.exec(path)?.[1];
   return slug ? (placePages.get(slug) ?? null) : null;
 };
-
-/** Marks the proxy's own fetch of the 404 page, which must pass through untouched. */
-const INTERNAL_404 = "x-pr-not-found";
 
 export async function proxy(request: NextRequest) {
   if (isBlockedBot(request.headers.get("user-agent")) && request.headers.get(INTERNAL_404) !== "1") {
@@ -82,15 +79,7 @@ export async function proxy(request: NextRequest) {
   // linked from elsewhere): to the page for the same place.
   const place = locale === "nl" && !known.has(nlPath) ? placePageFor(nlPath) : null;
   if (place) return NextResponse.redirect(new URL(place, request.url), 301);
-  if (!known.has(nlPath)) {
-    const page = await fetch(new URL(`/${locale}/niet-gevonden`, request.nextUrl.origin), {
-      headers: { [INTERNAL_404]: "1" },
-    });
-    return new NextResponse(page.body, {
-      status: 404,
-      headers: { "content-type": page.headers.get("content-type") ?? "text/html; charset=utf-8" },
-    });
-  }
+  if (!known.has(nlPath)) return notFoundResponse(request.nextUrl.origin, locale);
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${nlPath === "/" ? "" : nlPath}`;
   return NextResponse.rewrite(url);

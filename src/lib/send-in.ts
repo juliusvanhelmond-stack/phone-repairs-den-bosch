@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Translate } from "@/lib/i18n";
+import { phoneSchema } from "@/lib/phone";
 
 /**
  * The send-in form ("opstuurformulier"): the fields of the shop's own
@@ -38,10 +39,7 @@ export function makeSendInSchema(t: Translate) {
     addition: text(40).optional(),
     postcode: required(16, t("Vul je postcode in.", "Please enter your postcode.")),
     city: required(120, t("Vul je woonplaats en land in.", "Please enter your town and country.")),
-    phone: z
-      .string()
-      .trim()
-      .regex(/^\+?[0-9][0-9\s()-]{7,18}$/, t("Vul een geldig telefoonnummer in.", "Please enter a valid phone number.")),
+    phone: phoneSchema(t),
     email: z.email(t("Vul een geldig e-mailadres in.", "Please enter a valid e-mail address.")).max(160),
     brand: required(60, t("Vul het merk van je toestel in.", "Please enter the brand of your device.")),
     model: required(80, t("Vul het model of type in.", "Please enter the model or type.")),

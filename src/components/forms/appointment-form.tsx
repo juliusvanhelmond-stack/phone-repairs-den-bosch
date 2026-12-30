@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { Translate } from "@/lib/i18n";
+import { phoneSchema } from "@/lib/phone";
 
 export type FormDevice = { id: string; name: string; brand: string };
 export type FormRepair = { id: string; name: string };
@@ -23,17 +24,11 @@ const PREFERENCE_EN: Record<(typeof PREFERENCES)[number], string> = {
   "In het weekend": "At the weekend",
 };
 
-function makeSchema(t: Translate, english: boolean) {
+function makeSchema(t: Translate) {
   return z
     .object({
       name: z.string().trim().min(2, t("Vul je naam in.", "Please enter your name.")),
-      // Dutch numbers on the Dutch site; any international number on the English site.
-      phone: english
-        ? z.string().trim().regex(/^\+?[0-9][0-9\s-]{7,16}$/, "Please enter a valid phone number.")
-        : z
-            .string()
-            .trim()
-            .regex(/^(\+31|0031|0)[1-9][0-9\s-]{7,12}$/, "Vul een geldig Nederlands telefoonnummer in."),
+      phone: phoneSchema(t),
       email: z.email(t("Vul een geldig e-mailadres in.", "Please enter a valid e-mail address.")),
       device: z.string().min(1, t("Kies je toestel of kies ‘Ander toestel’.", "Choose your device or choose ‘Other device’.")),
       otherDevice: z.string().trim().optional(),
@@ -65,7 +60,7 @@ export function AppointmentForm({
 }) {
   const params = useSearchParams();
   const { locale, t } = useI18n();
-  const schema = useMemo(() => makeSchema(t, locale === "en"), [t, locale]);
+  const schema = useMemo(() => makeSchema(t), [t]);
   const prefLabel = (p: (typeof PREFERENCES)[number]) => (locale === "en" ? PREFERENCE_EN[p] : p);
   const [submitted, setSubmitted] = useState<Values | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);

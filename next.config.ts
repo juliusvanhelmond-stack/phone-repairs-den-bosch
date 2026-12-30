@@ -70,7 +70,16 @@ const nextConfig: NextConfig = {
   // The Dutch homepage skips the proxy (see its matcher): the proxy bundle (about 2.5 MB incl. the whole catalog) made a
   // cold start add seconds to the first byte. Same rewrite the proxy does for "/".
   async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/nl" }], afterFiles: [], fallback: [] };
+    return {
+      beforeFiles: [{ source: "/", destination: "/nl" }],
+      // Addresses with a dot that are no file (/oude-pagina.html, /wp-login.php) skip the proxy and would open the homepage
+      // through the [lang] route: a real 404 instead.
+      afterFiles: [
+        { source: "/en/:path*/:file(.*\\..*)", destination: "/api/niet-gevonden?lang=en" },
+        { source: "/:path((?!_next/|api/|keystatic).*\\..*)", destination: "/api/niet-gevonden" },
+      ],
+      fallback: [],
+    };
   },
   async redirects() {
     return [

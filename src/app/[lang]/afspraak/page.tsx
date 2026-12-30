@@ -60,7 +60,7 @@ export default async function AppointmentPage() {
                   "Fill in your details. Then you send the request yourself via WhatsApp or e-mail, with everything already filled in.",
                 )}
               </p>
-              <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-[var(--radius-card)] bg-mist" />}>
+              <Suspense fallback={<div className="skeleton h-[40rem]" />}>
                 <AppointmentForm
                   devices={formDevices}
                   repairs={repairs.map((r) => localizeRepair(r, locale)).map((r) => ({ id: r.id, name: r.name }))}

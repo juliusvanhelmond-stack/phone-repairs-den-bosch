@@ -18,6 +18,7 @@ import {
   Mail,
   MessageCircle,
   Phone,
+  RotateCcw,
   Search,
   SearchX,
   Timer,
@@ -30,7 +31,7 @@ import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-q
 import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
-import { loadFinderIndex } from "@/components/devices/finder-index-store";
+import { useFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { qualityText } from "@/lib/quality-text";
@@ -118,10 +119,7 @@ export function DeviceFinder({
   const { t, href } = useI18n();
   const router = useRouter();
   // Loaded after the page: keeps all prices out of the HTML. Hover, focus and touch retry a failed load.
-  const [devices, setDevices] = useState<FinderDevice[]>([]);
-  const load = useCallback(() => {
-    loadFinderIndex().then((index) => setDevices(index.devices)).catch(() => {});
-  }, []);
+  const { devices, failed, load, retry } = useFinderIndex();
   useEffect(load, [load]);
   const [sel, setSel] = useState<Selection>({});
   /** Part option picked in the search's quality list; the price step starts on it. */
@@ -413,6 +411,8 @@ export function DeviceFinder({
                   <ModelSearch
                     devices={devices}
                     brands={brands}
+                    failed={failed}
+                    onRetry={retry}
                     onSelect={(id) => chooseDevice(id)}
                     onSelectRepair={chooseRepair}
                     placeholder={t("Zoek je merk, model of modelnummer", "Search your brand, model or model number")}
@@ -450,6 +450,8 @@ export function DeviceFinder({
               <ModelSearch
                 devices={devices.filter((d) => d.brandId === brand.id && d.categoryId === category.id)}
                 brands={brands}
+                failed={failed}
+                onRetry={retry}
                 onSelect={(id) => chooseDevice(id)}
                 onSelectRepair={chooseRepair}
                 placeholder={t(
@@ -629,6 +631,8 @@ function frameHeading(row: PriceOption | undefined, device: FinderDevice) {
 export function ModelSearch({
   devices,
   brands,
+  failed,
+  onRetry,
   onSelect,
   onSelectRepair,
   placeholder,
@@ -638,8 +642,12 @@ export function ModelSearch({
   compact = false,
   hero,
 }: {
+  /** Empty while the list is loading. */
   devices: FinderDevice[];
   brands: FinderBrand[];
+  /** The device list could not be loaded. */
+  failed: boolean;
+  onRetry: () => void;
   onSelect: (id: string) => void;
   /** A price in a result: straight to the price step of that repair. */
   onSelectRepair: (id: string, repairId: string, option?: number) => void;
@@ -717,6 +725,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   const row = (d: FinderDevice) => (
     <ModelRow
       key={d.id}
+      contact={contact}
       device={d}
       name={dropdown ? fullName(d, labelOf(d)) : d.name}
       brand={labelOf(d)}
@@ -805,7 +814,26 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               <DamageLinks links={links} onSelect={(path) => router.push(href(path))} />
             </div>
           )}
-          {devices.length === 0 && <p className="px-4 py-6 text-center text-sm text-muted" role="status">{t("Toestellen laden…", "Loading devices…")}</p>}
+          {devices.length === 0 &&
+            (failed ? (
+              <LoadError text={t("De toestellen konden niet worden geladen.", "The devices could not be loaded.")} onRetry={onRetry} contact={contact} />
+            ) : (
+              <div role="status">
+                <span className="sr-only">{t("Toestellen laden", "Loading devices")}</span>
+                {/* Same height as ModelRow, so the list does not jump when the devices arrive. */}
+                <div aria-hidden className="divide-y divide-line">
+                  {["w-40", "w-52", "w-36", "w-48", "w-44"].map((w) => (
+                    <div key={w} className="px-3 py-1.5">
+                      <div className="flex h-[3.5625rem] items-center gap-2.5">
+                        <span className="skeleton h-full w-[2.6875rem]" />
+                        <span className={`skeleton h-5 ${w}`} />
+                      </div>
+                      <span className="skeleton mt-1.5 h-6 w-3/4" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           {devices.length > 0 && wanted.asked && !wanted.rest && (
             <div className="px-6 py-8 text-center">
               <p className="font-medium text-ink">{t("Welk toestel heb je?", "Which device do you have?")}</p>
@@ -896,8 +924,35 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   );
 }
 
+/** A list that did not load: what went wrong, try again, or ask the shop. */
+function LoadError({ text, onRetry, contact }: { text: string; onRetry: () => void; contact: FinderContact }) {
+  const { t } = useI18n();
+  const wa = whatsappLink(contact, t("Hoi Phone Repairs, wat kost de reparatie van mijn ", "Hi Phone Repairs, what does it cost to repair my "));
+  return (
+    <div role="alert" className="px-4 py-6 text-center">
+      <p className="font-medium text-ink">{text}</p>
+      <p className="mt-1 text-sm text-muted">
+        {t("Kijk of je internet hebt en probeer het opnieuw, of vraag de prijs aan ons.", "Check your internet connection and try again, or ask us for the price.")}
+      </p>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Button type="button" onClick={onRetry}>
+          <RotateCcw aria-hidden /> {t("Opnieuw proberen", "Try again")}
+        </Button>
+        {wa && (
+          <Button asChild variant="secondary">
+            <a href={wa} target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden /> {t("WhatsApp ons", "WhatsApp us")}
+            </a>
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** One model in the search: the row opens the model, its prices open that repair's price step. */
 function ModelRow({
+  contact,
   device: d,
   name,
   brand,
@@ -908,6 +963,7 @@ function ModelRow({
   onSelect,
   onSelectRepair,
 }: {
+  contact: FinderContact;
   device: FinderDevice;
   name: string;
   brand: string;
@@ -1004,6 +1060,7 @@ function ModelRow({
             return (
             <QualityPicker
               key={r.chip?.id ?? r.id}
+              contact={contact}
               device={d}
               repairId={r.id}
               chip={r.chip}
@@ -1088,6 +1145,7 @@ function matchesChip(r: PriceOption, chip?: FinderChip) {
 }
 
 function QualityPicker({
+  contact,
   device,
   repairId,
   chip,
@@ -1098,6 +1156,7 @@ function QualityPicker({
   strong,
   onPick,
 }: {
+  contact: FinderContact;
   device: FinderDevice;
   repairId: string;
   /** Foldable chip: only the rows it covers, with their own lowest price. */
@@ -1118,7 +1177,7 @@ function QualityPicker({
   const [index, setIndex] = useState<PriceOption[]>([]);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (!open || rows) return;
+    if (!open || rows || failed) return;
     let live = true;
     loadPrices(device.id)
       .then((all) => {
@@ -1132,7 +1191,7 @@ function QualityPicker({
     return () => {
       live = false;
     };
-  }, [open, rows, device.id, repairId, chip]);
+  }, [open, rows, failed, device.id, repairId, chip]);
   // The menu always opens downwards (client request 2026-12-14). It opens in full (client request 2026-12-20): the page scrolls so
   // the whole menu fits above the pinned phone bar and the header; a menu taller than that scrolls inside itself.
   const menu = useRef<HTMLDivElement>(null);
@@ -1204,9 +1263,29 @@ function QualityPicker({
               ? t("Kies de onderdeelkwaliteit · prijzen incl. montage en btw", "Choose the part quality · prices incl. fitting and VAT")
               : t("Prijzen incl. montage en btw", "Prices incl. fitting and VAT")}
           </p>
-          {!rows && !failed && <p className="px-4 py-4 text-sm text-muted">{t("Prijzen laden…", "Loading prices…")}</p>}
+          {!rows && !failed && (
+            <div role="status">
+              <span className="sr-only">{t("Prijzen laden", "Loading prices")}</span>
+              <div aria-hidden className="divide-y divide-line">
+                {Array.from({ length: chip?.rows ?? device.options[repairId] ?? 1 }, (_, i) => (
+                  <div key={i} className="flex items-start gap-3 px-4 py-3">
+                    <div className="flex-1 space-y-1.5">
+                      <span className="skeleton h-5 w-2/3" />
+                      <span className="skeleton h-3.5 w-1/3" />
+                      <span className="skeleton h-3.5 w-full" />
+                    </div>
+                    <span className="skeleton h-6 w-12" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           {failed && (
-            <p className="px-4 py-4 text-sm text-muted">{t("De prijzen konden niet worden geladen.", "The prices could not be loaded.")}</p>
+            <LoadError
+              text={t("De prijzen konden niet worden geladen.", "The prices could not be loaded.")}
+              onRetry={() => setFailed(false)}
+              contact={contact}
+            />
           )}
           {rows && (
             <ul className="divide-y divide-line">
@@ -1287,7 +1366,7 @@ const priceCache = new Map<string, Promise<PriceOption[]>>();
 function loadPrices(deviceId: string): Promise<PriceOption[]> {
   let p = priceCache.get(deviceId);
   if (!p) {
-    p = fetch(`/api/prijzen/${encodeURIComponent(deviceId)}`).then((r) => {
+    p = fetch(`/api/prijzen/${encodeURIComponent(deviceId)}`, { signal: AbortSignal.timeout(20_000) }).then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json() as Promise<PriceOption[]>;
     });
@@ -1442,9 +1521,9 @@ function FinderResult({
         )}
         {!rows && !failed && (
           <div className="space-y-2" aria-hidden>
-            <div className="h-5 w-40 animate-pulse rounded bg-mist" />
-            <div className="h-16 animate-pulse rounded-2xl bg-mist" />
-            <div className="h-16 animate-pulse rounded-2xl bg-mist" />
+            <div className="skeleton h-5 w-40" />
+            <div className="skeleton h-16" />
+            <div className="skeleton h-16" />
           </div>
         )}
 
