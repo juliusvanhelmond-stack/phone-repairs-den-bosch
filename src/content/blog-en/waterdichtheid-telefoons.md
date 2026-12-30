@@ -22,7 +22,7 @@ Water damage calls for **immediate action**. The longer moisture stays in your d
 With moisture damage, **time is important**. So preferably bring your phone, tablet or MacBook to me as soon as possible. The sooner I can examine and treat the device, the greater the chance that further damage stays limited. I can professionally clean the device and check it for moisture, corrosion and other damage to, among other things, the motherboard (PCB). **Call me now for an appointment on 073 822 0013**
 
 **The standard water damage treatment costs from {prijs:waterschade|€60} (incl. VAT and fitting)**. A different rate applies to certain devices, such as MacBooks — feel free to ask me about it.\
-This fee covers specialist labour time, chemicals and the use of the equipment, and applies whether or not the device can be repaired. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays).
+This fee covers specialist labour time, chemicals and the use of the equipment, and applies whether or not the device can be repaired. For phones and tablets the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days and for the Nintendo Switch on average 1-2 working days (excluding Sundays and public holidays).
 
 ### Good to know about water damage
 
@@ -53,7 +53,7 @@ The sooner the device reaches me, the greater the chance of success:
 
 **Costs and turnaround time**\
 The standard water damage treatment costs from {prijs:waterschade|€60} (incl. VAT and fitting). A different rate applies to certain devices, such as MacBooks — feel free to ask me about it.\
-This fee covers specialist labour time, chemicals and the use of the equipment, and applies whether or not the device can be repaired. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays).
+This fee covers specialist labour time, chemicals and the use of the equipment, and applies whether or not the device can be repaired. For phones and tablets the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days and for the Nintendo Switch on average 1-2 working days (excluding Sundays and public holidays).
 
 #### **But my device is waterproof, isn't it?**
 

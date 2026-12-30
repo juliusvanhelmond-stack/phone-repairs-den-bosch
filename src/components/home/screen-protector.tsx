@@ -27,8 +27,8 @@ export async function ScreenProtector() {
           <div className="max-w-read">
             <p className="leading-relaxed text-muted">
               {t(
-                "Wil je jouw telefoon, tablet, Nintendo Switch, camera of ander scherm optimaal beschermen tegen krassen en beschadigingen? Kies dan voor een Premium Flexible Hydrogel Screen Protector van Phone Repairs.",
-                "Want the best protection against scratches and damage for your phone, tablet, Nintendo Switch, camera or other screen? Choose a Premium Flexible Hydrogel Screen Protector from Phone Repairs.",
+                "Wil je jouw telefoon, tablet, camera, Nintendo Switch of ander scherm optimaal beschermen tegen krassen en beschadigingen? Kies dan voor een Premium Flexible Hydrogel Screen Protector van Phone Repairs.",
+                "Want the best protection against scratches and damage for your phone, tablet, camera, Nintendo Switch or other screen? Choose a Premium Flexible Hydrogel Screen Protector from Phone Repairs.",
               )}
             </p>
             <p className="mt-4 leading-relaxed text-muted">

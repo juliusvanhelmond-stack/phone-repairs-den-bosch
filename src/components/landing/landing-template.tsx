@@ -1,6 +1,7 @@
 import { CleaningPrices } from "@/components/repairs/cleaning-prices";
 import { RaisedEuro } from "@/components/repairs/row-badges";
 import { WaterResistance } from "@/components/repairs/water-resistance";
+import { Proto } from "@/components/repairs/proto";
 import { Outcomes } from "@/components/repairs/outcomes";
 import { ScreenComparison, comparisonRows } from "@/components/repairs/screen-comparison";
 import { motherboardBlock } from "@/components/repairs/motherboard";
@@ -353,7 +354,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
           prices={section.prices}
           locale={t("nl", "en") as "nl" | "en"}
           turnaround={t("Onderzoek 2-3 werkdagen", "Diagnosis 2-3 working days")}
-          footnote={t("Doorlooptijd voor de meeste moederbordreparaties: 3-5 werkdagen. Weekenden en feestdagen niet meegeteld.", "Most motherboard repairs take 3-5 working days. Weekends and public holidays not included.")}
+          footnote={t("Doorlooptijd voor de meeste moederbordreparaties: 3-5 werkdagen.\nWeekenden en feestdagen niet meegeteld.", "Most motherboard repairs take 3-5 working days.\nWeekends and public holidays not included.")}
         />
       ) : /chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
         <CleaningPrices prices={section.prices} locale={t("nl", "en") as "nl" | "en"} />
@@ -380,7 +381,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
         if (motherboard) return motherboard;
         return body.map((p) =>
           outcomes.includes(p) ? (
-            p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
+            p === outcomes[0] && (/moederbord diagnose/i.test(section.heading) ? <Proto key={p} now={<Outcomes items={outcomes.map((o) => o.slice(2))} />} /> : <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />)
           ) : (
             <p key={p} className="mt-4 max-w-read leading-relaxed text-muted">
               {linkTerms(p)}
