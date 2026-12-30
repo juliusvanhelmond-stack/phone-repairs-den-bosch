@@ -2391,9 +2391,9 @@
           "intro": [],
           "body": [
             "With the latest iOS version, on the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
-            "The original Apple Service Pack batteries are supplied directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-            "With original pulled batteries it says 'Used', because the battery was taken from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
-            "The Premium battery is the best alternative battery: reliable performance, long battery life and almost original quality at a sharp price. It is not made by Apple, so calibration is not possible. The settings show 'unknown part' and battery health is still shown (98% to 100%). Go to: Settings > General > About > Parts and Service History."
+            "**Original Apple service pack: \"Genuine\"**\nThese batteries are supplied directly from Apple and have a battery capacity of 100%.",
+            "**Original Apple pulled: \"Used\"**\nThis battery comes from another iPhone, which is why it says \"used\". The battery capacity is 95% to 100%.",
+            "**Premium battery: \"Unknown part\"**\nThis is the best alternative (non-original) battery: reliable performance, long battery life and almost original quality at a sharp price. It is not made by Apple, so calibration is not possible. Battery health is still shown and is between 98% and 100%."
           ],
           "bullets": [],
           "steps": [],
