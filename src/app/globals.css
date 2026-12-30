@@ -2,6 +2,8 @@
 
 /* Dark theme (client request 2026-10-13): follows the device, switchable in the header. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Tablets, desktops and the opened iPhone Duo; not a phone lying on its side. */
+@custom-variant tablet (@media (min-width: 40rem) and (min-height: 30rem));
 
 @theme {
   /* House colours (Martijn, 2026-12-30): ink #1d1d1f for headings and text, grey #6e6e73 for captions, dates and
@@ -572,6 +574,107 @@
       animation-timeline: view();
       animation-range: entry 0% entry min(35%, 8rem);
     }
+  }
+}
+
+/* The device at the top of brand and device pages (`DeviceStage`): its photo rises from lying flat and its parts slide
+   into place, once (Martijn, 2026-12-30). Not on phones, also not lying on their side; the height keeps the closed
+   iPhone Duo out and the opened one in. The still photo fades in at the end and stays. */
+.stage-motion {
+  display: none;
+}
+@keyframes stage-photo {
+  from { opacity: 0; }
+}
+@keyframes stage-rise {
+  from { opacity: 0; transform: translateY(24%) rotateX(80deg) scale(0.84); }
+  25% { opacity: 1; }
+}
+@keyframes stage-lift {
+  from { opacity: 0; transform: translateY(9%) scale(0.94); }
+}
+@keyframes stage-slide {
+  from { transform: translateX(var(--dx)); }
+}
+@keyframes stage-lid {
+  from { transform: rotateX(-89deg); filter: brightness(0.1); }
+  45% { filter: brightness(0.25); }
+}
+@keyframes stage-rail {
+  from { opacity: 0; transform: translateY(-34%); }
+  30% { opacity: 1; }
+}
+@keyframes stage-snap-left {
+  from { opacity: 0; transform: translateX(-9%); }
+  40% { opacity: 1; }
+}
+@keyframes stage-snap-right {
+  from { opacity: 0; transform: translateX(9%); }
+  40% { opacity: 1; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 37.5rem) and (min-height: 30rem) {
+  /* Should the script never start it, the photo shows by itself. */
+  .device-stage .stage-photo {
+    animation: stage-photo 0.4s 4s backwards;
+  }
+  .device-stage[data-motion="wait"] .stage-photo {
+    animation: none;
+    opacity: 0;
+  }
+  .device-stage[data-motion="play"] .stage-photo {
+    animation: stage-photo 0.5s 2.5s backwards;
+  }
+  .device-stage[data-motion="done"] .stage-photo {
+    animation: none;
+  }
+  .device-stage[data-motion="play"] .stage-motion {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    container-type: size;
+    perspective: 1100px;
+  }
+  .stage-group {
+    position: relative;
+    width: min(100cqw, 100cqh * var(--ratio));
+    aspect-ratio: var(--ratio);
+    animation: stage-rise 1.6s cubic-bezier(0.45, 0, 0.1, 1) backwards;
+  }
+  .stage-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  .stage-layer img {
+    filter: none !important;
+  }
+  .stage-slide {
+    animation: stage-slide 1.4s cubic-bezier(0.6, 0, 0.1, 1) 0.95s backwards;
+  }
+  [data-kind="laptop"] .stage-group,
+  [data-kind="switch"] .stage-group {
+    animation: stage-lift 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  [data-kind="laptop"] .stage-group {
+    perspective: 1800px;
+    perspective-origin: 50% var(--hinge);
+  }
+  .stage-lid {
+    animation: stage-lid 1.9s cubic-bezier(0.5, 0, 0.1, 1) 0.4s backwards;
+  }
+  .stage-joycon-left {
+    animation: stage-rail 0.8s cubic-bezier(0.5, 0, 0.1, 1) 0.8s backwards;
+  }
+  .stage-joycon-right {
+    animation: stage-rail 0.8s cubic-bezier(0.5, 0, 0.1, 1) 1.3s backwards;
+  }
+  /* Joy-Con 2 snap on from the side, the first ones slide down the rail. */
+  [data-slug="nintendo-switch-2"] .stage-joycon-left {
+    animation-name: stage-snap-left;
+  }
+  [data-slug="nintendo-switch-2"] .stage-joycon-right {
+    animation-name: stage-snap-right;
   }
 }
 

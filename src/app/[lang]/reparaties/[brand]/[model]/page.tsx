@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/components/i18n/link";
 import { BadgeCheck, Eye, ShieldCheck, Timer } from "lucide-react";
 import { DemoNote } from "@/components/devices/demo-note";
-import { DevicePhoto } from "@/components/devices/device-photo";
+import { DeviceStage } from "@/components/devices/device-stage";
 import { DeviceCard } from "@/components/devices/device-card";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
@@ -132,24 +132,8 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
           `Is je ${device.name} kapot? Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd. ${quick ? "De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt. " : ""}Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met me op, dan kijk ik graag met je mee.`,
           `Is your ${device.name} broken? At Phone Repairs in Den Bosch it is repaired by appointment. ${quick ? "Most repairs are done within 30 minutes while you watch. " : ""}Device or problem not listed? Not sure what's wrong? Get in touch and I'll gladly help you figure it out.`,
         )}
-        aside={
-          <figure className="relative flex h-44 flex-col sm:h-auto sm:aspect-[4/3.4] tone-light photo-stage overflow-hidden rounded-[var(--radius-panel)] ring-1 ring-line">
-            <div className="relative flex min-h-0 flex-1 items-center justify-center p-4 sm:p-[8%]">
-              <DevicePhoto
-                device={device}
-                priority
-                sizes="(min-width: 1024px) 34rem, 90vw"
-                artClassName={cn("relative h-full w-auto", wide ? "max-w-[82%]" : medium ? "max-w-[48%]" : "max-w-[34%]")}
-              />
-            </div>
-            {/* Open Icecat licence: copyright notice on each page with the photo; full text in the footer. */}
-            {device.photoCredit === "icecat" && (
-              <figcaption className="absolute right-3 bottom-2 text-sm text-muted dark:text-white/60">
-                {t("Productfoto: Icecat", "Product photo: Icecat")}
-              </figcaption>
-            )}
-          </figure>
-        }
+        beside
+        aside={<DeviceStage device={device} artClassName={cn("relative h-full w-auto", wide ? "max-w-[82%]" : medium ? "max-w-[48%]" : "max-w-[34%]")} />}
       >
         <ContactActions message={whatsappMessage({ device: fullName, locale })} />
         <div className="mt-6">

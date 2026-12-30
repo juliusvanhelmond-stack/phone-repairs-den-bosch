@@ -13,6 +13,7 @@ export function PageIntro({
   children,
   aside,
   bottom,
+  beside,
   className,
 }: {
   crumbs: Crumb[];
@@ -23,6 +24,8 @@ export function PageIntro({
   aside?: ReactNode;
   /** Full-width element anchored to the bottom of the intro (e.g. the skyline). */
   bottom?: ReactNode;
+  /** Keep `aside` next to the text on tablets and the opened iPhone Duo too, instead of below it; "not-on-phones" leaves it out there. */
+  beside?: boolean | "not-on-phones";
   className?: string;
 }) {
   return (
@@ -31,6 +34,7 @@ export function PageIntro({
         className={cn(
           "container-page grid gap-10 pt-8 pb-14 lg:pb-20",
           aside && "items-center lg:grid-cols-[1.15fr_0.85fr]",
+          beside && "tablet:max-lg:grid-cols-[1.1fr_0.9fr] tablet:max-lg:gap-6",
         )}
       >
         <div>
@@ -40,7 +44,7 @@ export function PageIntro({
           {intro && <div className="mt-5 max-w-read text-base leading-relaxed text-pretty text-muted">{tidy(intro)}</div>}
           {children && <div className="mt-8">{children}</div>}
         </div>
-        {aside && <div>{aside}</div>}
+        {aside && <div className={cn(beside === "not-on-phones" && "hidden tablet:block")}>{aside}</div>}
       </div>
       {bottom && <div className="container-page -mb-px">{bottom}</div>}
     </section>

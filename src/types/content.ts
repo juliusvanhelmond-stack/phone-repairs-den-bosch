@@ -82,6 +82,23 @@ export const deviceArtSchema = z.enum([
 ]);
 export type DeviceArt = z.infer<typeof deviceArtSchema>;
 
+/** How the photo moves at the top of its page, measured by scripts/content/photo-motion.ts; places are fractions of the photo. */
+const photoBase = {
+  /** Width divided by height of the photo. */
+  ratio: z.number().positive(),
+  /** The device within the photo: left, top, right, bottom. */
+  box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  /** Height of the device in pixels of the photo. */
+  height: z.number(),
+};
+export const photoMotionSchema = z.discriminatedUnion("kind", [
+  z.object({ ...photoBase, kind: z.literal("single") }),
+  z.object({ ...photoBase, kind: z.literal("pair"), front: z.enum(["left", "right"]), seam: z.number() }),
+  z.object({ ...photoBase, kind: z.literal("laptop"), hinge: z.number() }),
+  z.object({ ...photoBase, kind: z.literal("switch"), rails: z.tuple([z.number(), z.number()]) }),
+]);
+export type PhotoMotion = z.infer<typeof photoMotionSchema>;
+
 export const deviceModelSchema = z.object({
   id: slugSchema,
   slug: slugSchema,
@@ -99,6 +116,7 @@ export const deviceModelSchema = z.object({
   shareImage: z.string().optional(),
   /** Set when `photo` is an official product photo from Open Icecat (licence: attribution required, unedited). */
   photoCredit: z.literal("icecat").optional(),
+  motion: photoMotionSchema.optional(),
   popular: z.boolean().default(false),
   aliases: z.array(z.string()).default([]),
   /** Overrides the category default set of repairs. */

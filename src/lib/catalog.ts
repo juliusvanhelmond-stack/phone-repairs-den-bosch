@@ -92,6 +92,16 @@ export function devicesForBrand(brandId: string, categoryId?: string): DeviceMod
   );
 }
 
+/** Devices that show best at the top of their brand's page; for other brands the rule below picks one. */
+const SHOWCASE = new Set(["iphone-18-pro", "ipad-air-2024-13-m2", "mac-book-pro-16-2023-m2-a2780", "galaxy-s25-fe"]);
+/** The device at the top of a brand's page: the newest one whose photo is sharp and has parts that move. */
+export const showcaseDevice = (list: DeviceModel[]) => {
+  const chosen = list.find((d) => SHOWCASE.has(d.slug));
+  if (chosen) return chosen;
+  const moving = list.filter((d) => d.motion && d.motion.kind !== "single");
+  return moving.find((d) => d.motion!.height >= 480 || d.categoryId === "laptop" || d.categoryId === "console") ?? moving[0] ?? list[0];
+};
+
 /**
  * Apple is shown per product line (client request): iPhone, iPad and MacBook are brands
  * to customers, "Apple" only distracts. Each line has its own page (`APPLE_PAGES`); models stay under /reparaties/apple.
