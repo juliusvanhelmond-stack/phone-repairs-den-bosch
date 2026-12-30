@@ -27,7 +27,7 @@ export const brandTile =
 
 /**
  * How a brand looks on every brand button of the site (client request 2026-12-30): its own wordmark, or its symbol
- * with the name (iPhone, OnePlus, …). Redmi has no logo and shows its name. Scales with the text size around it.
+ * with the name (iPhone, OnePlus, …). Redmi carries the Xiaomi symbol. Scales with the text size around it.
  */
 export function BrandLabel({ brandId, name, mark }: { brandId: string; name: string; mark?: string | null }) {
   return (
