@@ -205,9 +205,9 @@ if (!wa || !href) return null;
             <MessageCircle className="size-5" aria-hidden />
             {t("STUUR MIJ EEN WHATSAPP", "SEND ME A WHATSAPP")}
           </a>
-          <p className="mt-3 text-center text-sm text-muted">
+          <p className="mt-3 text-center text-sm text-ink">
             {t("Of bel", "Or call")}{" "}
-            <a href={site.phone.href} className="font-medium text-accent-strong hover:underline">
+            <a href={site.phone.href} className="font-medium underline decoration-accent decoration-2 underline-offset-4">
               {site.phone.display}
             </a>
           </p>
@@ -234,7 +234,7 @@ if (!wa || !href) return null;
       >
         {/* "Hulp nodig?" left of the button (client request 2026-11-03), white with a green outline like the header's phone button
             (client choice 2026-12-30). */}
-        <span className="wa-nudge relative rounded-3xl bg-surface px-4 py-2 text-center text-sm leading-tight font-semibold text-ink shadow-[var(--shadow-lift)] ring-[1.5px] ring-accent-strong ring-inset transition-colors duration-200 group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
+        <span className="wa-nudge relative rounded-3xl bg-surface px-4 py-2 text-center text-sm leading-tight font-semibold text-accent-strong dark:text-ink shadow-[var(--shadow-lift)] ring-[1.5px] ring-accent-strong ring-inset transition-colors duration-200 group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
           {t("Hulp nodig?", "Need help?")}
           <span className="block text-xs font-medium">{t("Afspraak maken?", "Book an appointment?")}</span>
         </span>

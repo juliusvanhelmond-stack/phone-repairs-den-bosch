@@ -23,7 +23,7 @@ export async function MobileActionBar() {
         {/* Bellen left, WhatsApp right (client request 2026-12-16). Green outline and moving icons as in the header, instead of the old pulse (client choice 2026-12-30). */}
         <a
           href={site.phone.href}
-          className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl font-semibold text-ink ring-[1.5px] ring-accent-strong ring-inset ${wa ? "" : "col-span-2"}`}
+          className={`inline-flex h-12 items-center justify-center gap-2 rounded-2xl font-semibold text-accent-strong ring-[1.5px] ring-accent-strong ring-inset dark:text-ink ${wa ? "" : "col-span-2"}`}
         >
           <Phone className="phone-ring size-5 text-accent-strong" aria-hidden />
           {t("Bellen", "Call")}

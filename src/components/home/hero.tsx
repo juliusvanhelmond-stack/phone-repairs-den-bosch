@@ -140,7 +140,7 @@ export async function Hero() {
             </span>
             <span>
               <span className="block text-sm font-medium text-ink">{text.card1Title}</span>
-              <span className="block text-xs text-muted">{text.card1Text}</span>
+              <span className="block text-xs text-ink-soft">{text.card1Text}</span>
             </span>
           </FloatingCard>
           )}
@@ -152,7 +152,7 @@ export async function Hero() {
             </span>
             <span>
               <span className="block text-sm font-medium text-ink">{text.card2Title}</span>
-              <span className="block text-xs text-muted">{text.card2Text}</span>
+              <span className="block text-xs text-ink-soft">{text.card2Text}</span>
             </span>
           </FloatingCard>
           )}
