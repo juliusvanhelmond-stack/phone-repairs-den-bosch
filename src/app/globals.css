@@ -769,6 +769,19 @@ html[data-wa-nudged] .wa-nudge {
   }
 }
 
+/* iPhone Duo opened on its side and small tablets: one-line heading, so the search clears the Kiyoh and chat badges. */
+@media (width >= 48rem) and (height <= 40rem) {
+  .hero-grid {
+    padding-top: 0.5rem;
+  }
+  .hero-h1 {
+    margin-bottom: 0.75rem;
+  }
+  .hero-h1 + p {
+    font-size: 2.25rem;
+  }
+}
+
 /*
  * "Lees verder" in the Google (Trustindex) carousel looks like the Kiyoh one (client request 2026-12-27).
  * !important: the widget loads its own stylesheet later.
