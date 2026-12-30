@@ -23,6 +23,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -39,6 +40,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -48,13 +50,14 @@
       ]
     },
     {
-      "label": "Geen/slecht beeld LCD vervangen incl. nieuw scherm (glas) origineel Apple service pack",
+      "label": "Beeldscherm (LCD) vervangen incl. nieuw scherm (glas) origineel Apple service pack",
       "price": "€295,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -71,6 +74,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -87,6 +91,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -98,6 +103,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
       "links": []
     },
@@ -107,7 +113,10 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     }
   ],
