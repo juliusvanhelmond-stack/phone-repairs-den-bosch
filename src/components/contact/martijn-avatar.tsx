@@ -25,16 +25,16 @@ const subscribe = (cb: () => void) => {
 };
 
 /**
- * Martijn's round photo with a bright green dot (brighter than the green behind it) during
- * WhatsApp hours and a red one outside them. The dot only appears in the browser, so the
- * prerendered page never shows a stale status.
+ * Martijn's photo (a squircle, client request 2026-12-30) with a bright green dot (brighter than
+ * the green behind it) during WhatsApp hours and a red one outside them. The dot only appears in
+ * the browser, so the prerendered page never shows a stale status.
  */
 export function MartijnAvatar({ size, className, showDot = true }: { size: number; className?: string; showDot?: boolean }) {
   const online = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
   return (
     <span className={cn("relative shrink-0", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny inline photo */}
-      <img src={martijnAvatar} alt="" width={size} height={size} style={{ width: size, height: size }} className="rounded-full [corner-shape:round] object-cover ring-2 ring-white" />
+      <img src={martijnAvatar} alt="" width={size} height={size} style={{ width: size, height: size }} className="rounded-2xl object-cover ring-2 ring-white" />
       {showDot && online !== null && (
         <span
           aria-hidden

@@ -78,7 +78,7 @@
 @layer base {
   /* Squircle corners on every rounded element (client request 2026-12-04). Browsers without
      corner-shape (Safari before 27.3, Firefox before 165) keep the normal round corners.
-     Real circles (photo of Martijn, status dots) get [corner-shape:round]. */
+     Real circles (status dots, reviewer photos) get [corner-shape:round]. */
   /* A squircle needs a larger radius to look as soft as a round corner (iOS-style), so the radii
      grow by 1.6x only where squircles are drawn. */
   @supports (corner-shape: squircle) {
