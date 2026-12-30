@@ -72,7 +72,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
               <NavigationMenu.Trigger
                 className={cn(
                   "group flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors hover:bg-accent hover:text-white data-[state=open]:bg-accent data-[state=open]:text-white",
-                  pathname.startsWith("/reparatie") && "text-ink",
+                  pathname.startsWith("/reparatie") && "text-accent-strong",
                 )}
               >
                 {t("Reparaties", "Repairs")}
@@ -93,7 +93,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                     href={item.href}
                     className={cn(
                       "flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors hover:bg-accent hover:text-white group-hover/sub:bg-accent group-hover/sub:text-white group-focus-within/sub:bg-accent group-focus-within/sub:text-white",
-                      pathname === item.href && "text-ink",
+                      pathname === item.href && "text-accent-strong",
                     )}
                   >
                     {t(item.label, item.labelEn)}
@@ -123,7 +123,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                 <NavigationMenu.Link asChild active={pathname === item.href}>
                   <Link
                     href={item.href}
-                    className="flex h-10 items-center rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors hover:bg-accent hover:text-white data-[active]:text-ink data-[active]:hover:text-white"
+                    className="flex h-10 items-center rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors hover:bg-accent hover:text-white data-[active]:text-accent-strong data-[active]:hover:text-white"
                   >
                     {t(item.label, item.labelEn)}
                   </Link>
