@@ -664,9 +664,6 @@ html[data-wa-nudged] .wa-nudge {
       @media (width >= 48rem) {
         --grow-from: 0.84;
       }
-      @media (width >= 64rem) {
-        --grow-from: 0.7;
-      }
     }
     .hero-photo > * {
       transform-origin: top;
