@@ -173,6 +173,10 @@ async function main() {
     "/veelgestelde-vragen/bestaat-niet",
     "/en/does-not-exist",
     "/en/repairs/apple/does-not-exist",
+    // Addresses with a dot skip the proxy; next.config.ts sends them to the 404 page (audit item 37).
+    "/oude-pagina.html",
+    "/wp-login.php",
+    "/en/test.html",
   ]) {
     await check(`unknown ${path} → 404`, async () => {
       const res = await page.request.get(BASE + path);

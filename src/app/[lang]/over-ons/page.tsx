@@ -49,7 +49,7 @@ function Paragraph({ text }: { text: string }) {
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return pageMetadata({
-    title: t("Over Martijn en Phone Repairs", "About Martijn and Phone Repairs"),
+    title: t("Over Martijn van Phone Repairs in Den Bosch", "About Martijn of Phone Repairs in Den Bosch"),
     description: t(
       "Maak kennis met Martijn, mobile device engineer in Den Bosch met meer dan 20 jaar ervaring. Persoonlijk advies en reparatie op afspraak.",
       "Meet Martijn, mobile device engineer in Den Bosch with over 20 years of experience. Personal advice and repairs by appointment.",
