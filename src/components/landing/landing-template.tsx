@@ -8,6 +8,8 @@ import { Link } from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import Image from "next/image";
 import { Fragment } from "react";
+import { BrandLabel } from "@/components/devices/brand-logo";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { DemoNote } from "@/components/devices/demo-note";
 import { DeviceCard } from "@/components/devices/device-card";
 import { ModelTiles } from "@/components/devices/model-tiles";
@@ -156,7 +158,9 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
       {page.path === SWITCH_PAGE && (
         <section id="modellen" className="pt-10 lg:pt-14">
           <div className="container-page">
-            <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
+            <h2 className="flex flex-wrap items-center gap-x-[0.35em] text-title font-semibold text-ink">
+              {t("Kies je", "Choose your")} <BrandLabel brandId="nintendo" name="Nintendo Switch" mark={BRAND_MARKS.nintendo} />
+            </h2>
             <p className="mt-3 max-w-read text-ink-soft">
               {brandPriceSentence(devicesForBrand("nintendo"), "Nintendo Switch", locale)} {t("Een reparatie duurt meestal 2 uur.", "A repair usually takes 2 hours.")}
             </p>
