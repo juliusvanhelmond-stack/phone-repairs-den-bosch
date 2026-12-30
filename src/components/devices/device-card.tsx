@@ -76,7 +76,8 @@ export function DeviceTile({ device, locale, className }: { device: DeviceModel;
             const [, from, amount] = /^(.*?)(€.*)$/.exec(l.price) ?? [null, l.price, ""];
             return (
               <span key={l.short} className="block">
-                {l.short} {from}
+                {/* Soft hyphen: "Buitenscherm" is wider than a tile on a tablet on its side. */}
+                {l.short.replace("scherm", "\u00adscherm")} {from}
                 <span className="block text-base font-bold whitespace-nowrap text-ink">{amount}</span>
               </span>
             );

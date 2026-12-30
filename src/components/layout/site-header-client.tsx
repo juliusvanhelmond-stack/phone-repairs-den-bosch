@@ -66,7 +66,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
             <NavigationMenu.Item>
               <NavigationMenu.Trigger
                 className={cn(
-                  "group flex h-10 items-center gap-1 rounded-full px-2.5 text-base whitespace-nowrap 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white data-[state=open]:bg-accent data-[state=open]:text-white",
+                  "group flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white data-[state=open]:bg-accent data-[state=open]:text-white",
                   pathname.startsWith("/reparatie") && "text-ink",
                 )}
               >
@@ -87,7 +87,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex h-10 items-center gap-1 rounded-full px-2.5 text-base whitespace-nowrap 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white group-hover/sub:bg-accent group-hover/sub:text-white group-focus-within/sub:bg-accent group-focus-within/sub:text-white",
+                      "flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white group-hover/sub:bg-accent group-hover/sub:text-white group-focus-within/sub:bg-accent group-focus-within/sub:text-white",
                       pathname === item.href && "text-ink",
                     )}
                   >
@@ -118,7 +118,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                 <NavigationMenu.Link asChild active={pathname === item.href}>
                   <Link
                     href={item.href}
-                    className="flex h-10 items-center rounded-full px-2.5 text-base whitespace-nowrap text-ink-soft 2xl:px-4 transition-colors hover:bg-accent hover:text-white data-[active]:text-ink data-[active]:hover:text-white"
+                    className="flex h-10 items-center rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft 2xl:px-4 transition-colors hover:bg-accent hover:text-white data-[active]:text-ink data-[active]:hover:text-white"
                   >
                     {t(item.label, item.labelEn)}
                   </Link>
@@ -177,7 +177,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
     <NavigationMenu.Item className="group/more relative">
       <button
         type="button"
-        className="flex h-10 items-center gap-1 rounded-full px-2.5 text-base whitespace-nowrap text-ink-soft transition-colors 2xl:px-4 group-hover/more:bg-accent group-hover/more:text-white group-focus-within/more:bg-accent group-focus-within/more:text-white"
+        className="flex h-10 items-center gap-1 rounded-full px-2.5 text-sm whitespace-nowrap xl:px-2 xl:text-base text-ink-soft transition-colors 2xl:px-4 group-hover/more:bg-accent group-hover/more:text-white group-focus-within/more:bg-accent group-focus-within/more:text-white"
       >
         {t("Meer", "More")}
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />

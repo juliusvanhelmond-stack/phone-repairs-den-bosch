@@ -480,7 +480,8 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
     const m = await ctx.newPage();
     await m.goto(BASE + "/reparaties/apple/iphone-15-pro");
-    const inPage = await m.locator("main").getByRole("link", { name: /^(WhatsApp ons|Bel 073)/ }).filter({ visible: true }).count();
+    // The WhatsApp card (aside) has always kept its own button on phones; it carries the same name since 2026-12-30.
+    const inPage = await m.locator("main a:not(aside a)").filter({ hasText: /^\s*(WhatsApp ons|Bel 073)/, visible: true }).count();
     assert(inPage === 0, `${inPage} WhatsApp/Bel buttons in the page on mobile`);
     await ctx.close();
   });

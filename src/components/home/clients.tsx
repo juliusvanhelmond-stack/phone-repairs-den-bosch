@@ -94,10 +94,10 @@ export async function Clients() {
     >
       {/* Twice per copy so one copy is wider than a large screen. */}
       {[...bandBrands, ...bandBrands].map((b, i) => (
-        <li key={`${b.key}-${i}`} className="shrink-0">
+        <li key={`${b.key}-${i}`} className="shrink-0" aria-hidden={i >= bandBrands.length || undefined}>
           <Link
             href={b.href}
-            tabIndex={hidden ? -1 : undefined}
+            tabIndex={hidden || i >= bandBrands.length ? -1 : undefined}
             className="flex h-20 items-center gap-2.5 px-8 text-title font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
@@ -143,7 +143,7 @@ export async function Clients() {
         </div>
         {/* With reduced motion (e.g. an iPad with "Reduce motion" on) the row stays still and can be swiped sideways. */}
         <div
-          className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+          className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:scroll-px-12 motion-reduce:overflow-x-auto"
           tabIndex={0}
           role="region"
           aria-labelledby="klanten-titel"
@@ -160,7 +160,7 @@ export async function Clients() {
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
         <div
-          className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+          className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:scroll-px-12 motion-reduce:overflow-x-auto"
           tabIndex={0}
         >
           <div className="marquee-track marquee-reverse flex w-max">

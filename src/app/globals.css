@@ -104,13 +104,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
-  }
-
-  /* Keyboard focus never ends up behind the pinned WhatsApp/Bellen bar on phones. */
-  @media (width < 48rem) {
-    html {
-      scroll-padding-bottom: 6rem;
-    }
+    /* Keyboard focus never ends up behind the pinned WhatsApp/Bellen bar on phones or the Kiyoh block from md. */
+    scroll-padding-bottom: 7rem;
   }
 
   /* Smooth scrolling only with a mouse: on iPhone it breaks the tap on the status bar that scrolls to the top. */
@@ -236,7 +231,7 @@
     hyphens: auto;
   }
   /* Three columns on the narrowest phones: words may break anywhere, so the page never scrolls sideways. */
-  @media (width < 23rem) {
+  @media (width < 24.5rem) {
     .article :is(th, td) {
       font-size: 0.875rem;
       overflow-wrap: anywhere;
