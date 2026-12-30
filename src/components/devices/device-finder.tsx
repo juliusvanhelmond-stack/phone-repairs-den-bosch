@@ -1,6 +1,6 @@
 "use client";
 
-import { BrandLogo } from "@/components/devices/brand-logo";
+import { BrandLabel, BrandLogo } from "@/components/devices/brand-logo";
 import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
@@ -55,14 +55,6 @@ export type FinderBrand = {
 
 const brandName = (b: FinderBrand, categoryId?: string) => (categoryId && b.labels[categoryId]) || b.name;
 
-function Mark({ brand, className }: { brand: FinderBrand; className?: string }) {
-  if (!brand.mark) return null;
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={cn("shrink-0 fill-current", className)}>
-      <path d={brand.mark} />
-    </svg>
-  );
-}
 export type FinderRepair = {
   id: string;
   name: string;
@@ -419,17 +411,8 @@ export function DeviceFinder({
                   .filter((b) => b.categories.includes(category.id))
                   .map((b) => {
                     return (
-                      <ChoiceCard key={b.id} onClick={() => update({ category: category.id, brand: b.id })}>
-                        <span className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink">
-                          <Mark brand={b} className="size-5" />
-                          {b.id === "nintendo" ? "Nintendo Switch" : brandName(b, category.id)}
-                        </span>
-                        <span className="mt-6 flex items-center justify-end text-sm text-muted">
-                          <ArrowRight
-                            className="size-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
-                            aria-hidden
-                          />
-                        </span>
+                      <ChoiceCard key={b.id} onClick={() => update({ category: category.id, brand: b.id })} className="h-20 items-center justify-center p-2 text-base font-semibold tracking-tight whitespace-nowrap text-ink sm:h-24">
+                        <BrandLabel brandId={b.id} name={b.id === "nintendo" ? "Nintendo Switch" : brandName(b, category.id)} mark={b.mark} />
                       </ChoiceCard>
                     );
                   })}

@@ -7,6 +7,7 @@ import { Dialog, NavigationMenu, VisuallyHidden } from "radix-ui";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, Search, X, LayoutGrid, ListChecks, MessageCircleQuestion, Users, Wrench, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
+import { BrandMenu } from "@/components/layout/brand-menu";
 import type { NavData } from "@/components/layout/nav-data";
 
 import { ContentIcon } from "@/components/repairs/icon";
@@ -226,44 +227,12 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
 function MegaMenu({ nav }: { nav: NavData }) {
   const { t } = useI18n();
   return (
-    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[var(--radius-card)] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
-      <div className="space-y-6 p-6">
-        {nav.categories.map((cat) => (
-          <div key={cat.id}>
-            <p className="mb-2.5 text-sm font-medium tracking-wide text-muted uppercase">{cat.name}</p>
-            <ul className="flex flex-wrap gap-1.5">
-              {cat.brands.map((b) => (
-                <li key={b.href}>
-                  <NavigationMenu.Link asChild>
-                    <Link
-                      href={b.href}
-                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-base whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
-                    >
-                      <MenuBrandMark path={b.mark} />
-                        {b.name}
-                    </Link>
-                  </NavigationMenu.Link>
-                </li>
-              ))}
-              {/* Rare brands without their own page, same chip as on the homepage. */}
-              {cat.id === nav.categories[0]?.id && (
-                <li>
-                  <NavigationMenu.Link asChild>
-                    <Link
-                      href="/bijzondere-merken-reparatie"
-                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-base whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
-                    >
-                      {t("Overige merken", "Other brands")}
-                    </Link>
-                  </NavigationMenu.Link>
-                </li>
-              )}
-            </ul>
-          </div>
-        ))}
+    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[var(--radius-card)] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1fr_18.25rem_13.25rem] xl:grid-cols-[1.65fr_1fr_0.8fr]">
+      <div className="px-5 py-6 xl:px-6">
+        <BrandMenu categories={nav.categories} wrap={(link) => <NavigationMenu.Link asChild>{link}</NavigationMenu.Link>} />
       </div>
       <div className="border-line p-4 lg:border-l">
-        <p className="mb-2 px-2 pt-2 text-sm font-medium tracking-wide text-muted uppercase">{t("Reparaties", "Repairs")}</p>
+        <p className="mb-2 px-2 pt-2 text-base font-semibold tracking-tight text-ink">{t("Reparaties", "Repairs")}</p>
         <ul>
           {nav.repairs.map((r) => (
             <li key={r.href}>
@@ -285,7 +254,7 @@ function MegaMenu({ nav }: { nav: NavData }) {
       <NavigationMenu.Link asChild>
         <Link
           href="/#toestel-zoeken"
-          className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-[calc(var(--radius-card)-0.5rem)] bg-night p-6 text-white"
+          className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-[calc(var(--radius-card)-0.5rem)] bg-night p-5 text-white xl:p-6"
         >
           {/* The shop's own photo of a motherboard repair (client request 2026-10-27: the card was too empty). */}
           <Image
@@ -358,35 +327,9 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                 <AccordionTrigger className="menu-row py-2.5 text-base"><NavLabel icon={Wrench}>{t("Reparaties", "Repairs")}</NavLabel></AccordionTrigger>
                 <AccordionContent className="pb-4">
                   <div className="space-y-5">
-                    {nav.categories.map((cat) => (
-                      <div key={cat.id}>
-                        <p className="mb-2 text-sm font-medium tracking-wide text-muted uppercase">{cat.name}</p>
-                        <div className="grid grid-cols-2 gap-2">
-                          {cat.brands.map((b) => (
-                            <Link
-                              key={b.href}
-                              href={b.href}
-                              onClick={close}
-                              className="flex min-w-0 items-center gap-1.5 rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
-                            >
-                              <MenuBrandMark path={b.mark} />
-                                {b.name}
-                            </Link>
-                          ))}
-                          {cat.id === nav.categories[0]?.id && (
-                            <Link
-                              href="/bijzondere-merken-reparatie"
-                              onClick={close}
-                              className="flex min-w-0 items-center rounded-full bg-mist px-3.5 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
-                            >
-                              {t("Overige merken", "Other brands")}
-                            </Link>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+                    <BrandMenu categories={nav.categories} compact onNavigate={close} />
                     <div>
-                      <p className="mb-1 text-sm font-medium tracking-wide text-muted uppercase">{t("Soort reparatie", "Type of repair")}</p>
+                      <p className="mb-1 text-base font-semibold tracking-tight text-ink">{t("Soort reparatie", "Type of repair")}</p>
                       {nav.repairs.map((r) => (
                         <Link
                           key={r.href}
@@ -455,15 +398,5 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
-  );
-}
-
-/** Brand logo in the menu's brand pills (client request 2026-12-02), as on the homepage brand strip. */
-function MenuBrandMark({ path }: { path: string | null }) {
-  if (!path) return null;
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="size-4 shrink-0 fill-current">
-      <path d={path} />
-    </svg>
   );
 }
