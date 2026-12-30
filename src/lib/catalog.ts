@@ -123,9 +123,9 @@ export function brandEntries(categoryId?: string): BrandEntry[] {
         href: linePath(b.id, c),
       }));
     });
-  // Mixed lists follow the client's phone brand order (iPhone first); iPad and MacBook go last.
-  const lines = categoryId ? [] : entries.filter((e) => e.brandId === "apple" && e.categoryId !== "smartphone");
-  return [...entries.filter((e) => !lines.includes(e)), ...lines];
+  // Mixed lists follow the client's phone brand order (iPhone first), then iPad and MacBook; Nintendo always last (Martijn, 2026-12-30).
+  const rank = (e: BrandEntry) => (e.brandId === "nintendo" ? 2 : !categoryId && e.brandId === "apple" && e.categoryId !== "smartphone" ? 1 : 0);
+  return entries.sort((a, b) => rank(a) - rank(b));
 }
 
 export function brandsForCategory(categoryId: string): Brand[] {

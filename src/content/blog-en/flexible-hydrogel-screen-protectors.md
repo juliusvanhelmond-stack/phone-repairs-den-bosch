@@ -13,10 +13,10 @@ priceList:
     - name: Curved Premium flexible hydrogel screen protector
     - group: For tablets
       name: Premium flexible hydrogel screen protector
-    - group: For Nintendo Switch
-      name: Premium flexible hydrogel screen protector
     - group: For cars
       name: Premium flexible hydrogel screen protector for cars – Navigation & dashboard screens
+    - group: For Nintendo Switch
+      name: Premium flexible hydrogel screen protector
     - group: For all other devices with a screen
       name: Premium flexible hydrogel screen protector
 ---
@@ -24,6 +24,6 @@ priceList:
 
 Time for a screen protector that bends with your daily life? That is why I have the Premium flexible hydrogel screen protectors. This flexible protective layer does not shatter like glass and helps protect your screen against scratches, breakage and everyday wear. That way your screen stays beautiful much longer, without constantly looking at a cracked screen protector. Choose flexible protection. Choose the Premium flexible hydrogel screen protector!
 
-Thanks to my advanced, computer-controlled cutting plotter, I cut the Premium flexible hydrogel screen protector to size for your device on the spot, accurate to the millimetre. Whether you have the very latest smartphone, a tablet, a Nintendo Switch, a camera, a car screen or any other device with a screen. With my database of more than 45,000 different devices, I always have the perfect match in stock.
+Thanks to my advanced, computer-controlled cutting plotter, I cut the Premium flexible hydrogel screen protector to size for your device on the spot, accurate to the millimetre. Whether you have the very latest smartphone, a tablet, a camera, a car screen, a Nintendo Switch or any other device with a screen. With my database of more than 45,000 different devices, I always have the perfect match in stock.
 
 My unique fitting guarantee: I believe in the quality of the Premium flexible hydrogel screen protector. Should the Premium flexible hydrogel screen protector come loose within 14 days after all? Then I will replace it completely free of charge with a new one!

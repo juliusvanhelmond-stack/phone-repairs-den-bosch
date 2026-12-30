@@ -42,7 +42,7 @@ ${link("Make an appointment", "/afspraak")}
 
 - Phone screen, battery, charging port and camera: usually 30 minutes (inner screen of a foldable: 60 minutes)
 - Tablet, MacBook and Nintendo Switch: usually 2 hours
-- Water damage: 1-2 working days for phones, tablets and Nintendo Switch, 2 to 4 working days for MacBooks (excluding Sundays and public holidays)
+- Water damage: 1-2 working days for phones and tablets, 2 to 4 working days for MacBooks, 1-2 working days for Nintendo Switch (excluding Sundays and public holidays)
 - Motherboard diagnosis: 2-3 working days; most motherboard repairs: 3-5 working days (excluding weekends and public holidays)
 
 ## Warranty
@@ -65,11 +65,11 @@ ${link("Camera repair", "/reparatie/camera-repareren")}
 ${link("Water damage repair", "/waterschade-reparatie-phone-repairs")}
 ${link("Motherboard repair", "/moederbord-reparatie-den-bosch")}
 ${link("Data recovery (no cure, no pay)", "/data-recovery")}
-${link("Nintendo Switch repair", "/nintendo-switch-reparatie")}
 ${link("Other repairs", "/reparatie/overige-reparaties")}
 ${link("Premium Soft OLED screen", "/iphone-premium-oled-scherm")}
 ${link("iPhone parts calibration", "/iphone-onderdelen-kalibreren")}
 ${link("Original parts", "/originele-onderdelen-phone-repairs")}
+${link("Nintendo Switch repair", "/nintendo-switch-reparatie")}
 
 ## More
 
