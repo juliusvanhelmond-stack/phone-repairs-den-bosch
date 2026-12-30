@@ -39,7 +39,6 @@ export default async function AppointmentPage() {
     <>
       <PageIntro
         crumbs={[{ name: t("Afspraak maken", "Appointment"), href: "/afspraak" }]}
-        eyebrow={t("Afspraak maken", "Make an appointment")}
         title={t("Plan je reparatie", "Plan your repair")}
         intro={t(
           "Een afspraak maak je het snelst via WhatsApp: stuur je toestel en wat er kapot is, dan plannen we samen een moment. Bellen kan natuurlijk ook.",
@@ -92,9 +91,9 @@ export default async function AppointmentPage() {
               <ol className="mt-6 space-y-2">
                 {wa && (
                   <li>
-                    <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-accent px-4 py-3 font-medium transition-colors hover:bg-white hover:text-accent">
-                      <MessageCircle className="size-4" aria-hidden />
-                      WhatsApp {site.whatsapp?.display}
+                    <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition-colors hover:bg-accent">
+                      <MessageCircle className="size-4 text-accent-light" aria-hidden />
+                      {t("WhatsApp ons", "WhatsApp us")}
                     </a>
                   </li>
                 )}

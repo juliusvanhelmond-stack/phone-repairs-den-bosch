@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/motion/reveal";
 import { ContentIcon } from "@/components/repairs/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { claims, localizeClaim } from "@/lib/catalog";
@@ -10,30 +9,27 @@ import { KiyohReviews } from "@/components/contact/kiyoh-reviews";
 export async function Trust({ quick = true }: { quick?: boolean }) {
   const { locale, t } = await getI18n();
   return (
-    <section className="relative isolate overflow-hidden bg-night py-10 text-white lg:py-14">
-            <div className="absolute -top-40 left-1/2 -z-10 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px]" aria-hidden />
+    <section className="bg-night py-10 text-white lg:py-14">
       <div className="container-page">
         {/* On phones the benefits sit in the hero (client request 2026-12-07); only the reviews show here. */}
-        <Reveal className="max-md:hidden">
+        <div className="grid gap-10 max-md:hidden lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <SectionHeading
             tone="dark"
             eyebrow={t("Waarom Phone Repairs", "Why Phone Repairs")}
             title={t("Je kijkt gewoon mee hoe ik je toestel repareer", "You can simply watch me repair your device")}
             intro={t("Persoonlijke service, technisch vakmanschap en een transparante werkwijze, die je zelden nog ziet.", "Personal service, technical craftsmanship and a transparent way of working that you rarely see anymore.")}
           />
-        </Reveal>
-        <ul className="mt-14 grid gap-3 max-md:hidden sm:grid-cols-2 lg:grid-cols-3">
-          {claims.filter((c) => quick || c.id !== "dertig-minuten").map((claim) => localizeClaim(claim, locale)).map((c, i) => (
-            <li key={c.id} className="smoky-island-dark rounded-[var(--radius-card)] p-7 lg:p-8">
-              <Reveal delay={i * 0.04}>
-                <ContentIcon name={c.icon} className="size-6 text-accent-light" />
-                <h3 className="mt-8 text-base font-semibold tracking-tight">{c.title}</h3>
-                <p className="mt-2 leading-relaxed text-neutral-400">{c.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <GoogleReviews className="mt-3 max-md:mt-0" />
+          <ul className="divide-y divide-white/15 border-y border-white/15">
+          {claims.filter((c) => quick || c.id !== "dertig-minuten").map((claim) => localizeClaim(claim, locale)).map((c) => (
+              <li key={c.id} className="grid grid-cols-[1.5rem_1fr] gap-x-5 py-5">
+                <ContentIcon name={c.icon} className="mt-0.5 size-6 text-accent-light" />
+                <h3 className="text-base font-semibold tracking-tight">{c.title}</h3>
+                <p className="col-start-2 mt-1 leading-relaxed text-neutral-300">{c.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <GoogleReviews className="mt-14 max-md:mt-0" />
         <KiyohReviews className="mt-3" />
         {/* The "Wat klanten zeggen" banner was dropped from the homepage (client request 2026-12-08). */}
       </div>

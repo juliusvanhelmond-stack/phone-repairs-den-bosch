@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { FinalCta } from "@/components/home/final-cta";
 import { Location } from "@/components/home/location";
 import { PageIntro } from "@/components/layout/page-intro";
-import { Reveal } from "@/components/motion/reveal";
 import { areasByPlace, localizeLanding } from "@/lib/catalog";
 import { nearbyPlaces } from "@/data/nearby-places";
 import { getI18n } from "@/lib/i18n-server";
@@ -36,7 +35,6 @@ export default async function AreaIndexPage() {
     <>
       <PageIntro
         crumbs={[{ name: t("Werkgebied", "Service area"), href: "/werkgebied" }]}
-        eyebrow={t("Werkgebied", "Service area")}
         title={t("Vanuit de hele regio naar Den Bosch", "From all over the region to Den Bosch")}
         intro={t(
           "De werkplaats zit aan de Ploossche Hof in Den Bosch. Klanten komen uit de stad zelf en uit de plaatsen eromheen.",
@@ -45,9 +43,8 @@ export default async function AreaIndexPage() {
       />
       <section className="py-10 lg:py-14">
         <ul className="container-page grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((g, i) => (
+          {groups.map((g) => (
             <li key={g.place}>
-              <Reveal delay={i * 0.03} className="h-full">
                 <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line">
                   {g.placeKind && (
                     <p className="text-sm text-muted">
@@ -74,7 +71,6 @@ export default async function AreaIndexPage() {
                     ))}
                   </ul>
                 </div>
-              </Reveal>
             </li>
           ))}
         </ul>

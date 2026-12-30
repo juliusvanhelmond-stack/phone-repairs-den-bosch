@@ -31,7 +31,7 @@ export function PriceTable({
                 </Link>
                 {r.note && <span className="block text-sm font-normal text-muted">{r.note}</span>}
               </th>
-              <td className="py-2.5 pr-5 text-right font-semibold whitespace-nowrap tabular-nums sm:pr-6">{r.price}</td>
+              <td className="py-2.5 pr-5 text-right font-bold whitespace-nowrap tabular-nums sm:pr-6">{r.price}</td>
             </tr>
           ))}
         </tbody>

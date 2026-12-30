@@ -1,13 +1,12 @@
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Link } from "@/components/i18n/link";
-import { Reveal } from "@/components/motion/reveal";
 import { blogPath, getBlogPost } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 
 const SLUG = "flexible-hydrogel-screen-protectors";
 
 /**
- * The hydrogel screen protector block of the current homepage (text verbatim from the
+ * The hydrogel screen protector block of the current homepage (text from the
  * WordPress export, 2026-10-12), linking to its blog post.
  */
 export async function ScreenProtector() {
@@ -16,17 +15,13 @@ export async function ScreenProtector() {
   return (
     <section className="tone-dark py-10 lg:py-14">
       <div className="container-page">
-        <Reveal>
           <div className="grid gap-8 rounded-[var(--radius-panel)] bg-night-soft p-7 sm:p-10 lg:grid-cols-[auto_1fr] lg:gap-12">
             <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white">
               <ShieldCheck className="size-7" aria-hidden />
             </span>
-            <div className="max-w-3xl">
+            <div className="max-w-read">
               <h2 className="text-title font-semibold text-balance text-ink">
-                {t(
-                  "Bescherm je scherm met mijn innovatieve hydrogel technologie",
-                  "Protect your screen with my innovative hydrogel technology",
-                )}
+                {t("Bescherm je scherm met een flexibele hydrogel screenprotector", "Protect your screen with a flexible hydrogel screen protector")}
               </h2>
               <p className="mt-4 leading-relaxed text-muted">
                 {t(
@@ -49,7 +44,6 @@ export async function ScreenProtector() {
               </Link>
             </div>
           </div>
-        </Reveal>
       </div>
     </section>
   );

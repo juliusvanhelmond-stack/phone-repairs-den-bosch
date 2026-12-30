@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { KiyohReviewText } from "@/components/contact/kiyoh-review-text";
+import { ScrollButtons } from "@/components/ui/scroll-buttons";
 import { localeTag } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { getKiyohSummary } from "@/lib/kiyoh";
@@ -31,24 +32,29 @@ export async function KiyohReviews({ className }: { className?: string }) {
             {t(`${new Intl.NumberFormat(tag).format(summary.count)} reviews`, `${new Intl.NumberFormat(tag).format(summary.count)} reviews`)}
           </span>
         </p>
-        <a
-          href={kiyoh.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm font-medium text-accent-strong hover:text-accent"
-        >
-          {t("Alle reviews op Kiyoh", "All reviews on Kiyoh")}
-          <ArrowUpRight className="size-4" aria-hidden />
-        </a>
+        <span className="flex items-center gap-4">
+          <a
+            href={kiyoh.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-sm font-medium text-accent-strong hover:text-accent"
+          >
+            {t("Alle reviews op Kiyoh", "All reviews on Kiyoh")}
+            <ArrowUpRight className="size-4" aria-hidden />
+          </a>
+          <ScrollButtons target="kiyoh-reviews" />
+        </span>
       </div>
       <ul
+        id="kiyoh-reviews"
         lang="nl"
         className="-mx-1 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2"
         tabIndex={0}
         aria-label={t("Recente reviews op Kiyoh", "Recent reviews on Kiyoh")}
       >
+        {/* The widths leave about a third of the next review in view, so it is clear that the row scrolls. */}
         {summary.reviews.map((r) => (
-          <li key={`${r.author}${r.date}`} className="w-72 shrink-0 snap-start rounded-2xl bg-mist p-4 ring-1 ring-line">
+          <li key={`${r.author}${r.date}`} className="w-[76%] shrink-0 snap-start sm:w-[40%] lg:w-[29%] rounded-2xl bg-mist p-4 ring-1 ring-line">
             <div className="flex items-baseline justify-between gap-3">
               <span className="font-semibold">{r.author}</span>
               <span className="rounded-md bg-accent px-1.5 py-0.5 text-sm font-bold text-white tabular-nums">{r.rating}</span>

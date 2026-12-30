@@ -123,7 +123,6 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
           { name: t("Reparaties", "Repairs"), href: "/reparaties" },
           { name, href: brandPath(brand.id) },
         ]}
-        eyebrow={t("Kies je model", "Choose your model")}
         title={t(`${name} reparatie`, `${name} repair`)}
         intro={
           <>
@@ -168,10 +167,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         <section className="border-t border-line py-10 lg:py-14">
           <div className="container-page">
             <h2 className="text-title font-semibold text-ink">{t(`${device} laten repareren in Den Bosch`, `Have your ${device} repaired in Den Bosch`)}</h2>
-            {text && <p className="mt-4 max-w-3xl leading-relaxed text-pretty text-muted">{text}</p>}
+            {text && <p className="mt-4 max-w-read leading-relaxed text-pretty text-muted">{text}</p>}
             {oppo && (
               <>
-                <p className="mt-4 max-w-3xl leading-relaxed text-pretty text-muted">{oppo.intro}</p>
+                <p className="mt-4 max-w-read leading-relaxed text-pretty text-muted">{oppo.intro}</p>
                 <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
                   {oppo.sections.map((s) => (
                     <SectionCard key={s.heading} section={s} t={t} />

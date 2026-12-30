@@ -79,7 +79,6 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
           { name: t("Reparaties", "Repairs"), href: "/reparaties" },
           { name: repair.name, href: repairPath(repair.slug) },
         ]}
-        eyebrow={t("Reparatie", "Repair")}
         title={repair.name}
         intro={
           <>

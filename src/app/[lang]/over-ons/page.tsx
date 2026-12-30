@@ -18,7 +18,6 @@ import laser from "@/assets/photos/werkplaats-laser.jpg";
 import soldering from "@/assets/photos/martijn-soldering.jpg";
 import workplace from "@/assets/photos/martijn-workplace.jpg";
 import yuki from "@/assets/photos/yuki.jpg";
-import { Aura } from "@/components/ui/aura";
 import { storyParts } from "@/lib/about-story";
 import { cn } from "@/lib/utils";
 
@@ -75,7 +74,6 @@ export default async function AboutPage() {
     <>
       <PageIntro
         crumbs={[{ name: t("Over ons", "About us"), href: "/over-ons" }]}
-        eyebrow={t("Over ons", "About us")}
         title={text.title}
         intro={text.intro}
         aside={
@@ -101,7 +99,7 @@ export default async function AboutPage() {
       </PageIntro>
       <section className="py-10 lg:py-14">
         <div className="container-page grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <Reveal className="flex flex-col">
+          <div className="flex flex-col">
             <SectionHeading eyebrow={text.storyEyebrow} title={text.storyTitle} />
             {/* Fills the column beside the text; not below lg, where About (phones) shows this photo already. */}
             <div className={cn(photoFrame, "mt-10 min-h-80 flex-1 max-lg:hidden")}>
@@ -114,23 +112,22 @@ export default async function AboutPage() {
                 className="object-cover object-[42%_40%]"
               />
             </div>
-          </Reveal>
-          <Reveal className="space-y-5 text-base leading-relaxed text-pretty text-muted">
+          </div>
+          <div className="max-w-read space-y-5 text-base leading-relaxed text-pretty text-muted">
             {opening.paragraphs.map((p, i) => (i === 0 ? <p key={p} className="text-title text-ink">{p}</p> : <Paragraph key={p} text={p} />))}
-          </Reveal>
+          </div>
         </div>
       </section>
       {passion && (
-        <section className="tone-dark relative isolate overflow-hidden py-10 lg:py-14">
-          <Aura variant="dark" />
-          <Reveal className="container-page">
+        <section className="tone-dark py-10 lg:py-14">
+          <div className="container-page">
             <p className="max-w-4xl text-title font-semibold text-balance text-ink">{passion.paragraphs[0]}</p>
             <div className="mt-8 grid gap-x-10 gap-y-5 leading-relaxed text-pretty text-muted max-lg:text-base lg:mt-10 lg:grid-cols-3">
               {passion.paragraphs.slice(1).map((p) => (
                 <p key={p} className="lg:border-t lg:border-line lg:pt-6">{p}</p>
               ))}
             </div>
-          </Reveal>
+          </div>
         </section>
       )}
       <section className="py-10 lg:py-14">
@@ -144,14 +141,14 @@ export default async function AboutPage() {
                     <Image src={photo.src} alt={photo.alt} fill placeholder="blur" sizes="(min-width: 1024px) 36rem, 100vw" className={cn("object-cover", photo.position)} />
                   </Reveal>
                 )}
-                <Reveal>
+                <div>
                   <h2 className="text-title font-semibold text-balance text-ink">{heading}</h2>
-                  <div className="mt-5 space-y-5 text-base leading-relaxed text-pretty text-muted">
+                  <div className="mt-5 max-w-read space-y-5 text-base leading-relaxed text-pretty text-muted">
                     {paragraphs.map((p) => (
                       <Paragraph key={p} text={p} />
                     ))}
                   </div>
-                </Reveal>
+                </div>
               </div>
             );
           })}

@@ -5,6 +5,7 @@ import { MessageCircle, Package } from "lucide-react";
 // Sent by Martijn (e-mail 2026-12-06).
 import accessoiresIcon from "@/assets/page-icons/accessoires.png";
 import { PageIntro } from "@/components/layout/page-intro";
+import { IconTile } from "@/components/ui/icon-tile";
 import { ContactActions } from "@/components/contact/contact-actions";
 import { ACCESSORIES_PATH, accessories, accessoriesPageText, hasAccessories, localizeAccessory } from "@/lib/accessories";
 import { getI18n } from "@/lib/i18n-server";
@@ -46,13 +47,10 @@ export default async function AccessoriesPage() {
     <>
       <PageIntro
         crumbs={[{ name: text.title, href: ACCESSORIES_PATH }]}
-        eyebrow={t("Overig", "More")}
         title={text.title}
         intro={paragraphs.length ? paragraphs.map((p, i) => (i ? <span key={p} className="mt-3 block">{p}</span> : <span key={p}>{p}</span>)) : undefined}
         aside={
-          <div className="tone-light mx-auto grid size-40 place-items-center rounded-[var(--radius-panel)] bg-white p-4 shadow-[var(--shadow-lift)] sm:size-48 lg:size-56">
-            <Image src={accessoiresIcon} alt="" sizes="(min-width: 1024px) 14rem, 12rem" className="h-full w-full object-contain" />
-          </div>
+          <IconTile src={accessoiresIcon} />
         }
       >
         <ContactActions />
@@ -73,7 +71,7 @@ export default async function AccessoriesPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-3 sm:p-5">
                   <h2 className="font-semibold text-ink">{a.name}</h2>
-                  <p className="mt-1 font-semibold text-accent-strong">{a.price ?? t("Prijs op aanvraag", "Price on request")}</p>
+                  <p className="mt-1 text-title font-bold text-ink tabular-nums">{a.price ?? t("Prijs op aanvraag", "Price on request")}</p>
                   {a.description && <p className="mt-2 text-base leading-relaxed whitespace-pre-line text-muted">{a.description}</p>}
                   {href && (
                     <a
@@ -83,7 +81,7 @@ export default async function AccessoriesPage() {
                       className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-accent-strong hover:underline"
                     >
                       <MessageCircle className="size-4" aria-hidden />
-                      {t("Vraag via WhatsApp", "Ask via WhatsApp")}
+                      {t("WhatsApp ons", "WhatsApp us")}<span className="sr-only"> {t("over", "about")} {a.name}</span>
                     </a>
                   )}
                 </div>

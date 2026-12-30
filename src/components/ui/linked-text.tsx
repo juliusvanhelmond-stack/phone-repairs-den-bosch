@@ -1,9 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 import { site, whatsappHref } from "@/lib/site";
+import { tidy } from "@/lib/utils";
 
 /** Typed checkmarks (✔ ✓) in CMS text are shown in the house green instead of the text colour. */
 export function checkmarks(text: string): ReactNode {
-  return text.split(/([✔✓])/).map((part, i) =>
+  return tidy(text).split(/([✔✓])/).map((part, i) =>
     i % 2 ? (
       <span key={i} className="check-glyph">
         {part}

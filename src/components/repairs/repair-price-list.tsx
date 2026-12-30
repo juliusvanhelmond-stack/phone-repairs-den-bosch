@@ -172,7 +172,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               {quality && <span className="block text-sm text-muted">{quality.line ?? words}</span>}
               {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
             </span>
-            <span className={row.amount !== null ? "shrink-0 font-semibold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
+            <span className={row.amount !== null ? "shrink-0 text-title font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
               {row.amount !== null ? <RaisedEuro price={priceText(row, t, locale)} /> : priceText(row, t, locale)}
             </span>
           </li>

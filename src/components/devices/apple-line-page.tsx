@@ -56,7 +56,6 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
           { name: t("Reparaties", "Repairs"), href: "/reparaties" },
           { name: t(`${name} reparatie`, `${name} repair`), href: path },
         ]}
-        eyebrow={t("Kies je model", "Choose your model")}
         title={title}
         intro={
           <>

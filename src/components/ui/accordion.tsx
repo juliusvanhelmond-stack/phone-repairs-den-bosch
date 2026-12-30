@@ -47,7 +47,7 @@ export function AccordionContent({
       {...props}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className={cn("max-w-2xl pb-6 text-base leading-relaxed text-muted", className)}>{children}</div>
+        <div className={cn("max-w-read pb-6 text-base leading-relaxed text-muted", className)}>{children}</div>
       </div>
     </AccordionPrimitive.Content>
   );

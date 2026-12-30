@@ -42,24 +42,20 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
     <section className={cn(!light && "tone-grey", "relative isolate overflow-hidden py-10 lg:py-14")}>
       <div className="container-page">
         {withHeading && (
-          <Reveal>
-            <SectionHeading title={t("Een professionele reparatie, snel geregeld", "A professional repair, quickly arranged")} align="center" />
-          </Reveal>
+          <SectionHeading title={t("Zo werkt het: plannen, langskomen en meekijken", "How it works: book, drop by and watch")} align="center" />
         )}
         <ol className={cn("relative grid gap-10 md:grid-cols-3 md:gap-8", withHeading && "mt-14")}>
           <span
             className="absolute top-7 right-[16.66%] left-[16.66%] hidden h-px bg-[linear-gradient(to_right,transparent,var(--color-line-strong)_12%,var(--color-line-strong)_88%,transparent)] md:block"
             aria-hidden
           />
-          {steps.map((s, i) => (
+          {steps.map((s) => (
             <li key={s.n} className="relative text-center">
-              <Reveal delay={i * 0.1}>
-                <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-surface text-title font-semibold text-ink shadow-[var(--shadow-soft)] ring-1 ring-line">
-                  {s.n}
-                </span>
-                <StepHeading className="mt-7 text-title font-semibold text-ink">{s.title}</StepHeading>
-                <p className="mx-auto mt-3 max-w-xs leading-relaxed text-pretty text-muted">{s.body}</p>
-              </Reveal>
+              <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-surface text-title font-semibold text-ink shadow-[var(--shadow-soft)] ring-1 ring-line">
+                {s.n}
+              </span>
+              <StepHeading className="mt-7 text-title font-semibold text-ink">{s.title}</StepHeading>
+              <p className="mx-auto mt-3 max-w-xs leading-relaxed text-pretty text-muted">{s.body}</p>
             </li>
           ))}
         </ol>

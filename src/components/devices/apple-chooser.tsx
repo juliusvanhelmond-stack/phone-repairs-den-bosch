@@ -32,7 +32,6 @@ export async function AppleChooser() {
           { name: t("Reparaties", "Repairs"), href: "/reparaties" },
           { name, href: brandPath("apple") },
         ]}
-        eyebrow={t("Kies je toestel", "Choose your device")}
         title={t(`${name} reparatie`, `${name} repair`)}
         className="[&_.container-page]:pb-8 lg:[&_.container-page]:pb-10"
       >

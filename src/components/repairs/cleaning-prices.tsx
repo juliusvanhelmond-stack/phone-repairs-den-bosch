@@ -1,4 +1,5 @@
 import { Clock, Gamepad2, Laptop, Smartphone, Tablet, TabletSmartphone } from "lucide-react";
+import { tidy } from "@/lib/utils";
 
 const isMac = (l: string) => /macbook/i.test(l);
 const icon = (l: string) => (isMac(l) ? Laptop : /foldable/i.test(l) ? TabletSmartphone : /tablet/i.test(l) ? Tablet : /switch/i.test(l) ? Gamepad2 : Smartphone);
@@ -34,7 +35,7 @@ export function CleaningPrices({
                 <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
                   <Clock className="size-3.5 shrink-0" aria-hidden />
                   {/* shortcut: turnaround lives here and in lib/repair-duration.ts, change both. */}
-                  {turnaround ?? (isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days"))}
+                  {tidy(turnaround ?? (isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days")))}
                 </span>
               </span>
               <span className="shrink-0 text-title font-semibold text-ink tabular-nums">{r.price}</span>
@@ -42,8 +43,8 @@ export function CleaningPrices({
           );
         })}
       </ul>
-      <p className="mt-3 text-sm text-muted">
-        {footnote ?? t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays.")}
+      <p className="mt-3 max-w-read text-sm text-muted">
+        {tidy(footnote ?? t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays."))}
       </p>
     </div>
   );

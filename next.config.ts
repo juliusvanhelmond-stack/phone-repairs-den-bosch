@@ -106,8 +106,19 @@ const nextConfig: NextConfig = {
       ...["/images", "/wp-content/uploads"].map((dir) => ({ dir, ttl: "public, max-age=604800, stale-while-revalidate=86400" })),
     ].map(({ dir, ttl }) => ({ source: `${dir}/:path*`, headers: [{ key: "Cache-Control", value: ttl }] }));
     const security = [
-      // Only the directives that cannot break the third-party widgets (Trustindex, Maps, YouTube).
-      { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
+      // Scripts only from the site itself and the Google review widget (Trustindex); the pages are static, so inline scripts
+      // cannot carry a nonce. Maps, YouTube and Zoho are frames with their own rules. Dev and React's dev tools need eval.
+      {
+        key: "Content-Security-Policy",
+        value: [
+          `script-src 'self' 'unsafe-inline' https://cdn.trustindex.io${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+          "worker-src 'self' blob:",
+          "frame-ancestors 'self'",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "upgrade-insecure-requests",
+        ].join("; "),
+      },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

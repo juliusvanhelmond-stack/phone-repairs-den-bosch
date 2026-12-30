@@ -36,7 +36,6 @@ export default async function RepairsOverviewPage() {
     <>
       <PageIntro
         crumbs={[{ name: t("Reparaties", "Repairs"), href: "/reparaties" }]}
-        eyebrow={t("Reparaties", "Repairs")}
         title={t("Alle reparaties en toestellen", "All repairs and devices")}
         intro={t(
           "Kies je merk of het soort reparatie. Weet je precies welk model je hebt? Gebruik dan de toestelzoeker.",

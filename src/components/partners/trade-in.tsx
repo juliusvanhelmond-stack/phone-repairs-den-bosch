@@ -1,5 +1,4 @@
 import { ArrowUpRight, Recycle } from "lucide-react";
-import { Reveal } from "@/components/motion/reveal";
 import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
 
@@ -12,7 +11,6 @@ export async function TradeIn() {
   return (
     <section className="pb-10 lg:pb-14">
       <div className="container-page">
-        <Reveal>
           <div className="tone-grey grid gap-6 rounded-[var(--radius-panel)] p-7 sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-10">
             <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white">
               <Recycle className="size-7" aria-hidden />
@@ -36,7 +34,6 @@ export async function TradeIn() {
               <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </div>
-        </Reveal>
       </div>
     </section>
   );
