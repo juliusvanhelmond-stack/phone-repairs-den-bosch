@@ -11,7 +11,37 @@
   },
   "placeKind": "plaats",
   "focus": "",
-  "sections": [],
+  "sections": [
+    {
+      "heading": "Wanneer kies je voor data recovery?",
+      "intro": [
+        "Vaak kan ik je data zelf veiligstellen met een tijdelijke reparatie (vanaf €85) of een moederbordreparatie (vanaf €175). Lukt dat niet, of is je harde schijf, SSD, USB-stick of SD-kaart defect? Dan is data recovery door Stellar de volgende stap. Stellar herstelt data sinds 1993 en doet dat in een eigen lab in Utrecht."
+      ],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Data recovery kan vanaf €995. Is herstel technisch niet mogelijk, dan betaal je niets voor de data recovery.",
+        "Houd rekening met twee mogelijke extra kosten. Lukt het herstel niet en wil je je datadrager terug, dan rekent Stellar €29 ex btw (€35,09 incl. btw) voor het terugsturen. Is het fabriekszegel van je harde schijf verbroken, dan komt er €180 incl. btw bij."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Zo werkt het",
+      "intro": [],
+      "bullets": [],
+      "steps": [
+        "Je meldt je opdracht hieronder aan. Je toestel of datadrager wordt gratis bij je opgehaald, op werkdagen vóór 12 uur aangemeld nog dezelfde dag.",
+        "Stellar onderzoekt gratis welke data nog te redden is. Dat onderzoek is meestal de eerstvolgende werkdag na aankomst klaar.",
+        "Pas na jouw akkoord begint het herstel. Je krijgt je data terug op een nieuwe datadrager."
+      ],
+      "prices": [],
+      "body": [
+        "Tip: gebruik een defecte datadrager niet meer en maak hem niet zelf open. Zo blijft de kans op herstel het grootst."
+      ],
+      "image": {}
+    }
+  ],
   "unconfirmed": [],
   "legacyUrls": [
     "/data-recovery/"

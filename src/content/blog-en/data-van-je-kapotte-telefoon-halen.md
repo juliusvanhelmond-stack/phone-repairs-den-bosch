@@ -25,8 +25,9 @@ priceList:
     - name: Data recovery
       price: €995
       text: >-
-        Free diagnosis, and the device is collected at your home. The last
-        resort to get your data back. Turnaround is 1 day.
+        Free diagnosis, usually finished on the first working day after arrival.
+        The device is collected at your home. The last resort to get your data
+        back.
 ---
 ![](/images/blog/data-van-je-kapotte-telefoon-halen/header-en.png)
 

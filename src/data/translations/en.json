@@ -1589,7 +1589,33 @@
         "title": "Data recovery: your data back after data loss",
         "description": "Professional data recovery for phones, tablets, laptops and drives, carried out with care and confidentiality. No cure, no pay."
       },
-      "sections": [],
+      "sections": [
+        {
+          "heading": "When do you choose data recovery?",
+          "intro": [
+            "I can often secure your data myself with a temporary repair (from €85) or a motherboard repair (from €175). If that does not work, or if your hard drive, SSD, USB stick or SD card is faulty, data recovery by Stellar is the next step. Stellar has been recovering data since 1993 and does so in its own lab in Utrecht."
+          ],
+          "body": [
+            "Data recovery is possible from €995. If recovery is technically not possible, you pay nothing for the data recovery.",
+            "Two extra costs may apply. If recovery fails and you want your storage device back, Stellar charges €29 excl. VAT (€35.09 incl. VAT) to return it. If the factory seal of your hard drive is broken, €180 incl. VAT is added."
+          ],
+          "bullets": [],
+          "steps": []
+        },
+        {
+          "heading": "How it works",
+          "intro": [],
+          "body": [
+            "Tip: stop using a faulty storage device and do not open it yourself. That keeps the chance of recovery as high as possible."
+          ],
+          "bullets": [],
+          "steps": [
+            "You register your job below. Your device or drive is collected from you free of charge, on the same day if you register before 12:00 on a working day.",
+            "Stellar examines free of charge which data can still be saved. That examination is usually finished on the first working day after arrival.",
+            "The recovery only starts once you agree. You get your data back on a new storage device."
+          ]
+        }
+      ],
       "unconfirmed": []
     },
     "originele-onderdelen-phone-repairs": {
