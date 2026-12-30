@@ -35,7 +35,7 @@ export function ScreenComparison({ rows: [head, ...rows], label, button }: { row
                 {name}
               </th>
               {cells.map((text, i) => (
-                <td key={i} role="cell" className={cn(cell, "hyphens-auto break-words [hyphenate-limit-chars:10_4_4]")}>
+                <td key={i} role="cell" className={cell}>
                   {text}
                 </td>
               ))}

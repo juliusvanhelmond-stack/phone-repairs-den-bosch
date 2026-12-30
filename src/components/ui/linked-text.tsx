@@ -2,14 +2,11 @@ import { Fragment, type ReactNode } from "react";
 import { site, whatsappHref } from "@/lib/site";
 import { tidy } from "@/lib/utils";
 
-/**
- * Typed checkmarks (✔ ✓) in CMS text are shown in the house green instead of the text colour, and
- * "moederbordreparatie(s)" never breaks over two lines (Martijn, 2026-12-30).
- */
+/** Typed checkmarks (✔ ✓) in CMS text are shown in the house green instead of the text colour. */
 export function checkmarks(text: string): ReactNode {
-  return tidy(text).split(/([✔✓]|moederbordreparaties?)/i).map((part, i) =>
+  return tidy(text).split(/([✔✓])/).map((part, i) =>
     i % 2 ? (
-      <span key={i} className={part.length > 1 ? "whitespace-nowrap" : "check-glyph"}>
+      <span key={i} className="check-glyph">
         {part}
       </span>
     ) : (
@@ -17,12 +14,6 @@ export function checkmarks(text: string): ReactNode {
     ),
   );
 }
-
-/** The same for article HTML; the word inside a tag (alt text, address) is left alone. */
-export const checkmarksHtml = (html: string) =>
-  html
-    .replace(/[✔✓]/g, '<span class="check-glyph">$&</span>')
-    .replace(/moederbordreparaties?(?![^<]*>)/gi, '<span class="whitespace-nowrap">$&</span>');
 
 const LINK = "font-medium text-accent-strong underline underline-offset-4 hover:text-accent";
 
