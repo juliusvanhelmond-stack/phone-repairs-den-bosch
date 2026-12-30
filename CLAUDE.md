@@ -50,6 +50,8 @@ version differs from older training data — check `node_modules/next/dist/docs/
   - `scripts/content/web-images.ts` makes light blog pictures and 1200x630 share images during `npm run content` (generated, git-ignored).
   - FAQ answers are always in the HTML (closed with CSS), for search and AI engines.
 
+- Apple-like motion (Martijn, 2026-12-30, chose 1 and 3 of six proposals): the homepage hero is centred text plus search, then the shop's workbench photo that grows to the full width (`.hero-photo`; it replaced the framed photo with two cards and their CMS fields), and the "Waarom Phone Repairs" sentence lights up while reading (`.light-up` in `Trust`, all pages). CSS scroll-driven animation only: no library, no 3D, no scroll hijacking. A `view()` timeline needs `overflow-clip` on its ancestors; `overflow-hidden` silently stops it.
+
 - Client request 2026-12-22: on the site every part of a non-Apple device reads "… (origineel <merk> service pack, zoals <merk> vereist)" (Poco: "zoals Xiaomi vereist"). Added at display time (`servicePackLabel` in `src/lib/utils.ts`), so CMS labels need not type it; services (software, cleaning, board diagnosis) get none.
 
 ## Content-preservation rules (non-negotiable)

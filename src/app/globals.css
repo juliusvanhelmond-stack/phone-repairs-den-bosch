@@ -582,6 +582,63 @@ html[data-wa-nudged] .wa-nudge {
   }
 }
 
+/* Homepage photo grows from a rounded frame to the full width (Martijn, 2026-12-30). Only transform and radius, so
+   scrolling stays light; without support or with reduced motion it simply is full width. */
+@keyframes photo-grow {
+  from {
+    transform: scale(var(--grow-from));
+    border-radius: var(--radius-panel);
+  }
+}
+
+/* Sentence that lights up word by word. The gradient runs over the lines of an inline span as one strip, so the text
+   stays whole for screen readers and search engines. */
+@keyframes light-up {
+  from {
+    background-position-x: 100%;
+  }
+  to {
+    background-position-x: 0%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-photo {
+      --grow-from: 0.92;
+      view-timeline-name: --hero-photo;
+      @media (width >= 48rem) {
+        --grow-from: 0.84;
+      }
+      @media (width >= 64rem) {
+        --grow-from: 0.7;
+      }
+    }
+    .hero-photo > * {
+      transform-origin: top;
+      animation: photo-grow linear both;
+      animation-timeline: --hero-photo;
+      animation-range: entry 25% cover 50%;
+    }
+
+    .light-up {
+      view-timeline-name: --light-up;
+    }
+    .light-up span {
+      /* Unread text keeps 3:1 on the dark band. */
+      background: linear-gradient(90deg, #fff 47%, #7c807d 53%) 0 0 / 212% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: light-up linear both;
+      animation-timeline: --light-up;
+      animation-range: cover 20% cover 34%;
+    }
+    .light-up p span {
+      animation-range: cover 34% cover 56%;
+    }
+  }
+}
+
 /*
  * Dark theme. Unlayered, so it wins over the utility layer. Set on <html data-theme="dark">
  * by the inline script in the root layout (device setting, or the visitor's choice).
