@@ -8,13 +8,14 @@
  * - seo/*.json → seo-overrides.json: title/description per URL path.
  * - announcement.json → announcement.json: the announcement bar, or null when switched off.
  * - accessoires/*.json → accessories.json: articles the shop sells (client request 2026-12-02), as typed.
+ * - juridisch/*.md → legal.json: privacy statement and terms, with the headings for the table of contents.
  * - faq/*.json → faqs.json: the FAQ (client request 2026-10-27), answers split into paragraphs on
  *   blank lines. A question added in the CMS gets the FAQ page as its (owner-confirmed) source.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DEVICES_DIR, fromEntry, type DeviceEntry } from "./devices";
-import { ACCESSORIES_DIR, BLOG_DIR, BLOG_EN_DIR, FAQ_DIR, GENERATED_DIR, PAGES_DIR, SEO_DIR, readEntries } from "./files";
+import { ACCESSORIES_DIR, BLOG_DIR, BLOG_EN_DIR, FAQ_DIR, GENERATED_DIR, LEGAL_DIR, PAGES_DIR, SEO_DIR, readEntries } from "./files";
 import Markdoc from "@markdoc/markdoc";
 import yaml from "js-yaml";
 
@@ -254,6 +255,26 @@ const accessories = readEntries<Raw>(ROOT, ACCESSORIES_DIR)
   .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "nl"));
 
 mkdirSync(join(ROOT, GENERATED_DIR), { recursive: true });
+// Privacy statement and terms (src/content/juridisch): Dutch only, as the shop wrote them.
+const legal = Object.fromEntries(
+  readdirSync(join(ROOT, LEGAL_DIR)).map((f) => {
+    const match = readFileSync(join(ROOT, LEGAL_DIR, f), "utf8").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+    if (!match) throw new Error(`${LEGAL_DIR}/${f}: front matter missing`);
+    const front = yaml.load(match[1]) as Raw;
+    const headings: { id: string; text: string }[] = [];
+    const bodyHtml = Markdoc.renderers
+      .html(Markdoc.transform(Markdoc.parse(match[2])))
+      .replace(/^<article>|<\/article>$/g, "")
+      .replace(/<h2>(.*?)<\/h2>/g, (_m, text: string) => {
+        const id = `artikel-${headings.length + 1}`;
+        headings.push({ id, text });
+        return `<h2 id="${id}">${text}</h2>`;
+      });
+    return [f.slice(0, -3), { title: str(front.title), version: str(front.version), pdf: str(front.pdf), description: str(front.description), headings, bodyHtml }];
+  }),
+);
+
+writeFileSync(join(ROOT, GENERATED_DIR, "legal.json"), JSON.stringify(legal, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "accessories.json"), JSON.stringify(accessories, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "faqs.json"), JSON.stringify(faqs, null, 2) + "\n");
 writeFileSync(join(ROOT, GENERATED_DIR, "blog.json"), JSON.stringify(blogPosts, null, 2) + "\n");

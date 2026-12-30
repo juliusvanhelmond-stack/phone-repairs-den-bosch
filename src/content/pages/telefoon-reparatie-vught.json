@@ -4,15 +4,26 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Vught",
   "eyebrow": "Voor Vught",
-  "intro": "Telefoon in het water gevallen of koffie over je toetsenbord? Vanuit Vught is het ongeveer 15 tot 20 minuten rijden naar Phone Repairs aan de Ploossche Hof 13 in Den Bosch. Bij vocht telt elk uur.",
+  "intro": "iPhone repareren vanuit Vught? Het is ongeveer een kwartier rijden naar Phone Repairs aan de Ploossche Hof 13 in Den Bosch. Ook als je telefoon in het water is gevallen: bij vocht telt elk uur.",
   "seo": {
     "title": "Waterschade telefoon Vught | Phone Repairs",
     "description": "Waterschade aan je telefoon in Vught? Zet hem uit en kom op afspraak naar Phone Repairs in Den Bosch voor reiniging en onderzoek."
   },
   "place": "Vught",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Vughtenaren",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Voor een nieuw scherm of een nieuwe batterij hoef je vanuit Vught niet ver. De meeste reparaties zijn binnen 30 minuten klaar, dus je wacht er gewoon op en rijdt daarna weer terug. Je komt op afspraak en op een nieuw scherm krijg je 12 maanden garantie."
+      ],
+      "image": {}
+    },
     {
       "heading": "Eerst dit: zet je toestel uit",
       "intro": [],
@@ -42,7 +53,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Vught ligt tegen Den Bosch aan. Via de A2 is het ongeveer 10 kilometer. Met de trein reis je van station Vught naar 's-Hertogenbosch en stap je daar over op Arriva-lijn 6, die in onze straat stopt. Met de auto parkeer je gratis voor de deur."
+        "Vught ligt tegen Den Bosch aan. Via de A2 is het ongeveer 12 kilometer. Met de trein reis je van station Vught naar 's-Hertogenbosch en stap je daar over op Arriva-lijn 6, die in onze straat stopt. Met de auto parkeer je gratis voor de deur."
       ],
       "image": {}
     },

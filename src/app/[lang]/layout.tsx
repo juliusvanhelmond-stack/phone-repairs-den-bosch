@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Open_Sans } from "next/font/google";
-import { GeistMono } from "geist/font/mono";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { KiyohFloat } from "@/components/contact/kiyoh";
@@ -59,7 +58,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const t = translator(locale);
   return (
     // data-theme is set by ThemeScript before hydration, hence suppressHydrationWarning.
-    <html lang={locale} className={`${openSans.variable} ${GeistMono.variable} antialiased`} suppressHydrationWarning>
+    <html lang={locale} className={`${openSans.variable} antialiased`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

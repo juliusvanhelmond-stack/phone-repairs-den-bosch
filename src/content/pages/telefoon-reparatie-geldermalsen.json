@@ -4,15 +4,26 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Geldermalsen",
   "eyebrow": "Voor Geldermalsen",
-  "intro": "Woon je in Geldermalsen (gemeente West Betuwe) en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Geldermalsen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Geldermalsen (gemeente West Betuwe) en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Geldermalsen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
     "title": "Telefoon reparatie Geldermalsen | Phone Repairs Den Bosch",
     "description": "Telefoon kapot in Geldermalsen? Phone Repairs in Den Bosch, zo'n 30 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
   },
   "place": "Geldermalsen",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Geldermalsen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Is je iPhone kapot in Geldermalsen? Je kunt langskomen of hem aangetekend opsturen. Kom je zelf, dan is een nieuw scherm of een nieuwe batterij meestal binnen 30 minuten gedaan en rijd je daarna over de A2 weer terug."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],
@@ -31,7 +42,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Vanuit Geldermalsen rijd je via de A2 naar Den Bosch. Het is ongeveer 29 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 25 tot 30 minuten. Met de trein ga je vanaf station Geldermalsen met de Sprinter via Zaltbommel naar station 's-Hertogenbosch. Daar stap je over op Arriva-lijn 6, die in de straat van Phone Repairs stopt. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+        "Vanuit Geldermalsen rijd je via de A2 naar Den Bosch. Het is ongeveer 24 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 25 minuten. Met de trein ga je vanaf station Geldermalsen met de Sprinter via Zaltbommel naar station 's-Hertogenbosch. Daar stap je over op Arriva-lijn 6, die in de straat van Phone Repairs stopt. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
       ],
       "image": {}
     },

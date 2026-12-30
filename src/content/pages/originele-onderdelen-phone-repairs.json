@@ -13,16 +13,28 @@
   "focus": "",
   "sections": [
     {
-      "heading": "Wij gebruiken originele servicepack-onderdelen",
+      "heading": "Welk scherm past bij jou?",
       "intro": [
-        "Wij gebruiken originele servicepack-onderdelen, voor alle merken. Direct aan ons geleverd vanuit de fabrikant. Nieuw in de fabrieksverpakking, met de top kwaliteit die je van het betreffende merk mag verwachten.",
-        "Voor iPhone-schermreparaties kun je, afhankelijk van je model, kiezen uit drie schermkwaliteiten:"
+        "Voor iPhone-schermreparaties kun je, afhankelijk van je model, kiezen uit drie schermkwaliteiten."
       ],
       "bullets": [
-        "Apple Service Pack scherm: gloednieuwe, originele Apple-onderdelen die wij rechtstreeks bij Apple inkopen. Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten.",
-        "Origineel pulled scherm: originele Apple-onderdelen die wij zorgvuldig uit nieuwe iPhone's demonteren of inkopen bij gespecialiseerde demontagebedrijven. Zo krijg je een origineel Apple-onderdeel voor een veel scherpere prijs.",
-        "Premium Soft OLED scherm: een hoogwaardig, niet-origineel alternatief OLED-scherm."
+        "Kwaliteit | Origineel Apple service pack | Origineel Apple pulled | Premium Soft OLED",
+        "Wat is het? | Nieuw Apple-scherm uit de fabrieksverpakking | Apple-scherm uit een gedemonteerde iPhone | Hoogwaardig alternatief, niet van Apple",
+        "Dit staat er in je iPhone | Origineel | Gebruikt | Onbekend",
+        "Te kalibreren (vanaf iPhone 12) | Ja | Ja | Nee",
+        "Kies dit als je | een nieuw en origineel scherm wilt | origineel wilt voor minder geld | de laagste prijs wilt"
       ],
+      "steps": [],
+      "prices": [],
+      "body": [],
+      "image": {}
+    },
+    {
+      "heading": "Wij gebruiken originele servicepack-onderdelen",
+      "intro": [
+        "Wij gebruiken originele servicepack-onderdelen, voor alle merken. Direct aan ons geleverd vanuit de fabrikant. Nieuw in de fabrieksverpakking, met de top kwaliteit die je van het betreffende merk mag verwachten."
+      ],
+      "bullets": [],
       "steps": [],
       "prices": [],
       "body": [

@@ -4,15 +4,26 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Oss",
   "eyebrow": "Voor Oss",
-  "intro": "Scherm kapot in Oss? Phone Repairs zit aan de Ploossche Hof 13 in Den Bosch, ongeveer 20 kilometer via de A59. Je komt op afspraak, zodat je de rit niet voor niets maakt.",
+  "intro": "iPhone repareren vanuit Oss? Phone Repairs zit aan de Ploossche Hof 13 in Den Bosch, ongeveer 20 kilometer via de A59. Je komt op afspraak, zodat je de rit niet voor niets maakt.",
   "seo": {
     "title": "Telefoon scherm vervangen voor Oss | Phone Repairs",
     "description": "Scherm kapot in Oss? Kies uit Premium Soft OLED, origineel pulled of Apple Service Pack. Op afspraak in Den Bosch, meestal binnen 30 minuten."
   },
   "place": "Oss",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Oss",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Rijd je vanuit Oss naar ons toe, dan wil je in één keer klaar zijn. Noem bij je afspraak je model en wat er kapot is: scherm, batterij, oplaadpoort, camera of achterkant. De meeste reparaties zijn binnen 30 minuten klaar, dus je kunt erop wachten."
+      ],
+      "image": {}
+    },
     {
       "heading": "Drie soorten iPhone-schermen",
       "intro": [],

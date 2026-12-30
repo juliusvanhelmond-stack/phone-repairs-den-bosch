@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import { Link } from "@/components/i18n/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, Check } from "lucide-react";
-import { DeviceCard } from "@/components/devices/device-card";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { PageIntro } from "@/components/layout/page-intro";
-import { CleaningPrices } from "@/components/repairs/cleaning-prices";
-import { Outcomes } from "@/components/repairs/outcomes";
 import { ContentIcon } from "@/components/repairs/icon";
 import { ContactActions } from "@/components/contact/contact-actions";
+import { CustomerReviews } from "@/components/contact/kiyoh-reviews";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
+import { PriceTable } from "@/components/repairs/price-table";
 import { JsonLd } from "@/components/ui/json-ld";
-import { brandEntries, brands, faqs, getLandingPage, getRepair, localizeFaq, localizeLanding, localizeRepair, popularDevices, repairPath, repairs } from "@/lib/catalog";
+import { blogPath, brandEntries, brands, devicePath, faqs, getRepair, localizeBlog, localizeFaq, localizeRepair, repairPath, repairs } from "@/lib/catalog";
+import { WATER_PAGE } from "@/lib/moved-paths";
+import { postsAbout } from "@/lib/blog-repairs";
+import { exampleModel, popularPrices } from "@/lib/price-lines";
 import { localizePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -24,7 +26,8 @@ import { whatsappMessage } from "@/lib/site";
 export const instant = false;
 
 export function generateStaticParams() {
-  return repairs.map((r) => ({ repair: r.slug }));
+  // Water damage has its own page (MOVED).
+  return repairs.filter((r) => repairPath(r.slug) !== WATER_PAGE).map((r) => ({ repair: r.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/reparatie/[repair]">): Promise<Metadata> {
@@ -50,10 +53,6 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
   const found = getRepair((await params).repair);
   if (!found) notFound();
   const repair = localizeRepair(found, locale);
-  // Water damage: the cleaning prices come from the CMS info page, so the shop edits them in one place.
-  const water = repair.id === "waterschade";
-  const infoPage = water ? getLandingPage("/waterschade-reparatie-phone-repairs") : undefined;
-  const prices = infoPage ? localizeLanding(infoPage, locale).sections.flatMap((s) => s.prices ?? []) : [];
 
   // Apple as iPhone/iPad/MacBook, like every other brand list (client request, 2026-10-13).
   const relevantBrands = brandEntries().filter((e) =>
@@ -61,7 +60,13 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
       ? repair.categories.includes(e.categoryId)
       : brands.find((b) => b.id === e.brandId)?.categories.some((c) => repair.categories.includes(c)),
   );
-  const examples = popularDevices.filter((d) => repair.categories.includes(d.categoryId)).slice(0, 4);
+  // "Vanaf" prices per popular model, straight from the price lists.
+  const priced = popularPrices(repair.id, locale);
+  const models = priced.length >= 3 ? priced : [];
+  const example = models.find((m) => m.device === exampleModel(models.map((x) => x.device)));
+  const samsung = models.find((m) => m.device.brandId === "samsung");
+  const quick = repair.categories.includes("smartphone");
+  const posts = postsAbout(repair.id).map((post) => localizeBlog(post, locale));
   const scopedFaqs = faqs.filter((f) => f.repairIds.includes(repair.id));
   const faqItems = [...scopedFaqs, ...faqs.filter((f) => f.repairIds.length === 0)]
     .slice(0, 6)
@@ -76,15 +81,44 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
         ]}
         eyebrow={t("Reparatie", "Repair")}
         title={repair.name}
-        intro={repair.summary}
-        aside={
-          <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[var(--radius-panel)] bg-night">
+        intro={
+          <>
+            {repair.summary}
+            {example && samsung && (
+              <span className="mt-3 block">
+                {t(
+                  `${repair.name} bij Phone Repairs in Den Bosch kost bijvoorbeeld ${example.line.price} voor een ${example.device.name} en ${samsung.line.price} voor een ${samsung.device.name}, inclusief montage en 21% btw.`,
+                  `${repair.name} at Phone Repairs in Den Bosch costs, for example, ${example.line.price} for an ${example.device.name} and ${samsung.line.price} for a ${samsung.device.name}, including fitting and 21% VAT.`,
+                )}
+              </span>
+            )}
+          </>
+        }
+        aside={models.length > 0 ? (
+          <PriceTable
+            title={t(`${repair.name}: prijs per model`, `${repair.name}: price per model`)}
+            rows={models.map(({ device, line }) => ({
+              key: device.id,
+              name: device.name,
+              note: line.duration,
+              price: line.price,
+              href: `${devicePath(device)}#prijs-${repair.id}`,
+            }))}
+            footer={
+              <Link href="/#toestel-zoeken" className="inline-flex items-center gap-1.5 font-medium text-accent-strong hover:text-accent">
+                {t("Ander model? Zoek je toestel", "Another model? Find your device")}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            }
+          />
+        ) : (
+          <div className="relative grid aspect-[4/3] max-lg:hidden place-items-center overflow-hidden rounded-[var(--radius-panel)] bg-night">
             <div className="absolute size-64 rounded-full bg-accent/40 blur-[90px]" aria-hidden />
             <span className="relative grid size-28 place-items-center rounded-[2rem] bg-white/10 text-white ring-1 ring-white/20 backdrop-blur">
               <ContentIcon name={repair.icon} className="size-12" />
             </span>
           </div>
-        }
+        )}
       >
         <ContactActions message={whatsappMessage({ repair: repair.name, locale })} />
       </PageIntro>
@@ -108,14 +142,6 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
                 </div>
               </div>
             )}
-            {prices.length > 0 && (
-              <div className="pt-4">
-                <h2 className="text-title font-semibold text-ink">
-                  {t("Kosten chemische reiniging", "Chemical cleaning costs")}
-                </h2>
-                <CleaningPrices prices={prices} locale={locale} />
-              </div>
-            )}
             {repair.details.map((d) => (
               <div key={d.heading} className="pt-4">
                 <h2 className="text-title font-semibold text-ink">{d.heading}</h2>
@@ -124,9 +150,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
                     {p}
                   </p>
                 ))}
-                {d.body.some((p) => /drie uitkomsten|three possible outcomes/.test(p)) ? (
-                  <Outcomes items={d.bullets} />
-                ) : d.bullets.length > 0 && (
+                {d.bullets.length > 0 && (
                   <ul className="mt-4 space-y-2.5">
                     {d.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-3">
@@ -168,35 +192,33 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
         </div>
       </section>
 
-      {examples.length > 0 && (
+      <HowItWorks
+        lastStep={
+          // Only MacBooks have a keyboard to replace: 2 hours, not 30 minutes.
+          quick ? undefined : t("Ik repareer je toestel. Een reparatie aan een MacBook duurt meestal 2 uur.", "I repair your device. A MacBook repair usually takes 2 hours.")
+        }
+      />
+      <Faq items={faqItems} />
+      {posts.length > 0 && (
         <section className="border-t border-line py-10 lg:py-14">
           <div className="container-page">
-            <h2 className="text-title font-semibold text-ink">
-              {t(`${repair.name} voor populaire modellen`, `${repair.name} for popular models`)}
-            </h2>
-            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {examples.map((d) => (
-                <li key={d.id}>
-                  <DeviceCard device={d} />
+            <h2 className="text-title font-semibold text-ink">{t("Lees ook", "Read more")}</h2>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {posts.map((post) => (
+                <li key={post.id}>
+                  <Link href={blogPath(post.slug)} className="group block h-full rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line transition-shadow hover:shadow-[var(--shadow-lift)]">
+                    <span className="text-lg font-semibold tracking-tight text-ink group-hover:text-accent-strong">{post.title}</span>
+                    <span className="mt-2 block leading-relaxed text-muted">{post.excerpt}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
         </section>
       )}
-      <HowItWorks
-        lastStep={
-          water
-            ? t(
-                "Ik reinig je toestel chemisch. Een telefoon, tablet of Nintendo Switch is gemiddeld in 1-2 werkdagen klaar, een MacBook in 2 tot 4 werkdagen (uitgezonderd zon- en feestdagen).",
-                "I chemically clean your device. A phone, tablet or Nintendo Switch is ready in 1-2 working days on average, a MacBook in 2 to 4 working days (excluding Sundays and public holidays).",
-              )
-            : undefined
-        }
-      />
-      <Faq items={faqItems} />
+      <CustomerReviews />
       <div className="pt-10 lg:pt-14">
-        <FinalCta message={whatsappMessage({ repair: repair.name, locale })} />
+        <FinalCta message={whatsappMessage({ repair: repair.name, locale })} quick={quick} />
       </div>
       <JsonLd data={serviceJsonLd({ name: repair.name, path: localizePath(repairPath(repair.slug), locale), offers: [] })} />
     </>

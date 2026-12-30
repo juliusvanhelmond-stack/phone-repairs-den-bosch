@@ -22,6 +22,7 @@ import {
 
 import categoriesJson from "@/data/categories.json";
 import brandsJson from "@/data/brands.json";
+import { APPLE_PAGES, MOVED, OPPO_TEXT_PAGE } from "@/lib/moved-paths";
 import { SIM_HOLDER } from "@/lib/utils";
 import repairsJson from "@/data/repairs.json";
 // Devices and price lists: merged from the CMS files in src/content/toestellen by `npm run content`.
@@ -37,6 +38,7 @@ import blogJson from "@/data/generated/blog.json";
 import blogEnJson from "@/data/generated/blog-en.json";
 import enJson from "@/data/translations/en.json";
 import type { Locale } from "@/lib/i18n";
+import { isLegalPath } from "@/lib/legal-paths";
 
 // Data is validated once at module load, so a malformed record fails the build.
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
@@ -56,7 +58,10 @@ export const priceLists = z.array(priceListSchema).parse(priceListsJson);
 export const warranties = z.array(warrantyInfoSchema).parse(warrantyJson);
 export const faqs = z.array(faqItemSchema).parse(faqsJson);
 export const claims = z.array(claimSchema).parse(claimsJson);
-export const landingPages = z.array(landingPageSchema).parse(landingPagesJson);
+const allLandingPages = z.array(landingPageSchema).parse(landingPagesJson);
+export const landingPages = allLandingPages.filter((p) => !(p.path in MOVED));
+/** The shop's own text about OPPO, shown on the brand page. */
+export const oppoText = allLandingPages.find((p) => p.path === OPPO_TEXT_PAGE);
 export const blogPosts = z.array(blogArticleSchema).parse(blogJson);
 
 const brandById = new Map(brands.map((b) => [b.id, b]));
@@ -88,7 +93,7 @@ export function devicesForBrand(brandId: string, categoryId?: string): DeviceMod
 
 /**
  * Apple is shown per product line (client request): iPhone, iPad and MacBook are brands
- * to customers, "Apple" only distracts. URLs stay under /reparaties/apple.
+ * to customers, "Apple" only distracts. Each line has its own page (`APPLE_PAGES`); models stay under /reparaties/apple.
  */
 const APPLE_LINES: Record<string, string> = { smartphone: "iPhone", tablet: "iPad", laptop: "MacBook" };
 
@@ -114,7 +119,7 @@ export function brandEntries(categoryId?: string): BrandEntry[] {
         brandId: b.id,
         categoryId: c,
         label: APPLE_LINES[c] ?? b.name,
-        href: `${brandPath(b.id)}#${c}`,
+        href: linePath(b.id, c),
       }));
     });
   // Mixed lists follow the client's phone brand order (iPhone first); iPad and MacBook go last.
@@ -165,8 +170,11 @@ export function relatedDevices(device: DeviceModel, limit = 4): DeviceModel[] {
 export const popularDevices = sortDevices(devices.filter((d) => d.popular));
 
 export const devicePath = (d: Pick<DeviceModel, "brandId" | "slug">) => `/reparaties/${d.brandId}/${d.slug}`;
-export const brandPath = (brandId: string) => `/reparaties/${brandId}`;
-export const repairPath = (slug: string) => `/reparatie/${slug}`;
+const moved = (path: string) => MOVED[path] ?? path;
+export const brandPath = (brandId: string) => moved(`/reparaties/${brandId}`);
+/** The page with a device's own line: iPhone, iPad and MacBook apart, every other brand its brand page. */
+export const linePath = (brandId: string, categoryId: string) => (brandId === "apple" && APPLE_PAGES[categoryId]) || brandPath(brandId);
+export const repairPath = (slug: string) => moved(`/reparatie/${slug}`);
 
 export const generalWarranty = warranties.find((w) => w.id === "algemeen");
 
@@ -200,8 +208,13 @@ export type FinderChip = {
 
 const OUTER = "buiten";
 
+/** The price rows behind a chip. */
+export const chipRows = (deviceId: string, c: Pick<FinderChip, "repairId" | "include" | "exclude">) =>
+  priceRows(deviceId, c.repairId)
+    .filter((r) => (!c.include || new RegExp(c.include, "i").test(r.label)) && (!c.exclude || !new RegExp(c.exclude, "i").test(r.label)));
+
 /** Foldables (client request 2026-12-18): outer screen, inner screen, battery, charging port, back, then the rest, each with its own price. */
-function foldChips(d: DeviceModel): FinderChip[] | undefined {
+export function foldChips(d: DeviceModel): FinderChip[] | undefined {
   if (d.art !== "phone-foldable" && d.art !== "phone-flip") return;
   const specs: Omit<FinderChip, "from" | "multi" | "rows">[] = [
     { id: "buiten", repairId: "scherm-vervangen", include: OUTER },
@@ -212,8 +225,7 @@ function foldChips(d: DeviceModel): FinderChip[] | undefined {
     { id: "achterkant", repairId: "achterkant-vervangen", exclude: OUTER },
   ];
   return specs.flatMap((c) => {
-    const rows = priceRows(d.id, c.repairId)
-      .filter((r) => (!c.include || new RegExp(c.include, "i").test(r.label)) && (!c.exclude || !new RegExp(c.exclude, "i").test(r.label)));
+    const rows = chipRows(d.id, c);
     const amounts = rows.flatMap((r) => (r.amount === null ? [] : [r.amount]));
     return amounts.length ? [{ ...c, from: Math.min(...amounts), multi: new Set(amounts).size > 1, rows: rows.length }] : [];
   });
@@ -350,6 +362,7 @@ const englishBlogFull = z
       title: z.string(),
       excerpt: z.string(),
       bodyHtml: z.string(),
+      shareImage: z.string().optional(),
       seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
       priceList: z
         .object({
@@ -385,9 +398,10 @@ export const localizeBlog = (p: z.infer<typeof blogArticleSchema>, locale: Local
  */
 export function isDutchOnly(path: string): boolean {
   return (
+    isLegalPath(path) ||
     landingPages.some((p) => p.kind === "area" && p.path === path) ||
     blogPosts.some((p) => blogPath(p.slug) === path && !englishContent.blog[p.slug] && !hasEnglishBody(p.slug))
   );
 }
 /** Where the English URL of a Dutch-only page goes. */
-export const dutchOnlyEnglishTarget = (path: string) => (path.startsWith("/blog-post/") ? path : "/en/service-area");
+export const dutchOnlyEnglishTarget = (path: string) => (path.startsWith("/blog-post/") || isLegalPath(path) ? path : "/en/service-area");

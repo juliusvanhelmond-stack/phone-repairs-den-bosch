@@ -1,6 +1,7 @@
 import { CleaningPrices } from "@/components/repairs/cleaning-prices";
 import { WaterResistance } from "@/components/repairs/water-resistance";
 import { Outcomes } from "@/components/repairs/outcomes";
+import { ScreenComparison, comparisonRows } from "@/components/repairs/screen-comparison";
 import { motherboardBlock } from "@/components/repairs/motherboard";
 import { Link } from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
@@ -8,6 +9,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 import { DemoNote } from "@/components/devices/demo-note";
 import { DeviceCard } from "@/components/devices/device-card";
+import { ModelTiles } from "@/components/devices/model-tiles";
 import { FinalCta } from "@/components/home/final-cta";
 import { Location } from "@/components/home/location";
 import { Trust } from "@/components/home/trust";
@@ -21,7 +23,10 @@ import type { Crumb } from "@/components/ui/breadcrumbs";
 import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath } from "@/lib/catalog";
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
+import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
+import { brandPriceSentence } from "@/lib/price-lines";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
@@ -54,6 +59,9 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
   "zakelijke-reparatie": zakelijkeReparatieIcon,
 };
 
+/** Pages about devices or jobs that take longer than 30 minutes. */
+const SLOWER_PAGES = new Set(["nintendo-switch-reparatie", "waterschade-reparatie-phone-repairs", "moederbord-reparatie-den-bosch", "data-recovery"]);
+
 /** Crumbs per page kind (page already localized); area pages hang under /werkgebied, FAQ topics under the FAQ. */
 export function landingCrumbs(page: LandingPage, t: Translate): Crumb[] {
   const self = { name: page.title, href: page.path };
@@ -63,15 +71,11 @@ export function landingCrumbs(page: LandingPage, t: Translate): Crumb[] {
 }
 
 function focusDevices(page: LandingPage, t: Translate): { title: string; devices: DeviceModel[] } | null {
-  // The Nintendo Switch page lists the Switch models with their price lists (client request, 2026-10-16).
-  if (page.path === "/nintendo-switch-reparatie") {
-    return { title: t("Kies je Nintendo Switch", "Choose your Nintendo Switch"), devices: devicesForBrand("nintendo") };
-  }
   switch (page.focus) {
     case undefined:
       return null;
     case "iphone":
-      return { title: t("Populaire iPhones", "Popular iPhones"), devices: devicesForBrand("apple", "smartphone").slice(0, 8) };
+      return { title: t("Populaire iPhones", "Popular iPhones"), devices: devicesForBrand("apple", "smartphone").sort((a, b) => Number(!!b.popular) - Number(!!a.popular)).slice(0, 8) };
     case "ipad":
       return { title: "iPads", devices: devicesForBrand("apple", "tablet").slice(0, 8) };
     default:
@@ -101,6 +105,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
           `Hi Phone Repairs, I'm from ${page.place} and would like to make an appointment for my ${noun[1]}.`,
         )
       : t(`Hoi Phone Repairs, ik heb een vraag over: ${page.title.toLowerCase()}.`, `Hi Phone Repairs, I have a question about: ${page.title.toLowerCase()}.`);
+  const quick = !SLOWER_PAGES.has(page.id);
   const otherAreas = page.kind === "area" ? areasByPlace() : [];
   const imported = source.sources.some((s) => s.verification === "verified-source" && /WordPress export/.test(s.note ?? ""));
 
@@ -140,6 +145,19 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         </DemoNote>
       </PageIntro>
 
+      {/* The Switch page is the brand page too (2026-12-29): models and prices first, then the text. */}
+      {page.path === SWITCH_PAGE && (
+        <section id="modellen" className="pt-10 lg:pt-14">
+          <div className="container-page">
+            <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
+            <p className="mt-3 max-w-2xl text-muted">
+              {brandPriceSentence(devicesForBrand("nintendo"), "Nintendo Switch", locale)} {t("Een reparatie duurt meestal 2 uur.", "A repair usually takes 2 hours.")}
+            </p>
+            <ModelTiles devices={devicesForBrand("nintendo")} />
+          </div>
+        </section>
+      )}
+
       {page.sections.length > 0 && (
         <section className="py-10 lg:py-14">
           <div className="container-page grid gap-3 md:grid-cols-2">
@@ -147,7 +165,11 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
               <Reveal
                 key={s.heading}
                 delay={i * 0.04}
-                className={page.sections.length === 1 || s.image ? "md:col-span-2" : undefined}
+                className={cn(
+                  (page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2",
+                  // In the first screen: shown at once instead of fading in while the visitor already reads.
+                  i < 2 && "[animation:none]",
+                )}
               >
                 <SectionCard section={s} t={t} />
               </Reveal>
@@ -197,15 +219,18 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
                 </li>
               ))}
             </ul>
-            <Link href="/reparaties" className="mt-8 inline-flex items-center gap-2 font-medium text-accent-strong hover:text-accent">
-              {t("Alle toestellen", "All devices")}
+            <Link
+              href={page.focus === "iphone" ? APPLE_PAGES.smartphone : page.focus === "ipad" ? APPLE_PAGES.tablet : "/reparaties"}
+              className="mt-8 inline-flex items-center gap-2 font-medium text-accent-strong hover:text-accent"
+            >
+              {page.focus === "iphone" ? t("Alle iPhones en prijzen", "All iPhones and prices") : page.focus === "ipad" ? t("Alle iPads en prijzen", "All iPads and prices") : t("Alle toestellen", "All devices")}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
         </section>
       )}
 
-      <Trust />
+      <Trust quick={quick} />
       {page.kind === "area" && <Location />}
 
       {otherAreas.length > 0 && (
@@ -233,7 +258,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
       )}
 
       <div className={otherAreas.length ? "" : "pt-10 lg:pt-14"}>
-        <FinalCta message={message} />
+        <FinalCta message={message} quick={quick} />
       </div>
     </>
   );
@@ -260,7 +285,7 @@ const linkTerms = (text: string) =>
       )
     : checkmarks(text);
 
-function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
+export function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
   const after = section.image?.after && section.image.after <= section.intro.length ? section.image.after : undefined;
   const image = section.image && (
         <a href={section.image.src} target="_blank" rel="noopener" className={`mx-auto mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
@@ -277,8 +302,10 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
   // Alleen een korte tekst boven een afbeelding wordt gecentreerd; secties met lijsten of veel tekst blijven links.
   const center = !!section.image && section.intro.length < 2 && !section.body.length && !section.bullets.length && !section.steps.length;
   const mentionsTerms = [...section.intro, ...section.body, ...section.bullets, ...section.steps].some((x) => TERMS.test(x));
+  const comparison = comparisonRows(section.bullets);
   return (
-    <div className="h-full rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line lg:p-9">
+    // The id is the jump target of the screen block on the iPhone pages.
+    <div id={comparison ? "schermen-vergelijken" : undefined} className={`h-full rounded-[var(--radius-card)] bg-surface ring-1 ring-line lg:p-9 ${comparison ? "scroll-mt-24 p-5 sm:p-7" : "p-7"}`}>
       <h2 className={`text-title font-semibold text-ink ${center ? "text-center" : ""}`}>{section.heading}</h2>
       {section.intro.map((p, i) => (
         <Fragment key={p}>
@@ -301,6 +328,8 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
       )}
       {/waterdicht\?|waterproof/.test(section.heading) && section.bullets.length === 10 ? (
         <WaterResistance bullets={section.bullets} locale={t("nl", "en") as "nl" | "en"} />
+      ) : comparison ? (
+        <ScreenComparison rows={comparison} label={section.heading} button={t("Bekijk de prijs voor jouw iPhone", "See the price for your iPhone")} />
       ) : section.bullets.length > 0 && (
         <ul className="mt-5 space-y-2.5">
           {section.bullets.map((b) => {
@@ -324,8 +353,8 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
         <CleaningPrices
           prices={section.prices}
           locale={t("nl", "en") as "nl" | "en"}
-          turnaround={t("Reparatie 4-6 werkdagen", "Repair 4-6 working days")}
-          footnote={t("Doorlooptijd voor de meeste moederbordreparaties: 4-6 werkdagen. Weekenden en feestdagen niet meegeteld.", "Most motherboard repairs take 4-6 working days. Weekends and public holidays not included.")}
+          turnaround={t("Reparatie 3-5 werkdagen", "Repair 3-5 working days")}
+          footnote={t("Doorlooptijd voor de meeste moederbordreparaties: 3-5 werkdagen. Weekenden en feestdagen niet meegeteld.", "Most motherboard repairs take 3-5 working days. Weekends and public holidays not included.")}
         />
       ) : /chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
         <CleaningPrices prices={section.prices} locale={t("nl", "en") as "nl" | "en"} />
@@ -367,7 +396,7 @@ function SectionCard({ section, t }: { section: LandingSection; t: Translate }) 
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-1 font-medium text-accent-strong hover:underline"
         >
-          {t("Bekijk de algemene voorwaarden (PDF)", "View the terms and conditions (PDF, Dutch)")}
+          {t("Bekijk de algemene voorwaarden", "View the terms and conditions (Dutch)")}
           <ArrowUpRight className="size-4" aria-hidden />
         </a>
       )}

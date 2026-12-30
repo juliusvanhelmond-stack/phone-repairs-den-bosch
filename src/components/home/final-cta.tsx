@@ -8,18 +8,23 @@ export async function FinalCta({
   title,
   body,
   message,
+  quick = true,
 }: {
   title?: string;
   body?: string;
   /** Prefilled WhatsApp message. */
   message?: string;
+  /** "Within 30 minutes" holds for phones only: false for tablets, MacBooks, the Switch and longer jobs. */
+  quick?: boolean;
 }) {
   const { t } = await getI18n();
   title ??= t("Wil je je toestel laten repareren?", "Would you like to have your device repaired?");
-  body ??= t(
-    "Stuur ons een WhatsApp of bel voor een afspraak. De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt.",
-    "Send us a WhatsApp or call for an appointment. Most repairs are done within 30 minutes while you watch.",
-  );
+  body ??= quick
+    ? t(
+        "Stuur ons een WhatsApp of bel voor een afspraak. De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt.",
+        "Send us a WhatsApp or call for an appointment. Most repairs are done within 30 minutes while you watch.",
+      )
+    : t("Stuur ons een WhatsApp of bel voor een afspraak.", "Send us a WhatsApp or call for an appointment.");
   return (
     <section className="px-4 pb-10 sm:px-6 lg:px-8 lg:pb-14">
       <Reveal>

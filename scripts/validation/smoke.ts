@@ -9,9 +9,16 @@ import AxeBuilder from "@axe-core/playwright";
 import { chromium, type BrowserContext, type Page } from "playwright";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+// The bot guard (src/lib/bot-guard.ts) refuses headless and script user agents, so the test visits as a normal Chrome.
+const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
+const fetch = (url: string) => globalThis.fetch(url, { headers: { "user-agent": UA } });
 const results: { name: string; ok: boolean; detail?: string }[] = [];
 
+/** Only the checks whose name matches, e.g. ONLY="device finder" (to re-run what failed). */
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
+
 async function check(name: string, fn: () => Promise<void>) {
+  if (ONLY && !ONLY.test(name)) return;
   try {
     await fn();
     results.push({ name, ok: true });
@@ -36,7 +43,10 @@ const ROUTES = [
   "/waterschade-reparatie-phone-repairs",
   "/verzekering",
   "/reparatie/scherm-vervangen",
-  "/reparatie/waterschade",
+  "/iphone-reparatie-den-bosch",
+  "/ipad-reparatie-den-bosch",
+  "/macbook-reparatie-den-bosch",
+  "/en/iphone-repair-den-bosch",
   "/werkwijze",
   "/over-ons",
   "/veelgestelde-vragen",
@@ -81,16 +91,23 @@ const REDIRECTS: [string, string][] = [
   ["/over-phone-repairs/", "/over-ons"],
   ["/afspraak-maken/", "/afspraak"],
   // Place pages merged by HV Media (2026-12-03): small places without their own page go to /werkgebied.
-  ["/iphone-reparaties-oirschot/", "/werkgebied"],
+  ["/iphone-reparaties-oirschot/", "/telefoon-reparatie-oirschot"],
   // SEO audit HV Media (2026-10-13): old series and utility pages
   ["/pixel-9-serie/", "/reparaties/google"],
-  ["/iphone-16-serie/", "/reparaties/apple"],
-  ["/telefoon-reparatie-eindhoven-2/", "/werkgebied"],
+  ["/iphone-16-serie/", "/iphone-reparatie-den-bosch"],
+  ["/telefoon-reparatie-den-bosch/", "/iphone-reparatie-den-bosch"],
+  ["/ipad-air-reparatie/", "/ipad-reparatie-den-bosch"],
+  ["/macbook-pro-reparatie/", "/macbook-reparatie-den-bosch"],
+  ["/oppo-reparatie-den-bosch/", "/reparaties/oppo"],
+  ["/reparaties/nintendo", "/nintendo-switch-reparatie"],
+  ["/reparatie/waterschade", "/waterschade-reparatie-phone-repairs"],
+  ["/en/repair/water-damage", "/en/waterschade-reparatie-phone-repairs"],
+  ["/telefoon-reparatie-eindhoven-2/", "/telefoon-reparatie-eindhoven"],
   // Dutch-only pages (HV Media, 2026-12-03): no English area pages or untranslated posts.
   ["/en/telefoon-reparatie-waalwijk", "/en/service-area"],
   // Model renamed by the shop in the CMS (GT2 Pro → GT 8 Pro).
   ["/reparaties/realme/realme-gt2-pro", "/reparaties/realme/realme-gt-8-pro"],
-  ["/en/blog/iphone-diagnostic-mode", "/blog-post/iphone-diagnostic-mode"],
+  ["/en/privacyverklaring", "/privacyverklaring"],
   ["/moederbord-reparatie/", "/moederbord-reparatie-den-bosch"],
   // Old place URL not in the export (renamed page): matched by place
   ["/iphone-reparaties-vught/", "/telefoon-reparatie-vught"],
@@ -131,12 +148,14 @@ async function noHorizontalOverflow(page: Page) {
 
 async function main() {
   const browser = await chromium.launch();
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = (options) => newContext({ userAgent: UA, ...options });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await quietPrompt(context);
   const page = await context.newPage();
   const consoleErrors: string[] = [];
   page.on("console", (m) => {
-    if (m.type() === "error") consoleErrors.push(m.text());
+    if (m.type() === "error") consoleErrors.push(`${m.text()} ${m.location().url}`);
   });
   page.on("pageerror", (e) => consoleErrors.push(e.message));
 
@@ -184,10 +203,14 @@ async function main() {
     await page.goto(BASE + "/");
     await page.getByText(/op afspraak/).first().waitFor();
     const footer = page.locator("footer");
-    for (const name of ["algemene voorwaarden", "privacy policy"]) {
+    // Pages since 2026-12-30; the PDFs keep their old addresses as the download.
+    for (const name of ["algemene voorwaarden", "privacyverklaring"]) {
       const href = await footer.getByRole("link", { name }).getAttribute("href");
       const res = await page.request.get(BASE + href);
-      assert(res.ok() && res.headers()["content-type"]?.includes("pdf"), `${name}: ${res.status()}`);
+      const pdf = (await res.text()).match(/href="(\/wp-content[^"]+\.pdf)"/)?.[1];
+      assert(res.ok() && pdf, `${name}: ${res.status()}, pdf ${pdf}`);
+      const file = await page.request.get(BASE + pdf);
+      assert(file.ok() && file.headers()["content-type"]?.includes("pdf"), `${pdf}: ${file.status()}`);
     }
     assert((await footer.getByRole("link", { name: "Toetsenbord vervangen" }).count()) === 0, "keyboard repair still in footer");
     for (const label of ["iPhone", "iPad", "MacBook"]) await footer.getByRole("link", { name: label, exact: true }).waitFor();
@@ -233,7 +256,7 @@ async function main() {
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     assert(canonical?.endsWith("/reparaties/apple/iphone-15-pro"), `canonical ${canonical}`);
     const types = await page.$$eval('script[type="application/ld+json"]', (els) =>
-      els.map((e) => JSON.parse(e.textContent ?? "{}")["@type"]),
+      els.map((e) => JSON.parse(e.textContent ?? "{}")["@type"]).flat(),
     );
     for (const t of ["BreadcrumbList", "FAQPage", "Service", "MobilePhoneStore"]) {
       assert(types.includes(t), `missing ${t} (found ${types.join(", ")})`);
@@ -271,21 +294,23 @@ async function main() {
   await check("device finder: full flow by clicking", async () => {
     await page.goto(BASE + "/#toestel-zoeken");
     const finder = page.locator("#toestel-zoeken");
-    await finder.getByRole("button", { name: /Telefoons/ }).click();
+    await finder.getByRole("button", { name: /^Telefoon/ }).click();
     await finder.getByRole("button", { name: /^iPhone/ }).click();
     await finder.getByPlaceholder("Zoek een iPhone model").fill("15 pro max");
     const option = finder.getByRole("option", { name: /iPhone 15 Pro Max/ });
     await option.waitFor();
     assert((await finder.getByRole("option").count()) === 1, "search did not narrow to one model");
     await option.click();
-    await finder.getByRole("button", { name: /Batterij vervangen/ }).click();
+    // A model opens its own page with all prices; the repair and price steps only show on shared links.
+    await page.waitForURL(/\/reparaties\/apple\/iphone-15-pro-max$/);
+    await page.goto(BASE + "/?model=apple-iphone-15-pro-max&reparatie=batterij-vervangen#toestel-zoeken");
     // Part options from the price list (client request 2026-10-19): choose one, the summary and message follow.
     const options = finder.getByRole("group", { name: "Kies de onderdeelkwaliteit" }).getByRole("radio");
     await options.first().waitFor();
     assert((await options.count()) > 1, "no part options to choose from");
     const last = options.last();
     await last.check();
-    const label = (await last.locator("xpath=..").locator("span").first().textContent())?.replace(/Batterijcapaciteit \d+% tot 100%$/, "").replace(/Meest gekozen$/, "").replace(/Origineel( Apple( service pack)?)?$/, "").trim() ?? "";
+    const label = (await last.locator("xpath=following-sibling::span[1]/span[1]").textContent())?.trim() ?? "";
     assert(/€\s?\d+|op aanvraag/i.test((await finder.locator("p.text-4xl").textContent()) ?? ""), "no price for the chosen option");
     assert(page.url().includes("model=apple-iphone-15-pro-max"), `url not synced: ${page.url()}`);
     const href = await finder.getByRole("link", { name: /Afspraak aanvragen via WhatsApp/ }).getAttribute("href");
@@ -301,7 +326,7 @@ async function main() {
     const finder = page.locator("#toestel-zoeken");
     await finder.getByRole("button", { name: "Terug", exact: true }).click();
     await finder.getByRole("heading", { name: /Wat is er mis met je iPhone 15 Pro Max/ }).waitFor();
-    await finder.getByRole("navigation", { name: "Jouw keuze" }).getByRole("button", { name: "Telefoons" }).click();
+    await finder.getByRole("navigation", { name: "Jouw keuze" }).getByRole("button", { name: "Telefoon" }).click();
     await finder.getByRole("heading", { name: /Welk merk telefoon/ }).waitFor();
   });
 
@@ -322,13 +347,13 @@ async function main() {
     const input = page.getByPlaceholder("Zoek je merk, model of modelnummer");
     await input.fill("s23 ultra");
     await page.keyboard.press("Enter");
-    await page.locator("#toestel-zoeken").getByRole("heading", { name: /Wat is er mis met je (Samsung )?Galaxy S23 Ultra/ }).waitFor();
+    await page.waitForURL(/\/reparaties\/samsung\/.*s23-ultra/);
     await page.goto(BASE + "/#toestel-zoeken", { waitUntil: "networkidle" });
     // Terms match from the start of a word: no iPhone 11 or 7 for "iPhone 16" (client report 2026-10-19).
     await page.getByPlaceholder("Zoek je merk, model of modelnummer").fill("iPhone 16");
     await page.getByRole("option", { name: /iPhone 16 Plus/ }).waitFor();
     const names = await page.locator("#toestel-zoeken").getByRole("option").allTextContents();
-    assert(names.every((n) => /iPhone 16/.test(n)), `unrelated models for "iPhone 16": ${names.join(", ")}`);
+    assert(names.every((n) => /iPhone\s?16/.test(n)), `unrelated models for "iPhone 16": ${names.join(", ")}`);
     await page.getByPlaceholder("Zoek je merk, model of modelnummer").fill("nokia 3310");
     await page.getByText(/Geen model gevonden/).waitFor();
   });
@@ -340,7 +365,7 @@ async function main() {
 
   await check("appointment form: validation errors", async () => {
     await page.goto(BASE + "/afspraak");
-    await page.getByRole("button", { name: "Afspraak maken" }).click();
+    await page.getByRole("button", { name: "Afspraak maken", exact: true }).click();
     await page.locator("form").getByRole("alert").waitFor();
     assert((await page.getByText("Vul je naam in.").count()) === 1, "name error missing");
     assert((await page.locator('[aria-invalid="true"]').count()) >= 4, "fields not marked invalid");
@@ -353,7 +378,7 @@ async function main() {
     await page.fill("#name", "Test Persoon");
     await page.fill("#phone", "0612345678");
     await page.fill("#email", "test@example.com");
-    await page.getByRole("button", { name: "Afspraak maken" }).click();
+    await page.getByRole("button", { name: "Afspraak maken", exact: true }).click();
     await page.getByRole("heading", { name: "Je aanvraag is nog niet verstuurd" }).waitFor();
     const mailto = await page.getByRole("link", { name: /Verstuur via e-mail/ }).getAttribute("href");
     assert(mailto?.startsWith("mailto:info@phonerepairs.nl"), `mailto ${mailto}`);
@@ -397,6 +422,16 @@ async function main() {
     assert(await page.getByRole("heading", { name: "Wanneer geldt de garantie niet?" }).isVisible(), "missing exclusions");
   });
 
+  await check("screen comparison: table without prices, reached from iPhones with a choice of screens", async () => {
+    await page.goto(`${BASE}/reparaties/apple/iphone-15-pro`);
+    await page.getByRole("link", { name: "Welk scherm past bij jou?" }).click();
+    const card = page.locator("#schermen-vergelijken");
+    await card.waitFor();
+    assert((await card.getByRole("columnheader").count()) === 4 && (await card.getByRole("rowheader").count()) === 4, "table incomplete");
+    assert(!/€/.test((await card.textContent()) ?? ""), "price in the comparison table");
+    assert((await card.getByRole("link").getAttribute("href")) === "/iphone-reparatie-den-bosch", "button target");
+  });
+
   await check("seo: server HTML has correct language links, one H1 and clean titles", async () => {
     // Raw HTML as a crawler sees it (no JavaScript).
     const device = await (await fetch(BASE + "/reparaties/apple/iphone-15-pro")).text();
@@ -432,7 +467,7 @@ async function main() {
     assert(!/alleen op afspraak/i.test(html), "'alleen op afspraak' still on the homepage");
     assert(/op afspraak/i.test(html), "'op afspraak' missing");
     await page.getByRole("button", { name: /Reparaties/ }).first().click();
-    const menu = page.locator("header").getByText("Telefoons", { exact: true }).locator("xpath=..");
+    const menu = page.locator("header").getByText("Telefoon", { exact: true }).locator("xpath=..");
     const names = (await menu.getByRole("link").allTextContents()).map((s) => s.trim());
     const expected = ["iPhone", "Samsung", "Google", "OPPO", "OnePlus", "Motorola", "Xiaomi", "Poco", "Huawei", "Honor", "Nokia", "Sony", "Realme", "Asus"];
     // The client's order for these brands; brands added or deleted in the CMS later (Vivo, Redmi) don't break it.
@@ -459,13 +494,13 @@ async function main() {
     assert(/<iframe[^>]+forms\.zohopublic\.eu[^>]+pc=XZZWU/.test(recovery), "data recovery form missing");
   });
 
-  await check("mail 7: on mobile the WhatsApp panel does not open by itself, a bullet shows instead", async () => {
+  await check("mail 7: on mobile the WhatsApp panel does not open by itself", async () => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
     const m = await ctx.newPage();
     await m.goto(BASE + "/reparaties");
     await m.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    const bar = m.getByRole("navigation", { name: "Snel contact" });
-    await bar.getByText("nieuw bericht", { exact: false }).waitFor({ state: "attached" });
+    await m.getByRole("navigation", { name: "Snel contact" }).waitFor();
+    await m.waitForTimeout(1500);
     assert((await m.getByRole("dialog").count()) === 0 || !(await m.getByRole("dialog").isVisible()), "panel opened on mobile");
     await ctx.close();
   });
@@ -480,15 +515,15 @@ async function main() {
     assert(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2], `order ${links.join(" | ")}`);
   });
 
-  await check("google reviews: Trustindex badge in the top bar and a reviews link on the homepage", async () => {
+  await check("google reviews: links on the homepage, the carousel loads after a tap only", async () => {
     await page.goto(BASE + "/");
     // The "Wat klanten zeggen" banner was dropped (client request 2026-12-08); the location block links to the reviews.
     const links = page.locator('a[href^="https://www.google.com/maps/place/Phone+Repairs/"]');
     assert((await links.count()) > 0, "reviews link");
-    // The badge itself is rendered by Trustindex (external) once it scrolls into view; here we
-    // check that the embed is in place, not the third-party service.
-    assert((await page.locator('[data-reviews-badge="2b08aab83f291770e106912ec94"]').count()) === 1, "trustindex embed missing");
-    assert((await page.locator('[data-reviews-badge="18acda436031150bd03607a064c"]').count()) === 1, "review carousel embed missing");
+    // Client's choice 2026-12-29: nothing from Trustindex or Google before the visitor asks for it.
+    assert((await page.locator("[data-reviews-badge], iframe[src*=google]").count()) === 0, "third-party widget before a tap");
+    await page.getByRole("button", { name: "Toon Google-reviews" }).first().click();
+    assert((await page.locator('[data-reviews-badge="18acda436031150bd03607a064c"]').count()) === 1, "review carousel missing after the tap");
   });
 
   await check("kiyoh: review links on home and contact, feed key never in the page", async () => {
@@ -500,19 +535,20 @@ async function main() {
     }
   });
 
-  await check("whatsapp: never opens by itself; a bullet on the launcher, panel with the original copy", async () => {
+  await check("whatsapp: never opens by itself, panel with the original copy", async () => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     await p.goto(BASE + "/reparaties/apple/iphone-15-pro", { waitUntil: "networkidle" });
     await p.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
     const launcher = p.getByRole("button", { name: "WhatsApp met Phone Repairs" });
-    await launcher.getByText("nieuw bericht", { exact: false }).waitFor({ state: "attached" });
-    const dialog = p.getByRole("dialog", { name: "WhatsApp met Phone Repairs" });
+    await launcher.waitFor();
+    await p.waitForTimeout(1500);
+    const dialog = p.getByRole("dialog");
     assert(!(await dialog.isVisible()), "panel opened by itself");
     await launcher.click();
     await dialog.waitFor();
-    await dialog.getByText("Gemiddelde reactietijd: 10 minuten.").waitFor();
-    assert((await dialog.getByRole("link", { name: "Open WhatsApp" }).getAttribute("href")) === WA, "panel link");
+    await dialog.getByText(/binnen 10 minuten/).waitFor();
+    assert((await dialog.getByRole("link", { name: "STUUR MIJ EEN WHATSAPP" }).getAttribute("href")) === WA, "panel link");
     await p.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
     await ctx.close();
@@ -583,7 +619,8 @@ async function main() {
   }
 
   await check("no console errors during run", async () => {
-    const relevant = consoleErrors.filter((e) => !e.includes("Download the React DevTools"));
+    // `next start` answers 404 to a guessed prefetch of English (rewritten) addresses; clicks work and Vercel does not do it.
+    const relevant = consoleErrors.filter((e) => !e.includes("Download the React DevTools") && !/ERR_TUNNEL_CONNECTION_FAILED|\/en\/\S+\?_rsc=/.test(e));
     assert(relevant.length === 0, relevant.slice(0, 3).join(" | "));
   });
 

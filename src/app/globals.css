@@ -32,7 +32,7 @@
   --color-danger: #dc2626;
 
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: ui-monospace, monospace;
 
   --radius-card: 1.5rem;
   --radius-panel: 2rem;
@@ -190,6 +190,34 @@
     color: var(--color-accent-strong);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .article :is(th, td) {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+  .article td + td {
+    hyphens: auto;
+  }
+  /* Three columns on the narrowest phones: words may break anywhere, so the page never scrolls sideways. */
+  @media (width < 23rem) {
+    .article :is(th, td) {
+      font-size: 0.875rem;
+      overflow-wrap: anywhere;
+    }
+  }
+  .article th,
+  .article td:first-child {
+    color: var(--color-ink);
+    font-weight: 600;
   }
   .article > :first-child {
     margin-top: 0;
@@ -461,7 +489,7 @@
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry min(35%, 8rem);
     }
   }
 }

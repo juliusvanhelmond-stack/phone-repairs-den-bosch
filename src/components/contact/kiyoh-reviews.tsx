@@ -64,3 +64,17 @@ export async function KiyohReviews({ className }: { className?: string }) {
     </div>
   );
 }
+
+/** The reviews as a page section with its own heading; nothing at all when there are no reviews. */
+export async function CustomerReviews() {
+  if (!getKiyohSummary()?.reviews.length) return null;
+  const { t } = await getI18n();
+  return (
+    <section className="bg-mist py-10 lg:py-14">
+      <div className="container-page">
+        <h2 className="mb-6 text-title font-semibold text-ink">{t("Reviews van klanten", "Customer reviews")}</h2>
+        <KiyohReviews />
+      </div>
+    </section>
+  );
+}

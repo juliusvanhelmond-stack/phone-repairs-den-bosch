@@ -11,6 +11,8 @@ export const BLOG_DIR = "src/content/blog";
 // English versions of the blog posts (hand-translated markdown, same file name as the Dutch post).
 export const BLOG_EN_DIR = "src/content/blog-en";
 export const FAQ_DIR = "src/content/faq";
+/** Privacy statement and terms (markdown with front matter: title, version, pdf, description). */
+export const LEGAL_DIR = "src/content/juridisch";
 export const ACCESSORIES_DIR = "src/content/accessoires";
 export const GENERATED_DIR = "src/data/generated";
 

@@ -8,17 +8,6 @@ import { cn } from "@/lib/utils";
 import { MartijnAvatar, OpeningDot, isWhatsAppOnline } from "@/components/contact/martijn-avatar";
 import { TodayHours } from "@/components/contact/today-hours";
 
-/** Once dismissed or opened, the panel does not open by itself again in this session. */
-const SEEN_KEY = "pr-whatsapp-prompt";
-
-function markSeen() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // Storage blocked: the prompt may show again, which is harmless.
-  }
-}
-
 /**
  * Floating WhatsApp button with the chat prompt from the current site.
  * The panel never opens by itself and no notification bullet is shown (removed on client request 2026-12-16).
@@ -35,7 +24,6 @@ export function WhatsAppWidget() {
 
   const close = useCallback((restoreFocus: boolean) => {
     setOpen(false);
-    markSeen();
     // The launcher is hidden while the window is open: focus it once it is back.
     if (restoreFocus) requestAnimationFrame(() => launcherRef.current?.focus());
   }, []);
@@ -55,7 +43,6 @@ export function WhatsAppWidget() {
     const onClick = (e: MouseEvent) => {
       if (!(e.target instanceof Element) || !e.target.closest("[data-whatsapp-open]")) return;
       e.preventDefault();
-      markSeen();
       setOpen((v) => !v);
     };
     document.addEventListener("click", onClick);
@@ -180,13 +167,9 @@ if (!wa || !href) return null;
             </div>
           )}
           <p className="mt-3 mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
-            {t("Ik reageer meestal binnen 10 minuten.", "I usually reply within 10 minutes.")}
+            {t("Ik reageer meestal binnen 10 minuten", "I usually reply within 10 minutes")}
           </p>
-          <TodayHours onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]" />
-          <p className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
-            {t("Maak altijd een ", "Always make an ")}
-            <a href={site.phone.href} className="font-semibold text-accent-strong underline underline-offset-2">{t("afspraak", "appointment")}</a>.
-          </p>
+          <TodayHours period={false} onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]" />
         </div>
         <div className="px-4 pt-4 pb-3">
           <a
@@ -214,10 +197,9 @@ if (!wa || !href) return null;
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? t("WhatsApp-venster sluiten", "Close WhatsApp window") : wa.title}
+        aria-label={open ? t("WhatsApp-venster sluiten", "Close WhatsApp window") : `${t("Hulp nodig? Afspraak maken?", "Need help? Book an appointment?")} ${wa.title}`}
         onClick={() => {
           if (open) return close(false);
-          markSeen();
           setOpen(true);
           requestAnimationFrame(() => ctaRef.current?.focus());
         }}

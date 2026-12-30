@@ -4,15 +4,26 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Sint-Michielsgestel",
   "eyebrow": "Voor Sint-Michielsgestel",
-  "intro": "Woon je in Sint-Michielsgestel en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Sint-Michielsgestel. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Sint-Michielsgestel en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Sint-Michielsgestel. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
     "title": "Telefoon reparatie Sint-Michielsgestel | Phone Repairs Den Bosch",
     "description": "Telefoon kapot in Sint-Michielsgestel? Phone Repairs in Den Bosch, zo'n 15 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
   },
   "place": "Sint-Michielsgestel",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Sint-Michielsgestel",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Voor een iPhone uit Sint-Michielsgestel of Berlicum is de rit kort: ongeveer een kwartier. Scherm, batterij, oplaadpoort, camera en achterkant kunnen allemaal vervangen worden. Noem bij je afspraak je model, dan ligt de reparatie goed voorbereid klaar."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],

@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-kerkdriel",
+  "path": "/telefoon-reparatie-kerkdriel",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Kerkdriel",
+  "eyebrow": "Voor Kerkdriel",
+  "intro": "iPhone repareren vanuit Kerkdriel? Over de Maas ben je zo bij Phone Repairs aan de Ploossche Hof 13 in Den Bosch. Er is geen winkel in Kerkdriel. Je komt op afspraak langs.",
+  "seo": {
+    "title": "iPhone reparatie Kerkdriel | Phone Repairs",
+    "description": "iPhone repareren vanuit Kerkdriel? Scherm, batterij of waterschade, op afspraak bij Phone Repairs in Den Bosch."
+  },
+  "place": "Kerkdriel",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Kerkdriel en de Bommelerwaard",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Een nieuw scherm, een nieuwe batterij of een reparatie aan de oplaadpoort: je kijkt mee en de meeste reparaties zijn binnen 30 minuten klaar. Is je iPhone nat geworden, zet hem dan uit, laad hem niet op en bel 073 822 0013."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Van Kerkdriel naar Den Bosch",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Met de auto is het ongeveer 13 kilometer, buiten de spits rond de 15 minuten. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

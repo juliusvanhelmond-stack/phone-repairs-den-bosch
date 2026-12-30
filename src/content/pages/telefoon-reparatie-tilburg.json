@@ -1,0 +1,42 @@
+{
+  "id": "telefoon-reparatie-tilburg",
+  "path": "/telefoon-reparatie-tilburg",
+  "kind": "area",
+  "title": "iPhone en telefoon reparatie voor Tilburg",
+  "eyebrow": "Voor Tilburg",
+  "intro": "iPhone repareren vanuit Tilburg? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Tilburg. Je komt op afspraak, met de trein of de auto.",
+  "seo": {
+    "title": "iPhone reparatie Tilburg | Phone Repairs",
+    "description": "iPhone repareren vanuit Tilburg? Op afspraak bij Phone Repairs in Den Bosch. Ook moederbordreparatie en microsolderen."
+  },
+  "place": "Tilburg",
+  "placeKind": "plaats",
+  "focus": "iphone",
+  "sections": [
+    {
+      "heading": "iPhone reparatie voor Tilburg",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Kom je uit Tilburg voor een nieuw scherm of een nieuwe batterij, dan is het meestal binnen 30 minuten klaar. Ook als een ander defect lastiger is, zoals een iPhone die niet meer aangaat, kun je bij ons terecht voor onderzoek aan het moederbord."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Met de trein of de auto",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "De trein van Tilburg naar 's-Hertogenbosch brengt je in korte tijd in Den Bosch; neem daar Arriva-lijn 6, die in onze straat stopt. Met de auto rijd je via de N65 in ongeveer een half uur en parkeer je gratis."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": []
+}

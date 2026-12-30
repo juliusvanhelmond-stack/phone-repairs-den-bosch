@@ -53,4 +53,7 @@ src/data/generated/
 
 # device photos without their white background, made by scripts/content/cutout-photos.ts
 /public/images/toestellen/**/*.cut.webp
+# light and share versions of pictures, made by scripts/content/web-images.ts
+/public/**/*.share.jpg
+/public/**/*.w[0-9]*.webp
 /src/assets/devices/*-cut.webp

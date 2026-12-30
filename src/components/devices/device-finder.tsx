@@ -35,12 +35,12 @@ import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { qualityText } from "@/lib/quality-text";
 import { repairDuration } from "@/lib/repair-duration";
-import { translateLabel } from "@/lib/translate-label";
 import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn, formatEuro, isApple, priceRowNote, qualityOption } from "@/lib/utils";
 import { searchDevices, orderSeries } from "@/lib/model-search";
 import { DamageLinks } from "@/components/devices/damage-links";
 import { damageSearch } from "@/lib/damage-search";
+import { repairSearch, withoutHalfRepairWord } from "@/lib/repair-search";
 
 export type FinderCategory = { id: string; name: string; plural: string; description: string };
 export type FinderBrand = {
@@ -128,6 +128,8 @@ export function DeviceFinder({
   const [preferredOption, setPreferredOption] = useState<number | undefined>();
   const step = stepFor(sel);
   const stepIndex = STEPS.findIndex((s) => s.id === step);
+  // A model opens its own page, so visitors see three steps; the last two only show on old shared links (`?reparatie=`).
+  const steps = stepIndex < 3 ? STEPS.slice(0, 3) : STEPS;
   const headingRef = useRef<HTMLHeadingElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const [dirty, setDirty] = useState(false);
@@ -274,7 +276,7 @@ export function DeviceFinder({
       {/* Progress */}
       <div className="flex items-center justify-between gap-4 border-b border-white/80 bg-surface/50 px-5 py-4 sm:px-8">
         <ol className="hidden items-center gap-2 md:flex" aria-label={t("Stappen", "Steps")}>
-          {STEPS.map((s, i) => {
+          {steps.map((s, i) => {
             const done = i < stepIndex;
             const content = (
               <>
@@ -310,13 +312,13 @@ export function DeviceFinder({
                   {content}
                 </span>
               )}
-              {i < STEPS.length - 1 && <span className="h-px w-4 bg-line" aria-hidden />}
+              {i < steps.length - 1 && <span className="h-px w-4 bg-line" aria-hidden />}
             </li>
             );
           })}
         </ol>
         <p className="text-sm text-muted md:hidden">
-          {t("Stap", "Step")} {stepIndex + 1} {t("van", "of")} {STEPS.length} ·{" "}
+          {t("Stap", "Step")} {stepIndex + 1} {t("van", "of")} {steps.length} ·{" "}
           <span className="text-ink">{t(STEPS[stepIndex].label, STEPS[stepIndex].labelEn)}</span>
         </p>
         {step !== "category" && (
@@ -613,7 +615,10 @@ const REPAIR_HEADINGS: Record<string, { nl: string; en: string }> = {
   "batterij-vervangen": { nl: "Batterij vervangen", en: "Battery replacement" },
   "achterkant-vervangen": { nl: "Achterkant vervangen", en: "Back cover replacement" },
   "oplaadpoort-repareren": { nl: "Oplaadpoort vervangen", en: "Charging port replacement" },
+  "camera-repareren": { nl: "Camera vervangen", en: "Camera replacement" },
+  "toetsenbord-vervangen": { nl: "Toetsenbord vervangen", en: "Keyboard replacement" },
 };
+const repairHeading = (id: string) => REPAIR_HEADINGS[id] ?? { nl: "Overige reparaties", en: "Other repairs" };
 /** An iPhone's full midframe row replaces the back and the frame, its heading says so (client request 2026-12-25). */
 function frameHeading(row: PriceOption | undefined, device: FinderDevice) {
   return row && isApple(device) && /^volledig midframe/i.test(row.label)
@@ -676,10 +681,15 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
     [brands, devices],
   );
   const damage = useMemo(() => damageSearch(query), [query]);
-  const results = useMemo(
-    () => (dismissed ? null : query.trim() ? (damage.rest ? searchDevices(searchable, damage.rest) : []) : showLatest ? latest : null),
-    [searchable, query, damage, dismissed, showLatest, latest],
-  );
+  const wanted = useMemo(() => repairSearch(damage.rest), [damage]);
+  const results = useMemo(() => {
+    if (dismissed) return null;
+    if (!query.trim()) return showLatest ? latest : null;
+    if (!wanted.rest) return [];
+    const found = searchDevices(searchable, wanted.rest);
+    const start = found.length ? null : withoutHalfRepairWord(wanted.rest);
+    return start ? searchDevices(searchable, start) : found;
+  }, [searchable, query, wanted, dismissed, showLatest, latest]);
   const showList = !dropdown || results !== null;
   // A new query starts at the best match: the highlighted row (and so the scroll position) of the previous query
   // must not carry over, or the list opens halfway down and hides the first results.
@@ -713,7 +723,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
       mark={brandById.get(d.brandId)?.mark ?? null}
       markColor={BRAND_LOGO_COLORS[d.brandId]}
       markImage={BRAND_LOGO_IMAGES[d.brandId]}
-      onSelect={() => onSelect(d.id)}
+      focus={wanted.repairId}
+      onSelect={() => (wanted.repairId ? onSelectRepair(d.id, wanted.repairId) : onSelect(d.id))}
       onSelectRepair={(repairId, option) => onSelectRepair(d.id, repairId, option)}
     />
   );
@@ -724,6 +735,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
       value={active}
       onValueChange={setPicked}
       loop
+      // Enter on a button or link inside the search is for that button: the list would otherwise take it and open its own row.
+      onKeyDownCapture={(e) => { if (e.key === "Enter" && (e.target as Element).closest("button,a")) e.stopPropagation(); }}
       // Matching and order are ours (src/lib/model-search.ts): words in order, cheapest model first.
       shouldFilter={false}
       // Sized like the search on ntrepair.nl (client request 2026-12-13); dark in the dark theme (client request 2026-12-16).
@@ -776,6 +789,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
       {/* Always mounted so the input's aria-controls points at an existing list. */}
       <Command.List
           ref={listRef}
+          label={t("Zoekresultaten", "Search results")}
           hidden={!showList}
           className={cn(
             "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",
@@ -792,16 +806,34 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
             </div>
           )}
           {devices.length === 0 && <p className="px-4 py-6 text-center text-sm text-muted" role="status">{t("Toestellen laden…", "Loading devices…")}</p>}
-          {devices.length > 0 && <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
+          {devices.length > 0 && wanted.asked && !wanted.rest && (
+            <div className="px-6 py-8 text-center">
+              <p className="font-medium text-ink">{t("Welk toestel heb je?", "Which device do you have?")}</p>
+              <p className="mt-1 text-sm text-muted">
+                {t("Typ je model erbij, bijvoorbeeld “iPhone 15 scherm”. Dan zie je meteen de prijs.", "Add your model, for example “iPhone 15 screen”, and you see the price right away.")}
+              </p>
+              {wanted.repairId && (
+                <Button asChild size="sm" variant="secondary" className="mt-4">
+                  <Link href={`/reparatie/${wanted.repairId}`}>
+                    {t("Meer over", "More about")} {t(repairHeading(wanted.repairId).nl, repairHeading(wanted.repairId).en).toLowerCase()}
+                  </Link>
+                </Button>
+              )}
+            </div>
+          )}
+          {devices.length > 0 && !(wanted.asked && !wanted.rest) && <Command.Empty className="flex flex-col items-center px-6 py-10 text-center">
             <SearchX className="size-8 text-line-strong" aria-hidden />
             <p className="mt-3 font-medium text-ink">
-              {t("Geen model gevonden voor", "No model found for")} “{query}”
+              {t("Geen model gevonden voor", "No model found for")} “{wanted.rest || query}”
             </p>
             <p className="mt-1 max-w-sm text-sm text-muted">
               {t(
-                "Staat je toestel er niet tussen? Neem contact op, dan kijken we of een reparatie mogelijk is.",
-                "Device not listed? Get in touch and we'll check whether we can repair it.",
-              )}
+                "Staat je toestel er niet tussen? De kans is groot dat we je toch kunnen helpen.",
+                "Device not listed? There's a good chance we can still help you.",
+              )}{" "}
+              <Link href="/bijzondere-merken-reparatie" className="font-medium text-accent-strong underline underline-offset-4 hover:text-accent">
+                {t("Bekijk bijzondere merken", "See other brands")}
+              </Link>
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {contact.whatsappNumber && (
@@ -835,7 +867,10 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               <>
                 {/* "Tik op je model · 4 modellen", as on telefoonmaken.nl (client request 2026-12-07). */}
                 <div className="flex items-center justify-between gap-3 border-b border-[#eee] px-4 py-3 text-sm text-muted dark:border-line">
-                  <span>{t("Tik op je model", "Tap your model")}</span>
+                  <span>
+                    {t("Tik op je model", "Tap your model")}
+                    {wanted.repairId && ` · ${t(repairHeading(wanted.repairId).nl, repairHeading(wanted.repairId).en)}`}
+                  </span>
                   <span className="font-medium text-ink tabular-nums" aria-live="polite">
                     {results.length === 1 ? t("1 model", "1 model") : t(`${results.length} modellen`, `${results.length} models`)}
                   </span>
@@ -869,6 +904,7 @@ function ModelRow({
   mark,
   markColor,
   markImage,
+  focus,
   onSelect,
   onSelectRepair,
 }: {
@@ -881,17 +917,27 @@ function ModelRow({
   markColor?: string;
   /** Logo image that replaces the vector mark. */
   markImage?: { src: string; className: string };
+  /** Repair typed in the search ("scherm"): its price comes first and stands out. */
+  focus?: string;
   onSelect: () => void;
   onSelectRepair: (repairId: string, option?: number) => void;
 }) {
   const { t } = useI18n();
   const base = [...QUICK_REPAIRS, ...(d.brandId !== "apple" || d.categoryId === "smartphone" ? [CHARGING_PORT] : []), BACK_COVER];
   // Foldables: outer screen, inner screen, battery, back (client request 2026-12-18); the rest as before.
-  const quick: { id: string; nl: string; en: string; chip?: FinderChip; multi: boolean }[] = d.chips
+  const usual: { id: string; nl: string; en: string; chip?: FinderChip; multi: boolean }[] = d.chips
     ? d.chips
         .filter((c) => c.id !== "oplaadpoort" || base.includes(CHARGING_PORT))
         .map((c) => ({ id: c.repairId, ...FOLD_LABELS(d)[c.id], chip: c, multi: c.multi }))
     : base.filter((r) => d.prices[r.id]).map((r) => ({ ...r, multi: !!d.multi[r.id] }));
+  const asked = usual.filter((r) => r.id === focus);
+  if (focus && !asked.length && d.prices[focus]) {
+    const { nl, en } = repairHeading(focus);
+    asked.push({ id: focus, nl: nl.replace(/ (vervangen|reparaties)$/, ""), en: en.replace(/ (replacement|repairs)$/, ""), multi: !!d.multi[focus] });
+  }
+  const quick = [...asked, ...usual.filter((r) => r.id !== focus)];
+  // The repair asked for is on the list without an amount: say so instead of leaving it out.
+  const onRequest = focus && !d.prices[focus] && d.options[focus] ? repairHeading(focus) : null;
   // "+N" for the other repairs, as on gefixt.nl (client mail 2026-12-08): their price rows (at least one each).
   const shown = new Set<string>(base.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
@@ -937,12 +983,21 @@ function ModelRow({
           </span>
         </span>
       </Command.Item>
-      {quick.length > 0 && (
+      {(quick.length > 0 || onRequest) && (
         // Siblings of the option, not inside it: buttons nested in an option are not allowed (a11y).
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 px-3">
           {/* "Scherm vanaf €…" in the client's words (mail 2026-12-07): each price is the lowest of that repair. */}
           {/* One bold "Vanaf" in front of every row, in both searches (client choice 2026-12-20; before: per chip when a price is fixed). */}
-          <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>
+          {onRequest && focus && (
+            <button
+              type="button"
+              onClick={() => onSelectRepair(focus)}
+              className="h-6 rounded-md bg-accent px-2.5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {t(`${onRequest.nl.replace(/ (vervangen|reparaties)$/, "")}: prijs op aanvraag`, `${onRequest.en.replace(/ (replacement|repairs)$/, "")}: price on request`)}
+            </button>
+          )}
+          {quick.length > 0 && <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>}
           {quick.map((r) => {
             // One price row: nothing to choose, the chip goes straight to that repair on the model page (client request 2026-12-22).
             const single = (r.chip?.rows ?? d.options[r.id]) === 1;
@@ -959,6 +1014,7 @@ function ModelRow({
               }
               label={t(r.nl, r.en)}
               single={single}
+              strong={r.id === focus}
               ariaLabel={t(
                 `${r.nl} ${name}: ${r.multi ? "vanaf " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, ${single ? "bekijk de reparatie" : "bekijk de kwaliteiten"}`,
                 `${r.en} ${name}: ${r.multi ? "from " : ""}${formatEuro(r.chip?.from ?? d.prices[r.id])}, ${single ? "view the repair" : "see the part qualities"}`,
@@ -1039,6 +1095,7 @@ function QualityPicker({
   label,
   ariaLabel,
   single,
+  strong,
   onPick,
 }: {
   device: FinderDevice;
@@ -1051,6 +1108,8 @@ function QualityPicker({
   ariaLabel: string;
   /** Only one price row: the trigger picks it at once, without the menu. */
   single: boolean;
+  /** The repair the visitor searched for. */
+  strong?: boolean;
   onPick: (option: number) => void;
 }) {
   const { locale, t } = useI18n();
@@ -1119,7 +1178,10 @@ function QualityPicker({
       <Popover.Trigger
         aria-label={ariaLabel}
         {...(single && { "aria-haspopup": undefined, "aria-expanded": undefined })}
-        className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white"
+        className={cn(
+          "h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white",
+          strong && "bg-accent text-white dark:bg-accent dark:text-white [&>span]:text-white dark:[&>span]:text-white",
+        )}
       >
         {label} <span className="font-bold text-accent dark:text-accent-light">
           <RaisedEuro price={formatEuro(chip?.from ?? device.prices[repairId], locale)} />

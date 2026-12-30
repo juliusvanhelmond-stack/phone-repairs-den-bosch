@@ -18,7 +18,7 @@ const RULES: [RegExp, string][] = [
     "macbook onderhoudsbeurt [(]interne reiniging & stofverwijdering, koelpasta vervangen, ventilator- & batterijcontrole, scherm- & behuizingsreiniging[)]",
     "MacBook service (internal cleaning & dust removal, thermal paste replaced, fan & battery check, screen & housing cleaning)",
   ),
-  rule("melding toestel is te warm/heet oplossen [(]moederbord reparatie, doorlooptijd meestal 4-6 werkdagen[)]", "Fix 'device too hot' warning (motherboard repair, usually 4-6 working days)"),
+  rule("melding toestel is te warm/heet oplossen [(]moederbord reparatie, doorlooptijd meestal 3-5 werkdagen[)]", "Fix 'device too hot' warning (motherboard repair, usually 3-5 working days)"),
   rule("gesprekspartner hoort mij niet", "Caller can't hear me"),
   rule("ik hoor mijn gesprekspartner niet", "I can't hear the caller"),
   rule("siri werkt niet", "Siri not working"),

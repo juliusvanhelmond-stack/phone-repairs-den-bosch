@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useId } from "react";
 import { useAreaPaths, useI18n } from "@/components/i18n/locale-provider";
 import { localizePath, parsePublicPath } from "@/lib/i18n";
+import { isLegalPath } from "@/lib/legal-paths";
 import { cn } from "@/lib/utils";
 
 // The squircle is drawn in the SVG itself: the corner-shape polyfill left the flags blank in Safari.
@@ -49,7 +50,9 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
   const { nlPath } = parsePublicPath(pathname);
   // Area pages are Dutch only: link straight to where the English URL would redirect (no 301 in between).
   const toServiceArea = useAreaPaths().includes(nlPath) && target === "en";
-  const href = localizePath(toServiceArea ? "/werkgebied" : nlPath, target);
+  // The terms and privacy statement are Dutch only too.
+  const toHome = target === "en" && isLegalPath(nlPath);
+  const href = localizePath(toServiceArea ? "/werkgebied" : toHome ? "/" : nlPath, target);
   const chip = "inline-flex h-8 flex-1 items-center justify-center gap-2 rounded-full px-2 text-sm font-medium md:h-9 md:px-3";
   const current = (
     <span aria-current="true" className={cn(chip, "text-ink ring-1 ring-line max-sm:hidden")}>
@@ -63,7 +66,7 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
       hrefLang={target}
       lang={target}
       onClick={onNavigate}
-      aria-label={target === "en" ? "English version of this page" : "Nederlandse versie van deze pagina"}
+      aria-label={target === "en" ? "EN, English version of this page" : "NL, Nederlandse versie van deze pagina"}
       className={cn(chip, "text-ink-soft transition-colors hover:bg-mist hover:text-ink")}
     >
       <Flag code={target} />

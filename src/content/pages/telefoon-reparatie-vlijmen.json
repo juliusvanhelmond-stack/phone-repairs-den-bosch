@@ -4,15 +4,26 @@
   "kind": "area",
   "title": "Telefoon reparatie voor Vlijmen",
   "eyebrow": "Voor Vlijmen",
-  "intro": "Woon je in Vlijmen (gemeente Heusden) en is je telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Vlijmen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
+  "intro": "Woon je in Vlijmen (gemeente Heusden) en is je iPhone, andere telefoon, tablet of MacBook kapot? Phone Repairs repareert hem in Den Bosch, aan de Ploossche Hof 13. Er is geen winkel in Vlijmen. Je komt op afspraak langs of je stuurt je toestel op. Je kijkt mee tijdens de reparatie en de meeste reparaties zijn binnen een half uurtje klaar.",
   "seo": {
     "title": "Telefoon reparatie Vlijmen | Phone Repairs Den Bosch",
     "description": "Telefoon kapot in Vlijmen? Phone Repairs in Den Bosch, zo'n 15 minuten rijden, repareert op afspraak terwijl je meekijkt. Opsturen kan ook."
   },
   "place": "Vlijmen",
   "placeKind": "plaats",
-  "focus": "telefoon",
+  "focus": "iphone",
   "sections": [
+    {
+      "heading": "iPhone reparatie voor Vlijmen",
+      "intro": [],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Vanuit Vlijmen of Haarsteeg ben je over de A59 snel bij ons. Gebarsten scherm of een batterij die het niet meer volhoudt: maak een afspraak en wacht er meestal gewoon op."
+      ],
+      "image": {}
+    },
     {
       "heading": "Welke reparaties doet Phone Repairs?",
       "intro": [],
@@ -31,7 +42,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Vanuit Vlijmen rijd je via de A59 naar Den Bosch. Het is ongeveer 10 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 15 minuten. Met het openbaar vervoer reis je via station 's-Hertogenbosch. Daar stap je over op Arriva-lijn 6, die in de straat van Phone Repairs stopt. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
+        "Vanuit Vlijmen rijd je via de A59 naar Den Bosch. Het is ongeveer 10 kilometer naar de Ploossche Hof, met de auto buiten de spits zo'n 10 minuten. Met het openbaar vervoer reis je via station 's-Hertogenbosch. Daar stap je over op Arriva-lijn 6, die in de straat van Phone Repairs stopt. Je parkeert gratis voor de deur en er zijn laadpalen voor elektrische auto's."
       ],
       "image": {}
     },

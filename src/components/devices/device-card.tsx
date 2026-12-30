@@ -3,7 +3,12 @@ import { ArrowRight } from "lucide-react";
 import { DevicePhoto } from "@/components/devices/device-photo";
 import { devicePath, getBrand } from "@/lib/catalog";
 import type { DeviceModel } from "@/types/content";
+import type { Locale } from "@/lib/i18n";
+import { priceLines } from "@/lib/price-lines";
 import { cn } from "@/lib/utils";
+
+/** Only what the photo needs crosses to the browser: long model lists stay light. */
+const photoOf = ({ brandId, name, art, photo }: DeviceModel) => ({ brandId, name, art, photo });
 
 /** `compact`: denser cards for long model lists (brand pages), so a visitor finds a model faster (2026-10-15). */
 export function DeviceCard({ device, compact, className }: { device: DeviceModel; compact?: boolean; className?: string }) {
@@ -19,7 +24,7 @@ export function DeviceCard({ device, compact, className }: { device: DeviceModel
     >
       <div className={cn("relative flex items-center justify-center tone-light photo-stage overflow-hidden border-b border-line", compact ? "h-20 px-3 py-2 sm:h-28 lg:h-32" : "h-44 px-5 py-3")}>
         <DevicePhoto
-          device={device}
+          device={photoOf(device)}
           decorative
           sizes={compact ? "(min-width: 1280px) 12rem, (min-width: 768px) 22vw, 45vw" : "(min-width: 1024px) 18rem, (min-width: 768px) 30vw, 45vw"}
           className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -46,9 +51,11 @@ export function DeviceCard({ device, compact, className }: { device: DeviceModel
  * Small tile for long model lists (brand pages): photo and name only, many per row, so a visitor
  * finds a model at a glance (client request 2026-10-16, after the grid of thephonelab.nl).
  */
-export function DeviceTile({ device, className }: { device: DeviceModel; className?: string }) {
+export function DeviceTile({ device, locale, className }: { device: DeviceModel; locale: Locale; className?: string }) {
   const wide = device.art === "laptop" || device.art === "console";
   const medium = device.art.startsWith("tablet") || device.art === "phone-foldable";
+  // The screen, or both screens of a foldable; without a screen price the first repair that has one (2026-12-29).
+  const prices = priceLines(device, locale).filter((l, i) => i === 0 || l.repairId === "scherm-vervangen");
   return (
     <Link
       href={devicePath(device)}
@@ -56,7 +63,7 @@ export function DeviceTile({ device, className }: { device: DeviceModel; classNa
     >
       <span className="tone-light photo-stage flex h-20 w-full items-center justify-center overflow-hidden rounded-xl sm:h-24">
         <DevicePhoto
-          device={device}
+          device={photoOf(device)}
           decorative
           sizes="(min-width: 1024px) 8rem, (min-width: 640px) 16vw, 30vw"
           className="transition-transform duration-500 ease-out group-hover:scale-[1.05]"
@@ -64,6 +71,15 @@ export function DeviceTile({ device, className }: { device: DeviceModel; classNa
         />
       </span>
       <span className="text-[0.8125rem] leading-snug font-medium text-ink group-hover:text-accent-strong sm:text-sm">{device.name}</span>
+      {prices.length > 0 && (
+        <span className="mt-auto text-xs leading-snug text-muted tabular-nums">
+          {prices.map((l) => (
+            <span key={l.short} className="block">
+              {l.short} <span className="whitespace-nowrap">{l.price}</span>
+            </span>
+          ))}
+        </span>
+      )}
     </Link>
   );
 }
