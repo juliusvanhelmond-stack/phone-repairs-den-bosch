@@ -6,9 +6,8 @@ import { CustomerReviews } from "@/components/contact/kiyoh-reviews";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
-import { PriceTable } from "@/components/repairs/price-table";
 import { JsonLd } from "@/components/ui/json-ld";
-import { brandLabel, devicesForBrand, linePath, localizeRepair, repairPath, repairs } from "@/lib/catalog";
+import { brandLabel, devicesForBrand, linePath } from "@/lib/catalog";
 import { localizePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { brandFromPrice, brandPriceSentence, brandQuestions, euro } from "@/lib/price-lines";
@@ -42,13 +41,6 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
   const phone = categoryId === "smartphone";
   const title = t(`${name} reparatie Den Bosch`, `${name} repair Den Bosch`);
   const message = whatsappMessage({ device: name, locale });
-  const prices = repairs
-    .filter((r) => r.categories.includes(categoryId) && r.id !== "overige-reparaties" && r.id !== "waterschade")
-    .flatMap((r) => {
-      const from = brandFromPrice(devices, r.id);
-      if (from === undefined) return [];
-      return [{ key: r.id, name: localizeRepair(r, locale).name, price: `${t("vanaf", "from")} ${euro(from, locale)}`, href: phone ? repairPath(r.slug) : `${path}#modellen` }];
-    });
   return (
     <>
       <PageIntro
@@ -65,13 +57,6 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
               : t("De meeste reparaties duren 2 uur, op afspraak.", "Most repairs take 2 hours, by appointment.")}{" "}
             {t("Kies hieronder je model voor alle prijzen.", "Choose your model below for all prices.")}
           </>
-        }
-        aside={
-          <PriceTable
-            title={t(`${name} reparatie: prijzen`, `${name} repair: prices`)}
-            rows={prices}
-            footer={t("Inclusief montage en 21% btw. De exacte prijs staat bij je model.", "Including fitting and 21% VAT. The exact price is on your model's page.")}
-          />
         }
       >
         <CompactDeviceSearch
