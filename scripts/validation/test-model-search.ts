@@ -4,6 +4,7 @@
  */
 import { fixSpelling, orderSeries, searchDevices, type SearchableDevice } from "../../src/lib/model-search";
 import { qualityText } from "../../src/lib/quality-text";
+import { plainLabel } from "../content/devices";
 import { priceRowNote, qualityOption } from "../../src/lib/utils";
 
 let failures = 0;
@@ -139,10 +140,12 @@ const appleTitle = (label: string) => qualityOption({ label }, true).title;
 expect("Apple service pack title", appleTitle("Scherm vervangen origineel Apple service pack"), "Origineel Apple");
 expect("Apple pulled title", appleTitle("Batterij origineel pulled vervangen"), "Origineel Apple pulled");
 const line = (label: string) => qualityText({ label, original: true, repairId: "overige-reparaties" }, true, "nl").line;
-expect("defect stays out of the part name", line("Handsfree/muziek luidspreker defect vervangen"), "Handsfree/muziek luidspreker vervangen origineel Apple service pack. Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.");
-expect("leading complaint goes behind", line("Geen/slecht beeld LCD incl. scherm (glas) vervangen"), "LCD incl. scherm (glas) vervangen origineel Apple service pack (Geen/slecht beeld). Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.");
+expect("defect stays out of the part name", line("Handsfree/muziek luidspreker defect vervangen"), "Handsfree/muziek luidspreker vervangen origineel Apple service pack. Direct vanuit Apple geleverd, nieuw uit de fabrieksverpakking.");
+expect("leading complaint goes behind", line("Geen/slecht beeld LCD incl. scherm (glas) vervangen"), "LCD incl. scherm (glas) vervangen origineel Apple service pack (Geen/slecht beeld). Direct vanuit Apple geleverd, nieuw uit de fabrieksverpakking.");
+for (const typed of ["origineel Apple. origineel Apple service pack", "origineel Apple service pack origineel Apple service pack", "origineel Apple service pack"])
+  expect(`sentence typed in the CMS shows once (${typed})`, line(plainLabel(`Scherm (glas) vervangen ${typed}. Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.`)), "Scherm (glas) vervangen origineel Apple service pack. Direct vanuit Apple geleverd, nieuw uit de fabrieksverpakking.");
 expect("quality-only label gets the part", qualityText({ label: "Premium Soft OLED", repairId: "scherm-vervangen" }, true, "nl").line?.split(".")[0], "Scherm vervangen Premium Soft OLED");
-expect("other brand service pack names the maker", qualityText({ label: "Trilmotor vervangen (origineel Poco service pack, zoals Xiaomi vereist)", original: true }, false, "nl").line, "Trilmotor vervangen (origineel Poco service pack, zoals Xiaomi vereist). Direct vanuit Xiaomi aan mij geleverd, nieuw uit de fabrieksverpakking.");
+expect("other brand service pack names the maker", qualityText({ label: "Trilmotor vervangen (origineel Poco service pack, zoals Xiaomi vereist)", original: true }, false, "nl").line, "Trilmotor vervangen (origineel Poco service pack, zoals Xiaomi vereist). Direct vanuit Xiaomi geleverd, nieuw uit de fabrieksverpakking.");
 expect("pulled reads as one text", line("Scherm vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerde iPhone)"), "Scherm vervangen origineel Apple pulled. Origineel Apple scherm afkomstig uit een gedemonteerde iPhone.");
 const partOf = (label: string) => qualityText({ label }, true, "nl").part;
 expect("Soft OLED row names the part", partOf("Scherm vervangen Premium Soft OLED"), "Scherm vervangen");
