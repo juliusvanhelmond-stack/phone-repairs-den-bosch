@@ -355,7 +355,7 @@ export function DeviceFinder({
             {step === "category" && (
               <div className="space-y-8">
                 <div>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {categories.map((c) => {
                     return (
                       <ChoiceCard
