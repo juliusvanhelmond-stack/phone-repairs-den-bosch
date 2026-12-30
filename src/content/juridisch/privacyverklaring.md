@@ -1,6 +1,6 @@
 ---
 title: Privacyverklaring
-version: Laatst bijgewerkt op 30 december 2026
+version: Laatst bijgewerkt op 31 december 2026
 pdf: /wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf
 description: "Welke persoonsgegevens Phone Repairs in Den Bosch gebruikt, waarom, hoe lang ze bewaard blijven en welke rechten je hebt. Met cookieoverzicht."
 ---
@@ -106,6 +106,7 @@ Wij verwerken persoonsgegevens alleen wanneer daarvoor een geldige wettelijke gr
 | Betalingen, facturen en fiscale administratie verwerken | Wettelijke verplichting en, waar van toepassing, uitvoering van een overeenkomst |
 | Garantieclaims en klachten behandelen | Uitvoering van een overeenkomst, wettelijke verplichting of gerechtvaardigd belang, afhankelijk van de verwerking |
 | De website beveiligen en misbruik voorkomen | Gerechtvaardigd belang |
+| Google-reviews op de website tonen | Gerechtvaardigd belang |
 | Vrijwillige beoordelingen verzamelen | Gerechtvaardigd belang of toestemming, afhankelijk van de wijze van benaderen en de toepasselijke regels |
 | Reclame en aanbiedingen versturen | Toestemming of een toepasselijke wettelijke uitzondering voor bestaande klanten |
 
@@ -142,7 +143,8 @@ Wanneer dit noodzakelijk is voor onze dienstverlening of wettelijk verplicht is,
 - Leveranciers van e-mail, ook voor het opstuurformulier op de website
 - WhatsApp (Meta), wanneer je dat kanaal gebruikt
 - Stellar, wanneer je het aanmeldformulier voor data recovery invult
-- Google, wanneer je de kaart of de Google-reviews op de website opent
+- Trustindex (Hongarije), dat de Google-reviews op onze website toont en daarbij je IP-adres kan ontvangen
+- Google, wanneer je op een pagina bij de Google-reviews komt of de kaart of een video opent
 - Banken en betaalproviders
 - Boekhoudkundige en administratieve dienstverleners
 - Pakketvervoerders wanneer een apparaat wordt verzonden
@@ -175,7 +177,7 @@ Sommige externe dienstverleners kunnen persoonsgegevens verwerken of toegankelij
 | Vercel | De website tonen en beveiligen | EU-US Data Privacy Framework en standaardcontractbepalingen |
 | Apple | E-mail, agenda en facturen | Standaardcontractbepalingen |
 | WhatsApp (Meta) | Berichten via WhatsApp | EU-US Data Privacy Framework of standaardcontractbepalingen |
-| Google | De kaart, reviews en video's, als je die opent | EU-US Data Privacy Framework of standaardcontractbepalingen |
+| Google | De Google-reviews, en de kaart en video's als je die opent | EU-US Data Privacy Framework of standaardcontractbepalingen |
 
 Het EU-US Data Privacy Framework is een adequaatheidsbesluit van de Europese Commissie. Standaardcontractbepalingen zijn door de Europese Commissie goedgekeurde afspraken.
 
@@ -206,12 +208,12 @@ Na afloop van de toepasselijke bewaartermijn verwijderen of anonimiseren wij geg
 
 Onze website plaatst zelf geen cookies en gebruikt geen statistieken, reclame of volgsoftware. Daarom zie je ook geen cookiemelding. Kies je zelf voor de lichte of de donkere weergave, dan onthoudt je eigen browser die keuze (onder de naam "pr-theme") tot je hem terugzet of je browsergegevens wist. Die keuze wordt niet naar ons verstuurd.
 
-Sommige onderdelen komen van een ander bedrijf. Die kunnen zelf cookies plaatsen en ontvangen je IP-adres. Kaart, reviews en video's laden pas als je ze opent.
+Sommige onderdelen komen van een ander bedrijf. Die kunnen zelf cookies plaatsen en ontvangen je IP-adres. De kaart en video's laden pas als je ze opent. De Google-reviews laden vanzelf als je er op een pagina in de buurt komt.
 
 | Onderdeel | Aanbieder | Wanneer het laadt |
 | --- | --- | --- |
 | Routekaart | Google Maps | Na een tik op "Toon kaart" |
-| Google-reviews | Trustindex en Google | Na een tik op "Toon Google-reviews" |
+| Google-reviews | Trustindex en Google | Vanzelf, als je op een pagina in de buurt van de reviews komt |
 | Video's in blogs | YouTube (Google) | Na een tik op de video |
 | Aanmeldformulier data recovery | Stellar, via Zoho Forms | Als je op de pagina Data recovery bij het formulier komt |
 

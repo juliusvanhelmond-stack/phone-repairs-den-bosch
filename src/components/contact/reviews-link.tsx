@@ -81,7 +81,7 @@ export async function GoogleBadge() {
   );
 }
 
-/** Google score with the review carousel behind a button, above the Kiyoh reviews. */
+/** Google score with the review carousel, above the Kiyoh reviews. */
 export async function GoogleReviews({ className }: { className?: string }) {
   const { t, score, count } = await loadGoogle();
   const reviews = site.reviews;

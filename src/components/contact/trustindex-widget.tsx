@@ -2,48 +2,59 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/i18n/locale-provider";
-import { Button } from "@/components/ui/button";
 
 /**
- * The client's Trustindex carousel with Google reviews, loaded after a tap only (client's choice 2026-12-29). The loader
- * renders the widget next to its own <script> tag, so the script goes into this container.
+ * The client's Trustindex carousel with Google reviews, shown without a tap (client request 2026-12-30). It loads when the
+ * visitor gets near it, so it does not slow the top of the page down. The loader renders the widget next to its own
+ * <script> tag, so the script goes into this container.
  */
 export function TrustindexWidget({ widgetId, className }: { widgetId: string; className?: string }) {
   const { t } = useI18n();
-  const [shown, setShown] = useState(false);
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!shown || !el) return;
-    const script = document.createElement("script");
-    script.src = "https://cdn.trustindex.io/loader.js?" + widgetId;
-    script.async = true;
-    script.onerror = () => setFailed(true);
-    el.appendChild(script);
-    el.focus();
-    // The loader waits for a mouse, touch or scroll event after the tap, then for the widget to be in view: without this
-    // the box stays empty until the visitor scrolls. Both of its lists listen to "wheel".
-    const started = Date.now();
-    const nudge = setInterval(() => {
-      if (el.innerText.trim()) clearInterval(nudge);
-      else if (Date.now() - started > 15000) setFailed(true);
-      else window.dispatchEvent(new Event("wheel"));
-    }, 250);
+    if (!el) return;
+    let nudge: ReturnType<typeof setInterval> | undefined;
+    let tries = 0;
+    const stop = (error: boolean) => {
+      clearInterval(nudge);
+      setFailed(error);
+    };
+    const load = () => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.trustindex.io/loader.js?" + widgetId;
+      script.async = true;
+      script.onerror = () => stop(true);
+      el.appendChild(script);
+      // The loader waits for a mouse, touch or scroll event, then for the widget to be in view: without this the box
+      // stays empty for a visitor who has stopped scrolling. Both of its lists listen to "wheel".
+      nudge = setInterval(() => {
+        if (el.innerText.trim()) return stop(false);
+        const { top, bottom } = el.getBoundingClientRect();
+        if (bottom < 0 || top > window.innerHeight) return;
+        if (++tries > 60) stop(true);
+        else window.dispatchEvent(new Event("wheel"));
+      }, 250);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        load();
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(el);
     return () => {
+      observer.disconnect();
       clearInterval(nudge);
       el.replaceChildren();
     };
-  }, [shown, widgetId]);
+  }, [widgetId]);
 
-  if (!shown)
-    return (
-      <Button variant="secondary" onClick={() => setShown(true)}>
-        {t("Toon Google-reviews", "Show Google reviews")}
-      </Button>
-    );
   // Blocked by an ad blocker, for example; the link to Google stands above it.
   if (failed) return <p role="status" className="text-sm text-muted">{t("De reviews laden hier niet. Bekijk ze op Google via de link hierboven.", "The reviews do not load here. See them on Google with the link above.")}</p>;
-  return <div ref={ref} tabIndex={-1} className={className} data-reviews-badge={widgetId} />;
+  return <div ref={ref} className={className} data-reviews-badge={widgetId} />;
 }
