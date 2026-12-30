@@ -136,7 +136,7 @@ export default config({
         storyTitle: fields.text({ label: "Kop van het verhaal", validation: { isRequired: true } }),
         story: fields.text({
           label: "Verhaal",
-          description: "Zet een lege regel tussen twee alinea's.",
+          description: "Zet een lege regel tussen twee alinea's. Een regel in HOOFDLETTERS wordt een tussenkop.",
           multiline: true,
           validation: { isRequired: true },
         }),
