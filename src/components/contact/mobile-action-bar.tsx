@@ -14,9 +14,10 @@ export async function MobileActionBar() {
   return (
     <>
       <div aria-hidden className="h-[calc(4.5rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden" />
+      {/* Solid, and on the page margins of container-page: no page text through or beside it (client request 2026-12-30). */}
       <nav
         aria-label={t("Snel contact", "Quick contact")}
-        className="hide-while-typing fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-surface/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden"
+        className="hide-while-typing fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-surface px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:px-6 md:hidden"
       >
         {/* Squircle buttons (client request 2026-12-15). */}
         {/* Bellen left, WhatsApp right (client request 2026-12-16). */}
