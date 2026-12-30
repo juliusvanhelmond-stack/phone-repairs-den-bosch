@@ -55,7 +55,7 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
   return (
     <div className="w-full max-w-md">
       <label className="relative block">
-        <span className="sr-only">{t(`Zoek een ${brandName} model`, `Search a ${brandName} model`)}</span>
+        <span className="sr-only">{t(`Zoek een ${brandName} model`, `Search ${brandName} models`)}</span>
         <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" aria-hidden />
         <input
           type="search"

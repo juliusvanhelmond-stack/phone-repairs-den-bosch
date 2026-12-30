@@ -30,6 +30,8 @@ for (const [q, repair, rest] of [
   ["iphone 13", "", "iphone 13"],
   ["iphone 12 barst in scherm", "scherm-vervangen", "iphone 12"],
   ["iphone gaat niet aan", "", "iphone"],
+  ["mijn iphone 13", "", "iphone 13"],
+  ["mijn iphone 13 doet het niet", "", "iphone 13"],
   ["iphone 12 usb-c poort", "oplaadpoort-repareren", "iphone 12"],
 ])
   expect(`"${q}"`, split(q), [repair, rest]);
