@@ -490,20 +490,20 @@ export function DeviceFinder({
                         )!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={t("Stuur ons een WhatsApp", "Send us a WhatsApp")}
+                        aria-label={t("Stuur me een WhatsApp", "Send me a WhatsApp")}
                         className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
                       >
                         <MessageCircle className="size-4" aria-hidden />
-                        {t("App ons", "Chat")}
+                        {t("App me", "Chat")}
                       </a>
                     )}
                     <a
                       href={contact.phoneHref}
-                      aria-label={t(`Bel ons: ${contact.phoneDisplay}`, `Call us: ${contact.phoneDisplay}`)}
+                      aria-label={t(`Bel me: ${contact.phoneDisplay}`, `Call me: ${contact.phoneDisplay}`)}
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-surface px-3 text-sm font-medium text-ink ring-1 ring-line transition-colors hover:ring-line-strong"
                     >
                       <Phone className="size-4" aria-hidden />
-                      {t("Bel ons", "Call")}
+                      {t("Bel me", "Call")}
                     </a>
                   </span>
                 </div>
@@ -863,7 +863,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <MessageCircle aria-hidden /> {t("WhatsApp ons", "WhatsApp us")}
+                    <MessageCircle aria-hidden /> WhatsApp me
                   </a>
                 </Button>
               )}
@@ -930,7 +930,7 @@ function LoadError({ text, onRetry, contact }: { text: string; onRetry: () => vo
         {wa && (
           <Button asChild variant="secondary">
             <a href={wa} target="_blank" rel="noopener noreferrer">
-              <MessageCircle aria-hidden /> {t("WhatsApp ons", "WhatsApp us")}
+              <MessageCircle aria-hidden /> WhatsApp me
             </a>
           </Button>
         )}

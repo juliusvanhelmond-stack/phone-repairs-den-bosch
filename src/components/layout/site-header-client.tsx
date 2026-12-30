@@ -147,7 +147,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
           <Button asChild size="sm" variant="secondary" className={cn(CALL_BUTTON, "hidden px-4 md:inline-flex lg:hidden")}>
             <a href={phone.href}>
               <Phone className={CALL_ICON} aria-hidden />
-              {t("Bel ons", "Call us")}
+              {t("Bel me", "Call me")}
             </a>
           </Button>
           {whatsapp ? (
@@ -155,14 +155,14 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 {/* Below md the pinned bar moves already. */}
                 <WhatsAppLogo className="wa-hop max-md:animate-none!" />
-                {t("WhatsApp ons", "WhatsApp us")}
+                WhatsApp me
               </a>
             </Button>
           ) : (
             <Button asChild size="sm" className="hidden h-10 px-5 sm:inline-flex">
               <a href={phone.href}>
                 <Phone aria-hidden />
-                {t("Bel ons", "Call us")}
+                {t("Bel me", "Call me")}
               </a>
             </Button>
           )}
@@ -437,7 +437,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
               <Button asChild size="lg" className="w-full">
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={close}>
                   <MessageCircle aria-hidden />
-                  {t("WhatsApp ons", "WhatsApp us")}
+                  WhatsApp me
                 </a>
               </Button>
             )}

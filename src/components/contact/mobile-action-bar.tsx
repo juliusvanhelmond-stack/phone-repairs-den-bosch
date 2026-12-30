@@ -38,7 +38,7 @@ export async function MobileActionBar() {
           >
             {/* WhatsApp logo here; Martijn's face only shows once the window opens (client request 2026-12-16). */}
             <WhatsAppLogo className="wa-hop size-6" />
-            {t("WhatsApp ons", "WhatsApp us")}
+            WhatsApp me
             {/* Green during opening hours, red outside them; badge on the top-right corner of the button, like an iPhone notification badge (client request 2026-12-16). */}
             <OpeningDot className="top-0 right-0" />
           </a>

@@ -12,7 +12,7 @@ export function shopToday(now = new Date()) {
 }
 
 /** Open per the shop's opening hours (CMS, per weekday), Dutch time: Friday closes at 17:00. */
-export function isWhatsAppOnline(now = new Date()) {
+function isWhatsAppOnline(now = new Date()) {
   const d = shopToday(now);
   const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).format(now);
   return !!d && !d.closed && time >= d.opens && time < d.closes;
@@ -24,13 +24,16 @@ const subscribe = (cb: () => void) => {
   return () => clearInterval(id);
 };
 
+/** null until the browser knows the time, so the prerendered page never shows a stale status. */
+export const useWhatsAppOnline = () => useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
+
 /**
  * Martijn's photo (a squircle, client request 2026-12-30) with a bright green dot (brighter than
  * the green behind it) during WhatsApp hours and a red one outside them. The dot only appears in
  * the browser, so the prerendered page never shows a stale status.
  */
 export function MartijnAvatar({ size, className, showDot = true }: { size: number; className?: string; showDot?: boolean }) {
-  const online = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
+  const online = useWhatsAppOnline();
   return (
     <span className={cn("relative shrink-0", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny inline photo */}
@@ -50,7 +53,7 @@ export function MartijnAvatar({ size, className, showDot = true }: { size: numbe
 
 /** Green (open) or red (closed) corner badge on the WhatsApp buttons, like an iPhone notification badge, following the same opening hours; browser only. */
 export function OpeningDot({ className }: { className?: string }) {
-  const online = useSyncExternalStore(subscribe, isWhatsAppOnline, () => null);
+  const online = useWhatsAppOnline();
   if (online === null) return null;
   return (
     <span
