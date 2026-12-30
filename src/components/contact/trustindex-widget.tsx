@@ -23,7 +23,18 @@ export function TrustindexWidget({ widgetId, className }: { widgetId: string; cl
     script.onerror = () => setFailed(true);
     el.appendChild(script);
     el.focus();
-    return () => el.replaceChildren();
+    // The loader waits for a mouse, touch or scroll event after the tap, then for the widget to be in view: without this
+    // the box stays empty until the visitor scrolls. Both of its lists listen to "wheel".
+    const started = Date.now();
+    const nudge = setInterval(() => {
+      if (el.innerText.trim()) clearInterval(nudge);
+      else if (Date.now() - started > 15000) setFailed(true);
+      else window.dispatchEvent(new Event("wheel"));
+    }, 250);
+    return () => {
+      clearInterval(nudge);
+      el.replaceChildren();
+    };
   }, [shown, widgetId]);
 
   if (!shown)

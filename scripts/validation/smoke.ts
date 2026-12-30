@@ -516,6 +516,17 @@ async function main() {
   });
 
   await check("google reviews: links on the homepage, the carousel loads after a tap only", async () => {
+    // Stand-in for the Trustindex loader, which waits for activity and then for visibility before it draws anything.
+    await page.route("https://cdn.trustindex.io/**", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: `const box = document.currentScript.parentElement; let active = false, done = false;
+          setTimeout(() => ["keydown", "mousemove", "wheel", "touchmove", "touchstart"].forEach((e) => addEventListener(e, () => {
+            if (!active) return void (active = true);
+            if (!done && ["wheel", "touchmove"].includes(e)) { done = true; box.insertAdjacentHTML("beforeend", "<div class=ti-widget>Review</div>"); }
+          })), 700);`,
+      }),
+    );
     await page.goto(BASE + "/");
     // The "Wat klanten zeggen" banner was dropped (client request 2026-12-08); the location block links to the reviews.
     const links = page.locator('a[href^="https://www.google.com/maps/place/Phone+Repairs/"]');
@@ -524,6 +535,9 @@ async function main() {
     assert((await page.locator("[data-reviews-badge], iframe[src*=google]").count()) === 0, "third-party widget before a tap");
     await page.getByRole("button", { name: "Toon Google-reviews" }).first().click();
     assert((await page.locator('[data-reviews-badge="18acda436031150bd03607a064c"]').count()) === 1, "review carousel missing after the tap");
+    // Without moving the mouse or scrolling.
+    await page.locator("[data-reviews-badge] .ti-widget").waitFor({ timeout: 5000 });
+    await page.unroute("https://cdn.trustindex.io/**");
   });
 
   await check("kiyoh: review links on home and contact, feed key never in the page", async () => {
