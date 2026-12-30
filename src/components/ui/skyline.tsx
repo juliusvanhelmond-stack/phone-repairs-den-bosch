@@ -193,7 +193,7 @@ const paths: string[] = [
   // Dieze: waterline, boat and reflections
   `M0 ${BASE} H1126 V212 M1182 212 V${BASE} H1200 M1132 208 H1150 M1156 212 H1176`,
   `M560 ${BASE + 14} h56 l-6 8 h-44 Z M578 ${BASE + 14} v-6 h18 v6`,
-  `M40 ${BASE + 12} h70 M180 ${BASE + 18} h40 M300 ${BASE + 10} h90 M430 ${BASE + 20} h60 M660 ${BASE + 12} h80 M820 ${BASE + 20} h50 M900 ${BASE + 10} h70 M1040 ${BASE + 18} h60`,
+  `M40 ${BASE + 12} h70 M180 ${BASE + 18} h40 M300 ${BASE + 10} h90 M430 ${BASE + 20} h60 M660 ${BASE + 12} h80 M820 ${BASE + 20} h50 M910 ${BASE + 10} h60 M1040 ${BASE + 18} h60`,
 ];
 
 export function Skyline({ className, title = "Skyline van Den Bosch" }: { className?: string; title?: string }) {
