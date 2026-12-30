@@ -26,7 +26,7 @@ import {
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath, type Translate } from "@/lib/i18n";
 import { SWITCH_PAGE } from "@/lib/moved-paths";
-import { brandPriceSentence, brandQuestions } from "@/lib/price-lines";
+import { brandQuestions } from "@/lib/price-lines";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 // All valid params are prerendered; unknown params must return a real 404,
@@ -126,15 +126,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
           { name, href: brandPath(brand.id) },
         ]}
         title={t(`${name} reparatie`, `${name} repair`)}
-        intro={
-          <>
-            {t(
-              `Selecteer je ${name} toestel om te zien welke reparaties mogelijk zijn. Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met me op, dan kijk ik graag met je mee.`,
-              `Select your ${name} device to see which repairs are possible. Device or problem not listed? Not sure what's wrong? Get in touch and I'll gladly help you figure it out.`,
-            )}
-            <span className="mt-3 block empty:hidden">{brandPriceSentence(phones.length ? phones : sections.flatMap((s) => s.devices), device, locale)}</span>
-          </>
-        }
+        intro={t(
+          `Selecteer je ${name} toestel om te zien welke reparaties mogelijk zijn. Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met me op, dan kijk ik graag met je mee.`,
+          `Select your ${name} device to see which repairs are possible. Device or problem not listed? Not sure what's wrong? Get in touch and I'll gladly help you figure it out.`,
+        )}
       >
         <BrandModelSearch brandName={name} />
         {sections.length > 1 && (

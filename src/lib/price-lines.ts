@@ -109,19 +109,6 @@ export function brandFromPrice(list: DeviceModel[], repairId: string): number | 
   return prices.length && prices.length * 2 >= models.length ? Math.min(...prices) : undefined;
 }
 
-/** "Scherm vervangen kost vanaf €80 en batterij vervangen vanaf €60, …": one price sentence for a brand or product line. */
-export function brandPriceSentence(list: DeviceModel[], name: string, locale: Locale): string | null {
-  const t = translator(locale);
-  const screen = brandFromPrice(list, "scherm-vervangen");
-  const battery = brandFromPrice(list, "batterij-vervangen");
-  const parts = [
-    screen && t(`een scherm vervangen vanaf ${euro(screen, locale)}`, `a new screen from ${euro(screen, locale)}`),
-    battery && t(`een batterij vervangen vanaf ${euro(battery, locale)}`, `a new battery from ${euro(battery, locale)}`),
-  ].filter((x) => !!x) as string[];
-  if (!parts.length) return null;
-  return t(`Voor een ${name} kost ${joinList(parts, locale)}, inclusief montage en 21% btw.`, `Prices for ${name}: ${joinList(parts, locale)}, including fitting and 21% VAT.`);
-}
-
 const item = (id: string, question: string, answer: string[]): FaqItem => ({ id, question, answer, topics: [], repairIds: [], sources: [] });
 
 /**

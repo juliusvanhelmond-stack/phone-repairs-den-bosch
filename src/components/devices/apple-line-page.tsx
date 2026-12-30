@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { brandLabel, devicesForBrand, linePath } from "@/lib/catalog";
 import { localizePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
-import { brandFromPrice, brandPriceSentence, brandQuestions, euro } from "@/lib/price-lines";
+import { brandFromPrice, brandQuestions, euro } from "@/lib/price-lines";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { site, whatsappMessage } from "@/lib/site";
 
@@ -53,7 +53,6 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
         title={title}
         intro={
           <>
-            {brandPriceSentence(devices, name, locale)}{" "}
             {phone
               ? t("De meeste reparaties zijn binnen 30 minuten klaar, op afspraak en terwijl je meekijkt.", "Most repairs are done within 30 minutes, by appointment and while you watch.")
               : t("De meeste reparaties duren 2 uur, op afspraak.", "Most repairs take 2 hours, by appointment.")}{" "}
