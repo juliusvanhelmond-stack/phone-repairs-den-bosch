@@ -114,7 +114,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
         ) : (
           <div className="relative grid aspect-[4/3] max-lg:hidden place-items-center overflow-hidden rounded-[var(--radius-panel)] bg-night">
             <div className="absolute size-64 rounded-full bg-accent/40 blur-[90px]" aria-hidden />
-            <span className="relative grid size-28 place-items-center rounded-[2rem] bg-white/10 text-white ring-1 ring-white/20 backdrop-blur">
+            <span className="relative grid size-28 place-items-center rounded-[var(--radius-card)] bg-white/10 text-white ring-1 ring-white/20 backdrop-blur">
               <ContentIcon name={repair.icon} className="size-12" />
             </span>
           </div>

@@ -95,7 +95,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                     <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180" aria-hidden />
                   </Link>
                   <div className="invisible absolute top-full left-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/sub:visible group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:opacity-100">
-                    <ul className="liquid-glass [--lg-tint:84%] [--corner-shape:squircle] w-64 rounded-2xl p-2">
+                    <ul className="liquid-glass [--lg-tint:84%] w-64 rounded-2xl p-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
@@ -182,7 +182,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />
       </button>
       <div className="invisible absolute top-full right-0 pt-2 opacity-0 transition-opacity duration-150 group-hover/more:visible group-hover/more:opacity-100 group-focus-within/more:visible group-focus-within/more:opacity-100">
-        <ul className="liquid-glass [--lg-tint:84%] [--corner-shape:squircle] w-72 rounded-2xl p-2">
+        <ul className="liquid-glass [--lg-tint:84%] w-72 rounded-2xl p-2">
           {items.map((l) => (
             <li key={l.href}>
               <Link
@@ -222,7 +222,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
 function MegaMenu({ nav }: { nav: NavData }) {
   const { t } = useI18n();
   return (
-    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[1.75rem] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
+    <div className="pointer-events-auto mx-auto grid max-w-[76rem] gap-2 overflow-hidden rounded-[var(--radius-card)] bg-surface p-2 shadow-[var(--shadow-lift)] ring-1 ring-line lg:grid-cols-[1.2fr_1fr_0.8fr]">
       <div className="space-y-6 p-6">
         {nav.categories.map((cat) => (
           <div key={cat.id}>
@@ -281,7 +281,7 @@ function MegaMenu({ nav }: { nav: NavData }) {
       <NavigationMenu.Link asChild>
         <Link
           href="/#toestel-zoeken"
-          className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-[1.25rem] bg-night p-6 text-white"
+          className="group relative flex min-h-56 flex-col justify-end overflow-hidden rounded-[calc(var(--radius-card)-0.5rem)] bg-night p-6 text-white"
         >
           {/* The shop's own photo of a motherboard repair (client request 2026-10-27: the card was too empty). */}
           <Image

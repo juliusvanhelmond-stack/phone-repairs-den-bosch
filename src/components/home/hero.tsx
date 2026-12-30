@@ -74,7 +74,7 @@ export async function Hero() {
             unoptimized
             priority
             fetchPriority="high"
-            className="pointer-events-none absolute top-0 right-0 w-[min(clamp(9.775rem,34vw,17rem),44vw)] rounded-[0.875rem] shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
+            className="pointer-events-none absolute top-0 right-0 w-[min(clamp(9.775rem,34vw,17rem),44vw)] rounded-2xl shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           </div>
           <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden whitespace-pre-line sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
@@ -109,7 +109,7 @@ export async function Hero() {
               .filter((c) => !HERO_POINT_CLAIMS.includes(c.id))
               .map((c) => localizeClaim(c, locale))
               .map((c) => (
-                <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl smoky-island [--corner-shape:squircle] px-1.5 py-3 text-center">
+                <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl smoky-island px-1.5 py-3 text-center">
                   <ContentIcon name={c.icon} className="size-6 text-accent" />
                   <span className="text-[0.75rem] leading-tight font-semibold text-ink">{c.title}</span>
                 </li>

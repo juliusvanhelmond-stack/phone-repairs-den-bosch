@@ -18,7 +18,7 @@ export async function MobileActionBar() {
         aria-label={t("Snel contact", "Quick contact")}
         className="hide-while-typing fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-line bg-surface/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden"
       >
-        {/* Squircle buttons (client request 2026-12-15); the shadow keeps the polyfill from clipping the red badge in Safari. */}
+        {/* Squircle buttons (client request 2026-12-15). */}
         {/* Bellen left, WhatsApp right (client request 2026-12-16). */}
         <a
           href={site.phone.href}
@@ -33,7 +33,7 @@ export async function MobileActionBar() {
             data-whatsapp-open
             target="_blank"
             rel="noopener noreferrer"
-            className="wa-nudge relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold text-white shadow-sm [--corner-shape:squircle] active:bg-accent-strong"
+            className="wa-nudge relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold text-white shadow-sm active:bg-accent-strong"
           >
             {/* WhatsApp logo here; Martijn's face only shows once the window opens (client request 2026-12-16). */}
             <WhatsAppLogo className="size-6" />

@@ -67,7 +67,7 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
         {query && <ClearSearch onClear={() => filter("")} />}
       </label>
       {links.length > 0 && (
-        <div className="mt-2 divide-y divide-line overflow-hidden rounded-[1.25rem] border border-line bg-surface">
+        <div className="mt-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
           <DamageLinks links={links} />
         </div>
       )}

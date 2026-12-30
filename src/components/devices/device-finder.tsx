@@ -741,8 +741,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
       shouldFilter={false}
       // Sized like the search on ntrepair.nl (client request 2026-12-13); dark in the dark theme (client request 2026-12-16).
       className={cn(
-        "relative rounded-[1.25rem] bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50",
-        hero ? "rounded-2xl ring-2 ring-accent focus-within:ring-accent" : compact ? "rounded-[1.25rem]" : "overflow-hidden",
+        "relative rounded-2xl bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50",
+        hero ? "rounded-2xl ring-2 ring-accent focus-within:ring-accent" : compact ? "rounded-2xl" : "overflow-hidden",
       )}
     >
       {hero ? (
@@ -794,9 +794,9 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
           className={cn(
             "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",
             compact
-              ? "mt-2 max-h-[min(24rem,55vh)] rounded-[1.25rem] border bg-surface shadow-[var(--shadow-lift)]"
+              ? "mt-2 max-h-[min(24rem,55vh)] rounded-2xl border bg-surface shadow-[var(--shadow-lift)]"
               : hero
-                ? "mt-2 max-h-[min(32rem,60vh)] rounded-[1.25rem] border bg-surface shadow-[var(--shadow-lift)]"
+                ? "mt-2 max-h-[min(32rem,60vh)] rounded-2xl border bg-surface shadow-[var(--shadow-lift)]"
                 : "max-h-[32rem] border-t",
           )}
         >

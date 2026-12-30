@@ -112,7 +112,7 @@ if (!wa || !href) return null;
         aria-labelledby={titleId}
         hidden={!open}
         className={cn(
-          "pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right max-h-[calc(100dvh-65px-env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto rounded-t-[1.75rem] md:rounded-[1.75rem] liquid-glass [--lg-tint:55%] [--corner-shape:squircle]",
+          "pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] md:w-[min(23rem,calc(100vw-2rem))] origin-bottom-right max-h-[calc(100dvh-65px-env(safe-area-inset-bottom))] overflow-x-hidden overflow-y-auto rounded-t-[var(--radius-card)] md:rounded-[var(--radius-card)] liquid-glass [--lg-tint:55%]",
           "animate-[fade-up_0.2s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none",
         )}
       >
@@ -128,7 +128,7 @@ if (!wa || !href) return null;
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-line bg-mist px-2.5 py-1 text-xs font-medium text-ink">
                 <span
                   aria-hidden
-                  className={cn("size-2.5 rounded-full", online ? "bg-[#50ff78] dark:shadow-[0_0_6px_1px_rgba(80,255,120,0.6)]" : "bg-[#ff3b3b] dark:shadow-[0_0_6px_1px_rgba(255,59,59,0.6)]")}
+                  className={cn("size-2.5 rounded-full [corner-shape:round]", online ? "bg-[#50ff78] dark:shadow-[0_0_6px_1px_rgba(80,255,120,0.6)]" : "bg-[#ff3b3b] dark:shadow-[0_0_6px_1px_rgba(255,59,59,0.6)]")}
                 />
                 {online ? t("Nu open", "Open now") : t("Gesloten", "Closed")}
               </p>
@@ -162,7 +162,7 @@ if (!wa || !href) return null;
           ) : (
             <div className="inline-flex gap-1.5 rounded-2xl rounded-tl-sm bg-white px-4 py-3.5 shadow-sm dark:bg-[#29352E]" aria-label={t("Martijn is aan het typen", "Martijn is typing")}>
               {[0, 150, 300].map((d) => (
-                <span key={d} className="size-2 animate-bounce rounded-full bg-[#52645A] motion-reduce:animate-none dark:bg-[#AABBB0]" style={{ animationDelay: `${d}ms` }} />
+                <span key={d} className="size-2 animate-bounce rounded-full [corner-shape:round] bg-[#52645A] motion-reduce:animate-none dark:bg-[#AABBB0]" style={{ animationDelay: `${d}ms` }} />
               ))}
             </div>
           )}
