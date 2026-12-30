@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { BrandLabel } from "@/components/devices/brand-logo";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { ModelTiles } from "@/components/devices/model-tiles";
 import { ContactActions } from "@/components/contact/contact-actions";
@@ -68,7 +70,9 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
       </PageIntro>
       <section id="modellen" className="scroll-mt-20 py-10 lg:py-14">
         <div className="container-page">
-          <h2 className="text-title font-semibold text-ink">{t(`Kies je ${name}`, `Choose your ${name}`)}</h2>
+          <h2 className="flex flex-wrap items-center gap-x-[0.35em] text-title font-semibold text-ink">
+            {t("Kies je", "Choose your")} <BrandLabel brandId="apple" name={name} mark={BRAND_MARKS.apple} />
+          </h2>
           <ModelTiles devices={devices} />
         </div>
       </section>
