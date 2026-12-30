@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BrandLabel } from "@/components/devices/brand-logo";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
+import { DeviceStage } from "@/components/devices/device-stage";
 import { ModelTiles } from "@/components/devices/model-tiles";
 import { ContactActions } from "@/components/contact/contact-actions";
 import { CustomerReviews } from "@/components/contact/kiyoh-reviews";
@@ -9,7 +10,7 @@ import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
 import { JsonLd } from "@/components/ui/json-ld";
-import { brandLabel, devicesForBrand, linePath } from "@/lib/catalog";
+import { brandLabel, devicesForBrand, linePath, showcaseDevice } from "@/lib/catalog";
 import { localizePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { brandFromPrice, brandIntro, brandQuestions, euro } from "@/lib/price-lines";
@@ -51,6 +52,8 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
           { name: t(`${name} reparatie`, `${name} repair`), href: path },
         ]}
         title={title}
+        beside="not-on-phones"
+        aside={<DeviceStage device={showcaseDevice(devices)} lazy />}
         intro={brandIntro(devices, name, locale)}
       >
         <CompactDeviceSearch

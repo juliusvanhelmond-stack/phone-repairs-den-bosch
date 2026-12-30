@@ -4,6 +4,7 @@ import { AppleChooser } from "@/components/devices/apple-chooser";
 import { BrandLabel } from "@/components/devices/brand-logo";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { BrandModelSearch } from "@/components/devices/brand-model-search";
+import { DeviceStage } from "@/components/devices/device-stage";
 import { ModelTiles } from "@/components/devices/model-tiles";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
@@ -22,6 +23,7 @@ import {
   localizeCategory,
   localizeLanding,
   oppoText,
+  showcaseDevice,
 } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { localizePath, type Translate } from "@/lib/i18n";
@@ -126,6 +128,8 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
           { name, href: brandPath(brand.id) },
         ]}
         title={t(`${name} reparatie`, `${name} repair`)}
+        beside="not-on-phones"
+        aside={<DeviceStage device={showcaseDevice(sections[0].devices)} lazy />}
         // The tablets are called Surface, not Microsoft.
         intro={brandIntro(sections.flatMap((s) => s.devices), brand.id === "microsoft" ? "Microsoft Surface" : device, locale)}
       >
