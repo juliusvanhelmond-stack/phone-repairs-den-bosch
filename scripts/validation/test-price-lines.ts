@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { blogPosts, devices, englishContent, faqs, getPriceList, landingPages, localizeBlog, oppoText } from "../../src/lib/catalog";
 import { resolveLegacyTarget } from "../../src/lib/legacy-targets";
 import { popularPrices, priceLines, tilePrice } from "../../src/lib/price-lines";
+import { hoursText } from "../../src/lib/text-hours";
 import { withPrices } from "../../src/lib/text-prices";
 
 let cameras = 0;
@@ -36,6 +37,13 @@ assert.equal(resolveLegacyTarget("/reparaties/apple/ipad-9-2021", has), "/ipad-r
 assert.equal(resolveLegacyTarget("/reparaties/apple/mac-book-air", has), "/macbook-reparatie-den-bosch");
 assert.equal(resolveLegacyTarget("/reparaties/apple/iphone-8", has), "/iphone-reparatie-den-bosch");
 assert.equal(resolveLegacyTarget("/reparaties/samsung/weg", has), "/reparaties/samsung");
+
+// Opening hours in texts follow the CMS (Martijn, 2026-12-30): closed days are left out, equal days are joined.
+const week = (closes: (string | null)[]) => ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"].map((nl, i) => ({ nl, closed: closes[i] === null, closes: closes[i] ?? "" }));
+assert.equal(hoursText(week(["20:00", "20:00", "20:00", "20:00", null, "17:00", "17:00"])), "van maandag tot en met donderdag tot 20:00 uur, op zaterdag en zondag tot 17:00 uur");
+assert.equal(hoursText(week(["20:00", "20:00", "20:00", "20:00", "17:00", "17:00", "17:00"])), "van maandag tot en met donderdag tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur");
+assert.equal(hoursText(week(["20:00", null, "20:00", "20:00", "20:00", "20:00", "17:00"])), "op maandag tot 20:00 uur, van woensdag tot en met zaterdag tot 20:00 uur, op zondag tot 17:00 uur");
+
 console.log(`Price lines test passed (${cameras} camera prices).`);
 
 // Amounts in running text follow the price lists; an unknown source falls back to the typed amount.
@@ -46,4 +54,4 @@ assert.deepEqual(withPrices(["vanaf {prijs:waterschade|€1}.", "{prijs:bestaat-
 const waterCodes = ["telefoon", "foldable", "tablet", "macbook", "switch"].map((k) => `{prijs:waterschade-${k}|?}`);
 assert.deepEqual(withPrices(waterCodes).sort(), waterRows.map((r) => r.price).sort());
 assert.deepEqual(withPrices(["kost € 12,50 of €\u00a015", "in €"]), ["kost €12,50 of €15", "in €"]);
-assert.doesNotMatch(JSON.stringify([faqs, landingPages, oppoText, blogPosts, blogPosts.map((p) => localizeBlog(p, "en")), englishContent]), /\{prijs:/);
+assert.doesNotMatch(JSON.stringify([faqs, landingPages, oppoText, blogPosts, blogPosts.map((p) => localizeBlog(p, "en")), englishContent]), /\{(prijs:|openingstijden)/);

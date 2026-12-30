@@ -68,6 +68,14 @@ version differs from older training data — check `node_modules/next/dist/docs/
 
 - Client request 2026-12-22: on the site every part of a non-Apple device reads "… (origineel <merk> service pack, zoals <merk> vereist)" (Poco: "zoals Xiaomi vereist"). Added at display time (`servicePackLabel` in `src/lib/utils.ts`), so CMS labels need not type it; services (software, cleaning, board diagnosis) get none.
 
+- Choices from the third audit (items 77-89, Martijn, 2026-12-30; 86, photos on the pre-owned page, was a no):
+  - Devices the shop does not repair (AirPods, Apple Watch) get the FAQ's answer in every model search (`notRepaired` in `model-search.ts`, `NotRepaired`), never "not found".
+  - A price row gets the green "Origineel" label by itself when it is a service pack part of a non-Apple brand; services (reset, data transfer, software, cleaning) get no part text and no label (`NO_PART` and `priceRowsDisplay` in `utils.ts`).
+  - FAQ questions have a `group` (`src/lib/faq-groups.ts`, "Onderwerp" in the CMS): new questions need one. Each answer has an address, `/veelgestelde-vragen#vraag-<id>`. Blog posts have a `topic` (`src/lib/blog-topics.ts`) for the filter on `/blog-post`.
+  - Opening hours inside a CMS text are the code `{openingstijden}` (`src/lib/text-hours.ts`), filled from the shop's hours; never type them.
+  - Grey bands (`tone-grey`, `graphite`) are ink black in the light theme, like the dark ones; two dark bands in a row get a thin line between them.
+  - The homepage HTML stays small: brand symbols are files (`public/brand/*-mark.svg`, drawn with a CSS mask), a logo row is in the HTML once and `Marquee` adds its copies when the visitor gets near.
+
 ## Content-preservation rules (non-negotiable)
 1. Never invent prices, warranty terms, reviews, ratings, opening hours or appointment slots.
 2. Every record from the old site keeps its source URL (`sources[]`, `legacyUrls[]`); unknown fields go to `extra`.

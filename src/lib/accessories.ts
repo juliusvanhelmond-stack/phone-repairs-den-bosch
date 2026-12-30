@@ -25,8 +25,12 @@ export const accessories: Accessory[] = z.array(accessorySchema).parse(accessori
 export const hasAccessories = accessories.length > 0;
 export const ACCESSORIES_PATH = "/accessoires";
 
-export const localizeAccessory = (a: Accessory, locale: Locale): Accessory =>
-  locale === "en" ? { ...a, name: a.nameEn ?? a.name, description: a.descriptionEn ?? a.description } : a;
+/** Name and description in this language; a description never repeats the name above it (Martijn, 2026-12-30). */
+export function localizeAccessory(a: Accessory, locale: Locale): Accessory {
+  const { name, description } = locale === "en" ? { name: a.nameEn ?? a.name, description: a.descriptionEn ?? a.description } : a;
+  const rest = description?.toLowerCase().startsWith(name.toLowerCase()) ? description.slice(name.length).replace(/^[\s,.:;-]+/, "") : description;
+  return { ...a, name, description: rest && rest.charAt(0).toUpperCase() + rest.slice(1) };
+}
 
 type PageText = { title: string; intro: string };
 export function accessoriesPageText(locale: Locale) {

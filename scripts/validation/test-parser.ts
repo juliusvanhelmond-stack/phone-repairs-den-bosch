@@ -3,7 +3,7 @@
  * Usage: npm run test:parser
  */
 import { readFileSync } from "node:fs";
-import { servicePackLabel } from "../../src/lib/utils";
+import { priceRowsDisplay, servicePackLabel } from "../../src/lib/utils";
 import { join } from "node:path";
 import { parseRobots } from "../lib/http";
 import { matchDevice, matchRepair } from "../lib/match";
@@ -60,6 +60,13 @@ expect("robots parsing", parseRobots("User-agent: *\nDisallow: /wp-admin/\nAllow
   is("Batterij origineel vervangen", "batterij-vervangen", `Batterij vervangen ${note}`);
   is("Scherm vervangen origineel Poco service pack, zoals Xiaomi vereist", "scherm-vervangen", `Scherm vervangen ${note}`);
   is("Software herstellen", "overige-reparaties", "Software herstellen");
+  is("Vergrendeling resetten", "overige-reparaties", "Vergrendeling resetten");
+  is("Oude gegevens overzetten", "overige-reparaties", "Oude gegevens overzetten");
+  // "Origineel" badge on every service pack part, on nothing else (Martijn, 2026-12-30).
+  const badge = (label: string, repairId: string, brand = poco) => priceRowsDisplay([{ label, repairId, original: false }], brand)[0].original;
+  if (!badge("Trilmotor vervangen", "overige-reparaties")) throw new Error("original part without its badge");
+  if (badge("Oude gegevens overzetten", "overige-reparaties") || badge("Chemisch reinigen", "waterschade") || badge("Batterij origineel pulled vervangen", "batterij-vervangen") || badge("Trilmotor vervangen origineel Apple service pack", "overige-reparaties", { id: "apple", name: "Apple" }))
+    throw new Error("badge on a row that is not a service pack part");
   if (servicePackLabel("Batterij vervangen", "batterij-vervangen", { id: "apple", name: "Apple" }) !== "Batterij vervangen") throw new Error("Apple changed");
 }
 

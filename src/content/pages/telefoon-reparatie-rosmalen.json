@@ -64,7 +64,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Stuur een WhatsApp of bel 073 822 0013 en noem je model. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
+        "Stuur een WhatsApp of bel 073 822 0013 en noem je model. Je afspraak kan {openingstijden}."
       ],
       "image": {}
     }

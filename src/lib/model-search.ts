@@ -338,6 +338,13 @@ function matchesLoose(terms: string[], device: SearchableDevice) {
   });
 }
 
+/** Devices the shop does not repair (AirPods, Apple Watch): the search answers as the FAQ does (Martijn, 2026-12-30). */
+export function notRepaired(query: string): "airpods" | "apple-watch" | null {
+  const q = words(fixSpelling(query)).join(" ");
+  if (/\bair ?pods?\b/.test(q)) return "airpods";
+  return /\b(apple ?watch|i ?watch)(es)?\b/.test(q) ? "apple-watch" : null;
+}
+
 /**
  * Matching devices for a query, ranked. Client request 2026-12-20: any spelling a visitor may use ("aaifone", "Samsug",
  * "PIXLE 8", "iphone-15", "ipad pro 13 inch") finds the right model. Capitals, accents and punctuation never matter

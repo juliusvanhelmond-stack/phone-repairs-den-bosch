@@ -3,12 +3,13 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { DamageLinks } from "@/components/devices/damage-links";
+import { NotRepaired } from "@/components/devices/not-repaired";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { ClearSearch } from "@/components/ui/clear-search";
 import { Link } from "@/components/i18n/link";
 import { damageSearch } from "@/lib/damage-search";
 import { repairSearch, withoutHalfRepairWord } from "@/lib/repair-search";
-import { fixSpelling, fixTypos, matchesCompact, matchesModelNumber } from "@/lib/model-search";
+import { fixSpelling, fixTypos, matchesCompact, matchesModelNumber, notRepaired } from "@/lib/model-search";
 import { normalizeSearch } from "@/lib/utils";
 
 /**
@@ -21,7 +22,8 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
   const [query, setQuery] = useState("");
   const [count, setCount] = useState<number | null>(null);
 
-  const { links, rest } = damageSearch(query);
+  const refused = notRepaired(query);
+  const { links, rest } = refused ? { links: [], rest: query } : damageSearch(query);
 
   function filter(value: string) {
     setQuery(value);
@@ -72,7 +74,9 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
         </div>
       )}
       <p aria-live="polite" className="mt-2 min-h-5 text-sm text-muted">
-        {count === null || (links.length > 0 && !rest)
+        {refused ? (
+          <NotRepaired device={refused} />
+        ) : count === null || (links.length > 0 && !rest)
           ? ""
           : count === 0
             ? (

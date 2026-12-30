@@ -1,6 +1,7 @@
-import Image from "next/image";
 import clientsJson from "@/data/clients.json";
-import { MarqueeSpeed } from "@/components/home/marquee-speed";
+import { smallLogo } from "@/lib/small-logo";
+import { Marquee } from "@/components/home/marquee";
+import { BrandLogo } from "@/components/devices/brand-logo";
 import { BrandMark } from "@/components/devices/brand-mark";
 import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { Link } from "@/components/i18n/link";
@@ -9,54 +10,31 @@ import { getI18n } from "@/lib/i18n-server";
 
 /**
  * "Wij repareren o.a. voor:" logo carousel of the current homepage (logos and order as there).
- * A CSS marquee; with reduced motion a still row that scrolls sideways.
+ * A CSS marquee; with reduced motion a still row that scrolls sideways. The HTML holds each row once, `Marquee` adds
+ * the copies that make it endless (Martijn, 2026-12-30: a lighter homepage).
  */
-/** The client's own brand artwork in public/brand (same files as the finder), shown white on the dark band. */
-/** Width at the 28 px height, so the browser reserves the space (no unsized images). */
-const BRAND_IMAGES: Record<string, number> = {
-  samsung: 182,
-  vivo: 105,
-  asus: 130,
-  honor: 146,
-  poco: 89,
-  realme: 123,
-  nokia: 124,
-  google: 87,
-  sony: 156,
-  oppo: 112,
-  lenovo: 84,
-};
-
-/** /brand is cached for a year (immutable): replaced logos get a new file name (-v2) so browsers fetch them. */
-const REPLACED_LOGOS = ["poco", "realme", "vivo", "asus", "oppo", "pixel"];
-/** Google shows the Pixel logo (client, 2026-12-18). */
-function brandLogoSrc(id: string) {
-  const name = id === "google" ? "pixel" : id;
-  return `/brand/${name}-logo${REPLACED_LOGOS.includes(name) ? "-v2" : ""}.png`;
-}
+/** Height in the band: 28 px, a very wide wordmark smaller, Google's Pixel logo a little larger (client, 2026-12-18). */
+const BAND_HEIGHT: Record<string, number> = { samsung: 24.6, google: 32 };
 
 export async function Clients() {
   const { t } = await getI18n();
   const clients = clientsJson.clients;
   if (!clients.length) return null;
-  const list = (hidden: boolean) => (
-    <ul
-      className={`flex shrink-0 items-center gap-4 pr-4 motion-reduce:pl-4 ${hidden ? "motion-reduce:hidden" : ""}`}
-      aria-hidden={hidden || undefined}
-    >
+  const list = (
+    <ul className="flex shrink-0 items-center gap-4 pr-4 motion-reduce:pl-4">
       {clients.map((c) => (
         <li
           key={c.src}
           className="tone-light grid h-24 w-48 shrink-0 place-items-center rounded-2xl bg-white px-4 py-3 ring-1 ring-line"
         >
-          <Image
-            src={c.src}
-            alt={hidden ? "" : c.name}
-            // Fixed size, no `sizes`: two candidates per logo instead of fourteen (saves 150 KB of HTML).
+          {/* Small WebP made at build time (scripts/content/web-images.ts), drawn for sharp screens. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            srcSet={`${encodeURI(smallLogo(c.src))} 2x`}
+            alt={c.name}
             width={192}
             height={Math.round((192 * c.height) / c.width)}
             loading="lazy"
-            fetchPriority="low"
             decoding="async"
             draggable={false}
             className="h-auto max-h-16 w-auto max-w-full object-contain"
@@ -87,43 +65,15 @@ export async function Clients() {
   const bandBrands = others.flatMap((b, i) =>
     i % step === 0 && appleLines[i / step] ? [appleLines[i / step], b] : [b],
   );
-  const brandList = (hidden: boolean) => (
-    <ul
-      className="flex shrink-0 items-center pr-0 motion-reduce:pl-4"
-      aria-hidden={hidden || undefined}
-    >
-      {/* Twice per copy so one copy is wider than a large screen. */}
-      {[...bandBrands, ...bandBrands].map((b, i) => (
-        <li key={`${b.key}-${i}`} className="shrink-0" aria-hidden={i >= bandBrands.length || undefined}>
-          <Link
-            href={b.href}
-            tabIndex={hidden || i >= bandBrands.length ? -1 : undefined}
-            className="flex h-20 items-center gap-2.5 px-8 text-title font-semibold tracking-tight text-white"
-          >
-            {b.id in BRAND_IMAGES ? (
-              <Image
-                src={brandLogoSrc(b.id)}
-                alt={b.name}
-                width={BRAND_IMAGES[b.id]}
-                height={b.id === "google" ? 32 : 28}
-                loading="lazy"
-                className={`${b.id === "google" ? "h-8" : "h-7"} w-auto max-w-40 object-contain brightness-0 invert`}
-                draggable={false}
-              />
-            ) : (
-              <>
-                <BrandMark brandId={b.id} className="size-7" />
-                <span
-                  className={
-                    BRAND_MARKS[b.id]
-                      ? ""
-                      : "text-title font-bold tracking-wide uppercase"
-                  }
-                >
-                  {b.name}
-                </span>
-              </>
-            )}
+  const brandList = (
+    <ul className="flex shrink-0 items-center motion-reduce:pl-4">
+      {bandBrands.map((b) => (
+        <li key={b.key} className="shrink-0">
+          <Link href={b.href} className="flex h-20 items-center gap-2.5 px-8 text-title font-semibold tracking-tight text-white">
+            <BrandLogo brandId={b.id} name={b.name} height={BAND_HEIGHT[b.id] ?? 28}>
+              <BrandMark brandId={b.id} className="size-7" />
+              <span className={BRAND_MARKS[b.id] ? "" : "text-title font-bold tracking-wide uppercase"}>{b.name}</span>
+            </BrandLogo>
           </Link>
         </li>
       ))}
@@ -138,7 +88,7 @@ export async function Clients() {
         >
           {t("Ik repareer o.a. voor:", "Among others, I repair for:")}
         </h2>
-        <MarqueeSpeed />
+        <Marquee />
         {/* With reduced motion (e.g. an iPad with "Reduce motion" on) the row stays still and can be swiped sideways. */}
         <div
           className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:scroll-px-12 motion-reduce:overflow-x-auto"
@@ -147,8 +97,7 @@ export async function Clients() {
           aria-labelledby="klanten-titel"
         >
           <div className="marquee-track flex w-max">
-            {list(false)}
-            {list(true)}
+            {list}
           </div>
         </div>
       </section>
@@ -162,8 +111,7 @@ export async function Clients() {
           tabIndex={0}
         >
           <div className="marquee-track marquee-reverse flex w-max">
-            {brandList(false)}
-            {brandList(true)}
+            {brandList}
           </div>
         </div>
       </section>

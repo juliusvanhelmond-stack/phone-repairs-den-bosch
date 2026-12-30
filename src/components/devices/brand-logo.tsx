@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MarkIcon } from "@/components/devices/brand-mark";
 
 /**
  * The client's own wordmark artwork: width / height. The masks are small copies (96 px high) of the `*-logo*.png` files in public/brand,
@@ -33,11 +34,7 @@ export function BrandLabel({ brandId, name, mark }: { brandId: string; name: str
   return (
     <span className="inline-flex min-w-0 items-center justify-center gap-[0.35em]">
       <BrandLogo brandId={brandId} name={name} height={LOGO_HEIGHT[brandId] ?? 14} em>
-        {mark && (
-          <svg viewBox="0 0 24 24" aria-hidden className="size-[1.2em] shrink-0 fill-current">
-            <path d={mark} />
-          </svg>
-        )}
+        {mark && <MarkIcon src={mark} className="size-[1.2em]" />}
         {name}
       </BrandLogo>
     </span>

@@ -64,7 +64,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Stuur vooraf een WhatsApp met je model en de schade. Dan weet je wat het ongeveer gaat kosten en de meeste reparaties aan telefoons zijn binnen 30 minuten klaar, terwijl je meekijkt. Van maandag tot en met donderdag kan je afspraak tot 20:00 uur, van vrijdag tot en met zondag tot 17:00 uur."
+        "Stuur vooraf een WhatsApp met je model en de schade. Dan weet je wat het ongeveer gaat kosten en de meeste reparaties aan telefoons zijn binnen 30 minuten klaar, terwijl je meekijkt. Je afspraak kan {openingstijden}."
       ],
       "image": {}
     }

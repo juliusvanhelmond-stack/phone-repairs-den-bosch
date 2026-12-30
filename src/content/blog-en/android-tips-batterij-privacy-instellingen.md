@@ -130,7 +130,7 @@ A battery that drains faster temporarily after a software update does not have t
 
 You do not always have to buy a new phone. [Replacing a battery](/reparatie/batterij-vervangen) or fixing another fault may be enough to make your device pleasant to use again.
 
-At Phone Repairs in Den Bosch you can go for repairs to Samsung, Google Pixel, OnePlus, OPPO and Xiaomi, among others. You are welcome to watch during the repair and most repairs are done within about 30 minutes.
+At Phone Repairs in Den Bosch you can go for repairs to Samsung, Google Pixel, OnePlus, OPPO and Xiaomi, among others. You are welcome to watch during the repair and most repairs are done within 30 minutes.
 
 See the repair options and prices at [PhoneRepairs.nl](/) or get in touch for personal advice.
 

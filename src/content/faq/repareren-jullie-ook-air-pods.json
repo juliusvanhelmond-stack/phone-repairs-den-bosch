@@ -2,5 +2,6 @@
   "question": "Repareer je AirPods?",
   "answer": "Helaas zijn AirPods niet te repareren, je kan deze voor €75 per AirPod laten vervangen bij Apple.",
   "order": 450,
+  "group": "onderdelen",
   "repairIds": []
 }

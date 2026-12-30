@@ -1,5 +1,7 @@
 import priceListsJson from "@/data/generated/price-lists.json";
 import landingPagesJson from "@/data/generated/landing-pages.json";
+import { site } from "@/lib/site";
+import { hoursText } from "@/lib/text-hours";
 import { SIM_HOLDER } from "@/lib/utils";
 
 // Typed here: the type TypeScript reads from the JSON changes with every CMS edit.
@@ -34,12 +36,12 @@ const SOURCES: Record<string, () => number[]> = {
 /**
  * Amounts in running text that follow the shop's price lists (Martijn, 2026-12-30): "{prijs:waterschade|€60}" becomes
  * the lowest current price of that source. The amount after the bar shows when the source has no price (row renamed or deleted).
- * A typed "€ 12" becomes "€12", as in the price lists.
+ * A typed "€ 12" becomes "€12", as in the price lists. "{openingstijden}" becomes the closing times from the CMS (Dutch).
  */
 export const withPrices = <T>(json: T): T =>
   JSON.parse(
     JSON.stringify(json).replace(/\{prijs:([a-z-]+)\|([^{}|"]*)\}/g, (_, key: string, typed: string) => {
       const amounts = SOURCES[key]?.() ?? [];
       return amounts.length ? `€${Math.min(...amounts)}` : typed;
-    }).replace(/€\s(?=\d)/g, "€"),
+    }).replace(/\{openingstijden\}/g, hoursText(site.openingHours.days)).replace(/€\s(?=\d)/g, "€"),
   );
