@@ -801,6 +801,16 @@ html[data-wa-nudged] .wa-nudge {
 [data-reviews-badge] .ti-widget .ti-read-more span:hover {
   color: var(--color-accent) !important;
 }
+/* Names, texts and dates follow the site's own colours: the widget uses pure black and a grey that is too light. */
+:root:not([data-theme="dark"])
+  [data-reviews-badge]
+  .ti-widget.ti-widget.ti-widget
+  :is(.ti-name, .ti-review-text-container, .ti-load-more-reviews-container .ti-load-more-reviews-button) {
+  color: var(--color-ink) !important;
+}
+[data-reviews-badge] .ti-widget .ti-date {
+  color: #6e6e73 !important;
+}
 /* The dark theme inverts the whole widget: these two turn into Kiyoh's light greens on screen. */
 :root[data-theme="dark"] [data-reviews-badge] .ti-widget .ti-read-more span {
   color: #0a5522 !important;
