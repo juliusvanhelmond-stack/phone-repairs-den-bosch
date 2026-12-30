@@ -4,6 +4,7 @@ import { ContactDetails } from "@/components/home/location";
 import { ReviewsLink } from "@/components/contact/reviews-link";
 import { PageIntro } from "@/components/layout/page-intro";
 import { ContactActions } from "@/components/contact/contact-actions";
+import { Skyline } from "@/components/ui/skyline";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -52,6 +53,10 @@ export default async function ContactPage() {
             </dl>
           </div>
           <MapEmbed className="min-h-80" />
+        </div>
+        {/* Closes the page (Martijn, 2026-12-30). */}
+        <div className="container-page mt-10 lg:mt-14">
+          <Skyline className="text-accent-strong/45" title={t("Skyline van Den Bosch", "Den Bosch skyline")} />
         </div>
       </section>
     </>
