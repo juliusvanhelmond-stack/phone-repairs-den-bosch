@@ -86,7 +86,14 @@ export function WhatsAppWidget() {
     };
     // Coming back through the browser's back button restores the old page: that is a new visit too.
     const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted) root.removeAttribute("data-wa-nudged");
+      if (!e.persisted) return;
+      root.removeAttribute("data-wa-nudged");
+      // The icons in the header and the pinned bar move again too (client request 2026-12-30).
+      for (const icon of document.querySelectorAll<SVGElement>(".phone-ring, .wa-hop")) {
+        icon.style.animation = "none";
+        icon.getBoundingClientRect();
+        icon.style.animation = "";
+      }
     };
     document.addEventListener("animationend", onEnd);
     window.addEventListener("pageshow", onShow);
