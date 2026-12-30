@@ -23,24 +23,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€180,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "€180,-",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
@@ -62,7 +44,7 @@
   ],
   "seo": {
     "title": "Lenovo Tab P11 Pro (Gen 2) reparatie Den Bosch | Op afspraak",
-    "description": "Lenovo Tab P11 Pro (Gen 2) (ZAB50194GB) kapot? Scherm, batterij of oplaadpoort vervangen, software of waterschade hersteld, op afspraak in Den Bosch."
+    "description": "Lenovo Tab P11 Pro (Gen 2) (ZAB50194GB) kapot? Scherm vervangen, software of waterschade hersteld, op afspraak in Den Bosch."
   },
   "legacyUrls": [],
   "sources": [

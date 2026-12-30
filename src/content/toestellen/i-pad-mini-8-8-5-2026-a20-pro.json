@@ -43,16 +43,6 @@
       "links": []
     },
     {
-      "label": "Batterij origineel Apple Service pack vervangen",
-      "price": "€300,-",
-      "repairId": "auto",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€80,-",
       "repairId": "waterschade",
@@ -61,20 +51,11 @@
       "softOled": false,
       "waterschade": true,
       "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
     }
   ],
   "seo": {
     "title": "iPad mini 8 8,5″ 2026 A20 Pro reparatie Den Bosch",
-    "description": "iPad mini 8 8,5″ 2026 A20 Pro kapot? Phone Repairs in Den Bosch repareert scherm, batterij en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
+    "description": "iPad mini 8 8,5″ 2026 A20 Pro kapot? Phone Repairs in Den Bosch repareert scherm en waterschade op afspraak, met originele onderdelen. Jij kijkt mee."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"
