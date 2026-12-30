@@ -25,7 +25,6 @@ import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairP
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
-import { brandPriceSentence } from "@/lib/price-lines";
 import { site } from "@/lib/site";
 import { cn, tidy } from "@/lib/utils";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
@@ -157,9 +156,6 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         <section id="modellen" className="pt-10 lg:pt-14">
           <div className="container-page">
             <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
-            <p className="mt-3 max-w-read text-ink-soft">
-              {brandPriceSentence(devicesForBrand("nintendo"), "Nintendo Switch", locale)} {t("Een reparatie duurt meestal 2 uur.", "A repair usually takes 2 hours.")}
-            </p>
             <ModelTiles devices={devicesForBrand("nintendo")} />
           </div>
         </section>

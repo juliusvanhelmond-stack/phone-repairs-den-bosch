@@ -17,7 +17,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { blogPath, brandEntries, brands, devicePath, devicesForBrand, faqs, getRepair, localizeBlog, localizeFaq, localizeRepair, priceRows, repairPath, repairs } from "@/lib/catalog";
 import { WATER_PAGE } from "@/lib/moved-paths";
 import { postsAbout } from "@/lib/blog-repairs";
-import { exampleModel, popularPrices } from "@/lib/price-lines";
+import { popularPrices } from "@/lib/price-lines";
 import { localizePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -69,8 +69,6 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
   // "Vanaf" prices per popular model, straight from the price lists.
   const priced = popularPrices(repair.id, locale);
   const models = priced.length >= 3 ? priced : [];
-  const example = models.find((m) => m.device === exampleModel(models.map((x) => x.device)));
-  const samsung = models.find((m) => m.device.brandId === "samsung");
   const quick = repair.categories.includes("smartphone");
   const posts = postsAbout(repair.id).map((post) => localizeBlog(post, locale));
   const scopedFaqs = faqs.filter((f) => f.repairIds.includes(repair.id));
@@ -86,19 +84,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
           { name: repair.name, href: repairPath(repair.slug) },
         ]}
         title={repair.name}
-        intro={
-          <>
-            {repair.summary}
-            {example && samsung && (
-              <span className="mt-3 block">
-                {t(
-                  `${repair.name} bij Phone Repairs in Den Bosch kost bijvoorbeeld ${example.line.price} voor een ${example.device.name} en ${samsung.line.price} voor een ${samsung.device.name}, inclusief montage en 21% btw.`,
-                  `${repair.name} at Phone Repairs in Den Bosch costs, for example, ${example.line.price} for an ${example.device.name} and ${samsung.line.price} for a ${samsung.device.name}, including fitting and 21% VAT.`,
-                )}
-              </span>
-            )}
-          </>
-        }
+        intro={repair.summary}
         aside={models.length > 0 ? (
           <PriceTable
             title={t(`${repair.name}: prijs per model`, `${repair.name}: price per model`)}
