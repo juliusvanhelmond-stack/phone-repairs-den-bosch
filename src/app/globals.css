@@ -4,36 +4,40 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  /* Phone Repairs house colours: green #106f31, grey #515151, dark #222222.
-     Client request (2026-10-13): darker overall, #222 as main colour, the grey used a lot,
-     less white. Light grey page base; dark and grey bands via .tone-dark / .tone-grey. */
-  --color-canvas: #e9ebea;
+  /* House colours (Martijn, 2026-12-30): ink #1d1d1f for headings and text, grey #6e6e73 for captions, dates and
+     notes, light grey #f5f5f7 behind pages and blocks, green #106f31 for links and buttons. Never pure black text.
+     Dark and grey bands via .tone-dark / .tone-grey. */
+  --color-canvas: #f5f5f7;
   /* Cards and panels (white in the light theme). Use bg-white only for things that must stay
      white in both themes, such as product photos and third-party widgets. */
   --color-surface: #ffffff;
-  --color-mist: #dde1df;
-  --color-ink: #222222;
-  --color-ink-soft: #3a3a3a;
-  --color-muted: #515151;
+  --color-mist: #f5f5f7;
+  --color-ink: #1d1d1f;
+  /* Running text: the ink on light surfaces, a softer white on dark ones. */
+  --color-ink-soft: #1d1d1f;
+  --color-muted: #6e6e73;
   --color-accent: #106f31;
-  --color-accent-strong: #0c5a27;
+  /* Green for text and links: the house green on light surfaces, a light green on dark ones. */
+  --color-accent-strong: #106f31;
+  /* Hover of links and green buttons, in every theme. */
+  --color-accent-deep: #0c5a27;
   --color-accent-soft: #e7f2ea;
   /* Light green for text/icons on dark backgrounds. */
   --color-accent-light: #86d19e;
-  --color-night: #222222;
-  --color-night-soft: #2e2e2e;
-  /* The house grey as a surface (the `muted` token is for text and is redefined in tone scopes). */
+  --color-night: #1d1d1f;
+  --color-night-soft: #2d2d2f;
+  /* The dark grey bands. */
   --color-graphite: #515151;
-  --color-line: #d6dad8;
-  --color-line-strong: #c2c8c4;
+  --color-line: #d2d2d7;
+  --color-line-strong: #c1c1c6;
   /* Border of input fields: at least 3:1 against every surface in both themes (WCAG 1.4.11). */
-  --color-field: #767d79;
+  --color-field: #76767b;
   --color-success: #16a34a;
   --color-warning: #b45309;
   --color-warning-soft: #fffbeb;
   --color-danger: #dc2626;
 
-  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-euro), var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
 
   --radius-card: 1.5rem;
@@ -128,16 +132,15 @@
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+    /* Words are never hyphenated (Martijn, 2026-12-30); only one wider than its column breaks. */
+    overflow-wrap: break-word;
   }
 
-  /* No single word on the last line, and long Dutch words break with a hyphen. */
+  /* No single word on the last line. */
   p,
   li,
   dd {
     text-wrap: pretty;
-    hyphens: auto;
-    /* Only words that need it: at least 6 letters on both sides. */
-    hyphenate-limit-chars: 14 6 6;
   }
 
   input,
@@ -178,7 +181,7 @@
   }
 
   .article {
-    color: var(--color-muted);
+    color: var(--color-ink-soft);
     font-size: var(--text-base);
     line-height: 1.65;
   }
@@ -230,16 +233,26 @@
     border-bottom: 1px solid var(--color-line);
     text-align: left;
     vertical-align: top;
-    overflow-wrap: break-word;
   }
-  .article td + td {
-    hyphens: auto;
-  }
-  /* Three columns on the narrowest phones: words may break anywhere, so the page never scrolls sideways. */
-  @media (width < 24.5rem) {
-    .article :is(th, td) {
+  /* Three or four columns do not fit on a phone: there the first cell of a row sits above the others, so no word breaks. */
+  @media (width < 36rem) {
+    .article table {
       font-size: 0.875rem;
-      overflow-wrap: anywhere;
+    }
+    .article table:has(th:nth-child(3)) {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+    }
+    .article table:has(th:nth-child(4)) {
+      grid-template-columns: repeat(3, auto);
+    }
+    .article table:has(th:nth-child(3)) :is(thead, tbody, tr) {
+      display: contents;
+    }
+    .article table:has(th:nth-child(3)) :is(th, td):first-child {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
+      border-bottom: 0;
     }
   }
   .article th,
@@ -272,7 +285,7 @@
 }
 
 /*
- * Tone scopes: a dark (#222) or grey (#515151) band. They redefine the text and line
+ * Tone scopes: a dark (#1d1d1f) or grey (#515151) band. They redefine the text and line
  * tokens, so components inside switch to light text without changes; white cards inside
  * get the light-surface tokens back.
  */
@@ -301,13 +314,13 @@
   }
   :root:not([data-theme="dark"]) :is(.tone-dark, .tone-grey) :where(.bg-surface, .bg-canvas),
   .tone-light {
-    --color-ink: #222222;
-    --color-ink-soft: #3a3a3a;
-    --color-muted: #515151;
-    --color-mist: #dde1df;
-    --color-line: #d6dad8;
-    --color-line-strong: #c2c8c4;
-    --color-accent-strong: #0c5a27;
+    --color-ink: #1d1d1f;
+    --color-ink-soft: #1d1d1f;
+    --color-muted: #6e6e73;
+    --color-mist: #f5f5f7;
+    --color-line: #d2d2d7;
+    --color-line-strong: #c1c1c6;
+    --color-accent-strong: #106f31;
     --color-accent-soft: #e7f2ea;
     --eyebrow-color: var(--color-accent-strong);
     color: var(--color-ink);
@@ -675,60 +688,6 @@ html[data-wa-nudged] .wa-nudge {
   }
 }
 
-/* Homepage photo grows from a rounded frame to the full width (Martijn, 2026-12-30). Only transform and radius, so
-   scrolling stays light; without support or with reduced motion it simply is full width. */
-@keyframes photo-grow {
-  from {
-    transform: scale(var(--grow-from));
-    border-radius: var(--radius-panel);
-  }
-}
-
-/* Sentence that lights up word by word. The gradient runs over the lines of an inline span as one strip, so the text
-   stays whole for screen readers and search engines. */
-@keyframes light-up {
-  from {
-    background-position-x: 100%;
-  }
-  to {
-    background-position-x: 0%;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .hero-photo {
-      --grow-from: 0.92;
-      view-timeline-name: --hero-photo;
-      @media (width >= 48rem) {
-        --grow-from: 0.84;
-      }
-    }
-    .hero-photo > * {
-      transform-origin: top;
-      animation: photo-grow linear both;
-      animation-timeline: --hero-photo;
-      animation-range: entry 25% cover 50%;
-    }
-
-    .light-up {
-      view-timeline-name: --light-up;
-    }
-    .light-up span {
-      /* Unread text keeps 3:1 on the dark band. */
-      background: linear-gradient(90deg, #fff 47%, #7c807d 53%) 0 0 / 212% 100%;
-      background-clip: text;
-      color: transparent;
-      animation: light-up linear both;
-      animation-timeline: --light-up;
-      animation-range: cover 20% cover 34%;
-    }
-    .light-up p span {
-      animation-range: cover 34% cover 56%;
-    }
-  }
-}
-
 /*
  * Dark theme. Unlayered, so it wins over the utility layer. Set on <html data-theme="dark">
  * by the inline script in the root layout (device setting, or the visitor's choice).
@@ -759,6 +718,10 @@ html[data-wa-nudged] .wa-nudge {
 }
 :root[data-theme="dark"] :is(.text-neutral-300, .text-neutral-400) {
   color: #e6e6e6;
+}
+/* Links darken on hover. */
+:root:not([data-theme="dark"]) .text-accent-strong.hover\:text-accent:hover {
+  color: var(--color-accent-deep);
 }
 /* The house green is too dark for text on a dark surface; buttons turn white on hover and keep it. */
 :is(:root[data-theme="dark"], .tone-dark) .hover\:text-accent:not(.hover\:bg-white):hover {

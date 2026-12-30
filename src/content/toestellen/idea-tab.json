@@ -22,24 +22,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€130,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "€130,-",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
@@ -61,7 +43,7 @@
   ],
   "seo": {
     "title": "Lenovo Idea Tab reparatie Den Bosch | Op afspraak",
-    "description": "Lenovo Idea Tab (TB336FU, TB336ZU) kapot? Scherm, batterij, oplaadpoort, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
+    "description": "Lenovo Idea Tab (TB336FU, TB336ZU) kapot? Scherm, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
   },
   "legacyUrls": [],
   "sources": [

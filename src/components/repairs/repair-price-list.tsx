@@ -10,6 +10,7 @@ import { packDelivery, qualityText } from "@/lib/quality-text";
 import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay, tidy } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
+import { checkmarks } from "@/components/ui/linked-text";
 import { OriginalBadge, RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
 
 function priceText(row: PriceRow, t: Translate, locale: "nl" | "en") {
@@ -145,7 +146,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
               {dur && (
                 <span className="block text-sm font-medium uppercase text-accent-strong">
                   {t(dur.nl, dur.en)}
-                  {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
+                  {dur.noteNl && <span className="font-normal normal-case text-muted"> {checkmarks(t(dur.noteNl, dur.noteEn ?? ""))}</span>}
                 </span>
               )}
               {/* Water damage badge (switch in the CMS since 2026-12-11) links to the explanation page; no link in the
@@ -199,7 +200,7 @@ function RowLabel({ row, badgeHrefs }: { row: PriceRow; badgeHrefs: unknown[] })
     if (at < 0) return;
     parts.push(rest.slice(0, at));
     const external = /^https?:\/\//.test(link.href);
-    const className = "text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong";
+    const className = "text-accent-strong underline decoration-accent decoration-2 underline-offset-4 hover:text-accent";
     parts.push(
       external ? (
         <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className={className}>

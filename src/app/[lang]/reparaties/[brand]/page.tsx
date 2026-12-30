@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AppleChooser } from "@/components/devices/apple-chooser";
+import { BrandLabel } from "@/components/devices/brand-logo";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { BrandModelSearch } from "@/components/devices/brand-model-search";
 import { ModelTiles } from "@/components/devices/model-tiles";
 import { Faq } from "@/components/home/faq";
@@ -141,7 +143,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
               <a
                 key={s.category.id}
                 href={`#${s.category.id}`}
-                className="rounded-full bg-surface px-4 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-night hover:text-white hover:ring-night"
+                className="rounded-full bg-surface px-4 py-2 text-sm text-accent-strong ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
               >
                 {s.category.plural}
               </a>
@@ -154,8 +156,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         {sections.map((s, i) => (
           <section key={s.category.id} id={s.category.id} data-model-group className={i % 2 ? "bg-mist py-10 lg:py-14" : "py-10 lg:py-14"}>
             <div className="container-page">
-              <h2 className="text-title font-semibold text-ink">
-                {`${name} ${s.category.plural.toLowerCase()}` /* lowercase after the brand (client request 2026-12-02) */}
+              {/* The brand's own logo in place of its name (Martijn, 2026-12-30); lowercase after the brand (client request 2026-12-02).
+                  Google: the G with "Google Pixel" written out instead of the Pixel wordmark (Martijn, 2026-12-30). */}
+              <h2 className="flex flex-wrap items-center gap-x-[0.35em] text-title font-semibold text-ink">
+                <BrandLabel brandId={brand.id === "google" ? "google-pixel" : brand.id} name={device} mark={BRAND_MARKS[brand.id]} /> {s.category.plural.toLowerCase()}
               </h2>
               <ModelTiles devices={s.devices} />
             </div>
@@ -167,10 +171,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         <section className="border-t border-line py-10 lg:py-14">
           <div className="container-page">
             <h2 className="text-title font-semibold text-ink">{t(`${device} laten repareren in Den Bosch`, `Have your ${device} repaired in Den Bosch`)}</h2>
-            {text && <p className="mt-4 max-w-read leading-relaxed text-pretty text-muted">{text}</p>}
+            {text && <p className="mt-4 max-w-read leading-relaxed text-pretty text-ink-soft">{text}</p>}
             {oppo && (
               <>
-                <p className="mt-4 max-w-read leading-relaxed text-pretty text-muted">{oppo.intro}</p>
+                <p className="mt-4 max-w-read leading-relaxed text-pretty text-ink-soft">{oppo.intro}</p>
                 <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
                   {oppo.sections.map((s) => (
                     <SectionCard key={s.heading} section={s} t={t} />

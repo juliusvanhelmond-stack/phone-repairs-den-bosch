@@ -34,7 +34,7 @@ export function SectionHeading({
           className={cn(
             "mt-5 max-w-read text-base leading-relaxed text-pretty whitespace-pre-line",
             align === "center" && "mx-auto",
-            tone === "dark" ? "text-neutral-300" : "text-muted",
+            tone === "dark" ? "text-neutral-300" : "text-ink-soft",
           )}
         >
           {tidy(intro)}

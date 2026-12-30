@@ -34,6 +34,7 @@ import { useFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { qualityText } from "@/lib/quality-text";
+import { checkmarks } from "@/components/ui/linked-text";
 import { repairDuration } from "@/lib/repair-duration";
 import { RaisedEuro } from "@/components/repairs/row-badges";
 import { cn, formatEuro, isApple, priceRowNote, qualityOption } from "@/lib/utils";
@@ -355,7 +356,7 @@ export function DeviceFinder({
             {step === "category" && (
               <div className="space-y-8">
                 <div>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {categories.map((c) => {
                     return (
                       <ChoiceCard
@@ -474,7 +475,7 @@ export function DeviceFinder({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t("Stuur me een WhatsApp", "Send me a WhatsApp")}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-deep"
                       >
                         <MessageCircle className="size-4" aria-hidden />
                         {t("App me", "Chat")}
@@ -750,19 +751,19 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               <X className="size-4" aria-hidden />
             </button>
           )}
-          <button type="button" data-loupe tabIndex={-1} aria-label={hero.button} onClick={(e) => { if (!query.trim()) { setShowLatest(true); setDismissed(false); } e.currentTarget.parentElement?.querySelector("input")?.focus(); }} className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-strong">
+          <button type="button" data-loupe tabIndex={-1} aria-label={hero.button} onClick={(e) => { if (!query.trim()) { setShowLatest(true); setDismissed(false); } e.currentTarget.parentElement?.querySelector("input")?.focus(); }} className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors hover:bg-accent-deep">
             <Search className="size-5" aria-hidden />
           </button>
         </div>
       ) : (
       <div className="relative flex cursor-text items-center pl-4 sm:pl-[1.125rem]" onClick={(e) => e.currentTarget.querySelector("input")?.focus()}>
-        <Search className="size-5 shrink-0 text-[#767676] dark:text-[#a3a3a3]" aria-hidden />
+        <Search className="size-5 shrink-0 text-[#6e6e73] dark:text-[#a3a3a3]" aria-hidden />
         <Command.Input
           value={query}
           onValueChange={typed}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
-          className={cn("w-full truncate bg-transparent pl-3 text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
+          className={cn("w-full truncate bg-transparent pl-3 text-base font-medium text-ink outline-none placeholder:text-[#6e6e73] max-sm:placeholder:text-sm dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
         />
         {query && <ClearSearch onClear={() => typed("")} />}
       </div>
@@ -970,7 +971,7 @@ function ModelRow({
   const shown = new Set<string>(base.map((r) => r.id));
   const more = d.repairs.filter((id) => !shown.has(id)).reduce((n, id) => n + Math.max(d.options[id] ?? 0, 1), 0);
   return (
-    <div className="py-1.5 transition-colors has-[[data-selected=true]]:bg-[#f6f7f6] dark:has-[[data-selected=true]]:bg-white/5">
+    <div className="py-1.5 transition-colors has-[[data-selected=true]]:bg-[#f5f5f7] dark:has-[[data-selected=true]]:bg-white/5">
       <Command.Item value={d.id} onSelect={onSelect} className="group flex cursor-pointer items-center gap-2.5 px-3">
         <span className="grid h-[3.5625rem] w-[2.6875rem] shrink-0 place-items-center">
           {/* The model's own photo, for every brand (client request 2026-11-06). */}
@@ -1000,7 +1001,7 @@ function ModelRow({
             {/* The logo already shows the name for these brands (client request 2026-12-18). */}
             {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-base tracking-wide", markImage ? "font-medium" : "font-bold", !markImage && markColor)}>{brand}</span>}
           </span>
-          <span className={cn("min-w-0 font-bold text-[#404040] dark:text-ink", markImage ? "text-base" : "text-base")}>{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
+          <span className={cn("min-w-0 font-bold text-ink", markImage ? "text-base" : "text-base")}>{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
         <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">
@@ -1020,7 +1021,7 @@ function ModelRow({
             <button
               type="button"
               onClick={() => onSelectRepair(focus)}
-              className="h-6 rounded-md bg-accent px-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:ring-2 focus-visible:ring-accent"
+              className="h-6 rounded-md bg-accent px-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep focus-visible:ring-2 focus-visible:ring-accent"
             >
               {t(`${onRequest.nl.replace(/ (vervangen|reparaties)$/, "")}: prijs op aanvraag`, `${onRequest.en.replace(/ (replacement|repairs)$/, "")}: price on request`)}
             </button>
@@ -1098,7 +1099,7 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
       {dur && (
         <span className="block text-sm font-medium uppercase text-accent-strong">
           {t(dur.nl, dur.en)}
-          {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
+          {dur.noteNl && <span className="font-normal normal-case text-muted"> {checkmarks(t(dur.noteNl, dur.noteEn ?? ""))}</span>}
         </span>
       )}
       {q.line && <span className="mt-0.5 block text-sm text-muted">{q.line}</span>}
@@ -1210,7 +1211,7 @@ function QualityPicker({
         aria-label={ariaLabel}
         {...(single && { "aria-haspopup": undefined, "aria-expanded": undefined })}
         className={cn(
-          "h-6 rounded-md bg-accent/10 px-2.5 text-sm font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white",
+          "h-6 rounded-md bg-accent/10 px-2.5 text-sm font-semibold text-ink dark:bg-white/10 transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white",
           strong && "bg-accent text-white dark:bg-accent dark:text-white [&>span]:text-white dark:[&>span]:text-white",
         )}
       >
@@ -1534,10 +1535,10 @@ function FinderResult({
             )}
             <p className="mt-1 text-sm text-muted">
               {t("Inclusief montage en btw", "Including fitting and VAT")}
-              {duration && ` · ${t(duration.summaryNl ?? `klaar binnen ${duration.nl}`, duration.summaryEn ?? `ready within ${duration.en}`)}`}
+              {duration && checkmarks(` · ${t(duration.summaryNl ?? `klaar binnen ${duration.nl}`, duration.summaryEn ?? `ready within ${duration.en}`)}`)}
             </p>
             {option?.amount === null || (!option && fromPrice === undefined) ? (
-              <p className="mt-3 flex gap-2 text-base leading-relaxed text-muted">
+              <p className="mt-3 flex gap-2 text-base leading-relaxed text-ink-soft">
                 <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {t(
                   "Voor deze onderdeelkwaliteit geldt geen vaste prijs. De actuele prijs hoor je via WhatsApp, telefonisch of per e-mail.",

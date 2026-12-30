@@ -13,6 +13,7 @@ import { ContactActions } from "@/components/contact/contact-actions";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { ReviewsLink } from "@/components/contact/reviews-link";
 import { JsonLd } from "@/components/ui/json-ld";
+import { checkmarks } from "@/components/ui/linked-text";
 import {
   linePath,
   devicePath,
@@ -54,14 +55,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
   if (!device) return {};
   const brandName = getBrand(brand)?.name ?? "";
   const fullName = device.name.startsWith(brandName) || brand === "apple" ? device.name : `${brandName} ${device.name}`;
+  // Only name repairs on this model's list: no battery or charging port on iPad, Lenovo and Microsoft (client request 2026-12-30).
+  const has = (id: string) => repairsForDevice(device).some((r) => r.id === id);
   return pageMetadata({
     // Very long model names drop "Den Bosch" to stay within 60 characters.
     title: (locale === "nl" && device.seo?.title) || [t(`${fullName} reparatie`, `${fullName} repair`)].map((x) => (x.length + 10 > 60 ? x : `${x} Den Bosch`))[0],
     description:
       (locale === "nl" && device.seo?.description) ||
       t(
-        `${fullName} kapot? Scherm, batterij en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
-        `${fullName} broken? Phone Repairs Den Bosch repairs screen, battery, charging port and more, by appointment.${fullName.length > 40 ? "" : " See prices and book."}`,
+        `${fullName} kapot? Scherm${has("batterij-vervangen") ? ", batterij" : ""} en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
+        `${fullName} broken? Phone Repairs Den Bosch repairs screen${has("batterij-vervangen") ? ", battery" : ""}${has("oplaadpoort-repareren") ? ", charging port" : ""} and more, by appointment.${fullName.length > 40 ? "" : " See prices and book."}`,
       ),
     path: devicePath(device),
     locale,
@@ -186,7 +189,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
             </div>
           </div>
           <aside className="space-y-4">
-            <div className="rounded-[var(--radius-card)] bg-mist p-6 ring-1 ring-line">
+            <div className="rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line">
               <h2 className="font-semibold text-ink">{t("Goed om te weten", "Good to know")}</h2>
               <ul className="mt-5 space-y-5">
                 {facts.map((f) => (
@@ -194,7 +197,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
                     <f.icon className="mt-0.5 size-5 shrink-0 text-accent-strong" aria-hidden />
                     <span>
                       <span className="block text-base font-medium text-ink">{f.title}</span>
-                      <span className="block text-base leading-relaxed text-muted">{f.body}</span>
+                      <span className="block text-base leading-relaxed text-ink-soft">{f.body}</span>
                     </span>
                   </li>
                 ))}
@@ -208,18 +211,18 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
               <h2 className="font-semibold text-ink">{t("Garantie", "Warranty")}</h2>
               {generalWarranty?.verified && generalWarranty.durationMonths ? (
                 <>
-                  <p className="mt-2 text-base leading-relaxed text-muted">
-                    {t(
+                  <p className="mt-2 text-base leading-relaxed text-ink-soft">
+                    {checkmarks(t(
                       `${generalWarranty.durationMonths} maanden garantie op de werking van het vervangen onderdeel. Voor moederbordreparaties geldt 60 dagen; bij waterschade is er geen garantie.`,
                       `${generalWarranty.durationMonths} months warranty on the working of the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
-                    )}
+                    ))}
                   </p>
                   <Link href="/garantie" className="mt-3 inline-flex text-sm font-medium text-accent-strong hover:text-accent">
                     {t("Alles over de garantie", "All about the warranty")}
                   </Link>
                 </>
               ) : (
-                <p className="mt-2 text-base leading-relaxed text-muted">
+                <p className="mt-2 text-base leading-relaxed text-ink-soft">
                   {t(
                     "Vraag bij je afspraak naar de garantievoorwaarden voor jouw reparatie.",
                     "Ask about the warranty terms for your repair when you make your appointment.",

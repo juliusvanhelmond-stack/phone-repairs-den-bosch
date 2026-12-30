@@ -48,17 +48,6 @@
       ]
     },
     {
-      "label": "Batterij origineel vervangen",
-      "price": "€200,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Software herstellen",
       "price": "€30,-",
       "repairId": "overige-reparaties",
@@ -78,15 +67,6 @@
       "originalPulled": false,
       "softOled": false,
       "waterschade": true,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
       "links": []
     }
   ],

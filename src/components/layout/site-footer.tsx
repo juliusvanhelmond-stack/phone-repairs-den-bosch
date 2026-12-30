@@ -5,6 +5,7 @@ import { SOCIAL_MARKS } from "@/components/layout/social-marks";
 import { Logo } from "@/components/layout/logo";
 import { blogPath, brandEntries, devices, getBlogPost, landingPages, localizeLanding, localizeRepair, repairPath, repairs } from "@/lib/catalog";
 import { ACCESSORIES_PATH, hasAccessories } from "@/lib/accessories";
+import { SWITCH_PAGE } from "@/lib/moved-paths";
 import { getI18n } from "@/lib/i18n-server";
 import { fullAddress, mapsUrl, site, whatsappHref, whatsappMessage } from "@/lib/site";
 
@@ -223,5 +224,6 @@ export async function SiteFooter() {
   );
 }
 
-/** Longest label first, tapering to the shortest (client request, 2026-10-14). */
-const byLength = (links: { label: string; href: string }[]) => [...links].sort((a, b) => b.label.length - a.label.length);
+/** Longest label first, tapering to the shortest (client request, 2026-10-14); Nintendo Switch always last (Martijn, 2026-12-30). */
+const byLength = (links: { label: string; href: string }[]) =>
+  [...links].sort((a, b) => Number(a.href === SWITCH_PAGE) - Number(b.href === SWITCH_PAGE) || b.label.length - a.label.length);

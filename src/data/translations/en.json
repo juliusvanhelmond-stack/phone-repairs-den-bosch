@@ -8,7 +8,7 @@
     "tablet": {
       "name": "Tablet",
       "plural": "Tablets",
-      "description": "iPad and Samsung Galaxy Tab"
+      "description": "iPad, Samsung Galaxy Tab, Lenovo and Microsoft Surface"
     },
     "laptop": {
       "name": "MacBook",
@@ -88,7 +88,7 @@
           "heading": "How chemical cleaning works",
           "body": [
             "I take your device apart and chemically clean all internal parts, including the logic board. This removes leftover moisture, salt, limescale, minerals and corrosion. Then I dry the device carefully and test the parts.",
-            "A phone, tablet or Nintendo Switch is ready in 1-2 working days on average. A MacBook takes 2 to 4 working days on average (excluding Sundays and public holidays).",
+            "A phone or tablet is ready in 1-2 working days on average. A MacBook takes 2 to 4 working days on average and a Nintendo Switch 1-2 working days (excluding Sundays and public holidays).",
             "There are then three possible outcomes:"
           ],
           "bullets": [
@@ -210,13 +210,13 @@
     "faq-gebruiken-jullie-originele-onderdelen": {
       "question": "Do you use original parts?",
       "answer": [
-        "I use original service pack parts, for all brands. Supplied to me directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
+        "I use original service pack parts, for all brands. Supplied directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
         "For iPhone screen repairs you can, depending on your model, choose from three screen qualities:",
         "✔ Apple Service Pack screen: brand-new, original Apple parts that I buy directly from Apple. New from the factory packaging, with the quality you may expect from Apple.",
         "✔ Original pulled screen: original Apple parts that I carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price.",
         "✔ Premium Soft OLED screen: a high-quality, non-original alternative OLED screen.",
         "For iPhone battery replacements I offer three quality options in three price ranges:",
-        "✔ Original Apple Service Pack batteries are supplied to me directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
+        "✔ Original Apple Service Pack batteries are supplied directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
         "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
         "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%).",
         "I offer the pulled, Premium battery or Premium Soft OLED options above because unfortunately not everyone is able to pay for original Apple service pack parts."
@@ -1161,12 +1161,12 @@
         {
           "heading": "Original parts",
           "intro": [
-            "I use original service pack parts, for all brands. Supplied to me directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
+            "I use original service pack parts, for all brands. Supplied directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
             "For iPhone screen repairs I offer three quality options in three price ranges:"
           ],
           "body": [
             "For iPhone battery replacements I offer three quality options in three price ranges:",
-            "✔ Original Apple Service Pack batteries are supplied to me directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
+            "✔ Original Apple Service Pack batteries are supplied directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
             "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
             "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%)."
           ],
@@ -1429,7 +1429,7 @@
           "heading": "Chemical cleaning costs",
           "intro": [],
           "body": [
-            "Your device is chemically cleaned. For phones, tablets and the Nintendo Switch the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days (excluding Sundays and public holidays).",
+            "Your device is chemically cleaned. For phones and tablets the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days and for the Nintendo Switch on average 1-2 working days (excluding Sundays and public holidays).",
             "To limit damage from water, steam and moisture, I recommend having the device chemically cleaned as soon as possible. During this cleaning I take the device apart and chemically clean all internal parts, such as the logic board. This removes leftover moisture, salt, limescale, minerals and the corrosion that has formed. Then I carefully dry the device.\n\nAfter the chemical cleaning the device can be switched on safely and all parts can be tested. Put simply, there are three possible outcomes:",
             "* Full recovery – After cleaning, the device works fully again and no further repairs are needed.",
             "* Further repair required – Cleaning and diagnosis show that one or more parts are permanently damaged. These need to be replaced for the device to work fully, for example the screen or the battery.",
@@ -1451,12 +1451,12 @@
               "price": "€80"
             },
             {
-              "label": "Nintendo Switch chemical cleaning",
-              "price": "€60"
-            },
-            {
               "label": "MacBook chemical cleaning",
               "price": "€150"
+            },
+            {
+              "label": "Nintendo Switch chemical cleaning",
+              "price": "€60"
             }
           ]
         },
@@ -1465,7 +1465,7 @@
           "intro": [],
           "body": [
             "Moisture damage falls outside the manufacturer’s warranty. Mobile devices are fitted with moisture indicators (LCI, Liquid Contact Indicator) that permanently change colour as soon as they come into contact with liquid or steam.",
-            "This allows a repairer to easily establish exposure to moisture. My warranty also does not cover defects resulting from moisture damage, drop or impact damage.",
+            "This allows a Mobile Device Engineer to easily establish exposure to moisture. My warranty also does not cover defects resulting from moisture damage, drop or impact damage.",
             "What to do with moisture damage?",
             "Prevention is better than repair. Keep your device as far as possible away from liquids, steam and damp environments, such as bathrooms and kitchens.",
             "Has your device come into contact with moisture anyway? Switch it off immediately, dry the outside carefully and absolutely do not connect it to a charger. Do not switch the device back on either, and contact me right away.",
@@ -1620,11 +1620,11 @@
         {
           "heading": "I use original service pack parts",
           "intro": [
-            "I use original service pack parts, for all brands. Supplied to me directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question."
+            "I use original service pack parts, for all brands. Supplied directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question."
           ],
           "body": [
             "For iPhone battery replacements I offer three quality options in three price ranges:",
-            "✔ Original Apple Service Pack batteries are supplied to me directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
+            "✔ Original Apple Service Pack batteries are supplied directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
             "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
             "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%)."
           ],
@@ -2365,7 +2365,7 @@
           "intro": [],
           "body": [
             "With the latest iOS version, on the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
-            "The original Apple Service Pack batteries are supplied to me directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
+            "The original Apple Service Pack batteries are supplied directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
             "With original pulled batteries it says 'Used', because the battery was taken from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
             "The Premium battery is the best alternative battery: reliable performance, long battery life and almost original quality at a sharp price. It is not made by Apple, so calibration is not possible. The settings show 'unknown part' and battery health is still shown (98% to 100%). Go to: Settings > General > About > Parts and Service History."
           ],

@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { Link } from "@/components/i18n/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Translate } from "@/lib/i18n";
@@ -29,7 +28,7 @@ export function OriginalBadge({ label, href, small }: { label: string; href: str
         href={href}
         target="_blank"
         rel="noopener"
-        className={`${small ? "relative mr-0.5 px-1.5" : "tap-target mr-1 px-2"} my-0.5 z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle text-sm font-semibold text-white transition-colors hover:bg-accent dark:bg-[#106f31] dark:hover:bg-[#0c5a27]`}
+        className={`${small ? "relative mr-0.5 px-1.5" : "tap-target mr-1 px-2"} my-0.5 z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent py-0.5 align-middle text-sm font-semibold text-white transition-colors hover:bg-accent-deep`}
       >
         {label}
         <ArrowUpRight className="size-3" aria-hidden />
@@ -38,19 +37,5 @@ export function OriginalBadge({ label, href, small }: { label: string; href: str
   );
 }
 
-/** Price with a small raised euro sign, as on ntrepair.nl (client request 2026-12-13), in the search, on the device page (2026-12-24), on the model tiles and in every other price list (2026-12-30); prices inside a sentence stay plain. */
-export function RaisedEuro({ price }: { price: string }) {
-  return (
-    <>
-      {/* Raised where it stands: a price can read "vanaf €60" or "Op aanvraag". */}
-      {price.split("€").map((part, i) =>
-        i === 0 ? part : (
-          <Fragment key={i}>
-            <span className="mr-px align-top text-[0.78em]">€</span>
-            {part.trimStart()}
-          </Fragment>
-        ),
-      )}
-    </>
-  );
-}
+/** Price as the shop writes it, "€60" without a space. The small raised euro sign itself comes from the font (`euroSign` in the layout), so plain text has it too (Martijn, 2026-12-30). */
+export const RaisedEuro = ({ price }: { price: string }) => price.replace(/€\s/g, "€");

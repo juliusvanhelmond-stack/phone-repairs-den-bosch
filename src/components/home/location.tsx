@@ -46,10 +46,10 @@ export async function ContactDetails({ className }: { className?: string }) {
               <a
                 href={r.href}
                 {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group inline-flex items-center gap-1 font-medium break-words text-ink hover:text-accent"
+                className="group inline-flex items-center gap-1 font-medium break-words text-accent-strong hover:text-accent"
               >
                 {r.value}
-                <ArrowUpRight className="size-4 text-muted group-hover:text-accent-strong" aria-hidden />
+                <ArrowUpRight className="size-4" aria-hidden />
               </a>
             ) : (
               <span className="block font-medium text-ink">{r.value}</span>

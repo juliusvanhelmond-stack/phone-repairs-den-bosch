@@ -23,24 +23,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€195,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "€195,-",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€80,-",
       "repairId": "waterschade",
@@ -62,7 +44,7 @@
   ],
   "seo": {
     "title": "Microsoft Surface Pro 7+ reparatie Den Bosch | Op afspraak",
-    "description": "Microsoft Surface Pro 7+ (model 1960) kapot? Scherm, batterij of oplaadpoort vervangen, software of waterschade hersteld, op afspraak in Den Bosch."
+    "description": "Microsoft Surface Pro 7+ (model 1960) kapot? Scherm vervangen, software of waterschade hersteld, op afspraak in Den Bosch."
   },
   "legacyUrls": [],
   "sources": [

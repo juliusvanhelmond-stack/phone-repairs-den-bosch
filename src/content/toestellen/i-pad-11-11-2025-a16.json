@@ -33,7 +33,7 @@
       ]
     },
     {
-      "label": "Scherm (glas) vervangen origineel Apple service pack origineel Apple service pack. Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.",
+      "label": "Scherm (glas) vervangen origineel Apple service pack",
       "price": "€275,-",
       "repairId": "auto",
       "popular": false,
@@ -79,23 +79,6 @@
       ]
     },
     {
-      "label": "Batterij origineel vervangen incl. nieuw scherm (glas) origineel Apple service pack",
-      "price": "€250,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "premiumBattery": false,
-      "waterschade": false,
-      "links": [
-        {
-          "text": "origineel Apple service pack",
-          "href": "/originele-onderdelen-phone-repairs"
-        }
-      ]
-    },
-    {
       "label": "Software herstellen",
       "price": "€30,-",
       "repairId": "overige-reparaties",
@@ -118,23 +101,11 @@
       "premiumBattery": false,
       "waterschade": true,
       "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "premiumBattery": false,
-      "waterschade": false,
-      "links": []
     }
   ],
   "seo": {
-    "title": "iPad 11 11″ 2025 A16 reparatie Den Bosch | Scherm & batterij",
-    "description": "iPad 11 11″ 2025 A16 repareren in Den Bosch? Phone Repairs vervangt scherm, batterij en waterschade, altijd met originele onderdelen. Maak een afspraak."
+    "title": "iPad 11 11″ 2025 A16 reparatie Den Bosch | Op afspraak",
+    "description": "iPad 11 11″ 2025 A16 repareren in Den Bosch? Phone Repairs repareert scherm en waterschade, altijd met originele onderdelen. Maak een afspraak."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-11-2025/"

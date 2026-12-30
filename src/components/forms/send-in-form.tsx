@@ -38,7 +38,7 @@ function printForm(values: SendInValues, date: string, address: string[]) {
     .map(([k, v]) => `<tr><th>${escape(k)}</th><td>${escape(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("");
   win.document.write(`<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Reparatieformulier Phone Repairs</title>
-<style>body{font:14px/1.45 "Open Sans",Arial,sans-serif;color:#222;margin:32px}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:#515151}
+<style>body{font:14px/1.45 "Open Sans",Arial,sans-serif;color:#1d1d1f;margin:32px}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:#6e6e73}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid #cdd4cf;padding:6px 8px;text-align:left;vertical-align:top}th{width:32%;background:#f1f4f2;font-weight:600}
 .addr{margin-top:20px;padding:12px;border:2px solid #106f31;border-radius:8px;display:inline-block}</style></head><body>
 <h1>REPARATIEFORMULIER – Telefoon opsturen naar Phone Repairs</h1><p>073 822 0013 | info@phonerepairs.nl | www.phonerepairs.nl</p>
@@ -100,7 +100,7 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
             ? t("Je formulier is verstuurd", "Your form has been sent")
             : t("Je formulier is nog niet verstuurd", "Your form has not been sent yet")}
         </h3>
-        <p className="mt-3 leading-relaxed text-muted">
+        <p className="mt-3 leading-relaxed text-ink-soft">
           {result.sent
             ? t(
                 "Phone Repairs heeft je gegevens ontvangen. Print het formulier en stuur het mee in je pakket.",

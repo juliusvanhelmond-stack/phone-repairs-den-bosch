@@ -49,22 +49,6 @@
       ]
     },
     {
-      "label": "Batterij origineel vervangen",
-      "price": "€225,-",
-      "repairId": "batterij-vervangen",
-      "popular": true,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "waterschade": false,
-      "links": [
-        {
-          "text": "Batterij origineel pulled vervangen (originele batterij afkomstig uit een gedemonteerd toestel)",
-          "href": "/iphone-batterij-vervanging"
-        }
-      ]
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€80,-",
       "repairId": "waterschade",
@@ -83,20 +67,11 @@
       "original": false,
       "softOled": false,
       "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
     }
   ],
   "seo": {
     "title": "iPad mini 6 8,3″ 2021 A15 reparatie Den Bosch",
-    "description": "iPad mini 6 8,3″ 2021 A15 repareren in Den Bosch? Phone Repairs vervangt scherm en batterij, altijd met originele onderdelen. Maak een afspraak."
+    "description": "iPad mini 6 8,3″ 2021 A15 repareren in Den Bosch? Phone Repairs vervangt het scherm, altijd met originele onderdelen. Maak een afspraak."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"

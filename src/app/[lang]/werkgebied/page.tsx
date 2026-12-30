@@ -81,7 +81,7 @@ export default async function AreaIndexPage() {
             <h2 className="text-title font-semibold text-ink">
               {t("iPhone reparatie voor alle steden en dorpen rond Den Bosch", "iPhone repair for every town and village around Den Bosch")}
             </h2>
-            <p className="mt-4 leading-relaxed text-muted">
+            <p className="mt-4 leading-relaxed text-ink-soft">
               {t(
                 "Woon je in een van deze plaatsen? Je iPhone of andere telefoon laat je op afspraak repareren aan de Ploossche Hof in Den Bosch. Opsturen kan ook.",
                 "Do you live in one of these places? Have your iPhone or other phone repaired by appointment at Ploossche Hof in Den Bosch. Sending it in is possible too.",
@@ -90,7 +90,7 @@ export default async function AreaIndexPage() {
             {nearbyPlaces.map((ring) => (
               <div key={ring.max} className="mt-6">
                 <h3 className="font-semibold text-ink">{t(`Tot ongeveer ${ring.max} km hemelsbreed`, `Within about ${ring.max} km as the crow flies`)}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{ring.places.filter((p) => !own.has(p)).join(", ")}</p>
+                <p className="mt-2 leading-relaxed text-ink-soft">{ring.places.filter((p) => !own.has(p)).join(", ")}</p>
               </div>
             ))}
           </div>

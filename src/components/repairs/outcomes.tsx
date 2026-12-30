@@ -1,4 +1,5 @@
 import { Check, Cpu, Wrench } from "lucide-react";
+import { checkmarks } from "@/components/ui/linked-text";
 
 const LOOK = [
   { Icon: Check, tone: "bg-accent-soft text-accent-strong" },
@@ -22,7 +23,7 @@ export function Outcomes({ items }: { items: string[] }) {
               </span>
               <span className="block">
                 <span className="block font-semibold text-ink">{title}</span>
-                <span className="mt-1 block text-base leading-relaxed text-muted">{rest.join(" – ")}</span>
+                <span className="mt-1 block text-base leading-relaxed text-ink-soft">{checkmarks(rest.join(" – "))}</span>
               </span>
             </li>
           );

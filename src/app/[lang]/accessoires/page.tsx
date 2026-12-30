@@ -57,7 +57,7 @@ export default async function AccessoriesPage() {
         <ContactActions />
       </PageIntro>
       <section className="py-10 lg:py-14">
-        <ul className="container-page grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+        <ul className="container-page grid grid-cols-2 gap-3 max-[22rem]:grid-cols-1 sm:gap-4 md:grid-cols-3">
           {accessories.map((item) => {
             const a = localizeAccessory(item, locale);
             const href = ask(a.name);
@@ -73,7 +73,7 @@ export default async function AccessoriesPage() {
                 <div className="flex flex-1 flex-col p-3 sm:p-5">
                   <h2 className="font-semibold wrap-break-word text-ink">{a.name}</h2>
                   <p className="mt-1 text-title font-bold text-ink tabular-nums"><RaisedEuro price={a.price ?? t("Prijs op aanvraag", "Price on request")} /></p>
-                  {a.description && <p className="mt-2 text-base leading-relaxed whitespace-pre-line text-muted">{a.description}</p>}
+                  {a.description && <p className="mt-2 text-base leading-relaxed whitespace-pre-line text-ink-soft">{a.description}</p>}
                   {href && (
                     <a
                       href={href}

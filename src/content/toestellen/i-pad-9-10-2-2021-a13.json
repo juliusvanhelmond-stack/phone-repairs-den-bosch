@@ -34,7 +34,7 @@
       ]
     },
     {
-      "label": "Scherm (glas) vervangen origineel Apple. origineel Apple service pack. Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.",
+      "label": "Scherm (glas) vervangen origineel Apple service pack",
       "price": "€275,-",
       "repairId": "auto",
       "popular": false,
@@ -63,21 +63,9 @@
       ]
     },
     {
-      "label": "LCD vervangen. incl. nieuw scherm (glas) origineel Apple service pack. Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.",
+      "label": "LCD vervangen. incl. nieuw scherm (glas) origineel Apple service pack",
       "price": "€275,-",
       "repairId": "scherm-vervangen",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "premiumBattery": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
-      "label": "Batterij origineel vervangen incl. nieuw scherm (glas)",
-      "price": "€285,-",
-      "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
       "originalPulled": false,
@@ -109,23 +97,11 @@
       "premiumBattery": false,
       "waterschade": true,
       "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "premiumBattery": false,
-      "waterschade": false,
-      "links": []
     }
   ],
   "seo": {
     "title": "iPad 9 10,2″ 2021 A13 reparatie Den Bosch",
-    "description": "iPad 9 10,2″ 2021 A13 (A2602) defect? Ik repareer scherm, batterij en waterschade van je tablet op afspraak in Den Bosch, met originele onderdelen."
+    "description": "iPad 9 10,2″ 2021 A13 (A2602) defect? Ik repareer scherm en waterschade van je tablet op afspraak in Den Bosch, met originele onderdelen."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-10-2022/"

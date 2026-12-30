@@ -188,8 +188,8 @@ export function brandQuestions(list: DeviceModel[], name: string, locale: Locale
     items.push(
       item("onderdelen", t(`Krijgt mijn ${name} originele onderdelen?`, `Does my ${name} get original parts?`), [
         t(
-          `Ja, je ${name} wordt gerepareerd met een origineel ${maker} service pack, zoals ${maker} vereist. Dat wordt direct vanuit ${maker} aan mij geleverd, nieuw uit de fabrieksverpakking.`,
-          `Yes, your ${name} is repaired with an original ${maker} service pack, as ${maker} requires. It is supplied to me directly by ${maker}, new in the factory packaging.`,
+          `Ja, je ${name} wordt gerepareerd met een origineel ${maker} service pack, zoals ${maker} vereist. Dat wordt direct vanuit ${maker} geleverd, nieuw uit de fabrieksverpakking.`,
+          `Yes, your ${name} is repaired with an original ${maker} service pack, as ${maker} requires. It is supplied directly by ${maker}, new in the factory packaging.`,
         ),
       ]),
     );
