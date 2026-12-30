@@ -61,6 +61,8 @@ version differs from older training data — check `node_modules/next/dist/docs/
 
 - Apple-like motion (Martijn, 2026-12-30, chose 1 and 3 of six proposals): below `lg` the homepage hero has the shop's workbench photo growing to the full width (`.hero-photo`); on desktop Martijn wanted everything above the fold back as it was (2026-12-30): text beside the framed photo with two cards, then the dark brands band. And the "Waarom Phone Repairs" sentence lights up while reading (`.light-up` in `Trust`, all pages). CSS scroll-driven animation only: no library, no 3D, no scroll hijacking. A `view()` timeline needs `overflow-clip` on its ancestors; `overflow-hidden` silently stops it.
 
+- Brand buttons (Martijn, 2026-12-30: "Echte merklogo's", in the menu and everywhere else): `BrandLabel` + `brandTile` in `src/components/devices/brand-logo.tsx` are the one source for the menu (`BrandMenu`), the homepage band, the finder's brand step, `/reparaties` and the repair pages. A brand shows its own wordmark, else its symbol with the name; Redmi has only its name. MacBook and Nintendo each keep their own heading in the menu.
+
 - Client request 2026-12-22: on the site every part of a non-Apple device reads "… (origineel <merk> service pack, zoals <merk> vereist)" (Poco: "zoals Xiaomi vereist"). Added at display time (`servicePackLabel` in `src/lib/utils.ts`), so CMS labels need not type it; services (software, cleaning, board diagnosis) get none.
 
 ## Content-preservation rules (non-negotiable)

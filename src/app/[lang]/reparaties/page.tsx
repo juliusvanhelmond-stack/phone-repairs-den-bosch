@@ -3,7 +3,8 @@ import { Link } from "@/components/i18n/link";
 import { ArrowRight, Search } from "lucide-react";
 import { FinalCta } from "@/components/home/final-cta";
 import { PageIntro } from "@/components/layout/page-intro";
-import { BrandMark } from "@/components/devices/brand-mark";
+import { BrandLabel } from "@/components/devices/brand-logo";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import {
@@ -58,11 +59,8 @@ export default async function RepairsOverviewPage() {
               <ul className="mt-6 divide-y divide-line border-t border-line">
                 {brandEntries(c.id).map((b) => (
                   <li key={b.key}>
-                    <Link href={b.href} className="group flex items-center justify-between py-3.5 text-ink hover:text-accent">
-                      <span className="flex items-center gap-2.5">
-                        <BrandMark brandId={b.brandId} className="size-4 text-ink-soft" />
-                          {b.label}
-                      </span>
+                    <Link href={b.href} className="group flex h-14 items-center justify-between font-medium text-ink hover:text-accent">
+                      <BrandLabel brandId={b.brandId} name={b.label} mark={BRAND_MARKS[b.brandId]} />
                       <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent-strong" aria-hidden />
                     </Link>
                   </li>

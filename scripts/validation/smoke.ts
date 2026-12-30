@@ -497,8 +497,9 @@ async function main() {
     assert(!/alleen op afspraak/i.test(html), "'alleen op afspraak' still on the homepage");
     assert(/op afspraak/i.test(html), "'op afspraak' missing");
     await page.getByRole("button", { name: /Reparaties/ }).first().click();
-    const menu = page.locator("header").getByText("Telefoon", { exact: true }).locator("xpath=..");
-    const names = (await menu.getByRole("link").allTextContents()).map((s) => s.trim());
+    // Every brand is a tile in the list under the heading: its wordmark (named by aria-label) or its name in text.
+    const tiles = page.locator("header").getByText("Telefoon", { exact: true }).locator("xpath=../..").getByRole("listitem");
+    const names = await tiles.evaluateAll((els) => els.map((el) => (el.querySelector("[role=img]")?.getAttribute("aria-label") ?? el.textContent ?? "").trim()));
     const expected = ["iPhone", "Samsung", "Google", "OPPO", "OnePlus", "Motorola", "Xiaomi", "Poco", "Huawei", "Honor", "Nokia", "Sony", "Realme", "Asus"];
     // The client's order for these brands; brands added or deleted in the CMS later (Vivo, Redmi) don't break it.
     const known = names.filter((n) => expected.includes(n));

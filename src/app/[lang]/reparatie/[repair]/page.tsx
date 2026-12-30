@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Link } from "@/components/i18n/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowRight, Check } from "lucide-react";
+import { BrandLabel, brandTile } from "@/components/devices/brand-logo";
+import { BRAND_MARKS } from "@/components/devices/brand-marks";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 import { HowItWorks } from "@/components/home/how-it-works";
@@ -20,6 +22,7 @@ import { localizePath } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { whatsappMessage } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 // All valid params are prerendered; unknown params must return a real 404,
 // so `notFound()` runs outside Suspense and navigation waits for the static page.
@@ -165,14 +168,14 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
           <div className="space-y-4">
             <div className="rounded-[var(--radius-card)] bg-mist p-7 ring-1 ring-line">
               <h2 className="font-semibold text-ink">{t("Kies je merk", "Choose your brand")}</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <ul className="mt-4 grid grid-cols-2 gap-2 sm:max-lg:grid-cols-4">
                 {relevantBrands.map((b) => (
                   <li key={b.key}>
                     <Link
                       href={b.href}
-                      className="block rounded-full bg-surface px-4 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                      className={cn(brandTile, "h-12 text-sm font-medium xl:font-semibold")}
                     >
-                      {b.label}
+                      <BrandLabel brandId={b.brandId} name={b.label} mark={BRAND_MARKS[b.brandId]} />
                     </Link>
                   </li>
                 ))}
