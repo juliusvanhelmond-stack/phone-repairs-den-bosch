@@ -14,6 +14,7 @@ import { ModelTiles } from "@/components/devices/model-tiles";
 import { FinalCta } from "@/components/home/final-cta";
 import { Location } from "@/components/home/location";
 import { Trust } from "@/components/home/trust";
+import { DeviceStage } from "@/components/devices/device-stage";
 import { PageIntro } from "@/components/layout/page-intro";
 import { IconTile } from "@/components/ui/icon-tile";
 import { ContactActions } from "@/components/contact/contact-actions";
@@ -21,7 +22,7 @@ import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { checkmarks } from "@/components/ui/linked-text";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Crumb } from "@/components/ui/breadcrumbs";
-import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath } from "@/lib/catalog";
+import { areasByPlace, devicesForBrand, localizeLanding, popularDevices, repairPath, showcaseDevice } from "@/lib/catalog";
 import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
@@ -127,8 +128,13 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
+        beside={page.path === SWITCH_PAGE && "not-on-phones"}
         aside={
-          PAGE_ICONS[page.id] && <IconTile src={PAGE_ICONS[page.id]} />
+          page.path === SWITCH_PAGE ? (
+            <DeviceStage device={showcaseDevice(devicesForBrand("nintendo"))} lazy />
+          ) : (
+            PAGE_ICONS[page.id] && <IconTile src={PAGE_ICONS[page.id]} />
+          )
         }
       >
         <ContactActions message={message} />

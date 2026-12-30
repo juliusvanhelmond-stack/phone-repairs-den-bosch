@@ -7,8 +7,8 @@
  * - switch: `rails` are the edges between the console and its Joy-Cons.
  * - single: one device, or a photo that can't be parted: it moves as a whole.
  */
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import sharp from "sharp";
 import type { DeviceModel, PhotoMotion } from "../../src/types/content";
 import { GENERATED_DIR } from "./files";
@@ -22,6 +22,10 @@ const SIZE = 600;
 async function motionOf(d: DeviceModel): Promise<PhotoMotion> {
   const file = join(process.cwd(), "public", d.photo!);
   const meta = await sharp(file).metadata();
+  // The cut-out of a small photo is enlarged: how sharp it is, is in the original beside it.
+  const name = basename(file).replace(/(\.cut)?\.[a-z0-9]+$/i, "");
+  const original = readdirSync(dirname(file)).find((f) => f.startsWith(`${name}.`) && !/\.(cut\.webp|share\.jpg)$/.test(f))!;
+  const sharpHeight = (await sharp(join(dirname(file), original)).metadata()).height;
   const { data, info } = await sharp(file).resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = info;
   const solid = (x: number, y: number) => data[(y * w + x) * 4 + 3] > 128;
@@ -33,7 +37,7 @@ async function motionOf(d: DeviceModel): Promise<PhotoMotion> {
   const base = {
     ratio: round(meta.width / meta.height),
     box: [x0 / w, y0 / h, x1 / w, y1 / h].map(round) as [number, number, number, number],
-    height: Math.round(((y1 - y0) / h) * meta.height),
+    height: Math.round(((y1 - y0) / h) * sharpHeight),
   };
   const single: PhotoMotion = { ...base, kind: "single" };
   if (y0 < 0 || x0 < 0) return { ...single, box: [0, 0, 1, 1] };

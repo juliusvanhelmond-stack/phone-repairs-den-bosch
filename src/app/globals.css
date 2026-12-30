@@ -3,7 +3,7 @@
 /* Dark theme (client request 2026-10-13): follows the device, switchable in the header. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 /* Tablets, desktops and the opened iPhone Duo; not a phone lying on its side. */
-@custom-variant tablet (@media (min-width: 40rem) and (min-height: 30rem));
+@custom-variant tablet (@media (min-width: 37.5rem) and (min-height: 30rem));
 
 @theme {
   /* House colours (Martijn, 2026-12-30): ink #1d1d1f for headings and text, grey #6e6e73 for captions, dates and
@@ -585,9 +585,24 @@
 
 /* The device at the top of brand and device pages (`DeviceStage`): its photo rises from lying flat and its parts slide
    into place, once (Martijn, 2026-12-30). Not on phones, also not lying on their side; the height keeps the closed
-   iPhone Duo out and the opened one in. The still photo fades in at the end and stays. */
+   iPhone Duo out and the opened one in. The still photo fades in at the end and floats on, without a panel and with a
+   shadow of 8% (Martijn, 2026-12-30: "niet druk"). */
 .stage-motion {
   display: none;
+}
+@media (min-width: 37.5rem) and (min-height: 30rem) {
+  .stage-panel {
+    overflow: visible;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none;
+  }
+  .stage-panel .stage-photo img {
+    filter: drop-shadow(0 1.75rem 1.25rem rgb(0 0 0 / 0.08)) !important;
+  }
+}
+@keyframes stage-float {
+  to { transform: translateY(-0.625rem); }
 }
 @keyframes stage-photo {
   from { opacity: 0; }
@@ -631,7 +646,8 @@
     animation: stage-photo 0.5s 2.5s backwards;
   }
   .device-stage[data-motion="done"] .stage-photo {
-    animation: none;
+    animation: stage-float 4.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    will-change: transform;
   }
   .device-stage[data-motion="play"] .stage-motion {
     position: absolute;

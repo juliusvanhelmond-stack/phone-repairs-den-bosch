@@ -129,7 +129,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         ]}
         title={t(`${name} reparatie`, `${name} repair`)}
         beside="not-on-phones"
-        aside={<DeviceStage device={showcaseDevice(sections[0].devices)} />}
+        aside={<DeviceStage device={showcaseDevice(sections[0].devices)} lazy />}
         intro={
           <>
             {t(

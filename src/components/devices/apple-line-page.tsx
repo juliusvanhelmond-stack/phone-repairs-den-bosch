@@ -53,7 +53,7 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
         ]}
         title={title}
         beside="not-on-phones"
-        aside={<DeviceStage device={showcaseDevice(devices)} />}
+        aside={<DeviceStage device={showcaseDevice(devices)} lazy />}
         intro={
           <>
             {brandPriceSentence(devices, name, locale)}{" "}

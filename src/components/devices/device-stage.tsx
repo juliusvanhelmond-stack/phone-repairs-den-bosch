@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { DevicePhoto } from "@/components/devices/device-photo";
 import { useI18n } from "@/components/i18n/locale-provider";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,13 @@ import type { DeviceModel, PhotoMotion } from "@/types/content";
 const SIZES = "(min-width: 1024px) 34rem, (min-width: 640px) 45vw, 90vw";
 /** Same condition as the motion in globals.css: no phones, also not lying on their side. */
 const MOVES = "(prefers-reduced-motion: no-preference) and (min-width: 37.5rem) and (min-height: 30rem)";
+
+/** Also when the iPhone Duo is opened or a tablet is turned while the page is open. */
+const subscribe = (changed: () => void) => {
+  const query = matchMedia(MOVES);
+  query.addEventListener("change", changed);
+  return () => query.removeEventListener("change", changed);
+};
 
 const pct = (n: number) => `${Math.round(n * 1e4) / 100}%`;
 type Layer = { name: string; style: CSSProperties & Record<`--${string}`, string> };
@@ -52,19 +59,34 @@ function layers(m: PhotoMotion, tablet: boolean): Layer[] {
 
 /**
  * The device at the top of brand and device pages. On desktop, tablets and the opened iPhone Duo its own photo
- * comes to life once (Martijn, 2026-12-30, after Apple's iPhone 17e page); phones show the photo as it is.
+ * comes to life once (Martijn, 2026-12-30, after Apple's iPhone 17e page) and then floats calmly above the dark
+ * band, without a panel; phones show the photo in its white panel, still.
  * Real photos only: the layers are parts of the one photo and end as that photo.
  */
-export function DeviceStage({ device, artClassName, className }: { device: DeviceModel; artClassName?: string; className?: string }) {
+export function DeviceStage({
+  device,
+  artClassName,
+  lazy,
+}: {
+  device: DeviceModel;
+  artClassName?: string;
+  /** Set where phones don't show the stage, so they don't load the photo either. */
+  lazy?: boolean;
+}) {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
+  const moves = useSyncExternalStore(subscribe, () => matchMedia(MOVES).matches, () => false);
   const motion = device.photo ? device.motion : undefined;
   const [l, top, r, b] = motion?.box ?? [0, 0, 1, 1];
   const upright = b - top > (r - l) * (motion?.ratio ?? 1);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !motion || !matchMedia(MOVES).matches) return;
+    if (!el || !moves || el.dataset.motion === "done") return;
+    if (!motion) {
+      el.dataset.motion = "done";
+      return;
+    }
     el.dataset.motion = "wait";
     // On a slow connection it starts without waiting any longer, so the photo is never kept back.
     const loaded = Promise.race([Promise.allSettled(Array.from(el.querySelectorAll("img"), (img) => img.decode())), new Promise((r) => setTimeout(r, 2500))]);
@@ -78,11 +100,11 @@ export function DeviceStage({ device, artClassName, className }: { device: Devic
     );
     seen.observe(el);
     return () => seen.disconnect();
-  }, [motion]);
+  }, [motion, moves]);
 
   return (
-    <figure className={cn("tone-light photo-stage relative flex h-44 flex-col overflow-hidden rounded-[var(--radius-panel)] ring-1 ring-line sm:aspect-[4/3.4] sm:h-auto", upright && "tablet:max-lg:aspect-[4/5]", className)}>
-      <div className="min-h-0 flex-1 p-4 sm:p-[8%]">
+    <figure className={cn("stage-panel tone-light photo-stage relative flex h-44 flex-col overflow-hidden rounded-[var(--radius-panel)] ring-1 ring-line sm:aspect-[4/3.4] sm:h-auto tablet:aspect-[4/3.4] tablet:h-auto", upright && "tablet:max-lg:aspect-[4/5] tablet:max-lg:max-h-[60svh]")}>
+      <div className="min-h-0 flex-1 p-4 sm:p-[8%] tablet:p-0">
         <div
           ref={ref}
           // MacBook photos are square with much air around the MacBook.
@@ -92,9 +114,9 @@ export function DeviceStage({ device, artClassName, className }: { device: Devic
           }}
         >
           <div className="stage-photo flex h-full w-full items-center justify-center">
-            <DevicePhoto device={device} priority sizes={SIZES} artClassName={artClassName} />
+            <DevicePhoto device={device} priority={!lazy} sizes={SIZES} artClassName={artClassName} />
           </div>
-          {motion && (
+          {moves && motion && (
             <div className="stage-motion" data-kind={motion.kind} data-slug={device.slug} aria-hidden>
               <div className="stage-group" style={{ "--ratio": motion.ratio, "--hinge": motion.kind === "laptop" ? pct(motion.hinge) : "50%" } as CSSProperties}>
                 {layers(motion, device.categoryId === "tablet").map((layer, i) => (
@@ -109,7 +131,9 @@ export function DeviceStage({ device, artClassName, className }: { device: Devic
       </div>
       {/* Open Icecat licence: copyright notice on each page with the photo; full text in the footer. */}
       {device.photoCredit === "icecat" && (
-        <figcaption className="absolute right-3 bottom-2 text-sm text-muted dark:text-white/60">{t("Productfoto: Icecat", "Product photo: Icecat")}</figcaption>
+        <figcaption className="absolute right-3 bottom-2 text-sm text-muted tablet:static tablet:mt-4 tablet:text-center tablet:text-white/60 dark:text-white/60">
+          {t("Productfoto: Icecat", "Product photo: Icecat")}
+        </figcaption>
       )}
     </figure>
   );
