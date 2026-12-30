@@ -151,8 +151,9 @@ export const QUALITY_LINK = /^((origineel )?(pulled|apple service pack)|(phone r
 /** Non-Apple iPhone battery option (client request 2026-12-24): the CMS switch, or its label. */
 export const PREMIUM_BATTERY = /premium batterij/i;
 export const SOFT_OLED_PAGE = "/iphone-premium-oled-scherm";
-/** New (service pack) and pulled Apple screens explained. */
+/** New (service pack) and pulled Apple screens and batteries explained. */
 export const APPLE_SCREEN_PAGE = "/iphone-origineel-apple-scherm";
+export const APPLE_BATTERY_PAGE = "/iphone-originele-apple-batterij";
 /** Explanation page for water damage repairs (kept on its original URL). */
 export const WATER_DAMAGE_PAGE = "/waterschade-reparatie-phone-repairs";
 
@@ -162,23 +163,24 @@ export const isApple = (device: { brandId: string }) => device.brandId === "appl
 /**
  * Link of each badge a price row shows ("Waterschade", "Origineel", "Premium Soft OLED"), the same on the device page
  * and in the search (client requests 2026-12-14/15): the row's own quality link first, else the explanation page.
- * Apple screens, new and pulled, always go to their own page (Martijn, 2026-12-31); a refurbished one is neither.
+ * Apple screens and batteries, new and pulled, always go to their own page (Martijn, 2026-12-31); a refurbished screen is neither.
  */
 export function badgeLinks(row: BadgeRow, device: { brandId: string; categoryId: string }) {
   const quality = (which: RegExp) =>
     row.links?.find((l) => QUALITY_LINK.test(l.text) && which.test(l.text))?.href.replace(/^https:\/\/www\.phonerepairs\.nl/, "");
-  const appleScreen = isApple(device) && row.repairId === "scherm-vervangen" && !/refurbished/i.test(row.label) ? APPLE_SCREEN_PAGE : undefined;
-  const originalPage =
-    device.brandId !== "apple"
-      ? "/originele-onderdelen-phone-repairs"
-      : row.repairId === "batterij-vervangen" && device.categoryId === "smartphone"
-        ? "/iphone-batterij-vervanging"
-        : "/iphone-onderdelen-kalibreren";
+  const applePart = !isApple(device)
+    ? undefined
+    : row.repairId === "batterij-vervangen"
+      ? APPLE_BATTERY_PAGE
+      : row.repairId === "scherm-vervangen" && !/refurbished/i.test(row.label)
+        ? APPLE_SCREEN_PAGE
+        : undefined;
+  const originalPage = isApple(device) ? "/iphone-onderdelen-kalibreren" : "/originele-onderdelen-phone-repairs";
   return {
     apple: isApple(device),
     waterschade: row.waterschade ? WATER_DAMAGE_PAGE : undefined,
-    original: row.original ? (appleScreen ?? quality(/^origineel/i) ?? originalPage) : undefined,
-    originalPulled: row.originalPulled ? (appleScreen ?? quality(/^origineel/i) ?? originalPage) : undefined,
+    original: row.original ? (applePart ?? quality(/^origineel/i) ?? originalPage) : undefined,
+    originalPulled: row.originalPulled ? (applePart ?? quality(/^origineel/i) ?? originalPage) : undefined,
     softOled: row.softOled ? (quality(/oled/i) ?? SOFT_OLED_PAGE) : undefined,
     premiumBattery: row.premiumBattery ? "/iphone-batterij-vervanging" : undefined,
   };

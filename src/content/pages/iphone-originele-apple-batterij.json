@@ -1,0 +1,95 @@
+{
+  "id": "iphone-originele-apple-batterij",
+  "path": "/iphone-originele-apple-batterij",
+  "kind": "service",
+  "title": "Originele Apple batterij",
+  "eyebrow": "Service pack of pulled",
+  "intro": "Wil je een batterij die echt van Apple komt? Dan kies je bij mij uit twee kwaliteiten: een nieuwe Apple service pack batterij of een originele pulled batterij uit een andere iPhone. Hier lees je het verschil, zodat je weet welke batterij bij jou past.",
+  "seo": {
+    "title": "Originele Apple batterij: service pack of pulled",
+    "description": "Een nieuwe Apple service pack batterij of een originele pulled batterij uit een andere iPhone? Lees het verschil in batterijconditie en onderdeelherkenning."
+  },
+  "placeKind": "plaats",
+  "focus": "",
+  "sections": [
+    {
+      "heading": "Apple service pack: helemaal nieuw",
+      "intro": [
+        "Een service pack batterij is het originele onderdeel zoals Apple het zelf levert. De batterij komt direct vanuit Apple, nieuw uit de fabrieksverpakking.",
+        "De batterijconditie is 100%. Dit is de beste keuze als je nog lang met je iPhone wilt doen.",
+        "In de instellingen van je iPhone staat deze batterij als ‘Origineel’."
+      ],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [],
+      "image": {
+        "src": "/wp-content/uploads/2026/12/iphone-batterij-vergelijking-origineel-apple.webp",
+        "alt": "Vergelijking iPhone batterij vervanging. Origineel pulled batterij: type origineel Apple, batterijconditie 95–100%, onderdeelherkenning gebruikt. Apple origineel service pack: type origineel Apple, batterijconditie 100%, onderdeelherkenning origineel.",
+        "width": 1438,
+        "height": 732,
+        "after": 0
+      }
+    },
+    {
+      "heading": "Origineel pulled: uit een andere iPhone",
+      "intro": [
+        "Een pulled batterij is ook echt van Apple, maar komt uit een gedemonteerde iPhone. Zo krijg je een originele batterij voor minder geld dan een nieuwe service pack batterij.",
+        "De batterijconditie ligt tussen 95% en 100%. Je kiest deze batterij als je origineel wilt blijven en niet de hoofdprijs wilt betalen.",
+        "In de instellingen staat deze batterij als ‘Gebruikt’, omdat die al in een andere iPhone heeft gezeten. Ook als dat een nieuw toestel was."
+      ],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [],
+      "image": {}
+    },
+    {
+      "heading": "Zo zie je zelf welke batterij erin zit",
+      "intro": [
+        "Na de reparatie wordt de batterij aan je iPhone gekoppeld. Dat heet kalibreren en het kan vanaf de iPhone 12, met de nieuwste iOS-versie. Daarna controleer je het zo:"
+      ],
+      "bullets": [],
+      "steps": [
+        "Open Instellingen en tik op Algemeen en daarna op Info.",
+        "Tik op Onderdelen- en servicegeschiedenis. Dit menu zie je pas als je iPhone een reparatie heeft gehad.",
+        "Kijk wat er bij de batterij staat: ‘Origineel’ bij een service pack batterij, ‘Gebruikt’ bij een pulled batterij.",
+        "De conditie vind je bij Instellingen, Batterij, Batterijconditie."
+      ],
+      "prices": [],
+      "body": [
+        "Wat je precies ziet, hangt af van je model en je iOS-versie."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Je batterij laten vervangen",
+      "intro": [
+        "Is de batterijconditie van je iPhone 80% of lager? Dan is je batterij aan vervanging toe. Ik vervang je batterij in Den Bosch, op afspraak."
+      ],
+      "bullets": [
+        "Snel klaar: een iPhone-batterij meestal binnen 30 minuten, een MacBook-batterij in 2 uur.",
+        "Je kijkt gewoon mee terwijl ik je toestel repareer.",
+        "Je foto’s, berichten en apps blijven op je toestel staan.",
+        "12 maanden garantie op de batterij."
+      ],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Niet elke iPhone heeft beide keuzes. Bij je model zie je welke batterij er is en wat die kost. Ook in je MacBook zet ik een originele batterij van Apple."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://www.phonerepairs.nl/iphone-originele-apple-batterij/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-31",
+      "note": "Asked for by Martijn (2026-12-31); facts from the shop's own pages on battery replacement, calibration and warranty."
+    }
+  ],
+  "originalTitle": ""
+}
