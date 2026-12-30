@@ -10,14 +10,11 @@ export async function Trust({ quick = true }: { quick?: boolean }) {
   return (
     <section className="overflow-clip bg-night py-10 text-white lg:py-14">
       <div className="container-page">
-        {/* The sentence lights up while reading (Martijn, 2026-12-30, proposal 3). See .light-up in globals.css. */}
-        <div className="light-up max-w-5xl py-8 text-headline font-semibold text-balance max-md:pb-14 lg:py-16">
+        <div className="max-w-5xl py-8 text-headline font-semibold text-balance max-md:pb-14 lg:py-16">
           <p className="eyebrow mb-4 tracking-normal text-white">{t("Waarom Phone Repairs", "Why Phone Repairs")}</p>
-          <h2>
-            <span>{t("Je kijkt gewoon mee hoe ik je toestel repareer", "You can simply watch me repair your device")}</span>
-          </h2>
+          <h2>{t("Je kijkt gewoon mee hoe ik je toestel repareer", "You can simply watch me repair your device")}</h2>
           <p className="mt-3">
-            <span>{t("Persoonlijke service, technisch vakmanschap en een transparante werkwijze, die je zelden nog ziet.", "Personal service, technical craftsmanship and a transparent way of working that you rarely see anymore.")}</span>
+            {t("Persoonlijke service, technisch vakmanschap en een transparante werkwijze, die je zelden nog ziet.", "Personal service, technical craftsmanship and a transparent way of working that you rarely see anymore.")}
           </p>
         </div>
         {/* On phones the benefits sit in the hero (client request 2026-12-07); there only the reviews follow. */}
