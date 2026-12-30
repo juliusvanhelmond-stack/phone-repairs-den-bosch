@@ -11,7 +11,7 @@ import { readTableCells, type Cell } from "./wxr";
 
 export type BrandDef = { id: string; name: string; order: number };
 
-/** Brand order in every menu and overview, as set by the client (e-mail 2026-10-13, 23:21). */
+/** Brand order in every menu and overview, as set by the client (e-mail 2026-10-13, 23:21; Redmi before Poco: 2026-12-30). */
 export const BRANDS: BrandDef[] = [
   { id: "apple", name: "Apple", order: 1 },
   { id: "samsung", name: "Samsung", order: 2 },
@@ -20,8 +20,8 @@ export const BRANDS: BrandDef[] = [
   { id: "oneplus", name: "OnePlus", order: 5 },
   { id: "motorola", name: "Motorola", order: 6 },
   { id: "xiaomi", name: "Xiaomi", order: 7 },
-  { id: "poco", name: "Poco", order: 8 },
-  { id: "redmi", name: "Redmi", order: 9 },
+  { id: "redmi", name: "Redmi", order: 8 },
+  { id: "poco", name: "Poco", order: 9 },
   { id: "huawei", name: "Huawei", order: 10 },
   { id: "honor", name: "Honor", order: 11 },
   { id: "nokia", name: "Nokia", order: 12 },
