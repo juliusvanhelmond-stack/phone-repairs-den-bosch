@@ -538,6 +538,7 @@ async function main() {
     // Scrolled by script, so without the mouse, touch or wheel events the loader waits for.
     await box.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await box.locator(".ti-widget").waitFor({ timeout: 5000 });
+    assert(await page.evaluate(() => "tiSnippet" in window), "Trustindex may add a second rating for Google");
     await page.unroute("https://cdn.trustindex.io/**");
   });
 

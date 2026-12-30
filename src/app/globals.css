@@ -656,20 +656,20 @@ html[data-wa-nudged] .wa-nudge {
  * "Lees verder" in the Google (Trustindex) carousel looks like the Kiyoh one (client request 2026-12-27).
  * !important: the widget loads its own stylesheet later.
  */
-[data-reviews-badge] .ti-widget.ti-goog .ti-read-more span {
+[data-reviews-badge] .ti-widget .ti-read-more span {
   color: var(--color-accent-strong) !important;
   font-family: inherit !important;
   font-size: 0.875rem !important;
   font-weight: 500 !important;
   opacity: 1 !important;
 }
-[data-reviews-badge] .ti-widget.ti-goog .ti-read-more span:hover {
+[data-reviews-badge] .ti-widget .ti-read-more span:hover {
   color: var(--color-accent) !important;
 }
 /* The dark theme inverts the whole widget: these two turn into Kiyoh's light greens on screen. */
-:root[data-theme="dark"] [data-reviews-badge] .ti-widget.ti-goog .ti-read-more span {
+:root[data-theme="dark"] [data-reviews-badge] .ti-widget .ti-read-more span {
   color: #0a5522 !important;
 }
-:root[data-theme="dark"] [data-reviews-badge] .ti-widget.ti-goog .ti-read-more span:hover {
+:root[data-theme="dark"] [data-reviews-badge] .ti-widget .ti-read-more span:hover {
   color: #3a7a4f !important;
 }
