@@ -57,7 +57,7 @@ export default async function AccessoriesPage() {
         <ContactActions />
       </PageIntro>
       <section className="py-10 lg:py-14">
-        <ul className="container-page grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+        <ul className="container-page grid grid-cols-2 gap-3 max-[22rem]:grid-cols-1 sm:gap-4 md:grid-cols-3">
           {accessories.map((item) => {
             const a = localizeAccessory(item, locale);
             const href = ask(a.name);

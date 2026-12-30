@@ -132,16 +132,15 @@
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+    /* Words are never hyphenated (Martijn, 2026-12-30); only one wider than its column breaks. */
+    overflow-wrap: break-word;
   }
 
-  /* No single word on the last line, and long Dutch words break with a hyphen. */
+  /* No single word on the last line. */
   p,
   li,
   dd {
     text-wrap: pretty;
-    hyphens: auto;
-    /* Only words that need it: at least 6 letters on both sides. */
-    hyphenate-limit-chars: 14 6 6;
   }
 
   input,
@@ -234,16 +233,26 @@
     border-bottom: 1px solid var(--color-line);
     text-align: left;
     vertical-align: top;
-    overflow-wrap: break-word;
   }
-  .article td + td {
-    hyphens: auto;
-  }
-  /* Three columns on the narrowest phones: words may break anywhere, so the page never scrolls sideways. */
-  @media (width < 24.5rem) {
-    .article :is(th, td) {
+  /* Three or four columns do not fit on a phone: there the first cell of a row sits above the others, so no word breaks. */
+  @media (width < 36rem) {
+    .article table {
       font-size: 0.875rem;
-      overflow-wrap: anywhere;
+    }
+    .article table:has(th:nth-child(3)) {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+    }
+    .article table:has(th:nth-child(4)) {
+      grid-template-columns: repeat(3, auto);
+    }
+    .article table:has(th:nth-child(3)) :is(thead, tbody, tr) {
+      display: contents;
+    }
+    .article table:has(th:nth-child(3)) :is(th, td):first-child {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
+      border-bottom: 0;
     }
   }
   .article th,

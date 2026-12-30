@@ -49,7 +49,7 @@ export default async function AppointmentPage() {
         <ContactActions />
       </PageIntro>
       <section className="py-10 lg:py-14">
-        <div className="container-page grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
+        <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
           <div className="space-y-8">
             <WhatsAppCard />
             <div className="rounded-[var(--radius-card)] bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-line sm:p-8">
@@ -89,7 +89,7 @@ export default async function AppointmentPage() {
                 {t("Het snelst via WhatsApp", "Fastest via WhatsApp")} ({copy?.hours ?? t("dagelijks", "daily")}),{" "}
                 {t("anders bellen of mailen.", "otherwise call or e-mail.")}
               </p>
-              <ol className="mt-6 space-y-2">
+              <ol className="mt-6 space-y-2 lg:max-xl:text-sm">
                 {wa && (
                   <li>
                     <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition-colors hover:bg-accent">
@@ -105,7 +105,7 @@ export default async function AppointmentPage() {
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${site.email}`} className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 break-all transition-colors hover:bg-white/15">
+                  <a href={`mailto:${site.email}`} className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition-colors hover:bg-white/15">
                     <Mail className="size-4 shrink-0 text-accent-light" aria-hidden />
                     {site.email}
                   </a>
