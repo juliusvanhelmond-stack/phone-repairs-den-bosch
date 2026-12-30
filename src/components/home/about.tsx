@@ -12,7 +12,7 @@ import { getI18n } from "@/lib/i18n-server";
 export async function About({ withLink = true, newPhoto = true }: { withLink?: boolean; newPhoto?: boolean }) {
   const { t } = await getI18n();
   const facts = [
-    { value: t("Binnen 30 min", "Within 30 min"), label: t("voor de meeste reparaties", "for most repairs") },
+    { value: t("Binnen 30\u00a0min", "Within 30\u00a0min"), label: t("voor de meeste reparaties", "for most repairs") },
     { value: t("7 dagen", "7 days"), label: t("per week open, ook ’s avonds", "a week, evenings included") },
     { value: t("Gratis", "Free"), label: t("parkeren voor de deur", "parking right outside") },
   ];

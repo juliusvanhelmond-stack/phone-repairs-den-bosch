@@ -59,6 +59,16 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
   "zakelijke-reparatie": zakelijkeReparatieIcon,
 };
 
+/**
+ * Desktop layout of the section cards on the two pages with blocks of very different heights, so no card is half empty:
+ * water damage has the short third text below the first, beside the prices. Other pages: two per row.
+ */
+// shortcut: by position; a section added or moved in the CMS falls back to half width until it is set here.
+const LAYOUT: Record<string, string[]> = {
+  "waterschade-reparatie-phone-repairs": ["", "md:row-span-2", "", "md:col-span-2"],
+  "moederbord-reparatie-den-bosch": ["md:col-span-2", "md:col-span-2", "md:col-span-2", "md:col-span-2"],
+};
+
 /** Pages about devices or jobs that take longer than 30 minutes. */
 const SLOWER_PAGES = new Set(["nintendo-switch-reparatie", "waterschade-reparatie-phone-repairs", "moederbord-reparatie-den-bosch", "data-recovery"]);
 
@@ -156,9 +166,9 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
 
       {page.sections.length > 0 && (
         <section className="py-10 lg:py-14">
-          <div className="container-page grid gap-3 md:grid-cols-2">
-            {page.sections.map((s) => (
-              <div key={s.heading} className={cn((page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2")}>
+          <div className={cn("container-page grid gap-3 md:grid-cols-2", LAYOUT[page.id]?.includes("md:row-span-2") && "lg:grid-cols-[1.12fr_0.88fr]")}>
+            {page.sections.map((s, i) => (
+              <div key={s.heading} className={cn(LAYOUT[page.id]?.[i], (page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2")}>
                 <SectionCard section={s} t={t} />
               </div>
             ))}

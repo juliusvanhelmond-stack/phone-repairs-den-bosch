@@ -13,11 +13,11 @@ export function WaterResistance({ bullets, locale }: { bullets: string[]; locale
   const points = [`${lab} ${dirty}`, liquids, accident, wear].map(split);
   return (
     <div className="@container mt-6 space-y-4">
-      <ul className="grid gap-3 @xl:grid-cols-2">
+      <ul className="grid gap-x-10 @xl:grid-cols-2 @5xl:grid-cols-4">
         {points.map(([title, text], i) => {
           const Icon = ICONS[i];
           return (
-            <li key={title} className="rounded-2xl bg-mist p-5 ring-1 ring-line">
+            <li key={title} className="border-t border-line py-5">
               <span className="grid size-11 place-items-center rounded-full bg-accent-soft text-accent-strong">
                 <Icon className="size-5" aria-hidden />
               </span>
@@ -27,6 +27,7 @@ export function WaterResistance({ bullets, locale }: { bullets: string[]; locale
           );
         })}
       </ul>
+      <div className="grid items-start gap-4 @4xl:grid-cols-2">
       <div className="rounded-2xl bg-warning-soft p-5 text-warning ring-1 ring-amber-200">
         {[warranty, ldi].map(split).map(([title, text]) => (
           <p key={title} className="text-base leading-relaxed [&+p]:mt-3">
@@ -51,6 +52,7 @@ export function WaterResistance({ bullets, locale }: { bullets: string[]; locale
           </a>
         </div>
       </figure>
+      </div>
     </div>
   );
 }
