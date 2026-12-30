@@ -11,6 +11,8 @@ import { collection, config, fields, singleton } from "@keystatic/core";
 import brandsJson from "./src/data/brands.json";
 import categoriesJson from "./src/data/categories.json";
 import repairsJson from "./src/data/repairs.json";
+import { BLOG_TOPICS } from "./src/lib/blog-topics";
+import { FAQ_GROUPS } from "./src/lib/faq-groups";
 
 const repo = (process.env.NEXT_PUBLIC_KEYSTATIC_REPO ?? "juliusvanhelmond-stack/phone-repairs-den-bosch").split("/");
 
@@ -378,6 +380,12 @@ export default config({
           description: "Lager getal = hoger in de lijst. De eerste zes staan ook op de homepage.",
           defaultValue: 500,
         }),
+        group: fields.select({
+          label: "Onderwerp",
+          description: "Onder dit kopje staat de vraag op de pagina Veelgestelde vragen.",
+          options: FAQ_GROUPS.map((g) => ({ label: g.nl, value: g.id })),
+          defaultValue: "overig",
+        }),
         repairIds: fields.multiselect({
           label: "Hoort bij reparatie",
           description: "Dan staat de vraag ook bij die reparatie en bij de toestellen. Leeg = algemene vraag (staat bij alle reparaties).",
@@ -400,6 +408,12 @@ export default config({
           slug: { label: "URL-naam", description: "Wordt de URL: /blog-post/<url-naam>. Niet meer wijzigen als het bericht online staat." },
         }),
         publishedAt: fields.date({ label: "Publicatiedatum", defaultValue: { kind: "today" }, validation: { isRequired: true } }),
+        topic: fields.select({
+          label: "Onderwerp",
+          description: "Voor de knoppen boven het blogoverzicht.",
+          options: BLOG_TOPICS.map((g) => ({ label: g.nl, value: g.id })),
+          defaultValue: "tips",
+        }),
         excerpt: fields.text({
           label: "Korte samenvatting",
           description: "Eén of twee zinnen voor het blogoverzicht.",
@@ -526,7 +540,7 @@ export default config({
               }),
               { label: "Tarieven", itemLabel: (p) => `${p.fields.label.value} — ${p.fields.price.value}` },
             ),
-            body: lines("Alinea's na de lijst"),
+            body: lines("Alinea's na de lijst", "De code {openingstijden} zet er vanzelf de openingstijden uit het beheer neer: laat die staan."),
             image: fields.object(
               {
                 src: fields.text({ label: "Afbeelding (pad)", description: "Alleen bestaande afbeeldingen onder /wp-content/uploads/…" }),

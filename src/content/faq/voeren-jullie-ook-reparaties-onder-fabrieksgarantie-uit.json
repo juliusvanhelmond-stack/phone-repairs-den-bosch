@@ -2,6 +2,7 @@
   "question": "Voer je ook reparaties onder fabrieksgarantie uit?",
   "answer": "Nee, ik repareer niet onder de fabrieksgarantie. Je dient altijd zelf te betalen voor een reparatie bij mij.",
   "order": 500,
+  "group": "prijs",
   "repairIds": [
     "scherm-vervangen",
     "batterij-vervangen",

@@ -2,6 +2,7 @@
   "question": "Mijn iPhone doet ineens niks meer, wat kan ik doen?",
   "answer": "Voer een geforceerde herstart (hard reset) uit. Soms zorgt een softwarefout ervoor dat een iPhone, niks meer lijkt te doen. Met een harde reset herstart het moederbord geforceerd zonder dataverlies:\n\n– iPhone 8 en nieuwer (incl. iPhones met Face ID): Druk kort op volume omhoog, druk kort op volume omlaag, en houd daarna de aan/uit-knop aan de zijkant ingedrukt tot het Apple-logo verschijnt.\n\n– iPhone 7 (Plus) en ouder: Houd de volume omlaag-knop en de aan/uit-knop tegelijkertijd ingedrukt tot het Apple-logo verschijnt.",
   "order": 60,
+  "group": "storing",
   "repairIds": [],
   "topics": [
     "algemeen"

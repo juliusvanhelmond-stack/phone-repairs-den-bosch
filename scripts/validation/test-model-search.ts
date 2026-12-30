@@ -2,7 +2,7 @@
  * Offline test for the model search (client request 2026-12-07), on a small synthetic list in menu order.
  * Usage: npm run test:parser (runs after the parser test)
  */
-import { fixSpelling, orderSeries, searchDevices, type SearchableDevice } from "../../src/lib/model-search";
+import { fixSpelling, notRepaired, orderSeries, searchDevices, type SearchableDevice } from "../../src/lib/model-search";
 import { qualityText } from "../../src/lib/quality-text";
 import { plainLabel } from "../content/devices";
 import { priceRowNote, qualityOption } from "../../src/lib/utils";
@@ -157,6 +157,9 @@ expect("pulled battery", option("Batterij origineel pulled vervangen (originele 
 expect("pulled iPhone camera", option("Camera's aan de achterkant origineel pulled vervangen (originele camera's afkomstig uit een gedemonteerde iPhone)"), "Origineel pulled|Camera's aan de achterkant vervangen|Originele camera's afkomstig uit een gedemonteerde iPhone");
 expect("Premium Soft OLED", option("Scherm vervangen Premium Soft OLED"), "Premium Soft OLED||Het alternatieve scherm. Premium Soft OLED biedt diepe zwarttinten, hoog contrast en bijna originele beeldkwaliteit voor een scherpe prijs");
 expect("no quality named", option("Software herstellen"), "Software herstellen||");
+
+for (const [typed, answer] of [["airpods", "airpods"], ["Air Pods Pro 2 batterij", "airpods"], ["AirPod", "airpods"], ["apple watch", "apple-watch"], ["Apple Watches", "apple-watch"], ["iWatch ultra scherm", "apple-watch"], ["iphone air", null], ["ipad air", null], ["apple", null], ["galaxy watch", null]] as const)
+  expect(`not repaired: ${typed}`, notRepaired(typed), answer);
 
 expect("Find N above Find X", orderSeries(["OPPO Find X", "OPPO Reno", "OPPO Find N"]), ["OPPO Find N", "OPPO Find X", "OPPO Reno"]);
 expect("other series keep menu order", orderSeries(["Galaxy S", "Galaxy A"]), ["Galaxy S", "Galaxy A"]);

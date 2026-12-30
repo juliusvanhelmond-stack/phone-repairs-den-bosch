@@ -18,15 +18,14 @@ function moreLink(f: FaqItem, t: Translate): { href: string; label: string; exte
   return null;
 }
 
-export async function FaqList({ items }: { items: FaqItem[] }) {
+export async function FaqAccordion({ items }: { items: FaqItem[] }) {
   const { t } = await getI18n();
   return (
-    <>
       <Accordion type="single" collapsible className="border-t border-line">
         {items.map((f) => {
           const more = moreLink(f, t);
           return (
-            <AccordionItem key={f.id} value={f.id}>
+            <AccordionItem key={f.id} value={f.id} id={`vraag-${f.id}`} data-faq className="scroll-mt-28">
               <AccordionTrigger>{f.question}</AccordionTrigger>
               {/* Blank line between the paragraphs of an answer, as typed in the CMS (client request 2026-11-04). */}
               <AccordionContent className="space-y-4">
@@ -55,8 +54,6 @@ export async function FaqList({ items }: { items: FaqItem[] }) {
           );
         })}
       </Accordion>
-      <JsonLd data={faqJsonLd(items)} />
-    </>
   );
 }
 
@@ -83,7 +80,8 @@ export async function Faq({ items, title }: { items: FaqItem[]; title?: string }
             }
           />
         <div className="min-w-0">
-          <FaqList items={items} />
+          <FaqAccordion items={items} />
+          <JsonLd data={faqJsonLd(items)} />
         </div>
       </div>
     </section>

@@ -2,5 +2,6 @@
   "question": "Kan ik ook oude apparaten inleveren?",
   "answer": "Ik neem uitsluitend telecommunicatie apparatuur in.\nHet gaat dan om telefoons, tablets, laptops, smartwatches, tomtoms etc.\nJe kan deze bij mij kosteloos laten recyclen.",
   "order": 500,
+  "group": "onderdelen",
   "repairIds": []
 }

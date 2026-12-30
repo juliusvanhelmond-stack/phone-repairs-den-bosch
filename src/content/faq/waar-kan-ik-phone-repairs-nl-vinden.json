@@ -2,6 +2,7 @@
   "question": "Waar kan ik PhoneRepairs.nl vinden?",
   "answer": "Mijn adres is: Ploossche Hof 13 5233 HA Den Bosch. Maak even een afspraak zodat je zeker weet dat ik alle tijd voor jouw reparatie heb. En zodoende hoef je nooit te wachten.",
   "order": 500,
+  "group": "afspraak",
   "repairIds": [
     "scherm-vervangen",
     "batterij-vervangen",
