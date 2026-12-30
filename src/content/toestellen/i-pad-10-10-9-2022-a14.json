@@ -17,13 +17,14 @@
   ],
   "prices": [
     {
-      "label": "Scherm (glas) vervangen origineel Apple service pack",
+      "label": "Scherm (glas) vervangen origineel Apple pulled. Origineel Apple scherm afkomstig uit een gedemonteerde iPad",
       "price": "€140,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -33,6 +34,18 @@
       ]
     },
     {
+      "label": "Scherm (glas) vervangen origineel Apple pulled. Origineel Apple scherm afkomstig uit een gedemonteerde iPhone.",
+      "price": "€275,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
       "label": "Beeldscherm (LCD) vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerd toestel)",
       "price": "€165,-",
       "repairId": "scherm-vervangen",
@@ -40,6 +53,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -56,6 +70,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -67,6 +82,7 @@
       "original": true,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -78,6 +94,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -89,6 +106,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
       "links": []
     },
@@ -98,7 +116,10 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     }
   ],
