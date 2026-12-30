@@ -48,17 +48,6 @@
       ]
     },
     {
-      "label": "Batterij origineel vervangen",
-      "price": "€200,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Software herstellen",
       "price": "€30,-",
       "repairId": "overige-reparaties",
@@ -79,20 +68,11 @@
       "softOled": false,
       "waterschade": true,
       "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
     }
   ],
   "seo": {
     "title": "iPad Air 11″ 2025 M3 reparatie Den Bosch | Op afspraak",
-    "description": "Laat je iPad Air 11″ 2025 M3 tablet repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
+    "description": "Laat je iPad Air 11″ 2025 M3 tablet repareren in Den Bosch. Scherm vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-air-2025/"

@@ -55,14 +55,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
   if (!device) return {};
   const brandName = getBrand(brand)?.name ?? "";
   const fullName = device.name.startsWith(brandName) || brand === "apple" ? device.name : `${brandName} ${device.name}`;
+  // Only name repairs on this model's list: no battery or charging port on iPad, Lenovo and Microsoft (client request 2026-12-30).
+  const has = (id: string) => repairsForDevice(device).some((r) => r.id === id);
   return pageMetadata({
     // Very long model names drop "Den Bosch" to stay within 60 characters.
     title: (locale === "nl" && device.seo?.title) || [t(`${fullName} reparatie`, `${fullName} repair`)].map((x) => (x.length + 10 > 60 ? x : `${x} Den Bosch`))[0],
     description:
       (locale === "nl" && device.seo?.description) ||
       t(
-        `${fullName} kapot? Scherm, batterij en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
-        `${fullName} broken? Phone Repairs Den Bosch repairs screen, battery, charging port and more, by appointment.${fullName.length > 40 ? "" : " See prices and book."}`,
+        `${fullName} kapot? Scherm${has("batterij-vervangen") ? ", batterij" : ""} en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
+        `${fullName} broken? Phone Repairs Den Bosch repairs screen${has("batterij-vervangen") ? ", battery" : ""}${has("oplaadpoort-repareren") ? ", charging port" : ""} and more, by appointment.${fullName.length > 40 ? "" : " See prices and book."}`,
       ),
     path: devicePath(device),
     locale,

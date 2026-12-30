@@ -17,13 +17,14 @@
   ],
   "prices": [
     {
-      "label": "Scherm (glas) vervangen origineel Apple service pack",
+      "label": "Scherm (glas) vervangen origineel Apple pulled. Origineel Apple scherm afkomstig uit een gedemonteerde iPad",
       "price": "€140,-",
       "repairId": "scherm-vervangen",
       "popular": false,
-      "original": true,
-      "originalPulled": false,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -33,6 +34,18 @@
       ]
     },
     {
+      "label": "Scherm (glas) vervangen origineel Apple. origineel Apple service pack. Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.",
+      "price": "€275,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
+      "links": []
+    },
+    {
       "label": "Beeldscherm (LCD) vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerd toestel)",
       "price": "€165,-",
       "repairId": "scherm-vervangen",
@@ -40,6 +53,7 @@
       "original": false,
       "originalPulled": true,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": [
         {
@@ -49,24 +63,14 @@
       ]
     },
     {
-      "label": "Geen/slecht beeld LCD vervangen. incl. nieuw scherm (glas)",
+      "label": "LCD vervangen. incl. nieuw scherm (glas) origineel Apple service pack. Direct vanuit Apple aan mij geleverd, nieuw uit de fabrieksverpakking.",
       "price": "€275,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
       "originalPulled": false,
       "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
-      "label": "Batterij origineel vervangen incl. nieuw scherm (glas)",
-      "price": "€285,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -78,6 +82,7 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": false,
       "links": []
     },
@@ -89,22 +94,14 @@
       "original": false,
       "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
       "links": []
     }
   ],
   "seo": {
     "title": "iPad 10 10,9″ 2022 A14 reparatie Den Bosch",
-    "description": "Laat je iPad 10 10,9″ 2022 A14 tablet repareren in Den Bosch. Scherm en batterij vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
+    "description": "Laat je iPad 10 10,9″ 2022 A14 tablet repareren in Den Bosch. Scherm vervangen met originele onderdelen. Maak een afspraak bij Phone Repairs."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-10-2022/"

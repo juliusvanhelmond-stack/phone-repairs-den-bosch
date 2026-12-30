@@ -14,7 +14,7 @@ import { CustomerReviews } from "@/components/contact/kiyoh-reviews";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { PriceTable } from "@/components/repairs/price-table";
 import { JsonLd } from "@/components/ui/json-ld";
-import { blogPath, brandEntries, brands, devicePath, faqs, getRepair, localizeBlog, localizeFaq, localizeRepair, repairPath, repairs } from "@/lib/catalog";
+import { blogPath, brandEntries, brands, devicePath, devicesForBrand, faqs, getRepair, localizeBlog, localizeFaq, localizeRepair, priceRows, repairPath, repairs } from "@/lib/catalog";
 import { WATER_PAGE } from "@/lib/moved-paths";
 import { postsAbout } from "@/lib/blog-repairs";
 import { exampleModel, popularPrices } from "@/lib/price-lines";
@@ -58,11 +58,14 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
   const repair = localizeRepair(found, locale);
 
   // Apple as iPhone/iPad/MacBook, like every other brand list (client request, 2026-10-13).
-  const relevantBrands = brandEntries().filter((e) =>
-    e.categoryId
-      ? repair.categories.includes(e.categoryId)
-      : brands.find((b) => b.id === e.brandId)?.categories.some((c) => repair.categories.includes(c)),
-  );
+  const relevantBrands = brandEntries()
+    .filter((e) =>
+      e.categoryId
+        ? repair.categories.includes(e.categoryId)
+        : brands.find((b) => b.id === e.brandId)?.categories.some((c) => repair.categories.includes(c)),
+    )
+    // Only brands with this repair on a price list: no battery or charging port for iPad, Lenovo and Microsoft (client request 2026-12-30).
+    .filter((e) => !["batterij-vervangen", "oplaadpoort-repareren"].includes(repair.id) || devicesForBrand(e.brandId, e.categoryId).some((d) => priceRows(d.id, repair.id).length));
   // "Vanaf" prices per popular model, straight from the price lists.
   const priced = popularPrices(repair.id, locale);
   const models = priced.length >= 3 ? priced : [];

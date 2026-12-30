@@ -25,30 +25,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€195,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "premiumBattery": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "€195,-",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "originalPulled": false,
-      "softOled": false,
-      "premiumBattery": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€80,-",
       "repairId": "waterschade",
@@ -75,7 +51,7 @@
   ],
   "seo": {
     "title": "Microsoft Surface Go 4 reparatie Den Bosch | Op afspraak",
-    "description": "Microsoft Surface Go 4 (model 2067) kapot? Scherm, batterij, oplaadpoort, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
+    "description": "Microsoft Surface Go 4 (model 2067) kapot? Scherm, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
   },
   "legacyUrls": [],
   "sources": [
