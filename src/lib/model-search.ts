@@ -200,7 +200,7 @@ export function generationOf(name: string): string {
  * brand the popular series lead and newer generations come before older ones.
  */
 const CATEGORY_ORDER = ["smartphone", "tablet", "laptop", "console"];
-const BRAND_ORDER = ["apple", "samsung", "xiaomi", "poco", "redmi", "oppo", "google", "motorola", "oneplus"];
+const BRAND_ORDER = ["apple", "samsung", "xiaomi", "redmi", "poco", "oppo", "google", "motorola", "oneplus"];
 /** Series not listed come after the listed ones, in menu order; the foldable iPhone comes last of all. */
 const SERIES_ORDER = ["Galaxy S", "Galaxy A", "Galaxy Z Flip", "Galaxy Z Fold"];
 

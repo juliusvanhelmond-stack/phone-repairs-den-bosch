@@ -500,8 +500,8 @@ async function main() {
     // Every brand is a tile in the list under the heading: its wordmark (named by aria-label) or its name in text.
     const tiles = page.locator("header").getByText("Telefoon", { exact: true }).locator("xpath=../..").getByRole("listitem");
     const names = await tiles.evaluateAll((els) => els.map((el) => (el.querySelector("[role=img]")?.getAttribute("aria-label") ?? el.textContent ?? "").trim()));
-    const expected = ["iPhone", "Samsung", "Google", "OPPO", "OnePlus", "Motorola", "Xiaomi", "Poco", "Huawei", "Honor", "Nokia", "Sony", "Realme", "Asus"];
-    // The client's order for these brands; brands added or deleted in the CMS later (Vivo, Redmi) don't break it.
+    const expected = ["iPhone", "Samsung", "Google", "OPPO", "OnePlus", "Motorola", "Xiaomi", "Redmi", "Poco", "Huawei", "Honor", "Nokia", "Sony", "Realme", "Asus"];
+    // The client's order for these brands; brands added or deleted in the CMS later (Vivo) don't break it.
     const known = names.filter((n) => expected.includes(n));
     assert(known.length >= 10 && JSON.stringify(known) === JSON.stringify(expected.filter((n) => names.includes(n))), `menu order ${names.join(", ")}`);
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
