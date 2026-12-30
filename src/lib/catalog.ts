@@ -23,6 +23,7 @@ import {
 import categoriesJson from "@/data/categories.json";
 import brandsJson from "@/data/brands.json";
 import { APPLE_PAGES, MOVED, OPPO_TEXT_PAGE } from "@/lib/moved-paths";
+import { withPrices } from "@/lib/text-prices";
 import { SIM_HOLDER } from "@/lib/utils";
 import repairsJson from "@/data/repairs.json";
 // Devices and price lists: merged from the CMS files in src/content/toestellen by `npm run content`.
@@ -56,13 +57,13 @@ export const brands = z
 export const repairs = z.array(repairServiceSchema).parse(repairsJson).sort(byOrder);
 export const priceLists = z.array(priceListSchema).parse(priceListsJson);
 export const warranties = z.array(warrantyInfoSchema).parse(warrantyJson);
-export const faqs = z.array(faqItemSchema).parse(faqsJson);
+export const faqs = z.array(faqItemSchema).parse(withPrices(faqsJson));
 export const claims = z.array(claimSchema).parse(claimsJson);
-const allLandingPages = z.array(landingPageSchema).parse(landingPagesJson);
+const allLandingPages = z.array(landingPageSchema).parse(withPrices(landingPagesJson));
 export const landingPages = allLandingPages.filter((p) => !(p.path in MOVED));
 /** The shop's own text about OPPO, shown on the brand page. */
 export const oppoText = allLandingPages.find((p) => p.path === OPPO_TEXT_PAGE);
-export const blogPosts = z.array(blogArticleSchema).parse(blogJson);
+export const blogPosts = z.array(blogArticleSchema).parse(withPrices(blogJson));
 
 const brandById = new Map(brands.map((b) => [b.id, b]));
 const categoryById = new Map(categories.map((c) => [c.id, c]));
@@ -327,7 +328,7 @@ const translationsSchema = z.object({
   ),
   blog: z.record(z.string(), z.object({ title: z.string(), excerpt: z.string(), summary: z.array(z.string()) })),
 });
-export const englishContent = translationsSchema.parse(enJson);
+export const englishContent = translationsSchema.parse(withPrices(enJson));
 
 function overlay<T extends { id: string }, O extends object>(item: T, table: Record<string, O>, locale: Locale): T {
   if (locale === "nl") return item;
@@ -373,7 +374,7 @@ const englishBlogFull = z
         .optional(),
     }),
   )
-  .parse(blogEnJson);
+  .parse(withPrices(blogEnJson));
 export const hasEnglishBody = (slug: string) => slug in englishBlogFull;
 export const localizeBlog = (p: z.infer<typeof blogArticleSchema>, locale: Locale) => {
   const base = overlay(p, englishContent.blog, locale);

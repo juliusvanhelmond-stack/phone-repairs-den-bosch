@@ -67,6 +67,16 @@ export function priceLines(device: DeviceModel, locale: Locale): PriceLine[] {
   });
 }
 
+/**
+ * The one price on a model tile: the screen, or the first repair with a price. A foldable with two screens shows
+ * "Scherm vanaf" the cheaper one (client request 2026-12-30); its own page and the finder keep both.
+ */
+export function tilePrice(device: DeviceModel, locale: Locale): { label: string; amount: string } | undefined {
+  const lines = priceLines(device, locale).filter((l, i) => i === 0 || l.repairId === "scherm-vervangen");
+  if (lines.length > 1) return { label: locale === "en" ? "Screen from" : "Scherm vanaf", amount: euro(Math.min(...lines.map((l) => l.from)), locale) };
+  return lines[0] && { label: `${lines[0].short} ${lines[0].price.replace(/€.*$/, "")}`.trim(), amount: lines[0].price.replace(/^[^€]*/, "") };
+}
+
 export type PricedModel = { device: DeviceModel; line: PriceLine };
 
 /** Popular models with a price for one repair, iPhone and Samsung first; without any (MacBook), models spread from new to old. */
