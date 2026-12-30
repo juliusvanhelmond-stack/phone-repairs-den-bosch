@@ -1,6 +1,7 @@
 import { Link } from "@/components/i18n/link";
 import { ArrowRight } from "lucide-react";
 import { DevicePhoto } from "@/components/devices/device-photo";
+import { RaisedEuro } from "@/components/repairs/row-badges";
 import { devicePath, getBrand } from "@/lib/catalog";
 import type { DeviceModel } from "@/types/content";
 import type { Locale } from "@/lib/i18n";
@@ -72,7 +73,7 @@ export function DeviceTile({ device, locale, className }: { device: DeviceModel;
         <span className="mt-auto text-sm leading-snug text-muted tabular-nums">
           {/* Soft hyphen: "Binnenscherm" is wider than a tile on a tablet on its side. */}
           {price.label.replace("scherm", "\u00adscherm")}
-          <span className="block text-base font-bold whitespace-nowrap text-ink">{price.amount}</span>
+          <span className="block whitespace-nowrap text-ink"><RaisedEuro price={price.amount} /></span>
         </span>
       )}
     </Link>
