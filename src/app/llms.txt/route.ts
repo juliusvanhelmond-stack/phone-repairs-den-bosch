@@ -66,6 +66,7 @@ ${link("Water damage repair", "/waterschade-reparatie-phone-repairs")}
 ${link("Motherboard repair", "/moederbord-reparatie-den-bosch")}
 ${link("Data recovery (no cure, no pay)", "/data-recovery")}
 ${link("Other repairs", "/reparatie/overige-reparaties")}
+${link("Original Apple screen (service pack or pulled)", "/iphone-origineel-apple-scherm")}
 ${link("Premium Soft OLED screen", "/iphone-premium-oled-scherm")}
 ${link("iPhone parts calibration", "/iphone-onderdelen-kalibreren")}
 ${link("Original parts", "/originele-onderdelen-phone-repairs")}

@@ -14,6 +14,7 @@ export function PageIntro({
   aside,
   bottom,
   beside,
+  even,
   className,
 }: {
   crumbs: Crumb[];
@@ -26,6 +27,8 @@ export function PageIntro({
   bottom?: ReactNode;
   /** Keep `aside` next to the text on tablets and the opened iPhone Duo too, instead of below it; "not-on-phones" leaves it out there. */
   beside?: boolean | "not-on-phones";
+  /** Two equal columns on desktop, for an `aside` with text in it that has to stay readable. */
+  even?: boolean;
   className?: string;
 }) {
   return (
@@ -34,6 +37,7 @@ export function PageIntro({
         className={cn(
           "container-page grid gap-10 pt-8 pb-14 lg:pb-20",
           aside && "items-center lg:grid-cols-[1.15fr_0.85fr]",
+          even && "lg:grid-cols-2",
           beside && "tablet:max-lg:grid-cols-[1.1fr_0.9fr] tablet:max-lg:gap-6",
         )}
       >

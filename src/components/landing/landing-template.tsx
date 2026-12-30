@@ -30,7 +30,7 @@ import { getI18n } from "@/lib/i18n-server";
 import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
 import { site } from "@/lib/site";
 import { cn, tidy } from "@/lib/utils";
-import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
+import type { DeviceModel, LandingImage, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
 import dataRecoveryIcon from "@/assets/page-icons/data-recovery.png";
@@ -120,6 +120,9 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
       : t(`Hoi Phone Repairs, ik heb een vraag over: ${page.title.toLowerCase()}.`, `Hi Phone Repairs, I have a question about: ${page.title.toLowerCase()}.`);
   const quick = !SLOWER_PAGES.has(page.id);
   const otherAreas = page.kind === "area" ? areasByPlace() : [];
+  // An image with place 0 goes to the top of the page, beside the title (Martijn, 2026-12-31).
+  const topImage = page.sections.find((s) => s.image?.after === 0)?.image;
+  const sections = page.sections.map((s) => (topImage && s.image === topImage ? { ...s, image: undefined } : s));
   const imported = source.sources.some((s) => s.verification === "verified-source" && /WordPress export/.test(s.note ?? ""));
 
   return (
@@ -130,11 +133,12 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         title={page.title}
         intro={page.intro}
         beside={page.path === SWITCH_PAGE && "not-on-phones"}
+        even={!!topImage}
         aside={
           page.path === SWITCH_PAGE ? (
             <DeviceStage device={showcaseDevice(devicesForBrand("nintendo"))} lazy />
           ) : (
-            PAGE_ICONS[page.id] && <IconTile src={PAGE_ICONS[page.id]} />
+            topImage ? <SectionImage image={topImage} className="mx-0" priority /> : PAGE_ICONS[page.id] && <IconTile src={PAGE_ICONS[page.id]} />
           )
         }
       >
@@ -174,7 +178,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
       {page.sections.length > 0 && (
         <section className="py-10 lg:py-14">
           <div className={cn("container-page grid grid-cols-1 gap-3 md:grid-cols-2", LAYOUT[page.id]?.includes("md:row-span-2") && "md:grid-cols-[1.35fr_1fr] lg:grid-cols-[1.12fr_0.88fr]")}>
-            {page.sections.map((s, i) => (
+            {sections.map((s, i) => (
               <div key={s.heading} className={cn(LAYOUT[page.id]?.[i], (page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2")}>
                 <SectionCard section={s} t={t} />
               </div>
@@ -290,20 +294,27 @@ const linkTerms = (text: string) =>
       )
     : checkmarks(text);
 
+/** Opens in full on a tap. */
+function SectionImage({ image, className, priority }: { image: LandingImage; className?: string; priority?: boolean }) {
+  const wide = image.width >= 1000;
+  return (
+    <a href={image.src} target="_blank" rel="noopener" className={cn("mx-auto block overflow-hidden rounded-2xl ring-1 ring-line", wide ? "max-w-3xl" : "max-w-xl", className)}>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes={wide ? "(min-width: 768px) 48rem, 100vw" : "(min-width: 768px) 42rem, 100vw"}
+        priority={priority}
+        className="h-auto w-full"
+      />
+    </a>
+  );
+}
+
 export function SectionCard({ section, t }: { section: LandingSection; t: Translate }) {
   const after = section.image?.after && section.image.after <= section.intro.length ? section.image.after : undefined;
-  const image = section.image && (
-        <a href={section.image.src} target="_blank" rel="noopener" className={`mx-auto mt-6 block ${section.image.width >= 1000 ? "max-w-3xl" : "max-w-xl"} overflow-hidden rounded-2xl ring-1 ring-line`}>
-          <Image
-            src={section.image.src}
-            alt={section.image.alt}
-            width={section.image.width}
-            height={section.image.height}
-            sizes={section.image.width >= 1000 ? "(min-width: 768px) 48rem, 100vw" : "(min-width: 768px) 42rem, 100vw"}
-            className="h-auto w-full"
-          />
-        </a>
-  );
+  const image = section.image && <SectionImage image={section.image} className="mt-6" />;
   // Alleen een korte tekst boven een afbeelding wordt gecentreerd; secties met lijsten of veel tekst blijven links.
   const center = !!section.image && section.intro.length < 2 && !section.body.length && !section.bullets.length && !section.steps.length;
   const mentionsTerms = [...section.intro, ...section.body, ...section.bullets, ...section.steps].some((x) => TERMS.test(x));

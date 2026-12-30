@@ -1675,6 +1675,82 @@
       ],
       "unconfirmed": []
     },
+    "iphone-origineel-apple-scherm": {
+      "title": "Original Apple screen",
+      "eyebrow": "Service pack or pulled",
+      "intro": "Do you want a screen that really comes from Apple? Then you can choose from two qualities: a new Apple service pack screen or an original pulled screen from another iPhone. Here you can read the difference, so you know which screen suits you.",
+      "seo": {
+        "title": "Original Apple screen: service pack or pulled",
+        "description": "A new Apple service pack screen or an original pulled screen from another iPhone? Read the difference in colour, touch and part recognition."
+      },
+      "sections": [
+        {
+          "heading": "Apple service pack: completely new",
+          "intro": [
+            "A service pack screen is the original part as Apple itself supplies it. It comes directly from Apple, new in the factory packaging.",
+            "This is the best choice if you want your iPhone to feel like new again. The colours are perfect and the screen responds exactly as you are used to.",
+            "The settings of your iPhone show this screen as ‘Genuine’."
+          ],
+          "bullets": [],
+          "steps": [],
+          "prices": [],
+          "body": [],
+          "image": {
+            "src": "/wp-content/uploads/2026/12/iphone-screen-comparison-original-apple-en.webp",
+            "alt": "Comparison of iPhone screen repair. Original pulled screen: type OLED, colour very good, touch very good, part recognition used. Apple original service pack: type OLED, colour perfect, touch perfect, part recognition original.",
+            "width": 1070,
+            "height": 650,
+            "after": 0
+          }
+        },
+        {
+          "heading": "Original pulled: from another iPhone",
+          "intro": [
+            "A pulled screen is also made by Apple, but comes from a dismantled iPhone. That gives you an original screen for less money than a new service pack screen.",
+            "Colour and touch are very good. Choose this screen if you want to stay original without paying the top price.",
+            "The settings show this screen as ‘Used’, because it has already been in another iPhone. Even if that was a new one."
+          ],
+          "bullets": [],
+          "steps": [],
+          "prices": [],
+          "body": []
+        },
+        {
+          "heading": "How to see which screen is inside",
+          "intro": [
+            "After the repair the screen is paired with your iPhone. This is called calibration and it is possible from iPhone 12, with the latest iOS version. Then check it like this:"
+          ],
+          "bullets": [],
+          "steps": [
+            "Open Settings, tap General and then About.",
+            "Tap Parts and Service History. You only see this menu once your iPhone has had a repair.",
+            "See what it says for the display: ‘Genuine’ for a service pack screen, ‘Used’ for a pulled screen."
+          ],
+          "prices": [],
+          "body": [
+            "What you see exactly depends on your model and your iOS version."
+          ]
+        },
+        {
+          "heading": "Having your screen replaced",
+          "intro": [
+            "I replace your screen in Den Bosch, by appointment. Not only on your iPhone: for many iPad and MacBook models you can also choose between service pack and pulled."
+          ],
+          "bullets": [
+            "Ready quickly: an iPhone screen usually within 30 minutes, an iPad or MacBook screen in 2 hours.",
+            "You simply watch while I repair your device.",
+            "Your photos, messages and apps stay on your device.",
+            "12 months warranty on the working of the screen I fit."
+          ],
+          "steps": [],
+          "prices": [],
+          "body": [
+            "Does your iPhone have an LCD screen from Apple, like the iPhone XR, 11 and SE? Then the original screen is an LCD screen too."
+          ]
+        }
+      ],
+      "unconfirmed": []
+    },
     "iphone-premium-oled-scherm": {
       "title": "Premium Soft OLED screen",
       "eyebrow": "Premium picture, premium experience",
@@ -1707,7 +1783,7 @@
             "alt": "Comparison of iPhone screen repair: Premium Soft OLED, original pulled screen and Apple original Service Pack by type, colour, touch and part recognition",
             "width": 1382,
             "height": 686,
-            "after": 4
+            "after": 0
           }
         }
       ],

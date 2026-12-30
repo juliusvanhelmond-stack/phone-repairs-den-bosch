@@ -1,0 +1,94 @@
+{
+  "id": "iphone-origineel-apple-scherm",
+  "path": "/iphone-origineel-apple-scherm",
+  "kind": "service",
+  "title": "Origineel Apple scherm",
+  "eyebrow": "Service pack of pulled",
+  "intro": "Wil je een scherm dat echt van Apple komt? Dan kies je bij mij uit twee kwaliteiten: een nieuw Apple service pack scherm of een origineel pulled scherm uit een andere iPhone. Hier lees je het verschil, zodat je weet welk scherm bij jou past.",
+  "seo": {
+    "title": "Origineel Apple scherm: service pack of pulled",
+    "description": "Nieuw Apple service pack scherm of een origineel pulled scherm uit een andere iPhone? Lees het verschil in kleur, touch en onderdeelherkenning."
+  },
+  "placeKind": "plaats",
+  "focus": "",
+  "sections": [
+    {
+      "heading": "Apple service pack: helemaal nieuw",
+      "intro": [
+        "Een service pack scherm is het originele onderdeel zoals Apple het zelf levert. Het komt direct vanuit Apple, nieuw uit de fabrieksverpakking.",
+        "Dit is de beste keuze als je iPhone weer moet voelen als nieuw. De kleuren zijn perfect en het scherm reageert precies zoals je gewend bent.",
+        "In de instellingen van je iPhone staat dit scherm als ‘Origineel’."
+      ],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [],
+      "image": {
+        "src": "/wp-content/uploads/2026/12/iphone-scherm-vergelijking-origineel-apple.webp",
+        "alt": "Vergelijking iPhone schermreparatie. Pulled scherm origineel: type OLED, kleur zeer goed, touch zeer goed, onderdeelherkenning gebruikt. Apple origineel service pack: type OLED, kleur perfect, touch perfect, onderdeelherkenning origineel.",
+        "width": 1070,
+        "height": 650,
+        "after": 0
+      }
+    },
+    {
+      "heading": "Origineel pulled: uit een andere iPhone",
+      "intro": [
+        "Een pulled scherm is ook echt van Apple, maar komt uit een gedemonteerde iPhone. Zo krijg je een origineel scherm voor minder geld dan een nieuw service pack scherm.",
+        "Kleur en touch zijn zeer goed. Je kiest dit scherm als je origineel wilt blijven en niet de hoofdprijs wilt betalen.",
+        "In de instellingen staat dit scherm als ‘Gebruikt’, omdat het al in een andere iPhone heeft gezeten. Ook als dat een nieuw toestel was."
+      ],
+      "bullets": [],
+      "steps": [],
+      "prices": [],
+      "body": [],
+      "image": {}
+    },
+    {
+      "heading": "Zo zie je zelf welk scherm erin zit",
+      "intro": [
+        "Na de reparatie wordt het scherm aan je iPhone gekoppeld. Dat heet kalibreren en het kan vanaf de iPhone 12, met de nieuwste iOS-versie. Daarna controleer je het zo:"
+      ],
+      "bullets": [],
+      "steps": [
+        "Open Instellingen en tik op Algemeen en daarna op Info.",
+        "Tik op Onderdelen- en servicegeschiedenis. Dit menu zie je pas als je iPhone een reparatie heeft gehad.",
+        "Kijk wat er bij het scherm staat: ‘Origineel’ bij een service pack scherm, ‘Gebruikt’ bij een pulled scherm."
+      ],
+      "prices": [],
+      "body": [
+        "Wat je precies ziet, hangt af van je model en je iOS-versie."
+      ],
+      "image": {}
+    },
+    {
+      "heading": "Je scherm laten vervangen",
+      "intro": [
+        "Ik vervang je scherm in Den Bosch, op afspraak. Niet alleen van je iPhone: ook voor je iPad en MacBook kies je bij veel modellen uit service pack en pulled."
+      ],
+      "bullets": [
+        "Snel klaar: een iPhone-scherm meestal binnen 30 minuten, een scherm van een iPad of MacBook in 2 uur.",
+        "Je kijkt gewoon mee terwijl ik je toestel repareer.",
+        "Je foto’s, berichten en apps blijven op je toestel staan.",
+        "12 maanden garantie op de werking van het scherm dat ik monteer."
+      ],
+      "steps": [],
+      "prices": [],
+      "body": [
+        "Heeft je iPhone van Apple een LCD-scherm, zoals de iPhone XR, 11 en SE? Dan is het originele scherm ook een LCD-scherm."
+      ],
+      "image": {}
+    }
+  ],
+  "unconfirmed": [],
+  "legacyUrls": [],
+  "sources": [
+    {
+      "url": "https://www.phonerepairs.nl/iphone-origineel-apple-scherm/",
+      "verification": "owner-confirmed",
+      "capturedAt": "2026-12-31",
+      "note": "Asked for by Martijn (2026-12-31); facts from the shop's own pages on original parts, calibration and warranty."
+    }
+  ],
+  "originalTitle": ""
+}

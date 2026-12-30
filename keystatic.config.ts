@@ -549,7 +549,7 @@ export default config({
                 height: fields.integer({ label: "Hoogte (px)" }),
                 after: fields.integer({
                   label: "Plek: na alinea nummer",
-                  description: "Bijv. 4 = direct na de 4e alinea vóór de lijst. Leeg laten = onderaan het blok.",
+                  description: "0 = bovenaan de pagina, naast de titel. Bijv. 4 = direct na de 4e alinea vóór de lijst. Leeg laten = onderaan het blok.",
                 }),
               },
               { label: "Afbeelding (optioneel)" },
