@@ -52,12 +52,14 @@ version differs from older training data — check `node_modules/next/dist/docs/
 
 - Design rules since the second audit (items 37-76, Martijn said yes to all on 2026-12-30, live from 2026-12-31):
   - Text sizes: `text-sm` (14px, labels and small print), `text-base` (17px, all running text), `text-title`, `text-headline`; no loose `text-[…rem]`. Running text gets `max-w-read`. `tidy()` (`utils.ts`) keeps "15 Pro Max", "Den Bosch", "20 uur", "3-5" and "e-mail" on one line; use it for shown text, never for metadata.
-  - `Aura` (soft colour field) only behind the homepage hero and finder. `Reveal` only around photos, never around text. No label above a heading that repeats the title or breadcrumb (`PageIntro` hides those).
+  - `Aura` (soft colour field) only behind the homepage hero and finder; no other glows. `Reveal` only around photos, never around text. No label above a heading that repeats the title or breadcrumb (`PageIntro` hides those).
   - Cards only for things you open or compare: no card inside a card, use lines. `LAYOUT` in `landing-template.tsx` sets which sections of a page span columns or rows.
   - Button names: "WhatsApp ons" / "WhatsApp us" everywhere. The green one is in the page, the one in the header is quiet. No exclamation marks. "Over ons" is written in the first person.
   - The homepage must stay light (TBT): no animation library, no `sizes` on small fixed-size logos, logo bands have a pause button (`MarqueeSpeed`).
   - Security headers and the Content-Security-Policy are in `next.config.ts`; a new external script needs its host there. Addresses with a dot (`/oude-pagina.html`) skip the proxy and get their 404 from the rewrites in `next.config.ts` (`/api/niet-gevonden`).
   - Titles in search results: at least 40 and at most 60 characters; `titleFor` adds the shop and place to short ones.
+
+- Apple-like motion (Martijn, 2026-12-30, chose 1 and 3 of six proposals): the homepage hero is centred text plus search, then the shop's workbench photo that grows to the full width (`.hero-photo`; it replaced the framed photo with two cards and their CMS fields), and the "Waarom Phone Repairs" sentence lights up while reading (`.light-up` in `Trust`, all pages). CSS scroll-driven animation only: no library, no 3D, no scroll hijacking. A `view()` timeline needs `overflow-clip` on its ancestors; `overflow-hidden` silently stops it.
 
 - Client request 2026-12-22: on the site every part of a non-Apple device reads "… (origineel <merk> service pack, zoals <merk> vereist)" (Poco: "zoals Xiaomi vereist"). Added at display time (`servicePackLabel` in `src/lib/utils.ts`), so CMS labels need not type it; services (software, cleaning, board diagnosis) get none.
 
