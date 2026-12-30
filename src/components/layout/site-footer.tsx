@@ -25,6 +25,7 @@ const infoIds = [
   "garantie",
   "originele-onderdelen-phone-repairs",
   "iphone-origineel-apple-scherm",
+  "iphone-originele-apple-batterij",
   "iphone-premium-oled-scherm",
   "iphone-onderdelen-kalibreren",
   "verzekering",

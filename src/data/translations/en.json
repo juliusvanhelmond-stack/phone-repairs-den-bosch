@@ -1751,6 +1751,83 @@
       ],
       "unconfirmed": []
     },
+    "iphone-originele-apple-batterij": {
+      "title": "Original Apple battery",
+      "eyebrow": "Service pack or pulled",
+      "intro": "Do you want a battery that really comes from Apple? Then you can choose from two qualities: a new Apple service pack battery or an original pulled battery from another iPhone. Here you can read the difference, so you know which battery suits you.",
+      "seo": {
+        "title": "Original Apple battery: service pack or pulled",
+        "description": "A new Apple service pack battery or an original pulled battery from another iPhone? Read the difference in battery health and part recognition."
+      },
+      "sections": [
+        {
+          "heading": "Apple service pack: completely new",
+          "intro": [
+            "A service pack battery is the original part as Apple itself supplies it. It comes directly from Apple, new in the factory packaging.",
+            "The battery health is 100%. This is the best choice if you want to keep using your iPhone for a long time.",
+            "The settings of your iPhone show this battery as ‘Genuine’."
+          ],
+          "bullets": [],
+          "steps": [],
+          "prices": [],
+          "body": [],
+          "image": {
+            "src": "/wp-content/uploads/2026/12/iphone-battery-comparison-original-apple-en.webp",
+            "alt": "Comparison of iPhone battery replacement. Original pulled battery: type original Apple, battery health 95–100%, part recognition used. Apple original service pack: type original Apple, battery health 100%, part recognition genuine.",
+            "width": 1438,
+            "height": 732,
+            "after": 0
+          }
+        },
+        {
+          "heading": "Original pulled: from another iPhone",
+          "intro": [
+            "A pulled battery is also made by Apple, but comes from a dismantled iPhone. That gives you an original battery for less money than a new service pack battery.",
+            "The battery health is between 95% and 100%. Choose this battery if you want to stay original without paying the top price.",
+            "The settings show this battery as ‘Used’, because it has already been in another iPhone. Even if that was a new one."
+          ],
+          "bullets": [],
+          "steps": [],
+          "prices": [],
+          "body": []
+        },
+        {
+          "heading": "How to see which battery is inside",
+          "intro": [
+            "After the repair the battery is paired with your iPhone. This is called calibration and it is possible from iPhone 12, with the latest iOS version. Then check it like this:"
+          ],
+          "bullets": [],
+          "steps": [
+            "Open Settings, tap General and then About.",
+            "Tap Parts and Service History. You only see this menu once your iPhone has had a repair.",
+            "See what it says for the battery: ‘Genuine’ for a service pack battery, ‘Used’ for a pulled battery.",
+            "You find the battery health under Settings, Battery, Battery Health."
+          ],
+          "prices": [],
+          "body": [
+            "What you see exactly depends on your model and your iOS version."
+          ]
+        },
+        {
+          "heading": "Having your battery replaced",
+          "intro": [
+            "Is the battery health of your iPhone 80% or lower? Then it is time for a new battery. I replace your battery in Den Bosch, by appointment."
+          ],
+          "bullets": [
+            "Ready quickly: an iPhone battery usually within 30 minutes, a MacBook battery in 2 hours.",
+            "You simply watch while I repair your device.",
+            "Your photos, messages and apps stay on your device.",
+            "12 months warranty on the battery."
+          ],
+          "steps": [],
+          "prices": [],
+          "body": [
+            "Not every iPhone has both choices. With your model you see which battery is available and what it costs. In your MacBook I also fit an original Apple battery."
+          ]
+        }
+      ],
+      "unconfirmed": []
+    },
     "iphone-premium-oled-scherm": {
       "title": "Premium Soft OLED screen",
       "eyebrow": "Premium picture, premium experience",
@@ -1770,13 +1847,7 @@
             "Looking for a reliable place for your phone repair in Den Bosch? Transparency and quality come first with me. Because I resolutely choose very high-quality or original parts, the quality of your screen, camera and battery is guaranteed. You can also watch while your device is repaired."
           ],
           "body": [],
-          "bullets": [
-            "Ready in 30 minutes: most repairs (such as a screen or battery replacement) are done straight away.",
-            "Transparent way of working: no secrets, you simply watch while I repair your device.",
-            "Your data stays: your photos, messages and apps stay safely on your device.",
-            "12 months warranty: I stand behind the quality. You get 12 months warranty on the replaced part.",
-            "Generous opening hours: also in the evenings, at weekends and on public holidays (by appointment)."
-          ],
+          "bullets": [],
           "steps": [],
           "image": {
             "src": "/wp-content/uploads/2026/12/iphone-screen-comparison-soft-oled-en.webp",
@@ -2467,9 +2538,9 @@
           "intro": [],
           "body": [
             "With the latest iOS version, on the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
-            "The original Apple Service Pack batteries are supplied directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-            "With original pulled batteries it says 'Used', because the battery was taken from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
-            "The Premium battery is the best alternative battery: reliable performance, long battery life and almost original quality at a sharp price. It is not made by Apple, so calibration is not possible. The settings show 'unknown part' and battery health is still shown (98% to 100%). Go to: Settings > General > About > Parts and Service History."
+            "**Original Apple service pack: \"Genuine\"**\nThese batteries are supplied directly from Apple and have a battery capacity of 100%.",
+            "**Original Apple pulled: \"Used\"**\nThis battery comes from another iPhone, which is why it says \"used\". The battery capacity is 95% to 100%.",
+            "**Premium battery: \"Unknown part\"**\nThis is the best alternative (non-original) battery: reliable performance, long battery life and almost original quality at a sharp price. It is not made by Apple, so calibration is not possible. Battery health is still shown and is between 98% and 100%."
           ],
           "bullets": [],
           "steps": [],
@@ -2478,7 +2549,8 @@
             "src": "/wp-content/uploads/2026/12/iphone-battery-comparison-premium-en-95100.webp",
             "alt": "Comparison of iPhone batteries: Premium battery (alternative, unknown part), original pulled (used, battery health 95–100%) and Apple original Service Pack (new, battery health 100%)",
             "width": 1847,
-            "height": 732
+            "height": 732,
+            "after": 0
           }
         },
         {

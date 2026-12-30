@@ -7,7 +7,7 @@ export type SearchableDevice = {
   aliases: string[];
   brandId: string;
   categoryId: string;
-  /** Series in the menu ("iPhone 13", "Galaxy S", "Pixel Pro Fold"); part of the generation. */
+  /** Series in the menu ("iPhone 13", "Galaxy S", "Google Pixel Pro Fold"); part of the generation. */
   series: string;
   /** Brand name and the name shown for it (Apple: iPhone/iPad/MacBook). */
   brandNames: string[];
