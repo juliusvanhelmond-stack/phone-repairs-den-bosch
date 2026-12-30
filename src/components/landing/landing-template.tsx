@@ -157,7 +157,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         <section id="modellen" className="pt-10 lg:pt-14">
           <div className="container-page">
             <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
-            <p className="mt-3 max-w-read text-muted">
+            <p className="mt-3 max-w-read text-ink-soft">
               {brandPriceSentence(devicesForBrand("nintendo"), "Nintendo Switch", locale)} {t("Een reparatie duurt meestal 2 uur.", "A repair usually takes 2 hours.")}
             </p>
             <ModelTiles devices={devicesForBrand("nintendo")} />
@@ -194,7 +194,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
             >
               <span>
                 <span className="block text-title font-semibold text-ink">{t("Scherm vervangen", "Screen replacement")}</span>
-                <span className="mt-1 block text-muted">
+                <span className="mt-1 block text-ink-soft">
                   {t(
                     "Wat er gebeurt bij een schermreparatie en voor welke toestellen.",
                     "What happens during a screen repair and for which devices.",
@@ -245,7 +245,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
                   <li key={p.id}>
                     <Link
                       href={p.path}
-                      className="inline-block rounded-full bg-surface px-4 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-night hover:text-white hover:ring-night"
+                      className="inline-block rounded-full bg-surface px-4 py-2 text-sm text-accent-strong ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                     >
                       {p.title}
                     </Link>
@@ -266,7 +266,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
 /** In CMS text, "algemene voorwaarden" links to the terms PDF (client request 2026-12-02) and the phone number calls (2026-12-27). */
 const TERMS = /(algemene voorwaarden|terms and conditions)/i;
 const LINKS = new RegExp(`(algemene voorwaarden|terms and conditions|${site.phone.display})`, "i");
-const linkClass = "text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong";
+const linkClass = "text-accent-strong underline decoration-accent decoration-2 underline-offset-4 hover:text-accent";
 const linkTerms = (text: string) =>
   LINKS.test(text)
     ? text.split(LINKS).map((part, i) =>
@@ -308,7 +308,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
       <h2 className={`text-title font-semibold text-ink ${center ? "text-center" : ""}`}>{tidy(section.heading)}</h2>
       {section.intro.map((p, i) => (
         <Fragment key={p}>
-          <p className={`mt-4 max-w-read leading-relaxed text-muted ${center ? "mx-auto text-center" : ""}`}>{linkTerms(p)}</p>
+          <p className={`mt-4 max-w-read leading-relaxed text-ink-soft ${center ? "mx-auto text-center" : ""}`}>{linkTerms(p)}</p>
           {/* The image can sit between the paragraphs (CMS "Plek: na alinea nummer", client request 2026-12-06). */}
           {after === i + 1 && image}
         </Fragment>
@@ -320,7 +320,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent-strong">
                 {i + 1}
               </span>
-              <span className="pt-1 leading-relaxed text-muted">{linkTerms(step)}</span>
+              <span className="pt-1 leading-relaxed text-ink-soft">{linkTerms(step)}</span>
             </li>
           ))}
         </ol>
@@ -382,7 +382,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
           outcomes.includes(p) ? (
             p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
           ) : (
-            <p key={p} className="mt-4 max-w-read leading-relaxed text-muted">
+            <p key={p} className="mt-4 max-w-read leading-relaxed text-ink-soft">
               {linkTerms(p)}
             </p>
           ),

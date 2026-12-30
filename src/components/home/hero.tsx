@@ -75,7 +75,7 @@ export async function Hero() {
             className="pointer-events-none absolute top-0 right-0 w-[min(clamp(9.775rem,34vw,17rem),44vw)] rounded-2xl shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           </div>
-          <p className="mt-6 max-w-read text-base leading-relaxed text-pretty whitespace-pre-line text-muted max-md:hidden md:max-lg:text-center lg:mt-4 lg:max-w-xl">
+          <p className="mt-6 max-w-read text-base leading-relaxed text-pretty whitespace-pre-line text-ink-soft max-md:hidden md:max-lg:text-center lg:mt-4 lg:max-w-xl">
             {text.intro}
           </p>
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
@@ -140,7 +140,7 @@ export async function Hero() {
             </span>
             <span>
               <span className="block text-sm font-medium text-ink">{text.card1Title}</span>
-              <span className="block text-xs text-muted">{text.card1Text}</span>
+              <span className="block text-xs text-ink-soft">{text.card1Text}</span>
             </span>
           </FloatingCard>
           )}
@@ -152,7 +152,7 @@ export async function Hero() {
             </span>
             <span>
               <span className="block text-sm font-medium text-ink">{text.card2Title}</span>
-              <span className="block text-xs text-muted">{text.card2Text}</span>
+              <span className="block text-xs text-ink-soft">{text.card2Text}</span>
             </span>
           </FloatingCard>
           )}

@@ -170,7 +170,7 @@ if (!wa || !href) return null;
           {/* As tall as the message from the start, so the window does not jump when it arrives. */}
           <div className="min-h-[3.8125rem]">
             {typed ? (
-              <div className="w-fit max-w-full origin-top-left animate-[wa-message_0.3s_cubic-bezier(0.2,0.8,0.2,1)] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#171717] shadow-sm motion-reduce:animate-none dark:bg-[#29352E] dark:text-[#F2F4F3]">
+              <div className="w-fit max-w-full origin-top-left animate-[wa-message_0.3s_cubic-bezier(0.2,0.8,0.2,1)] rounded-2xl rounded-tl-sm bg-white px-4 pt-2.5 pb-2 text-[#1d1d1f] shadow-sm motion-reduce:animate-none dark:bg-[#29352E] dark:text-[#F2F4F3]">
                 <p className="text-sm font-semibold text-accent-strong">Martijn:</p>
                 {/* The time on the last line of the message, as in WhatsApp (client request 2026-12-16). */}
                 <p className="mt-0.5 flex items-end justify-between gap-3 text-[0.9375rem] leading-snug">
@@ -188,10 +188,10 @@ if (!wa || !href) return null;
               </div>
             )}
           </div>
-          <p className="mt-3 mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]">
+          <p className="mt-3 mb-1 text-[0.8125rem] text-[#1d1d1f] dark:text-[#F2F4F3]">
             {t("Ik reageer meestal binnen 10 minuten", "I usually reply within 10 minutes")}
           </p>
-          <TodayHours period={false} onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#171717] dark:text-[#F2F4F3]" />
+          <TodayHours period={false} onClick={() => close(false)} className="mb-1 text-[0.8125rem] text-[#1d1d1f] dark:text-[#F2F4F3]" />
         </div>
         <div className="px-4 pt-4 pb-3">
           <a
@@ -200,14 +200,14 @@ if (!wa || !href) return null;
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => close(false)}
-            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-extrabold tracking-wide text-white transition-colors hover:bg-accent-strong"
+            className="flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-accent text-sm font-extrabold tracking-wide text-white transition-colors hover:bg-accent-deep"
           >
             <MessageCircle className="size-5" aria-hidden />
             {t("STUUR MIJ EEN WHATSAPP", "SEND ME A WHATSAPP")}
           </a>
-          <p className="mt-3 text-center text-sm text-muted">
+          <p className="mt-3 text-center text-sm text-ink">
             {t("Of bel", "Or call")}{" "}
-            <a href={site.phone.href} className="font-medium text-accent-strong hover:underline">
+            <a href={site.phone.href} className="font-medium underline decoration-accent decoration-2 underline-offset-4">
               {site.phone.display}
             </a>
           </p>
@@ -234,7 +234,7 @@ if (!wa || !href) return null;
       >
         {/* "Hulp nodig?" left of the button (client request 2026-11-03), white with a green outline like the header's phone button
             (client choice 2026-12-30). */}
-        <span className="wa-nudge relative rounded-3xl bg-surface px-4 py-2 text-center text-sm leading-tight font-semibold text-ink shadow-[var(--shadow-lift)] ring-[1.5px] ring-accent-strong ring-inset transition-colors duration-200 group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
+        <span className="wa-nudge relative rounded-3xl bg-surface px-4 py-2 text-center text-sm leading-tight font-semibold text-accent-strong dark:text-ink shadow-[var(--shadow-lift)] ring-[1.5px] ring-accent-strong ring-inset transition-colors duration-200 group-hover:bg-accent group-hover:text-white group-hover:ring-accent">
           {t("Hulp nodig?", "Need help?")}
           <span className="block text-xs font-medium">{t("Afspraak maken?", "Book an appointment?")}</span>
         </span>

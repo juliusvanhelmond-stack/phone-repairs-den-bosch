@@ -189,7 +189,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
             </div>
           </div>
           <aside className="space-y-4">
-            <div className="rounded-[var(--radius-card)] bg-mist p-6 ring-1 ring-line">
+            <div className="rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line">
               <h2 className="font-semibold text-ink">{t("Goed om te weten", "Good to know")}</h2>
               <ul className="mt-5 space-y-5">
                 {facts.map((f) => (
@@ -197,7 +197,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
                     <f.icon className="mt-0.5 size-5 shrink-0 text-accent-strong" aria-hidden />
                     <span>
                       <span className="block text-base font-medium text-ink">{f.title}</span>
-                      <span className="block text-base leading-relaxed text-muted">{f.body}</span>
+                      <span className="block text-base leading-relaxed text-ink-soft">{f.body}</span>
                     </span>
                   </li>
                 ))}
@@ -211,7 +211,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
               <h2 className="font-semibold text-ink">{t("Garantie", "Warranty")}</h2>
               {generalWarranty?.verified && generalWarranty.durationMonths ? (
                 <>
-                  <p className="mt-2 text-base leading-relaxed text-muted">
+                  <p className="mt-2 text-base leading-relaxed text-ink-soft">
                     {checkmarks(t(
                       `${generalWarranty.durationMonths} maanden garantie op de werking van het vervangen onderdeel. Voor moederbordreparaties geldt 60 dagen; bij waterschade is er geen garantie.`,
                       `${generalWarranty.durationMonths} months warranty on the working of the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
@@ -222,7 +222,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
                   </Link>
                 </>
               ) : (
-                <p className="mt-2 text-base leading-relaxed text-muted">
+                <p className="mt-2 text-base leading-relaxed text-ink-soft">
                   {t(
                     "Vraag bij je afspraak naar de garantievoorwaarden voor jouw reparatie.",
                     "Ask about the warranty terms for your repair when you make your appointment.",

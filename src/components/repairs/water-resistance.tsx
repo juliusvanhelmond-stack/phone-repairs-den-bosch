@@ -22,7 +22,7 @@ export function WaterResistance({ bullets, locale }: { bullets: string[]; locale
                 <Icon className="size-5" aria-hidden />
               </span>
               <h3 className="mt-3 font-semibold text-ink">{title}</h3>
-              <p className="mt-1 text-base leading-relaxed text-muted">{text}</p>
+              <p className="mt-1 text-base leading-relaxed text-ink-soft">{text}</p>
             </li>
           );
         })}
@@ -43,7 +43,7 @@ export function WaterResistance({ bullets, locale }: { bullets: string[]; locale
         </div>
         <div className="bg-mist p-5">
           <figcaption className="font-semibold text-ink">{appleIntro.replace("Apple zegt bijvoorbeeld over de", "Apple over de").replace(" dit:", "").replace("Apple, for example, says the following about", "Apple on").replace(/:$/, "")}</figcaption>
-          <blockquote className="mt-2 border-l-4 border-accent pl-4 text-base leading-relaxed text-muted">
+          <blockquote className="mt-2 border-l-4 border-accent pl-4 text-base leading-relaxed text-ink-soft">
             <p>{spec}</p>
             <p className="mt-2">{aging}</p>
           </blockquote>

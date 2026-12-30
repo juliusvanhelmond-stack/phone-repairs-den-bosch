@@ -55,7 +55,7 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
                 {s.n}
               </span>
               <StepHeading className="mt-7 text-title font-semibold text-ink">{s.title}</StepHeading>
-              <p className="mx-auto mt-3 max-w-xs leading-relaxed text-pretty text-muted">{s.body}</p>
+              <p className="mx-auto mt-3 max-w-xs leading-relaxed text-pretty text-ink-soft">{s.body}</p>
             </li>
           ))}
         </ol>

@@ -24,7 +24,7 @@ export async function BlogPriceList({ list, className }: { list: NonNullable<Blo
               <span>
                 {item.group && <span className="block text-sm font-semibold tracking-wide text-accent-strong uppercase">{item.group}</span>}
                 <span className="block font-semibold text-ink">{item.name}</span>
-                {text && <span className="mt-1 block text-base leading-relaxed text-muted">{checkmarks(text)}</span>}
+                {text && <span className="mt-1 block text-base leading-relaxed text-ink-soft">{checkmarks(text)}</span>}
               </span>
               <span className="shrink-0 text-right font-semibold text-ink tabular-nums">
                 <RaisedEuro price={/^(prijs )?op aanvraag$/i.test(item.price.trim()) ? t("Prijs op aanvraag", "Price on request") : t(item.price, item.price.replace(/^vanaf/i, "From"))} />

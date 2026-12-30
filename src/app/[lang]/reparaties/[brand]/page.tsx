@@ -143,7 +143,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
               <a
                 key={s.category.id}
                 href={`#${s.category.id}`}
-                className="rounded-full bg-surface px-4 py-2 text-sm text-ink ring-1 ring-line transition-colors hover:bg-night hover:text-white hover:ring-night"
+                className="rounded-full bg-surface px-4 py-2 text-sm text-accent-strong ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
               >
                 {s.category.plural}
               </a>
@@ -171,10 +171,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         <section className="border-t border-line py-10 lg:py-14">
           <div className="container-page">
             <h2 className="text-title font-semibold text-ink">{t(`${device} laten repareren in Den Bosch`, `Have your ${device} repaired in Den Bosch`)}</h2>
-            {text && <p className="mt-4 max-w-read leading-relaxed text-pretty text-muted">{text}</p>}
+            {text && <p className="mt-4 max-w-read leading-relaxed text-pretty text-ink-soft">{text}</p>}
             {oppo && (
               <>
-                <p className="mt-4 max-w-read leading-relaxed text-pretty text-muted">{oppo.intro}</p>
+                <p className="mt-4 max-w-read leading-relaxed text-pretty text-ink-soft">{oppo.intro}</p>
                 <div className="mt-6 grid items-start gap-3 md:grid-cols-2">
                   {oppo.sections.map((s) => (
                     <SectionCard key={s.heading} section={s} t={t} />
