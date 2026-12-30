@@ -5,7 +5,6 @@ import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { Popover } from "radix-ui";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
@@ -131,7 +130,6 @@ export function DeviceFinder({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const [dirty, setDirty] = useState(false);
-  const reduce = useReducedMotion();
 
   const deviceById = useMemo(() => new Map(devices.map((d) => [d.id, d])), [devices]);
   const category = categories.find((c) => c.id === sel.category);
@@ -187,7 +185,7 @@ export function DeviceFinder({
     const onShortcut = (e: Event) => {
       const { category: id, search } = (e as CustomEvent<FinderEventDetail>).detail ?? {};
       const section = document.getElementById("toestel-zoeken");
-      const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+      const behavior: ScrollBehavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
       if (id && categories.some((c) => c.id === id)) {
         update({ category: id });
         (rootRef.current ?? section)?.scrollIntoView({ behavior, block: "start" });
@@ -216,7 +214,7 @@ export function DeviceFinder({
     };
     window.addEventListener(FINDER_EVENT, onShortcut);
     return () => window.removeEventListener(FINDER_EVENT, onShortcut);
-  }, [categories, update, sel, reduce]);
+  }, [categories, update, sel]);
 
   const goBack = () => {
     if (sel.repair) update({ ...sel, repair: undefined });
@@ -361,15 +359,7 @@ export function DeviceFinder({
           {headings[step]}
         </h3>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={step}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6"
-          >
+          <div key={step} className={cn("mt-6", dirty && "motion-safe:animate-fade-up")}>
             {step === "category" && (
               <div className="space-y-8">
                 <div>
@@ -532,8 +522,7 @@ export function DeviceFinder({
                 })()}
               />
             )}
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </div>
     </div>
   );
