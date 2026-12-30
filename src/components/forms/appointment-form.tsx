@@ -273,7 +273,7 @@ export function AppointmentForm({
           {PREFERENCES.map((p) => (
             <label
               key={p}
-              className="flex cursor-pointer items-center gap-3 rounded-2xl px-4 py-3.5 text-[0.9375rem] text-ink ring-1 ring-line transition-colors has-[:checked]:bg-accent-soft has-[:checked]:ring-accent has-[:focus-visible]:ring-2"
+              className="flex cursor-pointer items-center gap-3 rounded-2xl px-4 py-3.5 text-base text-ink ring-1 ring-line transition-colors has-[:checked]:bg-accent-soft has-[:checked]:ring-accent has-[:focus-visible]:ring-2"
             >
               <input type="radio" value={p} {...register("preference")} className="size-4 accent-[var(--color-accent)]" />
               {prefLabel(p)}

@@ -74,7 +74,7 @@ export default async function AccessoriesPage() {
                 <div className="flex flex-1 flex-col p-3 sm:p-5">
                   <h2 className="font-semibold text-ink">{a.name}</h2>
                   <p className="mt-1 font-semibold text-accent-strong">{a.price ?? t("Prijs op aanvraag", "Price on request")}</p>
-                  {a.description && <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-muted">{a.description}</p>}
+                  {a.description && <p className="mt-2 text-base leading-relaxed whitespace-pre-line text-muted">{a.description}</p>}
                   {href && (
                     <a
                       href={href}

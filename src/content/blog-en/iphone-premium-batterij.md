@@ -4,7 +4,27 @@ excerpt: "The Phone Repairs Premium battery is an affordable alternative to an o
 seoTitle: "Premium battery for your iPhone"
 seoDescription: "The Phone Repairs Premium battery: an alternative (non-original) iPhone battery at an affordable price."
 ---
-![](/wp-content/uploads/2026/12/iphone-battery-comparison-premium-en-95100.webp)
+{% table %}
+- iPhone battery
+- Original Apple Service Pack
+- Original pulled battery
+- Premium battery
+---
+- Type
+- Original Apple
+- Original Apple
+- Alternative
+---
+- Battery health
+- 100%
+- 95-100%
+- 98-100%
+---
+- Part recognition
+- ✔ Original
+- ✔ Used
+- Unknown
+{% /table %}
 
 **Give your iPhone a new lease of life with a Premium battery from Phone Repairs. An affordable alternative to an original Apple battery.**
 

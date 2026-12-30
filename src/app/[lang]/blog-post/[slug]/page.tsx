@@ -91,13 +91,13 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
         }
       />
       <article className="py-10 lg:py-14">
-        <div className="container-page max-w-3xl">
+        <div className="container-page max-w-[42rem]">
           {/* bodyHtml was sanitised at import (scripts/migration/wordpress/content.ts): text, headings, lists and links only. */}
           {post.bodyHtml && (locale === "nl" || hasEnglishBody(post.slug)) ? (
             <div className="article" dangerouslySetInnerHTML={{ __html: embedVideos(locale === "nl" ? post.bodyHtml : localizeLinks(post.bodyHtml)).replace(/[✔✓]/g, '<span class="check-glyph">$&</span>') }} />
           ) : (
             <>
-              <div className="space-y-5 text-lg leading-relaxed text-muted">
+              <div className="space-y-5 text-base leading-relaxed text-muted">
                 {post.summary.map((p) => (
                   <p key={p}>{p}</p>
                 ))}

@@ -11,7 +11,7 @@ export async function NotFoundContent() {
       <h1 className="mt-4 text-headline font-semibold text-balance text-ink">
         {t("Deze pagina bestaat niet (meer).", "This page does not exist (anymore).")}
       </h1>
-      <p className="mt-5 max-w-lg text-lg text-muted">
+      <p className="mt-5 max-w-lg text-base text-muted">
         {t(
           "Misschien is de pagina verplaatst. Zoek je toestel of ga terug naar de homepage.",
           "The page may have moved. Find your device or go back to the homepage.",

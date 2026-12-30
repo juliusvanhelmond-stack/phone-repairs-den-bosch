@@ -36,7 +36,7 @@ export function PageIntro({
           <Breadcrumbs items={crumbs} className="mb-10 lg:mb-14" />
           {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
           <h1 className="text-headline font-semibold text-balance text-ink">{title}</h1>
-          {intro && <div className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">{intro}</div>}
+          {intro && <div className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-muted">{intro}</div>}
           {children && <div className="mt-8">{children}</div>}
         </div>
         {aside && <div className="animate-fade-up [animation-delay:120ms]">{aside}</div>}

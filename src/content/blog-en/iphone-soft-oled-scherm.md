@@ -4,7 +4,32 @@ excerpt: "Premium Soft OLED screens offer deep colours and a sharp picture at an
 seoTitle: "Premium Soft OLED screen"
 seoDescription: "Premium Soft OLED screens offer deep colours and a sharp picture at an affordable price."
 ---
-![](/images/blog/iphone-soft-oled-scherm/screen-comparison-en.png)
+{% table %}
+- iPhone screen
+- Original Apple Service Pack
+- Original pulled screen
+- Premium Soft OLED
+---
+- Type
+- OLED
+- OLED
+- OLED
+---
+- Colour
+- Perfect
+- Very good
+- Good
+---
+- Touch
+- Perfect
+- Very good
+- Good
+---
+- Part recognition
+- ✔ Original
+- ✔ Used
+- Unknown
+{% /table %}
 
 **Give your iPhone a new lease of life with a high-quality Premium Soft OLED screen from Phone Repairs. An affordable alternative to an original Apple screen.**
 

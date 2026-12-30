@@ -26,7 +26,7 @@ export async function KiyohReviews({ className }: { className?: string }) {
           {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
           <img src="/partners/kiyoh.svg" alt="" width={28} height={28} />
           Kiyoh
-          <span className="text-xl font-extrabold tabular-nums">{score}</span>
+          <span className="text-title font-extrabold tabular-nums">{score}</span>
           <span className="text-sm font-normal text-muted">
             {t(`${new Intl.NumberFormat(tag).format(summary.count)} reviews`, `${new Intl.NumberFormat(tag).format(summary.count)} reviews`)}
           </span>
@@ -53,7 +53,7 @@ export async function KiyohReviews({ className }: { className?: string }) {
               <span className="font-semibold">{r.author}</span>
               <span className="rounded-md bg-accent px-1.5 py-0.5 text-sm font-bold text-white tabular-nums">{r.rating}</span>
             </div>
-            <p className="text-xs text-muted">
+            <p className="text-sm text-muted">
               {[r.city, date(r.date)].filter(Boolean).join(" · ")}
             </p>
             {r.title && <p className="mt-3 font-medium">{r.title}</p>}

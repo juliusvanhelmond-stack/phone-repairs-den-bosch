@@ -22,7 +22,7 @@ import repairPhoto from "@/assets/photos/martijn-microscope.jpg";
 function NavLabel({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (
     <span className="flex items-center gap-3">
-      <Icon className="size-[1.375rem] shrink-0 text-accent-strong drop-shadow-[0_2px_6px_color-mix(in_srgb,var(--color-accent)_45%,transparent)] transition-transform duration-300 group-hover:scale-110 group-active:scale-95" strokeWidth={1.75} aria-hidden />
+      <Icon className="size-[1.375rem] shrink-0 text-accent-strong drop-shadow-[0_2px_6px_color-mix(in_srgb,var(--color-accent)_45%,transparent)] group-active:scale-95" strokeWidth={1.75} aria-hidden />
       {children}
     </span>
   );
@@ -54,7 +54,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300",
         scrolled
-          ? "bg-surface/85 shadow-[0_1px_0_rgb(34_34_34/0.06),0_8px_24px_-16px_rgb(16_111_49/0.14)] backdrop-blur-xl backdrop-saturate-150"
+          ? "bg-surface/85 shadow-[0_1px_0_rgb(34_34_34/0.06),0_8px_24px_-16px_rgb(16_111_49/0.14)] backdrop-blur-xl backdrop-saturate-[1.8]"
           : "bg-surface/0",
       )}
     >
@@ -66,7 +66,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
             <NavigationMenu.Item>
               <NavigationMenu.Trigger
                 className={cn(
-                  "group flex h-10 items-center gap-1 rounded-full px-2.5 text-[0.9375rem] whitespace-nowrap 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white data-[state=open]:bg-accent data-[state=open]:text-white",
+                  "group flex h-10 items-center gap-1 rounded-full px-2.5 text-base whitespace-nowrap 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white data-[state=open]:bg-accent data-[state=open]:text-white",
                   pathname.startsWith("/reparatie") && "text-ink",
                 )}
               >
@@ -87,7 +87,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex h-10 items-center gap-1 rounded-full px-2.5 text-[0.9375rem] whitespace-nowrap 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white group-hover/sub:bg-accent group-hover/sub:text-white group-focus-within/sub:bg-accent group-focus-within/sub:text-white",
+                      "flex h-10 items-center gap-1 rounded-full px-2.5 text-base whitespace-nowrap 2xl:px-4 text-ink-soft transition-colors hover:bg-accent hover:text-white group-hover/sub:bg-accent group-hover/sub:text-white group-focus-within/sub:bg-accent group-focus-within/sub:text-white",
                       pathname === item.href && "text-ink",
                     )}
                   >
@@ -102,7 +102,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                             href={child.href}
                             // Drop focus so the dropdown closes after navigating.
                             onClick={(e) => e.currentTarget.blur()}
-                            className="flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-[0.9375rem] text-ink transition-colors hover:bg-accent hover:text-white focus-visible:bg-accent focus-visible:text-white"
+                            className="flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-base text-ink transition-colors hover:bg-accent hover:text-white focus-visible:bg-accent focus-visible:text-white"
                           >
                             {t(child.label, child.labelEn)}
                             <ArrowRight className="size-4 shrink-0" aria-hidden />
@@ -118,7 +118,7 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
                 <NavigationMenu.Link asChild active={pathname === item.href}>
                   <Link
                     href={item.href}
-                    className="flex h-10 items-center rounded-full px-2.5 text-[0.9375rem] whitespace-nowrap text-ink-soft 2xl:px-4 transition-colors hover:bg-accent hover:text-white data-[active]:text-ink data-[active]:hover:text-white"
+                    className="flex h-10 items-center rounded-full px-2.5 text-base whitespace-nowrap text-ink-soft 2xl:px-4 transition-colors hover:bg-accent hover:text-white data-[active]:text-ink data-[active]:hover:text-white"
                   >
                     {t(item.label, item.labelEn)}
                   </Link>
@@ -134,8 +134,8 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
         <div className="flex items-center gap-2">
           <a
             href={phone.href}
-            // Green on hover, the opposite of the WhatsApp button next to it (client request 2026-11-03).
-            className="hidden h-10 items-center gap-2 rounded-full px-3 text-[0.9375rem] whitespace-nowrap text-ink-soft transition-colors hover:bg-accent hover:text-white xl:flex"
+            // Green on hover (client request 2026-11-03).
+            className="hidden h-10 items-center gap-2 rounded-full px-3 text-base whitespace-nowrap text-ink-soft transition-colors hover:bg-accent hover:text-white xl:flex"
           >
             <Phone className="size-4" aria-hidden />
             {phone.display}
@@ -147,8 +147,9 @@ export function SiteHeaderClient({ nav, phone, whatsapp, email }: Props) {
               {t("Bel ons", "Call us")}
             </a>
           </Button>
+          {/* Quiet on purpose: the green WhatsApp button is the one in the page itself (site audit 65, 2026-12-30). */}
           {whatsapp ? (
-            <Button asChild size="sm" className="hidden h-10 px-5 sm:inline-flex">
+            <Button asChild size="sm" variant="secondary" className="hidden h-10 px-5 sm:inline-flex">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 <MessageCircle aria-hidden />
                 {t("WhatsApp ons", "WhatsApp us")}
@@ -176,7 +177,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
     <NavigationMenu.Item className="group/more relative">
       <button
         type="button"
-        className="flex h-10 items-center gap-1 rounded-full px-2.5 text-[0.9375rem] whitespace-nowrap text-ink-soft transition-colors 2xl:px-4 group-hover/more:bg-accent group-hover/more:text-white group-focus-within/more:bg-accent group-focus-within/more:text-white"
+        className="flex h-10 items-center gap-1 rounded-full px-2.5 text-base whitespace-nowrap text-ink-soft transition-colors 2xl:px-4 group-hover/more:bg-accent group-hover/more:text-white group-focus-within/more:bg-accent group-focus-within/more:text-white"
       >
         {t("Meer", "More")}
         <ChevronDown className="size-3.5 transition-transform duration-200 group-hover/more:rotate-180 group-focus-within/more:rotate-180" aria-hidden />
@@ -191,7 +192,7 @@ function MoreDropdown({ items }: { items: NavData["more"] }) {
                 {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 // Drop focus so the dropdown closes after navigating.
                 onClick={(e) => e.currentTarget.blur()}
-                className="flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-[0.9375rem] text-ink transition-colors hover:bg-accent hover:text-white focus-visible:bg-accent focus-visible:text-white"
+                className="flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-base text-ink transition-colors hover:bg-accent hover:text-white focus-visible:bg-accent focus-visible:text-white"
               >
                 {l.label}
                 {l.external ? <ArrowUpRight className="size-4 shrink-0" aria-hidden /> : <ArrowRight className="size-4 shrink-0" aria-hidden />}
@@ -211,7 +212,7 @@ function MobileSubLinks({ links, onNavigate }: { links: { label: string; href: s
       href={l.href}
       {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={onNavigate}
-      className="menu-row flex items-center justify-between gap-3 py-1.5 pl-9 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
+      className="menu-row flex items-center justify-between gap-3 py-1.5 pl-9 text-base text-ink transition-colors hover:text-accent-strong"
     >
       {l.label}
       {l.external ? <ArrowUpRight className="size-4 text-muted" aria-hidden /> : <ArrowRight className="size-4 text-muted" aria-hidden />}
@@ -226,14 +227,14 @@ function MegaMenu({ nav }: { nav: NavData }) {
       <div className="space-y-6 p-6">
         {nav.categories.map((cat) => (
           <div key={cat.id}>
-            <p className="mb-2.5 text-xs font-medium tracking-wide text-muted uppercase">{cat.name}</p>
+            <p className="mb-2.5 text-sm font-medium tracking-wide text-muted uppercase">{cat.name}</p>
             <ul className="flex flex-wrap gap-1.5">
               {cat.brands.map((b) => (
                 <li key={b.href}>
                   <NavigationMenu.Link asChild>
                     <Link
                       href={b.href}
-                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-[0.9375rem] whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-base whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                     >
                       <MenuBrandMark path={b.mark} />
                         {b.name}
@@ -247,7 +248,7 @@ function MegaMenu({ nav }: { nav: NavData }) {
                   <NavigationMenu.Link asChild>
                     <Link
                       href="/bijzondere-merken-reparatie"
-                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-[0.9375rem] whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                      className="flex items-center gap-1.5 rounded-full bg-mist px-3.5 py-1.5 text-base whitespace-nowrap text-ink ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
                     >
                       {t("Overige merken", "Other brands")}
                     </Link>
@@ -259,7 +260,7 @@ function MegaMenu({ nav }: { nav: NavData }) {
         ))}
       </div>
       <div className="border-line p-4 lg:border-l">
-        <p className="mb-2 px-2 pt-2 text-xs font-medium tracking-wide text-muted uppercase">{t("Reparaties", "Repairs")}</p>
+        <p className="mb-2 px-2 pt-2 text-sm font-medium tracking-wide text-muted uppercase">{t("Reparaties", "Repairs")}</p>
         <ul>
           {nav.repairs.map((r) => (
             <li key={r.href}>
@@ -271,7 +272,7 @@ function MegaMenu({ nav }: { nav: NavData }) {
                   <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-mist text-ink ring-1 ring-line transition-colors group-hover:bg-surface group-hover:text-accent-strong">
                     <ContentIcon name={r.icon} className="size-[1.125rem]" />
                   </span>
-                  <span className="text-[0.9375rem] text-ink group-hover:text-accent-strong">{r.name}</span>
+                  <span className="text-base text-ink group-hover:text-accent-strong">{r.name}</span>
                 </Link>
               </NavigationMenu.Link>
             </li>
@@ -290,11 +291,11 @@ function MegaMenu({ nav }: { nav: NavData }) {
             fill
             sizes="22rem"
             placeholder="blur"
-            className="object-cover object-[60%_center] opacity-60 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+            className="object-cover object-[60%_center] opacity-60"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-night via-night/70 to-night/20" aria-hidden />
           <Search className="relative mb-auto size-6 text-accent-light" aria-hidden />
-          <p className="relative text-xl font-semibold tracking-tight">{t("Zoek jouw toestel", "Find your device")}</p>
+          <p className="relative text-title font-semibold tracking-tight">{t("Zoek jouw toestel", "Find your device")}</p>
           <p className="relative mt-1 text-sm text-neutral-300">
             {t("Kies je model en de reparatie die je nodig hebt.", "Choose your model and the repair you need.")}
           </p>
@@ -327,7 +328,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
           {/* Smoky fade instead of a solid panel (client request 2026-12-18): surface colour fading out to the left, with a faint accent haze top right. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 -left-16 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-200"
+            className="pointer-events-none absolute inset-y-0 -left-16 right-0 -z-10 backdrop-blur-2xl backdrop-saturate-[1.8]"
             style={{
               background:
                 "radial-gradient(90% 45% at 100% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%), linear-gradient(to left, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 78%, transparent) 62%, color-mix(in srgb, var(--color-surface) 40%, transparent) 88%, transparent 100%)",
@@ -356,7 +357,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                   <div className="space-y-5">
                     {nav.categories.map((cat) => (
                       <div key={cat.id}>
-                        <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">{cat.name}</p>
+                        <p className="mb-2 text-sm font-medium tracking-wide text-muted uppercase">{cat.name}</p>
                         <div className="grid grid-cols-2 gap-2">
                           {cat.brands.map((b) => (
                             <Link
@@ -382,13 +383,13 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
                       </div>
                     ))}
                     <div>
-                      <p className="mb-1 text-xs font-medium tracking-wide text-muted uppercase">{t("Soort reparatie", "Type of repair")}</p>
+                      <p className="mb-1 text-sm font-medium tracking-wide text-muted uppercase">{t("Soort reparatie", "Type of repair")}</p>
                       {nav.repairs.map((r) => (
                         <Link
                           key={r.href}
                           href={r.href}
                           onClick={close}
-                          className="flex items-center gap-3 py-1.5 pl-9 text-[0.9375rem] text-ink transition-colors hover:text-accent-strong"
+                          className="flex items-center gap-3 py-1.5 pl-9 text-base text-ink transition-colors hover:text-accent-strong"
                         >
                           <ContentIcon name={r.icon} className="size-4 text-muted" />
                           {r.name}

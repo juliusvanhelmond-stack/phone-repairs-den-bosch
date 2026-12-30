@@ -34,7 +34,7 @@ export async function ContactDetails({ className }: { className?: string }) {
         </span>
         <span className="min-w-0">
           <span className="block text-base font-semibold text-ink">{t("Openingstijden (op afspraak)", "Opening hours (by appointment)")}</span>
-          <OpeningHoursList className="mt-1.5 text-[0.9375rem]" />
+          <OpeningHoursList className="mt-1.5 text-base" />
         </span>
       </li>
       {rows.map((r) => (
@@ -51,7 +51,7 @@ export async function ContactDetails({ className }: { className?: string }) {
                 className="group inline-flex items-center gap-1 font-medium break-words text-ink hover:text-accent"
               >
                 {r.value}
-                <ArrowUpRight className="size-4 text-muted group-hover:text-accent" aria-hidden />
+                <ArrowUpRight className="size-4 text-muted group-hover:text-accent-strong" aria-hidden />
               </a>
             ) : (
               <span className="block font-medium text-ink">{r.value}</span>
@@ -82,12 +82,12 @@ export async function Location() {
               <ContactDetails />
               <Link
                 href="/contact"
-                className="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent-strong hover:text-accent"
+                className="mt-4 inline-flex items-center gap-1.5 text-base font-medium text-accent-strong hover:text-accent"
               >
                 {t("Alle contactmogelijkheden", "All ways to get in touch")}
                 <ArrowUpRight className="size-4" aria-hidden />
               </Link>
-              <ReviewsLink className="mt-3 flex w-fit text-[0.9375rem]" />
+              <ReviewsLink className="mt-3 flex w-fit text-base" />
             </div>
           </Reveal>
         </div>

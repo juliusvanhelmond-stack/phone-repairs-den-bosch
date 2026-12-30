@@ -38,7 +38,7 @@ export function WaterResistance({ bullets, locale }: { bullets: string[]; locale
       <figure className="overflow-hidden rounded-2xl ring-1 ring-line">
         <div className="flex items-center gap-4 bg-night p-5 text-white">
           <ShieldOff className="size-8 shrink-0 text-accent-light" aria-hidden />
-          <p className="text-lg font-semibold">{t("Apple geeft nooit garantie bij waterschade", "Apple never covers water damage under warranty")}</p>
+          <p className="text-base font-semibold">{t("Apple geeft nooit garantie bij waterschade", "Apple never covers water damage under warranty")}</p>
         </div>
         <div className="bg-mist p-5">
           <figcaption className="font-semibold text-ink">{appleIntro.replace("Apple zegt bijvoorbeeld over de", "Apple over de").replace(" dit:", "").replace("Apple, for example, says the following about", "Apple on").replace(/:$/, "")}</figcaption>

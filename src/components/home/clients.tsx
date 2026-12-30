@@ -98,7 +98,7 @@ export async function Clients() {
           <Link
             href={b.href}
             tabIndex={hidden ? -1 : undefined}
-            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
+            className="flex h-20 items-center gap-2.5 px-8 text-title font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
               <Image
@@ -118,7 +118,7 @@ export async function Clients() {
                   className={
                     BRAND_MARKS[b.id]
                       ? ""
-                      : "text-2xl font-bold tracking-wide uppercase"
+                      : "text-title font-bold tracking-wide uppercase"
                   }
                 >
                   {b.name}

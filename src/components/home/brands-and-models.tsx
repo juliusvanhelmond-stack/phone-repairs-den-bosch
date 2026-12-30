@@ -16,7 +16,7 @@ export async function PopularBrands() {
         <p className="hidden text-center text-[clamp(1.25rem,4vw-22px,2.4rem)] leading-none font-semibold whitespace-nowrap text-white lg:flex lg:h-28 lg:items-center lg:justify-center">
           {t("Eerlijk advies en vakkundige reparatie", "Honest advice and expert repair")}
         </p>
-        <p className="max-w-md text-sm leading-relaxed text-muted">
+        <p className="max-w-md text-base leading-relaxed text-muted">
           {t(
             "Reparaties voor alle gangbare merken. Kies je merk voor een overzicht van modellen.",
             "Repairs for all common brands. Choose your brand for an overview of models.",
@@ -28,7 +28,7 @@ export async function PopularBrands() {
             <li key={b.key}>
               <Link
                 href={b.href}
-                className="group flex h-12 items-center justify-center gap-2.5 rounded-full bg-surface px-5 text-[1.0625rem] max-sm:h-10 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm lg:h-11 lg:px-3 lg:text-[0.9375rem] font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+                className="group flex h-12 items-center justify-center gap-2.5 rounded-full bg-surface px-5 text-base max-sm:h-10 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm lg:h-11 lg:px-3 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
               >
                 <BrandMark brandId={b.brandId} className="size-[1.125rem] max-sm:size-3.5" />
                 {b.label}
@@ -39,7 +39,7 @@ export async function PopularBrands() {
           <li>
             <Link
               href="/bijzondere-merken-reparatie"
-              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-[1.0625rem] whitespace-nowrap max-sm:h-10 max-sm:px-1 max-sm:text-[0.8125rem] max-[360px]:text-[0.6875rem] lg:h-11 lg:px-3 lg:text-[0.9375rem] font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
+              className="flex h-12 items-center justify-center rounded-full bg-surface px-5 text-base whitespace-nowrap max-sm:h-10 max-sm:px-1 max-sm:text-sm max-[360px]:text-sm lg:h-11 lg:px-3 lg:text-base font-semibold tracking-tight text-ink-soft shadow-[var(--shadow-soft)] ring-1 ring-line transition-colors hover:bg-accent hover:text-white hover:ring-accent"
             >
               {t("Overige merken", "Other brands")}
             </Link>
@@ -74,7 +74,7 @@ export async function PopularModels() {
           </Reveal>
           <Link
             href="/reparaties"
-            className="inline-flex shrink-0 items-center gap-1.5 text-[0.9375rem] font-medium text-accent-strong hover:text-accent"
+            className="inline-flex shrink-0 items-center gap-1.5 text-base font-medium text-accent-strong hover:text-accent"
           >
             {t("Alle toestellen", "All devices")}
             <ArrowRight className="size-4" aria-hidden />

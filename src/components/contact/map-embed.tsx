@@ -41,7 +41,7 @@ export function MapEmbed({ className }: { className?: string }) {
           <span className="grid size-14 place-items-center rounded-full bg-accent text-white">
             <MapPin className="size-6" aria-hidden />
           </span>
-          <p className="text-lg font-semibold text-balance text-ink">{fullAddress}</p>
+          <p className="text-base font-semibold text-balance text-ink">{fullAddress}</p>
           <div className="flex flex-wrap justify-center gap-2">
             <Button onClick={() => setShown(true)}>{t("Toon kaart", "Show map")}</Button>
             {route}

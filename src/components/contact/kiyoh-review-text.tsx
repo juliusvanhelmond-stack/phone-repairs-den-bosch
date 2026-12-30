@@ -22,7 +22,7 @@ export function KiyohReviewText({ text }: { text: string }) {
 
   return (
     <>
-      <p ref={ref} className={cn("mt-1 text-sm leading-relaxed text-muted", !open && "line-clamp-4")}>
+      <p ref={ref} className={cn("mt-1 text-base leading-relaxed text-muted", !open && "line-clamp-4")}>
         {text}
       </p>
       {cut && (

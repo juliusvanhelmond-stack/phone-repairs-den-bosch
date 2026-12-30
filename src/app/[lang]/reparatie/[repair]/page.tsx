@@ -125,7 +125,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
 
       <section className="py-10 lg:py-14">
         <div className="container-page grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <div className="space-y-5 text-lg leading-relaxed text-pretty text-ink-soft">
+          <div className="space-y-5 text-base leading-relaxed text-pretty text-ink-soft">
             {repair.description.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -207,7 +207,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
               {posts.map((post) => (
                 <li key={post.id}>
                   <Link href={blogPath(post.slug)} className="group block h-full rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line transition-shadow hover:shadow-[var(--shadow-lift)]">
-                    <span className="text-lg font-semibold tracking-tight text-ink group-hover:text-accent-strong">{post.title}</span>
+                    <span className="text-base font-semibold tracking-tight text-ink group-hover:text-accent-strong">{post.title}</span>
                     <span className="mt-2 block leading-relaxed text-muted">{post.excerpt}</span>
                   </Link>
                 </li>

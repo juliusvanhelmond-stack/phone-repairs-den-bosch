@@ -64,7 +64,7 @@ export default async function RepairsOverviewPage() {
                         <BrandMark brandId={b.brandId} className="size-4 text-ink-soft" />
                           {b.label}
                       </span>
-                      <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden />
+                      <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent-strong" aria-hidden />
                     </Link>
                   </li>
                 ))}
@@ -84,9 +84,9 @@ export default async function RepairsOverviewPage() {
                   href={repairPath(r.slug)}
                   className="group flex h-full flex-col rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)]"
                 >
-                  <ContentIcon name={r.icon} className="size-6 text-accent" />
+                  <ContentIcon name={r.icon} className="size-6 text-accent-strong" />
                   <span className="mt-6 font-medium text-ink">{r.name}</span>
-                  <span className="mt-1 text-sm leading-relaxed text-muted">{r.summary}</span>
+                  <span className="mt-1 text-base leading-relaxed text-muted">{r.summary}</span>
                 </Link>
               </li>
             ))}

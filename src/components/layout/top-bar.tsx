@@ -30,7 +30,7 @@ export async function TopBar() {
       </div>
       <Link
         href="/contact#openingstijden"
-        className="relative z-10 flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-[0.8125rem] text-ink md:hidden"
+        className="relative z-10 flex items-center justify-center gap-2 border-t border-line px-4 py-2 text-sm text-ink md:hidden"
       >
         <OpeningClock className="size-3.5" />
         <OpeningToday />

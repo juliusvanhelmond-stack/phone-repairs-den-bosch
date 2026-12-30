@@ -24,9 +24,9 @@ export async function WhatsAppCard({
       aria-label={wa.title}
       className={cn("overflow-hidden rounded-[var(--radius-card)] bg-mist shadow-[var(--shadow-soft)] ring-1 ring-line", className)}
     >
-      <p className="bg-accent px-6 py-5 text-lg font-semibold tracking-tight text-white">{wa.title}</p>
+      <p className="bg-accent px-6 py-5 text-base font-semibold tracking-tight text-white">{wa.title}</p>
       <div className="p-5 sm:p-6">
-        <div className="rounded-3xl rounded-bl-md bg-surface px-5 py-4 text-[0.9375rem] leading-relaxed text-ink-soft shadow-[var(--shadow-soft)]">
+        <div className="rounded-3xl rounded-bl-md bg-surface px-5 py-4 text-base leading-relaxed text-ink-soft shadow-[var(--shadow-soft)]">
           <p>{wa.intro}</p>
           <TodayHours className="mt-2 text-balance text-ink" />
         </div>
@@ -45,7 +45,7 @@ export async function WhatsAppCard({
             rel="noopener noreferrer"
             className="inline-flex h-12 flex-auto items-center whitespace-nowrap justify-center gap-3 rounded-full bg-accent pr-4 pl-6 font-semibold text-white transition-colors hover:bg-white hover:text-accent hover:ring-1 hover:ring-accent hover:ring-inset"
           >
-            Open WhatsApp
+            {t("WhatsApp ons", "WhatsApp us")}
             <MessageCircle className="size-5" aria-hidden />
           </a>
         </div>

@@ -68,7 +68,7 @@ export async function About({ withLink = true, newPhoto = true }: { withLink?: b
               {facts.map((f) => (
                 <div key={f.value}>
                   <dt className="sr-only">{f.label}</dt>
-                  <dd className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{f.value}</dd>
+                  <dd className="text-title font-semibold tracking-tight text-ink sm:text-3xl">{f.value}</dd>
                   <dd className="mt-1 text-sm leading-snug text-muted">{f.label}</dd>
                 </div>
               ))}
@@ -77,7 +77,7 @@ export async function About({ withLink = true, newPhoto = true }: { withLink?: b
             {withLink && (
             <Link
               href="/over-ons"
-              className="mt-10 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent-strong hover:text-accent"
+              className="mt-10 inline-flex items-center gap-1.5 text-base font-medium text-accent-strong hover:text-accent"
             >
               {t("Meer over Phone Repairs", "More about Phone Repairs")}
               <ArrowRight className="size-4" aria-hidden />

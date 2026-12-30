@@ -64,7 +64,7 @@ export function motherboardBlock(heading: string, body: string[], locale: "nl" |
         <div className="overflow-hidden rounded-2xl ring-1 ring-line">
           <div className="flex items-center gap-4 bg-night p-5 text-white">
             <Database className="size-8 shrink-0 text-accent-light" aria-hidden />
-            <p className="text-lg font-semibold">{t("Behoud van data is nooit gegarandeerd", "Data retention is never guaranteed")}</p>
+            <p className="text-base font-semibold">{t("Behoud van data is nooit gegarandeerd", "Data retention is never guaranteed")}</p>
           </div>
           <div className="space-y-3 bg-mist p-5 text-base leading-relaxed text-muted">
             <p>{body[3]}</p>

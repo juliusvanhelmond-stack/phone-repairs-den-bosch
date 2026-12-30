@@ -18,7 +18,7 @@ export async function PaymentFact({ compact = false }: { compact?: boolean }) {
         className={`${compact ? "size-7" : "size-8"} shrink-0 self-start rounded-md bg-white object-contain`}
       />
       <span>
-        <span className={compact ? "block font-medium text-ink" : "block text-[0.9375rem] font-medium text-ink"}>
+        <span className={compact ? "block font-medium text-ink" : "block text-base font-medium text-ink"}>
           {t("Betalen met pin of contant", "Pay by card or cash")}
         </span>
         <span className="block text-sm leading-relaxed text-muted">

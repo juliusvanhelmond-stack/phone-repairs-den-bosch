@@ -26,6 +26,8 @@
   --color-graphite: #515151;
   --color-line: #d6dad8;
   --color-line-strong: #c2c8c4;
+  /* Border of input fields: at least 3:1 against every surface in both themes (WCAG 1.4.11). */
+  --color-field: #767d79;
   --color-success: #16a34a;
   --color-warning: #b45309;
   --color-warning-soft: #fffbeb;
@@ -41,17 +43,25 @@
   --shadow-lift: 0 1px 2px rgb(34 34 34 / 0.05), 0 18px 40px -16px rgb(34 34 34 / 0.18);
   --shadow-ring: 0 0 0 1px rgb(34 34 34 / 0.06);
 
+  /* Five sizes on the whole site (site audit 59, 2026-12-30): small, text, title, headline and one display on the homepage. */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  /* Longest comfortable line: about 70 characters of running text. */
+  --container-read: 38rem;
+
   --text-display: clamp(2.5rem, 1.5rem + 3.9vw, 4.4rem);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.03em;
-  --text-headline: clamp(2rem, 1.3rem + 2.8vw, 3.4rem);
+  --text-headline: clamp(1.875rem, 1.3rem + 2.8vw, 3.4rem);
   --text-headline--line-height: 1.06;
   --text-headline--letter-spacing: -0.025em;
   --text-title: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
   --text-title--line-height: 1.2;
   --text-title--letter-spacing: -0.015em;
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-up {
     from {
@@ -96,6 +106,13 @@
     scroll-padding-top: 5.5rem;
   }
 
+  /* Keyboard focus never ends up behind the pinned WhatsApp/Bellen bar on phones. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+
   /* Smooth scrolling only with a mouse: on iPhone it breaks the tap on the status bar that scrolls to the top. */
   @media (hover: hover) and (pointer: fine) {
     html {
@@ -107,9 +124,26 @@
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+  }
+
+  /* No single word on the last line, and long Dutch words break with a hyphen. */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+    hyphens: auto;
+    /* Only words that need it: at least 6 letters on both sides. */
+    hyphenate-limit-chars: 14 6 6;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-accent-strong);
   }
 
   ::selection {
@@ -139,14 +173,14 @@
 /* Imported article text (blog posts): plain HTML without classes. */
 @layer components {
   .check-glyph {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
     font-variant-emoji: text;
   }
 
   .article {
     color: var(--color-muted);
-    font-size: 1.0625rem;
-    line-height: 1.75;
+    font-size: var(--text-base);
+    line-height: 1.65;
   }
   .article > * + * {
     margin-top: 1.1em;
@@ -159,17 +193,11 @@
     letter-spacing: -0.01em;
   }
   .article h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-title);
   }
   /* Two headings in a row read as one heading on two lines (client request 2026-12-18). */
   .article h2 + h2 {
     margin-top: 0.1em;
-  }
-  .article h3 {
-    font-size: 1.25rem;
-  }
-  .article h4 {
-    font-size: 1.0625rem;
   }
   .article :is(ul, ol) {
     padding-left: 1.25rem;
@@ -195,7 +223,6 @@
   .article table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 1rem;
     line-height: 1.5;
   }
   .article :is(th, td) {
@@ -318,7 +345,7 @@
 }
 
 @utility eyebrow {
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.01em;
   /* White on dark and grey surfaces (client request 2026-12-07), green on light ones. */
@@ -333,10 +360,40 @@
   text-wrap: pretty;
 }
 
+/* Placeholder with the size of what is loading. */
+@utility skeleton {
+  display: block;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-ink) 13%, transparent);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skeleton 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes skeleton {
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* A small link or button gets a tap area of 44px without looking bigger. */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* Frosted glass surface for use on tinted or photographic backgrounds. */
 @utility glass {
   background-color: rgb(255 255 255 / 0.62);
-  backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(180%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.85),
     0 0 0 1px rgb(255 255 255 / 0.7),
@@ -346,7 +403,7 @@
 
 @utility glass-dark {
   background-color: rgb(255 255 255 / 0.045);
-  backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(180%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.08),
     0 0 0 1px rgb(255 255 255 / 0.08);
@@ -395,7 +452,7 @@
 /* Smoky island (client request 2026-12-18): a soft, floating haze with no edge line, only a wide soft shadow. */
 @utility smoky-island {
   background-color: color-mix(in srgb, var(--color-surface) 62%, transparent);
-  backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(180%);
   box-shadow:
     0 18px 38px -12px rgb(0 0 0 / 0.22),
     0 6px 16px -8px rgb(0 0 0 / 0.12);
@@ -403,7 +460,7 @@
 
 @utility smoky-island-dark {
   background-color: rgb(255 255 255 / 0.05);
-  backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(180%);
   box-shadow:
     0 18px 38px -12px rgb(0 0 0 / 0.55),
     0 6px 16px -8px rgb(0 0 0 / 0.35);
@@ -612,6 +669,10 @@ html[data-wa-nudged] .wa-nudge {
 }
 :root[data-theme="dark"] :is(.text-neutral-300, .text-neutral-400) {
   color: #e6e6e6;
+}
+/* The house green is too dark for text on a dark surface; buttons turn white on hover and keep it. */
+:is(:root[data-theme="dark"], .tone-dark) .hover\:text-accent:not(.hover\:bg-white):hover {
+  color: var(--color-accent-strong);
 }
 :root[data-theme="dark"] .glass {
   background-color: rgb(38 38 38 / 0.7);

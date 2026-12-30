@@ -37,7 +37,7 @@ export function CleaningPrices({
                   {turnaround ?? (isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days"))}
                 </span>
               </span>
-              <span className="shrink-0 text-2xl font-semibold text-ink tabular-nums">{r.price}</span>
+              <span className="shrink-0 text-title font-semibold text-ink tabular-nums">{r.price}</span>
             </li>
           );
         })}

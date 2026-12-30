@@ -92,7 +92,7 @@ export async function GoogleReviews({ className }: { className?: string }) {
         <p className="flex items-center gap-2.5 font-semibold">
           <GoogleMark className="size-7" />
           Google
-          {score && <span className="text-xl font-extrabold tabular-nums">{score}</span>}
+          {score && <span className="text-title font-extrabold tabular-nums">{score}</span>}
           {count && <span className="text-sm font-normal text-muted">{count} reviews</span>}
         </p>
         <a href={reviews.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-accent-strong hover:text-accent">

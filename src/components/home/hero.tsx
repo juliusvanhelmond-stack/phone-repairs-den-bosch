@@ -30,11 +30,11 @@ export async function Hero() {
   const text = heroText(locale);
   const icons = pointIcons();
   return (
-    <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:flex lg:min-h-[calc(100svh-11.5rem)] lg:flex-col lg:pt-[4.5rem]">
+    <section className="relative isolate -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:flex lg:landscape:min-h-[calc(100svh-11.5rem)] lg:flex-col lg:pt-[4.5rem]">
       <Aura variant="hero" />
-      {/* Desktop: the hero fills the first screen so the brand buttons start the dark brands band peeks in 7rem with the Kiyoh and chat badges centred in it, brand buttons just below the fold (client request 2026-12-21). */}
+      {/* Desktop (landscape only: a tall iPad would get an empty band above the text): the hero fills the first screen so the brand buttons start the dark brands band peeks in 7rem with the Kiyoh and chat badges centred in it, brand buttons just below the fold (client request 2026-12-21). */}
       {/* Centred by a fixed offset (33.5rem is the height of the content), not by justify-center: the photo would jump when search results open. */}
-      <div className="container-page hero-grid grid w-full grid-cols-1 items-center gap-6 lg:mt-[max(0px,calc((100svh-49.5rem)/2))] lg:items-start pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6">
+      <div className="container-page hero-grid grid w-full grid-cols-1 items-center gap-6 lg:landscape:mt-[max(0px,calc((100svh-49.5rem)/2))] lg:items-start pt-4 pb-10 sm:pt-10 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pt-6 lg:pb-6">
         <div className="relative min-w-0 max-w-2xl">
           {/* The page's H1 carries the keyword the current homepage ranks on (SEO audit HV Media). */}
           {/* Phones: title and subline in one column beside the devices image, so no text runs behind the image at any
@@ -44,17 +44,17 @@ export async function Hero() {
           {/* On phones the H1 is the big title of the compact hero (client request 2026-12-06); from md it is the chip. */}
           <div className="hero-h1 glass mb-4 inline-flex sm:mb-6 items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-ink-soft max-md:mb-0 max-md:flex max-md:min-h-[calc(clamp(9.775rem,34vw,17rem)*0.67)] max-md:items-center max-md:py-0 max-md:pr-[calc(clamp(9.775rem,34vw,17rem)+0.75rem)] max-md:pl-0">
             {/* White icon in the dark theme, like the photo cards (client request 2026-10-29). */}
-            <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent dark:bg-white/10 dark:text-white max-md:hidden">
+            <span className="grid size-7 place-items-center rounded-full bg-accent-soft text-accent-strong dark:bg-white/10 dark:text-white max-md:hidden">
               <MapPin className="size-4" aria-hidden />
             </span>
-            <h1 className="text-[0.9375rem] font-semibold whitespace-nowrap text-ink md:text-base max-md:text-[1.875rem] max-md:leading-[1.08] max-md:font-bold max-md:tracking-tight max-md:whitespace-normal max-md:text-balance">
+            <h1 className="text-base font-semibold whitespace-nowrap text-ink max-md:text-headline max-md:font-bold max-md:tracking-tight max-md:whitespace-normal max-md:text-balance">
               {t(`Telefoon Reparatie ${site.address.cityShort}`, `Phone Repair ${site.address.cityShort}`)}
             </h1>
             <span className="hidden text-sm text-muted md:inline">· {t("op afspraak", "by appointment")}</span>
           </div>
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           {/* The CMS heading: the big line from md. Phones show their own subline under the H1 (text colour, mail 2026-12-11). */}
-          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:font-normal max-md:text-pretty max-md:text-[1rem] max-md:leading-snug lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
+          <p className="text-display font-semibold text-balance text-ink max-md:mt-2 max-md:font-normal max-md:text-pretty max-md:text-base max-md:leading-normal max-md:tracking-normal lg:text-[clamp(2.25rem,0.75rem+2.1vw,3rem)]">
             <span className="max-md:hidden">{text.heading}</span>
             {/* Phones only, instead of the heading (client request 2026-12-22). */}
             <span className="md:hidden">
@@ -77,7 +77,7 @@ export async function Hero() {
             className="pointer-events-none absolute top-0 right-0 w-[min(clamp(9.775rem,34vw,17rem),44vw)] rounded-2xl shadow-[0_10px_14px_rgb(0_0_0/0.22)] md:hidden"
           />
           </div>
-          <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-pretty text-muted max-md:hidden whitespace-pre-line sm:mt-6 sm:text-xl lg:mt-4 lg:text-lg">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-pretty text-muted max-md:hidden whitespace-pre-line sm:mt-6 lg:mt-4">
             {text.intro}
           </p>
           {/* Price first, WhatsApp as the second route (mail 2026-10-19). On mobile the pinned bar has WhatsApp. */}
@@ -92,12 +92,12 @@ export async function Hero() {
               whatsappNumber: site.whatsapp?.number ?? null,
             }}
           />
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft max-md:mt-6 max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2.5 max-md:text-[0.8125rem] lg:mt-5">
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink-soft max-md:mt-6 max-md:grid max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2.5 lg:mt-5">
             {([[icons[0], text.point1], [icons[1], text.point2], [icons[2], text.point3], [icons[3], text.point4]] as const)
               .filter(([, label]) => label)
               .map(([Icon, label]) => (
                 <li key={label} className="flex items-center gap-2 max-md:leading-tight">
-                  <Icon className="size-4 shrink-0 text-accent" aria-hidden />
+                  <Icon className="size-4 shrink-0 text-accent-strong" aria-hidden />
                   {label}
                 </li>
               ))}
@@ -110,8 +110,8 @@ export async function Hero() {
               .map((c) => localizeClaim(c, locale))
               .map((c) => (
                 <li key={c.id} className="flex flex-col items-center gap-1.5 rounded-2xl smoky-island px-1.5 py-3 text-center">
-                  <ContentIcon name={c.icon} className="size-6 text-accent" />
-                  <span className="text-[0.75rem] leading-tight font-semibold text-ink">{c.title}</span>
+                  <ContentIcon name={c.icon} className="size-6 text-accent-strong" />
+                  <span className="text-sm leading-tight font-semibold text-ink">{c.title}</span>
                 </li>
               ))}
           </ul>
@@ -137,24 +137,24 @@ export async function Hero() {
           {text.card1Title && (
           <FloatingCard className="bottom-4 left-4 sm:top-8 sm:right-8 sm:bottom-auto sm:left-auto lg:-right-4" delay="0.5s">
             {/* In the dark theme like the "Kijk gerust mee" icon: white on dark (client request 2026-10-29). */}
-            <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent dark:bg-night dark:text-white">
+            <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent-strong dark:bg-night dark:text-white">
               <Timer className="size-[1.125rem]" aria-hidden />
             </span>
             <span>
               <span className="block text-sm font-medium text-ink">{text.card1Title}</span>
-              <span className="block text-xs text-muted">{text.card1Text}</span>
+              <span className="block text-sm text-muted">{text.card1Text}</span>
             </span>
           </FloatingCard>
           )}
           {text.card2Title && (
           <FloatingCard className="bottom-5 left-4 max-sm:hidden sm:bottom-8 sm:left-8 lg:left-0" delay="0.7s">
             {/* Same as the clock icon (client request 2026-10-29). */}
-            <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent dark:bg-night dark:text-white">
+            <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent-strong dark:bg-night dark:text-white">
               <Eye className="size-[1.125rem]" aria-hidden />
             </span>
             <span>
               <span className="block text-sm font-medium text-ink">{text.card2Title}</span>
-              <span className="block text-xs text-muted">{text.card2Text}</span>
+              <span className="block text-sm text-muted">{text.card2Text}</span>
             </span>
           </FloatingCard>
           )}

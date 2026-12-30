@@ -115,7 +115,7 @@ export default async function AboutPage() {
               />
             </div>
           </Reveal>
-          <Reveal className="space-y-5 text-lg leading-relaxed text-pretty text-muted">
+          <Reveal className="space-y-5 text-base leading-relaxed text-pretty text-muted">
             {opening.paragraphs.map((p, i) => (i === 0 ? <p key={p} className="text-title text-ink">{p}</p> : <Paragraph key={p} text={p} />))}
           </Reveal>
         </div>
@@ -125,7 +125,7 @@ export default async function AboutPage() {
           <Aura variant="dark" />
           <Reveal className="container-page">
             <p className="max-w-4xl text-title font-semibold text-balance text-ink">{passion.paragraphs[0]}</p>
-            <div className="mt-8 grid gap-x-10 gap-y-5 leading-relaxed text-pretty text-muted max-lg:text-lg lg:mt-10 lg:grid-cols-3">
+            <div className="mt-8 grid gap-x-10 gap-y-5 leading-relaxed text-pretty text-muted max-lg:text-base lg:mt-10 lg:grid-cols-3">
               {passion.paragraphs.slice(1).map((p) => (
                 <p key={p} className="lg:border-t lg:border-line lg:pt-6">{p}</p>
               ))}
@@ -146,7 +146,7 @@ export default async function AboutPage() {
                 )}
                 <Reveal>
                   <h2 className="text-title font-semibold text-balance text-ink">{heading}</h2>
-                  <div className="mt-5 space-y-5 text-lg leading-relaxed text-pretty text-muted">
+                  <div className="mt-5 space-y-5 text-base leading-relaxed text-pretty text-muted">
                     {paragraphs.map((p) => (
                       <Paragraph key={p} text={p} />
                     ))}

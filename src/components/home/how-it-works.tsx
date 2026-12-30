@@ -54,7 +54,7 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
           {steps.map((s, i) => (
             <li key={s.n} className="relative text-center">
               <Reveal delay={i * 0.1}>
-                <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-surface text-xl font-semibold text-ink shadow-[var(--shadow-soft)] ring-1 ring-line">
+                <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-surface text-title font-semibold text-ink shadow-[var(--shadow-soft)] ring-1 ring-line">
                   {s.n}
                 </span>
                 <StepHeading className="mt-7 text-title font-semibold text-ink">{s.title}</StepHeading>

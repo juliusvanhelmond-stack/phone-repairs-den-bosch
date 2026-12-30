@@ -18,10 +18,10 @@ export const buttonVariants = cva(
         "outline-light": "text-white ring-1 ring-white/25 ring-inset hover:bg-accent hover:ring-accent",
       },
       size: {
-        sm: "h-9 px-4 text-sm",
-        md: "h-11 px-5 text-[0.9375rem]",
+        sm: "tap-target h-9 px-4 text-sm",
+        md: "h-11 px-5 text-base",
         lg: "h-13 px-7 text-base",
-        icon: "size-10",
+        icon: "tap-target size-10",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

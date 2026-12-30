@@ -61,7 +61,7 @@ export async function FinderSection() {
           />
         </Reveal>
         {examples.length > 0 && (
-          <p className="mt-6 text-center text-sm leading-relaxed text-pretty text-muted">
+          <p className="mt-6 text-center text-base leading-relaxed text-pretty text-muted">
             {t("Bijvoorbeeld:", "For example:")}{" "}
             {examples.map(({ device, line }, i) => (
               <Fragment key={device.id}>

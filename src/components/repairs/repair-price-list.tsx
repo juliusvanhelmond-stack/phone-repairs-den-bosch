@@ -88,7 +88,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                 href={wa ?? site.phone.href}
                 {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 // Smaller outline button, "Deze reparatie inplannen" (client requests 2026-12-06/09: the filled one was too dominant).
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium text-accent-strong ring-1 ring-accent/60 ring-inset transition-colors hover:bg-accent hover:text-white hover:ring-accent dark:text-accent-light"
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-accent-strong ring-1 ring-accent/60 ring-inset transition-colors hover:bg-accent hover:text-white hover:ring-accent dark:text-accent-light"
                 aria-label={t(
                   `Deze reparatie inplannen: ${r.name} ${name} via ${wa ? "WhatsApp" : "telefoon"}`,
                   `Schedule this repair: ${r.name.toLowerCase()} ${name} via ${wa ? "WhatsApp" : "phone"}`,
@@ -139,11 +139,11 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
         const words = locale === "en" ? translateLabel(shown.label) : shown.label;
         const delivery = quality ? "" : packDelivery(shown.label, locale);
         return (
-          <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-[0.9375rem] sm:px-6">
+          <li key={`${row.label}-${i}`} className="flex items-baseline justify-between gap-6 px-5 py-3 text-base sm:px-6">
             <span className="text-ink-soft" lang={locale}>
               {/* Repair time above the description (client rules 2026-12-15, see repairDuration). */}
               {dur && (
-                <span className="block text-xs font-medium uppercase text-accent-strong">
+                <span className="block text-sm font-medium uppercase text-accent-strong">
                   {t(dur.nl, dur.en)}
                   {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
                 </span>
@@ -162,7 +162,7 @@ function PriceRows({ rows, device, t, locale }: { rows: PriceRow[]; device: Devi
                 )}
                 {row.popular && " "}
                 {row.popular && (
-                  <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-white text-accent ring-2 ring-inset ring-accent px-2 py-0.5 align-middle text-xs font-semibold">
+                  <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-white text-accent ring-2 ring-inset ring-accent px-2 py-0.5 align-middle text-sm font-semibold">
                     {t("Meest gekozen", "Most chosen")}
                   </span>
                 )}

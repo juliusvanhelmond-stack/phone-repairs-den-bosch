@@ -67,7 +67,7 @@ export function LanguageSwitch({ className, onNavigate }: { className?: string; 
       lang={target}
       onClick={onNavigate}
       aria-label={target === "en" ? "EN, English version of this page" : "NL, Nederlandse versie van deze pagina"}
-      className={cn(chip, "text-ink-soft transition-colors hover:bg-mist hover:text-ink")}
+      className={cn(chip, "tap-target text-ink-soft transition-colors hover:bg-mist hover:text-ink")}
     >
       <Flag code={target} />
       <span className="sr-only md:not-sr-only">{target === "en" ? "EN" : "NL"}</span>

@@ -62,7 +62,7 @@ export function BrandModelSearch({ brandName }: { brandName: string }) {
           value={query}
           onChange={(e) => filter(e.target.value)}
           placeholder={t(`Zoek je ${brandName} model`, `Search your ${brandName} model`)}
-          className="h-12 w-full rounded-full border border-line bg-surface pr-14 pl-12 text-base text-ink outline-none placeholder:text-muted/80 focus:border-accent focus:ring-4 focus:ring-accent/10 [&::-webkit-search-cancel-button]:hidden"
+          className="h-12 w-full rounded-full border border-field bg-surface pr-14 pl-12 text-base text-ink outline-none placeholder:text-muted/80 focus:border-accent-strong focus:ring-4 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
         />
         {query && <ClearSearch onClear={() => filter("")} />}
       </label>
