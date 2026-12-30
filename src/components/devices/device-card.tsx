@@ -73,10 +73,11 @@ export function DeviceTile({ device, locale, className }: { device: DeviceModel;
         {tidy(device.brandId === "apple" ? `Apple ${device.name}` : device.name)}
       </span>
       {price && (
-        <span className="mt-auto text-sm leading-snug text-muted tabular-nums">
-          {/* Soft hyphen: "Binnenscherm" is wider than a tile on a tablet on its side. */}
-          {price.label.replace("scherm", "\u00adscherm")}
-          <span className="block whitespace-nowrap text-ink"><RaisedEuro price={price.amount} /></span>
+        <span className="@container -mx-1.5 mt-auto self-stretch">
+          {/* One line at 12px (Martijn, 2026-12-30). 11cqi: the longest line ("Scherm vanaf €1195") is 9em wide, so it shrinks along on narrow tiles. */}
+          <span className="block text-[min(0.75rem,11cqi)] leading-snug tracking-tight whitespace-nowrap text-muted tabular-nums">
+            {price.label} <span className="text-ink"><RaisedEuro price={price.amount} /></span>
+          </span>
         </span>
       )}
     </Link>
