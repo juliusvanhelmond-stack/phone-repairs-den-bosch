@@ -3,7 +3,8 @@ import { RaisedEuro } from "@/components/repairs/row-badges";
 import { tidy } from "@/lib/utils";
 
 const isMac = (l: string) => /macbook/i.test(l);
-const icon = (l: string) => (isMac(l) ? Laptop : /foldable/i.test(l) ? TabletSmartphone : /tablet/i.test(l) ? Tablet : /switch/i.test(l) ? Gamepad2 : Smartphone);
+const isSwitch = (l: string) => /switch/i.test(l);
+const icon = (l: string) => (isMac(l) ? Laptop : /foldable/i.test(l) ? TabletSmartphone : /tablet/i.test(l) ? Tablet : isSwitch(l) ? Gamepad2 : Smartphone);
 
 /** Cleaning price and turnaround per device; prices come from the CMS page "waterschade-reparatie-phone-repairs". */
 export function CleaningPrices({
@@ -19,8 +20,9 @@ export function CleaningPrices({
   footnote?: string;
 }) {
   const t = (nl: string, en: string) => (locale === "nl" ? nl : en);
-  // MacBook always last (client request, 2026-12-27).
-  const rows = [...prices].sort((a, b) => Number(isMac(a.label)) - Number(isMac(b.label)));
+  // Nintendo Switch always last, MacBook just before it (Martijn, 2026-12-30).
+  const rank = (l: string) => (isSwitch(l) ? 2 : isMac(l) ? 1 : 0);
+  const rows = [...prices].sort((a, b) => rank(a.label) - rank(b.label));
   return (
     <div className="@container mt-5 text-base">
       <ul className="grid border-t border-line @3xl:grid-cols-2 @3xl:gap-x-12">
