@@ -50,6 +50,15 @@ version differs from older training data — check `node_modules/next/dist/docs/
   - `scripts/content/web-images.ts` makes light blog pictures and 1200x630 share images during `npm run content` (generated, git-ignored).
   - FAQ answers are always in the HTML (closed with CSS), for search and AI engines.
 
+- Design rules since the second audit (items 37-76, Martijn said yes to all on 2026-12-30, live from 2026-12-31):
+  - Text sizes: `text-sm` (14px, labels and small print), `text-base` (17px, all running text), `text-title`, `text-headline`; no loose `text-[…rem]`. Running text gets `max-w-read`. `tidy()` (`utils.ts`) keeps "15 Pro Max", "Den Bosch", "20 uur", "3-5" and "e-mail" on one line; use it for shown text, never for metadata.
+  - `Aura` (soft colour field) only behind the homepage hero and finder. `Reveal` only around photos, never around text. No label above a heading that repeats the title or breadcrumb (`PageIntro` hides those).
+  - Cards only for things you open or compare: no card inside a card, use lines. `LAYOUT` in `landing-template.tsx` sets which sections of a page span columns or rows.
+  - Button names: "WhatsApp ons" / "WhatsApp us" everywhere. The green one is in the page, the one in the header is quiet. No exclamation marks. "Over ons" is written in the first person.
+  - The homepage must stay light (TBT): no animation library, no `sizes` on small fixed-size logos, logo bands have a pause button (`MarqueeSpeed`).
+  - Security headers and the Content-Security-Policy are in `next.config.ts`; a new external script needs its host there. Addresses with a dot (`/oude-pagina.html`) skip the proxy and get their 404 from the rewrites in `next.config.ts` (`/api/niet-gevonden`).
+  - Titles in search results: at least 40 and at most 60 characters; `titleFor` adds the shop and place to short ones.
+
 - Client request 2026-12-22: on the site every part of a non-Apple device reads "… (origineel <merk> service pack, zoals <merk> vereist)" (Poco: "zoals Xiaomi vereist"). Added at display time (`servicePackLabel` in `src/lib/utils.ts`), so CMS labels need not type it; services (software, cleaning, board diagnosis) get none.
 
 ## Content-preservation rules (non-negotiable)
