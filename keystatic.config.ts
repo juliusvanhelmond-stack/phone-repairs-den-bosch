@@ -369,7 +369,7 @@ export default config({
         }),
         answer: fields.text({
           label: "Antwoord",
-          description: "Een lege regel begint een nieuwe alinea.",
+          description: "Een lege regel begint een nieuwe alinea. Een code zoals {prijs:waterschade|€60} is een prijs die vanzelf meeverandert met de prijslijst: laat die staan.",
           multiline: true,
           validation: { isRequired: true },
         }),

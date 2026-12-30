@@ -23,7 +23,7 @@
         "Achterkant en cameralens: Gebarsten glazen achterkant of een gebroken lensje over de camera’s.",
         "Achter- en voorcamera: Wazige foto’s, een zwart beeld of een pop-upcamera die blijft haken.",
         "Luidspreker en oorspeaker: Gekraak, zacht geluid of je hoort de persoon aan de lijn niet meer.",
-        "Trilmotor en simkaarthouder: Kleine onderdelen, snel vervangen. Simkaarthouder vanaf €30.",
+        "Trilmotor en simkaarthouder: Kleine onderdelen, snel vervangen. Simkaarthouder vanaf {prijs:oppo-simkaarthouder|€25}.",
         "Vochtschade: Zet je toestel uit, laad hem niet op en neem meteen contact op."
       ],
       "steps": [],
