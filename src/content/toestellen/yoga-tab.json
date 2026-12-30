@@ -22,24 +22,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€180,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "€180,-",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
@@ -61,7 +43,7 @@
   ],
   "seo": {
     "title": "Lenovo Yoga Tab reparatie Den Bosch | Op afspraak",
-    "description": "Lenovo Yoga Tab (ZAG60266US, TB710FU) kapot? Scherm, batterij of oplaadpoort vervangen, software of waterschade hersteld, op afspraak in Den Bosch."
+    "description": "Lenovo Yoga Tab (ZAG60266US, TB710FU) kapot? Scherm vervangen, software of waterschade hersteld, op afspraak in Den Bosch."
   },
   "legacyUrls": [],
   "sources": [

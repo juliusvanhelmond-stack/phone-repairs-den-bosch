@@ -20,24 +20,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€95,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "€95,-",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
@@ -59,7 +41,7 @@
   ],
   "seo": {
     "title": "Lenovo Tab M11 reparatie Den Bosch | Op afspraak",
-    "description": "Lenovo Tab M11 kapot? Scherm, batterij of oplaadpoort vervangen, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
+    "description": "Lenovo Tab M11 kapot? Scherm vervangen, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
   },
   "legacyUrls": [],
   "sources": [

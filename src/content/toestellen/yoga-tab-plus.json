@@ -21,24 +21,6 @@
       "links": []
     },
     {
-      "label": "Batterij vervangen",
-      "price": "€180,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "€180,-",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
-    },
-    {
       "label": "Chemisch reinigen i.v.m. vloeistof-/vochtschade",
       "price": "€60,-",
       "repairId": "waterschade",
@@ -60,7 +42,7 @@
   ],
   "seo": {
     "title": "Lenovo Yoga Tab Plus reparatie Den Bosch | Op afspraak",
-    "description": "Lenovo Yoga Tab Plus (ZAEG0096US) kapot? Scherm, batterij, oplaadpoort, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
+    "description": "Lenovo Yoga Tab Plus (ZAEG0096US) kapot? Scherm, software of waterschade hersteld, op afspraak in Den Bosch. Bekijk de prijzen."
   },
   "legacyUrls": [],
   "sources": [

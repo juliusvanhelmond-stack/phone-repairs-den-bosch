@@ -48,16 +48,6 @@
       ]
     },
     {
-      "label": "Batterij origineel vervangen",
-      "price": "€285,-",
-      "repairId": "batterij-vervangen",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "waterschade": false,
-      "links": []
-    },
-    {
       "label": "Software herstellen",
       "price": "€30,-",
       "repairId": "overige-reparaties",
@@ -76,20 +66,11 @@
       "softOled": false,
       "waterschade": true,
       "links": []
-    },
-    {
-      "label": "Oplaadpoort vervangen",
-      "price": "Prijs op aanvraag",
-      "repairId": "oplaadpoort-repareren",
-      "popular": false,
-      "original": true,
-      "softOled": false,
-      "links": []
     }
   ],
   "seo": {
     "title": "iPad mini 7 8,3″ 2024 A17 Pro reparatie Den Bosch",
-    "description": "Reparatie van je iPad mini 7 8,3″ 2024 A17 Pro in Den Bosch: scherm, batterij en waterschade. Originele onderdelen, op afspraak en jij kijkt mee."
+    "description": "Reparatie van je iPad mini 7 8,3″ 2024 A17 Pro in Den Bosch: scherm en waterschade. Originele onderdelen, op afspraak en jij kijkt mee."
   },
   "legacyUrls": [
     "https://www.phonerepairs.nl/ipad-reparatie-den-bosch/ipad-mini-6-2021/"
