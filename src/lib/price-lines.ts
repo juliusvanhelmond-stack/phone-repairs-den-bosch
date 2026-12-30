@@ -109,6 +109,24 @@ export function brandFromPrice(list: DeviceModel[], repairId: string): number | 
   return prices.length && prices.length * 2 >= models.length ? Math.min(...prices) : undefined;
 }
 
+/**
+ * The introduction of a brand or product line, without prices (Martijn chose this text, 2026-12-30). "While you watch,
+ * within 30 minutes" holds for phones only, and "what it costs" only where a model has a price.
+ */
+export function brandIntro(list: DeviceModel[], name: string, locale: Locale): string {
+  const t = translator(locale);
+  const phones = list.filter((d) => d.categoryId === "smartphone").length;
+  const work = !phones
+    ? t("Ik repareer hem op afspraak, en meestal is hij in 2 uur klaar.", "I repair it by appointment, and it is usually done in 2 hours.")
+    : phones < list.length
+      ? t("Ik repareer hem terwijl je meekijkt, en een telefoon is meestal binnen 30 minuten klaar.", "I repair it while you watch, and a phone is usually done within 30 minutes.")
+      : t("Ik repareer hem terwijl je meekijkt, en meestal is hij binnen 30 minuten klaar.", "I repair it while you watch, and it is usually done within 30 minutes.");
+  const choose = list.some((d) => tilePrice(d, locale))
+    ? t("Kies hieronder je model en zie meteen wat de reparatie kost.", "Choose your model below and see right away what the repair costs.")
+    : t("Kies hieronder je model en zie meteen welke reparaties mogelijk zijn.", "Choose your model below and see right away which repairs are possible.");
+  return `${t(`Is je ${name} kapot?`, `Is your ${name} broken?`)} ${work} ${choose}`;
+}
+
 const item = (id: string, question: string, answer: string[]): FaqItem => ({ id, question, answer, topics: [], repairIds: [], sources: [] });
 
 /**

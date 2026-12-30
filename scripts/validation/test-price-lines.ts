@@ -1,8 +1,8 @@
 /** The spoken prices against the real price lists: no lens price as camera price, "vanaf" where the shop says so, old Apple addresses. */
 import assert from "node:assert/strict";
-import { blogPosts, devices, englishContent, faqs, getPriceList, landingPages, localizeBlog, oppoText } from "../../src/lib/catalog";
+import { blogPosts, devices, devicesForBrand, englishContent, faqs, getPriceList, landingPages, localizeBlog, oppoText } from "../../src/lib/catalog";
 import { resolveLegacyTarget } from "../../src/lib/legacy-targets";
-import { popularPrices, priceLines, tilePrice } from "../../src/lib/price-lines";
+import { brandIntro, popularPrices, priceLines, tilePrice } from "../../src/lib/price-lines";
 import { withPrices } from "../../src/lib/text-prices";
 
 let cameras = 0;
@@ -30,6 +30,17 @@ for (const device of devices.filter((d) => d.art === "phone-foldable" || d.art =
   assert.equal(Number(tile.amount.replace(/\D/g, "")), Math.min(...screens.map((l) => l.from)), device.id);
 }
 assert.equal(tilePrice(byId("iphone-duo"), "en")?.label, "Screen from");
+
+// The text Martijn chose; no 30 minutes for tablets and laptops, no price promise when every price is on request.
+assert.equal(
+  brandIntro(devicesForBrand("apple", "smartphone"), "iPhone", "nl"),
+  "Is je iPhone kapot? Ik repareer hem terwijl je meekijkt, en meestal is hij binnen 30 minuten klaar. Kies hieronder je model en zie meteen wat de reparatie kost.",
+);
+for (const locale of ["nl", "en"] as const) {
+  assert.doesNotMatch(brandIntro(devicesForBrand("apple", "laptop"), "MacBook", locale), /30/);
+  assert.match(brandIntro(devicesForBrand("samsung"), "Samsung", locale), /een telefoon is|a phone is/);
+  assert.doesNotMatch(brandIntro([{ ...byId("iphone-15"), id: "zonder-prijs" }], "iPhone", locale), /kost|costs/);
+}
 
 const has = { device: () => false, brand: () => true, blogPost: () => true, page: () => true };
 assert.equal(resolveLegacyTarget("/reparaties/apple/ipad-9-2021", has), "/ipad-reparatie-den-bosch");

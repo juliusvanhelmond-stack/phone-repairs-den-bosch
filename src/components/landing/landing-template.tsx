@@ -156,7 +156,6 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         <section id="modellen" className="pt-10 lg:pt-14">
           <div className="container-page">
             <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
-            <p className="mt-3 max-w-read text-ink-soft">{t("Een reparatie duurt meestal 2 uur.", "A repair usually takes 2 hours.")}</p>
             <ModelTiles devices={devicesForBrand("nintendo")} />
           </div>
         </section>
