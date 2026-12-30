@@ -17,8 +17,14 @@ const table = (pageId: string, label = /./) =>
 const devices = (id: RegExp, label = /./) =>
   lists.filter((l) => id.test(l.deviceId)).flatMap((l) => l.rows.flatMap((r) => (label.test(r.label) && r.amount) || []));
 
+const WATER = "waterschade-reparatie-phone-repairs";
 const SOURCES: Record<string, () => number[]> = {
-  "waterschade": () => table("waterschade-reparatie-phone-repairs"),
+  "waterschade": () => table(WATER),
+  "waterschade-telefoon": () => table(WATER, /^telefoon chemische/i),
+  "waterschade-foldable": () => table(WATER, /foldable/i),
+  "waterschade-tablet": () => table(WATER, /^tablet/i),
+  "waterschade-macbook": () => table(WATER, /^macbook/i),
+  "waterschade-switch": () => table(WATER, /switch/i),
   "moederbord-onderzoek": () => table("moederbord-reparatie-den-bosch"),
   "oplaadpoort-schoonmaken": () => table("telefoon-en-tablet-hulp", /oplaadpoort/i),
   "iphone-laagste": () => devices(/^iphone/),
