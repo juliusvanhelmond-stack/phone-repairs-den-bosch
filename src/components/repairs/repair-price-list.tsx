@@ -200,7 +200,7 @@ function RowLabel({ row, badgeHrefs }: { row: PriceRow; badgeHrefs: unknown[] })
     if (at < 0) return;
     parts.push(rest.slice(0, at));
     const external = /^https?:\/\//.test(link.href);
-    const className = "text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-strong";
+    const className = "text-accent-strong underline decoration-accent decoration-2 underline-offset-4 hover:text-accent";
     parts.push(
       external ? (
         <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className={className}>

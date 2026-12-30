@@ -12,7 +12,7 @@ function Tiles({ items }: { items: { Icon: LucideIcon; title: string; text: stri
             <Icon className="size-5" aria-hidden />
           </span>
           <h3 className="mt-3 font-semibold text-ink">{title}</h3>
-          <p className="mt-1 text-base leading-relaxed text-muted">{text}</p>
+          <p className="mt-1 text-base leading-relaxed text-ink-soft">{text}</p>
         </li>
       ))}
     </ul>
@@ -66,7 +66,7 @@ export function motherboardBlock(heading: string, body: string[], locale: "nl" |
             <Database className="size-8 shrink-0 text-accent-light" aria-hidden />
             <p className="text-base font-semibold">{t("Behoud van data is nooit gegarandeerd", "Data retention is never guaranteed")}</p>
           </div>
-          <div className="grid gap-x-12 gap-y-3 bg-mist p-5 text-base leading-relaxed text-muted @3xl:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-3 bg-mist p-5 text-base leading-relaxed text-ink-soft @3xl:grid-cols-2">
             <p>{body[3]}</p>
             <p>{body[4]}</p>
           </div>
@@ -78,7 +78,7 @@ export function motherboardBlock(heading: string, body: string[], locale: "nl" |
   if (/ondeskundige|unprofessional/i.test(heading) && body.length === 3) {
     return (
       <div key="prior" className="mt-4 grid items-start gap-x-12 gap-y-4 lg:grid-cols-2">
-        <div className="space-y-4 leading-relaxed text-muted">
+        <div className="space-y-4 leading-relaxed text-ink-soft">
           <p>{body[0]}</p>
           <p>{body[1]}</p>
         </div>

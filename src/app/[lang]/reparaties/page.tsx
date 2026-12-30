@@ -83,7 +83,7 @@ export default async function RepairsOverviewPage() {
                 >
                   <ContentIcon name={r.icon} className="size-6 text-accent-strong" />
                   <span className="mt-6 font-medium text-ink">{r.name}</span>
-                  <span className="mt-1 text-base leading-relaxed text-muted">{r.summary}</span>
+                  <span className="mt-1 text-base leading-relaxed text-ink-soft">{r.summary}</span>
                 </Link>
               </li>
             ))}

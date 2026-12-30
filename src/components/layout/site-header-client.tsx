@@ -289,7 +289,7 @@ function MobileNav({ nav, phone, whatsapp, email }: Props) {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <Button variant="secondary" size="sm" className="h-10 gap-2 px-4 lg:hidden" aria-label={t("Menu openen", "Open menu")}>
+        <Button variant="secondary" size="sm" className="h-10 gap-2 px-4 text-ink lg:hidden" aria-label={t("Menu openen", "Open menu")}>
           <Menu className="size-5" aria-hidden />
           <span aria-hidden>Menu</span>
         </Button>

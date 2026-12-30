@@ -34,7 +34,7 @@ export async function WhatsAppCard({
           <a
             href={site.phone.href}
             // Hidden on mobile: the pinned bar already has a call button.
-            className="hidden h-12 flex-auto items-center whitespace-nowrap justify-center gap-2 rounded-full px-5 font-medium text-ink ring-1 ring-line-strong transition-colors ring-inset hover:bg-accent hover:text-white hover:ring-accent md:inline-flex"
+            className="hidden h-12 flex-auto items-center whitespace-nowrap justify-center gap-2 rounded-full px-5 font-medium text-accent-strong ring-1 ring-accent transition-colors dark:text-ink dark:ring-line-strong ring-inset hover:bg-accent hover:text-white hover:ring-accent md:inline-flex"
           >
             <Phone className="size-4" aria-hidden />
             {t("Bel", "Call")} {site.phone.display}

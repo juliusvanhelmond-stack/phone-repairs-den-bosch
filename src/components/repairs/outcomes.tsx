@@ -23,7 +23,7 @@ export function Outcomes({ items }: { items: string[] }) {
               </span>
               <span className="block">
                 <span className="block font-semibold text-ink">{title}</span>
-                <span className="mt-1 block text-base leading-relaxed text-muted">{checkmarks(rest.join(" – "))}</span>
+                <span className="mt-1 block text-base leading-relaxed text-ink-soft">{checkmarks(rest.join(" – "))}</span>
               </span>
             </li>
           );

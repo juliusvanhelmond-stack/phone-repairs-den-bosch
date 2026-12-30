@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
             <div className="article" dangerouslySetInnerHTML={{ __html: checkmarksHtml(embedVideos(locale === "nl" ? post.bodyHtml : localizeLinks(post.bodyHtml))) }} />
           ) : (
             <>
-              <div className="space-y-5 text-base leading-relaxed text-muted">
+              <div className="space-y-5 text-base leading-relaxed text-ink-soft">
                 {post.summary.map((p) => (
                   <p key={p}>{p}</p>
                 ))}

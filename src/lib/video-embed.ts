@@ -4,7 +4,7 @@
  * the frame: YouTube (youtube-nocookie) loads after a tap only, as the privacy statement says. Shorts in portrait.
  */
 const facade = (id: string) =>
-  `<style>body{margin:0;background:#222;font:600 17px system-ui}a{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;text-decoration:none}a:focus-visible{outline:3px solid #fff;outline-offset:-8px}svg{width:64px}</style><a href="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#106f31"/><path d="M26 20v24l20-12z" fill="#fff"/></svg>Video (YouTube)</a>`.replace(/"/g, "&quot;");
+  `<style>body{margin:0;background:#1d1d1f;font:600 17px system-ui}a{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#fff;text-decoration:none}a:focus-visible{outline:3px solid #fff;outline-offset:-8px}svg{width:64px}</style><a href="https://www.youtube-nocookie.com/embed/${id}?autoplay=1"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#106f31"/><path d="M26 20v24l20-12z" fill="#fff"/></svg>Video (YouTube)</a>`.replace(/"/g, "&quot;");
 
 // The URL may be plain text or, when typed in the CMS editor, a link to itself.
 const YOUTUBE =

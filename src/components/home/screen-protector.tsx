@@ -25,13 +25,13 @@ export async function ScreenProtector() {
             </h2>
           </div>
           <div className="max-w-read">
-            <p className="leading-relaxed text-muted">
+            <p className="leading-relaxed text-ink-soft">
               {t(
                 "Wil je jouw telefoon, tablet, camera, Nintendo Switch of ander scherm optimaal beschermen tegen krassen en beschadigingen? Kies dan voor een Premium Flexible Hydrogel Screen Protector van Phone Repairs.",
                 "Want the best protection against scratches and damage for your phone, tablet, camera, Nintendo Switch or other screen? Choose a Premium Flexible Hydrogel Screen Protector from Phone Repairs.",
               )}
             </p>
-            <p className="mt-4 leading-relaxed text-muted">
+            <p className="mt-4 leading-relaxed text-ink-soft">
               {t(
                 "Een traditionele glazen screenprotector kan barsten of breken bij een impact. Een flexibele hydrogel screenprotector werkt anders. Het materiaal is flexibel, sterk en ontworpen om dagelijkse beschadigingen en lichte impact op te vangen. Hierdoor blijft je scherm langer mooi en goed beschermd, zonder het kwetsbare gevoel van standaard beschermglas.",
                 "A traditional glass screen protector can crack or break on impact. A flexible hydrogel screen protector works differently. The material is flexible, strong and designed to absorb everyday damage and light impact. Your screen stays nice and well protected for longer, without the fragile feel of standard protective glass.",

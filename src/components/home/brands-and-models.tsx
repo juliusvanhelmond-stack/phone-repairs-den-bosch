@@ -16,7 +16,7 @@ export async function PopularBrands() {
           {t("Eerlijk advies en vakkundige reparatie", "Honest advice and expert repair")}
         </p>
         <div className="flex items-end justify-between gap-x-6 gap-y-1 max-sm:flex-col max-sm:items-start">
-          <p className="max-w-md text-base leading-relaxed text-muted">
+          <p className="max-w-md text-base leading-relaxed text-ink-soft">
             {t(
               "Reparaties voor alle gangbare merken. Kies je merk voor een overzicht van modellen.",
               "Repairs for all common brands. Choose your brand for an overview of models.",

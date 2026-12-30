@@ -12,9 +12,9 @@ export const buttonVariants = cva(
         primary:
           "bg-accent text-white shadow-[0_1px_2px_rgb(34_34_34/0.12),inset_0_1px_0_rgb(255_255_255/0.14)] hover:bg-white hover:text-accent hover:ring-1 hover:ring-accent hover:ring-inset",
         dark: "bg-night text-white hover:bg-night-soft",
-        secondary: "bg-surface text-ink shadow-[var(--shadow-ring)] hover:bg-accent hover:text-white",
+        secondary: "bg-surface text-accent-strong dark:text-ink shadow-[var(--shadow-ring)] hover:bg-accent hover:text-white",
         ghost: "text-ink hover:bg-mist",
-        light: "bg-surface text-ink hover:bg-accent hover:text-white",
+        light: "bg-surface text-accent-strong dark:text-ink hover:bg-accent hover:text-white",
         "outline-light": "text-white ring-1 ring-white/25 ring-inset hover:bg-accent hover:ring-accent",
       },
       size: {

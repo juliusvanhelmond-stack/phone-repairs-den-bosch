@@ -59,7 +59,7 @@ export default async function BlogIndexPage() {
                   className="group flex h-full flex-col rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
                 >
                   <h2 className="text-title font-semibold text-ink">{post.title}</h2>
-                  {post.excerpt && <p className="mt-3 flex-1 leading-relaxed text-muted">{post.excerpt}</p>}
+                  {post.excerpt && <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{post.excerpt}</p>}
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-strong">
                     {t("Lees meer", "Read more")}
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />

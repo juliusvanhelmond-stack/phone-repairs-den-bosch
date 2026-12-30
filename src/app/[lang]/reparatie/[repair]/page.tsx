@@ -209,7 +209,7 @@ export default async function RepairPage({ params }: PageProps<"/[lang]/reparati
                 <li key={post.id}>
                   <Link href={blogPath(post.slug)} className="group block h-full rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line transition-shadow hover:shadow-[var(--shadow-lift)]">
                     <span className="text-base font-semibold tracking-tight text-ink group-hover:text-accent-strong">{post.title}</span>
-                    <span className="mt-2 block leading-relaxed text-muted">{post.excerpt}</span>
+                    <span className="mt-2 block leading-relaxed text-ink-soft">{post.excerpt}</span>
                   </Link>
                 </li>
               ))}

@@ -17,7 +17,7 @@ export async function TradeIn() {
             </span>
             <div>
               <h2 className="text-title font-semibold text-ink">{t("Verkoop je toestel snel via mij", "Sell your device quickly through me")}</h2>
-              <p className="mt-2 leading-relaxed text-muted">
+              <p className="mt-2 leading-relaxed text-ink-soft">
                 {t(
                   "Verdien snel geld met je ‘oude’ toestel. Snel en zonder moeite via Trade-in.",
                   "Earn money quickly with your ‘old’ device. Fast and effortless via Trade-in.",
@@ -28,7 +28,7 @@ export async function TradeIn() {
               href={site.partners.tradeIn}
               target="_blank"
               rel="sponsored noopener"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-medium text-white transition-colors hover:bg-accent-strong"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-medium text-white transition-colors hover:bg-accent-deep"
             >
               {t("Naar Trade-in", "Go to Trade-in")}
               <ArrowUpRight className="size-4" aria-hidden />

@@ -19,7 +19,7 @@ export function LegalPage({ id }: { id: LegalId }) {
     <ol className="mt-3 space-y-1">
       {doc.headings.map((h) => (
         <li key={h.id}>
-          <a href={`#${h.id}`} className="block py-1.5 text-muted hover:text-accent-strong hover:underline">
+          <a href={`#${h.id}`} className="block py-1.5 text-accent-strong hover:text-accent hover:underline">
             {h.text}
           </a>
         </li>

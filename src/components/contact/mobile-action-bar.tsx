@@ -34,7 +34,7 @@ export async function MobileActionBar() {
             data-whatsapp-open
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold whitespace-nowrap text-white max-[22rem]:text-sm shadow-sm active:bg-accent-strong"
+            className="relative inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-accent font-semibold whitespace-nowrap text-white max-[22rem]:text-sm shadow-sm active:bg-accent-deep"
           >
             {/* WhatsApp logo here; Martijn's face only shows once the window opens (client request 2026-12-16). */}
             <WhatsAppLogo className="wa-hop size-6" />

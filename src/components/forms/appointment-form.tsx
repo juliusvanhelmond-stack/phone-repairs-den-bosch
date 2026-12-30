@@ -138,7 +138,7 @@ export function AppointmentForm({
         <h2 className="mt-6 text-title font-semibold text-ink">
           {t("Je aanvraag is nog niet verstuurd", "Your request has not been sent yet")}
         </h2>
-        <p className="mt-3 leading-relaxed text-muted">
+        <p className="mt-3 leading-relaxed text-ink-soft">
           {t(
             "Het formulier is nog niet gekoppeld aan een agenda. Verstuur je aanvraag zelf via WhatsApp of e-mail (alles is al ingevuld), of bel direct.",
             "The form is not connected to a calendar yet. Send your request yourself via WhatsApp or e-mail (everything is filled in), or call directly.",
