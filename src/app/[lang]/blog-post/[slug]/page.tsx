@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog-p
               <Link href="/over-ons" className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
                 Martijn
               </Link>
-              {t(", reparateur", ", repair technician")}
+              , Mobile Device Engineer
               {post.publishedAt && <> · <time dateTime={post.publishedAt}>{date(post.publishedAt)}</time></>}
               {post.updatedAt && post.publishedAt && post.updatedAt > post.publishedAt && (
                 <> · {t("bijgewerkt op ", "updated on ")}<time dateTime={post.updatedAt}>{date(post.updatedAt)}</time></>

@@ -176,7 +176,7 @@ To test a touchscreen or camera, Diagnostic Mode is therefore the right environm
 
 Diagnostic mode is primarily meant for investigating problems, not for repairing faulty hardware. If, for example, a camera sensor is physically damaged, a diagnostic test will not fix that problem automatically.
 
-The diagnostic environment can be part of completing certain repairs, though. Apple also uses repair and configuration functions for this, depending on the device and the replaced part. This makes Diagnostic Mode particularly useful for both users and repairers: you can investigate a problem more precisely and, after a repair, check that the relevant functions work properly.
+The diagnostic environment can be part of completing certain repairs, though. Apple also uses repair and configuration functions for this, depending on the device and the replaced part. This makes Diagnostic Mode particularly useful for both users and Mobile Device Engineers: you can investigate a problem more precisely and, after a repair, check that the relevant functions work properly.
 
 ### What do you do if a test fails?
 

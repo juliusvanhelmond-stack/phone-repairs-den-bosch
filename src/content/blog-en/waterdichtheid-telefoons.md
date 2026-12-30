@@ -79,4 +79,4 @@ With water damage there may be faults on the motherboard, in which case my rates
 
 #### **No warranty on water damage**
 
-Manufacturers never give a warranty on water damage and drop damage, and neither do I. Water damage can easily be established by a repairer because all mobile devices contain indicators that change colour on contact with moisture. Using my website and/or my (digital) services means you accept my [terms and conditions](/wp-content/uploads/2026/10/Algemene-voorwaarden-iPhone-Service-Den-Bosch-_-Phone-Repairs.pdf) and [privacy policy](/wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf) (both in Dutch).
+Manufacturers never give a warranty on water damage and drop damage, and neither do I. Water damage can easily be established by a Mobile Device Engineer because all mobile devices contain indicators that change colour on contact with moisture. Using my website and/or my (digital) services means you accept my [terms and conditions](/wp-content/uploads/2026/10/Algemene-voorwaarden-iPhone-Service-Den-Bosch-_-Phone-Repairs.pdf) and [privacy policy](/wp-content/uploads/2026/09/Privacyverklaring-september-2026.pdf) (both in Dutch).

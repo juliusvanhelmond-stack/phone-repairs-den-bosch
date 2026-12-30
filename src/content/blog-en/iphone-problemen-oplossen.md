@@ -2,7 +2,7 @@
 title: "Fixing iPhone problems"
 excerpt: "Problems with your iPhone, such as a fast-draining battery, a screen that does not respond, charging problems or poor sound, do not mean you immediately need a new device. The solution starts with finding the cause."
 seoTitle: "Fixing iPhone problems? Causes, tips & repair"
-seoDescription: "Struggling with a flat battery, black screen, charging problems or moisture? Find out what you can check yourself and when it is best to call a repairer."
+seoDescription: "Flat battery, black screen, charging problems or moisture? Find out what you can check yourself and when it is best to call a Mobile Device Engineer."
 ---
 ![](/images/blog/iphone-problemen-oplossen/7ccd2054-f130-4f39-898f-0e49db3fd80c.png)
 
@@ -12,7 +12,7 @@ Your iPhone no longer charges, shuts down unexpectedly or does not respond to to
 
 The right solution starts with finding the cause. A charging problem can, for example, arise from a damaged cable, dirt in the connector or a faulty part. And a phone that feels slow can suffer from low storage, a poor internet connection or a worn-out battery.
 
-In this guide you will read which iPhone problems you can investigate yourself, which solutions make sense and when you had better call a repairer. Cannot figure it out? At [Phone Repairs in Den Bosch](/) you can go for investigation and repair.
+In this guide you will read which iPhone problems you can investigate yourself, which solutions make sense and when you had better call a Mobile Device Engineer. Cannot figure it out? At [Phone Repairs in Den Bosch](/) you can go for investigation and repair.
 
 ## Start with these checks
 
