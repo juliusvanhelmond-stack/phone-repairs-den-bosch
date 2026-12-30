@@ -67,9 +67,7 @@ export function BrandLogo({
   const mask = `url(/brand/${logo.file})`;
   return (
     <span
-      role="img"
-      aria-label={name}
-      className="inline-block min-w-0 bg-current"
+      className="relative inline-block min-w-0 bg-current"
       style={{
         height: size(height),
         width: size(height * logo.ratio),
@@ -77,6 +75,9 @@ export function BrandLogo({
         WebkitMask: `${mask} center / contain no-repeat`,
         mask: `${mask} center / contain no-repeat`,
       }}
-    />
+    >
+      {/* Real text, not an aria-label: search engines also read the name in a heading ("Samsung telefoons"). */}
+      <span className="sr-only">{name}</span>
+    </span>
   );
 }
