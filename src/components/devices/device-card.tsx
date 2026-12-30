@@ -50,6 +50,7 @@ export function DeviceCard({ device, compact, className }: { device: DeviceModel
 /**
  * Small tile for long model lists (brand pages): photo and name only, many per row, so a visitor
  * finds a model at a glance (client request 2026-10-16, after the grid of thephonelab.nl).
+ * Apple models read "Apple iPhone …" here only (Martijn, 2026-12-30); headings and titles keep the model name.
  */
 export function DeviceTile({ device, locale, className }: { device: DeviceModel; locale: Locale; className?: string }) {
   const wide = device.art === "laptop" || device.art === "console";
@@ -68,7 +69,9 @@ export function DeviceTile({ device, locale, className }: { device: DeviceModel;
           artClassName={cn("h-full w-auto py-1.5", wide ? "max-w-24" : medium ? "max-w-14" : "max-w-10")}
         />
       </span>
-      <span className="text-sm leading-snug font-medium text-ink group-hover:text-accent-strong">{tidy(device.name)}</span>
+      <span className="text-sm leading-snug font-medium text-ink group-hover:text-accent-strong">
+        {tidy(device.brandId === "apple" ? `Apple ${device.name}` : device.name)}
+      </span>
       {price && (
         <span className="mt-auto text-sm leading-snug text-muted tabular-nums">
           {/* Soft hyphen: "Binnenscherm" is wider than a tile on a tablet on its side. */}
