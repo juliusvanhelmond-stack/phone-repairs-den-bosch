@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { devices, getPriceList } from "../../src/lib/catalog";
 import { resolveLegacyTarget } from "../../src/lib/legacy-targets";
-import { popularPrices, priceLines } from "../../src/lib/price-lines";
+import { popularPrices, priceLines, tilePrice } from "../../src/lib/price-lines";
 
 let cameras = 0;
 for (const device of devices) {
@@ -18,6 +18,17 @@ for (const device of devices) {
 }
 assert(cameras > 100);
 assert(popularPrices("camera-repareren", "nl").length >= 6);
+
+// One price per tile: a foldable with two screens shows the cheaper one.
+const byId = (slug: string) => devices.find((d) => d.slug === slug)!;
+for (const device of devices.filter((d) => d.art === "phone-foldable" || d.art === "phone-flip")) {
+  const screens = priceLines(device, "nl").filter((l) => /^(Buiten|Binnen)scherm$/.test(l.short));
+  if (screens.length < 2) continue;
+  const tile = tilePrice(device, "nl")!;
+  assert.equal(tile.label, "Scherm vanaf", device.id);
+  assert.equal(Number(tile.amount.replace(/\D/g, "")), Math.min(...screens.map((l) => l.from)), device.id);
+}
+assert.equal(tilePrice(byId("iphone-duo"), "en")?.label, "Screen from");
 
 const has = { device: () => false, brand: () => true, blogPost: () => true, page: () => true };
 assert.equal(resolveLegacyTarget("/reparaties/apple/ipad-9-2021", has), "/ipad-reparatie-den-bosch");

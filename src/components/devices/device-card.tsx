@@ -4,7 +4,7 @@ import { DevicePhoto } from "@/components/devices/device-photo";
 import { devicePath, getBrand } from "@/lib/catalog";
 import type { DeviceModel } from "@/types/content";
 import type { Locale } from "@/lib/i18n";
-import { priceLines } from "@/lib/price-lines";
+import { tilePrice } from "@/lib/price-lines";
 import { cn, tidy } from "@/lib/utils";
 
 /** Only what the photo needs crosses to the browser: long model lists stay light. */
@@ -53,8 +53,7 @@ export function DeviceCard({ device, compact, className }: { device: DeviceModel
 export function DeviceTile({ device, locale, className }: { device: DeviceModel; locale: Locale; className?: string }) {
   const wide = device.art === "laptop" || device.art === "console";
   const medium = device.art.startsWith("tablet") || device.art === "phone-foldable";
-  // The screen, or both screens of a foldable; without a screen price the first repair that has one (2026-12-29).
-  const prices = priceLines(device, locale).filter((l, i) => i === 0 || l.repairId === "scherm-vervangen");
+  const price = tilePrice(device, locale);
   return (
     <Link
       href={devicePath(device)}
@@ -69,19 +68,11 @@ export function DeviceTile({ device, locale, className }: { device: DeviceModel;
         />
       </span>
       <span className="text-sm leading-snug font-medium text-ink group-hover:text-accent-strong">{tidy(device.name)}</span>
-      {prices.length > 0 && (
+      {price && (
         <span className="mt-auto text-sm leading-snug text-muted tabular-nums">
-          {prices.map((l) => {
-            // "vanaf € 129": the amount on its own line, larger than the rest.
-            const [, from, amount] = /^(.*?)(€.*)$/.exec(l.price) ?? [null, l.price, ""];
-            return (
-              <span key={l.short} className="block">
-                {/* Soft hyphen: "Buitenscherm" is wider than a tile on a tablet on its side. */}
-                {l.short.replace("scherm", "\u00adscherm")} {from}
-                <span className="block text-base font-bold whitespace-nowrap text-ink">{amount}</span>
-              </span>
-            );
-          })}
+          {/* Soft hyphen: "Binnenscherm" is wider than a tile on a tablet on its side. */}
+          {price.label.replace("scherm", "\u00adscherm")}
+          <span className="block text-base font-bold whitespace-nowrap text-ink">{price.amount}</span>
         </span>
       )}
     </Link>
