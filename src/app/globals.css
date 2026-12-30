@@ -467,6 +467,8 @@
  * shared #liquid-glass SVG filter (LiquidGlassFilter in the layout; it also splits red, green and blue slightly).
  * Safari and Firefox ignore url() in backdrop-filter and keep the blur, saturation and reflection.
  * The rim is a blurred inner glow, not a hard line.
+ * Outer shadow in Chromium only: Safari 27.3 shifts the blur of a squircle by the size of that shadow, which left a
+ * strip with readable page text along the left and top edge (client screenshot 2026-12-30).
  * --lg-tint sets how much of the surface colour shows through (default 42%).
  */
 @utility liquid-glass {
@@ -477,8 +479,9 @@
     inset 0 0 0 0.5px rgb(255 255 255 / 0.28),
     inset 0 1px 8px -2px rgb(255 255 255 / 0.55),
     inset 0 -6px 12px -8px rgb(255 255 255 / 0.2),
-    0 8px 24px -14px rgb(0 0 0 / 0.28);
+    var(--lg-drop, 0 0 #0000);
   @supports (-webkit-box-reflect: below) and (not (background: -webkit-named-image(i))) {
+    --lg-drop: 0 8px 24px -14px rgb(0 0 0 / 0.28);
     backdrop-filter: url(#liquid-glass) blur(4px) saturate(200%);
   }
   @supports not (backdrop-filter: blur(1px)) {
