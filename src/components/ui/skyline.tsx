@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Fine-line skyline of 's-Hertogenbosch, left → right: gabled houses, De Moriaan,
- * the Drakenfontein, the town hall, Sint-Janskathedraal seen from the south, Jheronimus Bosch Art
- * Center, the water tower and a drawbridge over the Dieze. Drawn after photos of the real
+ * the Drakenfontein, the town hall, Sint-Janskathedraal seen from the south, the Arrahma
+ * mosque, Jheronimus Bosch Art Center, the water tower and a drawbridge over the Dieze. Drawn after photos of the real
  * buildings. Decorative only.
  */
 const BASE = 200;
@@ -68,6 +68,17 @@ function circle(x: number, y: number, r: number) {
   return `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
 }
 
+/** Moorish horseshoe arch around x, standing on y; w is the width between the jambs. */
+function horseshoe(x: number, y: number, w: number, h: number) {
+  const r = w * 0.6;
+  return `M${x - w / 2} ${y} V${y - h + r * 1.55} A${r} ${r} 0 1 1 ${x + w / 2} ${y - h + r * 1.55} V${y} Z`;
+}
+
+/** Crescent moon on a finial, open to the right. */
+function crescent(x: number, y: number) {
+  return `M${x + 1.6} ${y - 3} A3.4 3.4 0 1 0 ${x + 1.6} ${y + 3} A3.3 3.3 0 0 1 ${x + 1.6} ${y - 3}`;
+}
+
 /** Slate cap of a small turret with a ball and spike. */
 function cap(x: number, y: number, w: number, h: number) {
   const r = w / 2;
@@ -112,13 +123,20 @@ const paths: string[] = [
   `M224 134 V150 Q225 155 229 156 M234 134 V150 Q233 155 229 156 M222.5 134 H235.5 L229 110 Z M229 110 V105 M229 140 V145`,
 
   // Drakenfontein: basin, pedestal, column and the winged dragon on top
-  `M247 ${BASE} L250 191 H296 L299 ${BASE} M247 191 H299 M263 191 V182 H283 V191 M266 182 L268 170 H278 L280 182 M265 170 H281`,
-  `M270 170 L271 130 M276 170 L275 130 M268 130 H278 L277 126 H269 Z`,
-  // body, head and the tail curled round the column
-  `M269 126 Q264 118 270 111 Q275 107 277 103 Q279 99 283 98.5 L282 94.5 L287 98 L294 101 L292.5 104 L285 105 Q286 111 282 115 Q278 119 279 126`,
-  `M270 122 Q263 124 266 131 Q270 137 279 136 Q283 140 277 145 Q271 147 268 144`,
-  // bat wing
-  `M272 110 L270 83 L249 82 Q256 89 253 98 Q261 99 260 109 Q266 107 269 112 M270 83 L253 98 M270 83 L260 109`,
+  `M247 ${BASE} L250 191 H296 L299 ${BASE} M247 191 H299 M263 191 V182 H283 V191 M266 182 L268 172 H278 L280 182 M265 172 H281`,
+  `M269.5 172 L270.3 156 M276.5 172 L275.8 155 M270.7 146 L270.9 139 M275.4 142 L275.2 135 M263 131 H296 L291 135 H267 Z`,
+  // neck with spikes, chest with scales, front leg
+  `M277 99 C285 97 290 89 290.5 79 C291 70 295 65 300 63 M284.5 94.5 L282.5 88.5 L288 89 M289.5 84.5 L285.5 80 L290.6 78 M291 74.5 L286.5 70.5 L293.5 68`,
+  `M310 77 C303 78 303 85 303.5 91 C304 103 298 110 291.5 116 L290.5 124 L295 131 M285 131 L284.5 120 Q279 122 276.5 120`,
+  `M297 80 Q300 81.5 303.2 81 M296 88 Q299.5 90 303.5 89.5 M294 95.5 Q298 98.5 303 98 M290 102 Q294 106 299.5 106.5`,
+  // head: horns, brow, open jaws with fangs, eye
+  `M300 63 Q290 60 286 51 Q294 57 302 60.5 Q296 54 296 45 Q301 55 308 61.5 Q316 62.5 321 66 Q324 63.5 326.5 66.5 Q328.5 69 326.5 72 L322 71.5 L321 74.5 L319 71.5 L311 72 L320 77 L321.5 74.5 L323 78.5 Q318 82 310 77 L308.5 81.5 L306.5 77.5 M307.5 66 L312 67.5 Q309.5 69 307.5 66`,
+  // hind leg, rump and the tail curled round the column
+  `M262 112 C255 117 255 126 260 132 C265 139 273 142 281 142 C290 142 290 149 282 152 C274 155 266 151 261 153 L262.5 148 L250 153 L261 159 V153`,
+  `M262 121 C264 113 272 112 276 117 C278 121 275 124 272 126 L279 131`,
+  // bat wings
+  `M277 99 L262 63 L259.5 56 M262 63 Q250 58 239 67 Q245 73 242.5 83 Q250 85 249 97 Q257 98 262 112 M262 63 L242.5 83 M262 63 L249 97 M262 63 V112`,
+  `M280 97.5 L276 54 L276.5 47 M276 54 Q265 47 251 52 Q254 55 254 59.5 M276 54 L264.5 69`,
 
   // Town hall: hipped roof with chimneys, pediment on pilasters, clock and bell turret
   `M314 ${BASE} V134 H398 V${BASE} M311 134 H401 M314 172 H398`,
@@ -168,16 +186,24 @@ const paths: string[] = [
   pinnacles([704, 726, 748, 768], 134, 9),
   pinnacles([748, 766, 784], 170, 9),
 
-  // Jheronimus Bosch Art Center (Sint-Jacobskerk): gabled front, rose window, square tower
-  `M798 ${BASE} V160 H804 L822 141 L840 160 H846 M804 160 V${BASE} M840 160 V${BASE} M829 148 V138 H846 M827 138 L837 123 L846 136`,
-  `${circle(822, 157, 5)} ${round(822, 200, 23, 34)} ${round(822, 200, 13, 22)}`,
-  `M846 ${BASE} V98 H868 V${BASE} M844 98 H870 L857 76 Z M857 76 V70 M846 122 H868`,
-  `${round(851.5, 118, 4, 14)} ${round(857, 118, 4, 14)} ${round(862.5, 118, 4, 14)} M857 134 V142 M857 154 V162 M857 174 V182`,
+  // Arrahma mosque: square Moroccan minaret, two domes with crescents
+  `M801 ${BASE} V108 H817 V${BASE} M799 108 V103 h3.2 v3 h2.4 v-3 h3.2 v3 h2.4 v-3 h3.2 v3 h2.4 v-3 h3.2 V108 Z M801 118 H817 M801 150 H817`,
+  `M805.5 103 V90 H812.5 V103 M804 90 H814 M805.5 90 Q805.5 83 809 81 Q812.5 83 812.5 90 M809 81 V75 ${horseshoe(809, 100.5, 3, 7)} ${crescent(809, 71.5)}`,
+  `M809 121 L814 127.5 L809 134 L804 127.5 Z M809 134 L814 140.5 L809 147 L804 140.5 Z ${horseshoe(809, 170, 6, 12)} ${horseshoe(809, 190, 6, 12)}`,
+  `M817 164 H835 M855 164 H872 V${BASE} M817 160 H835 M855 160 H872 V164 M835 ${BASE} V154 H855 V${BASE} M834 154 V150.5 H856 V154 Z`,
+  `${horseshoe(845, 200, 12, 28)} ${horseshoe(845, 200, 7, 20)} M838 166 V160 H852 V166`,
+  ...[825.8, 863.5].map(
+    (x) =>
+      `M${x - 6.5} 160 V155 H${x + 6.5} V160 M${x - 6.5} 155 C${x - 10.5} 146 ${x - 5} 139 ${x} 134 C${x + 5} 139 ${x + 10.5} 146 ${x + 6.5} 155 M${x} 134 V129 ${crescent(x, 125.5)} ${horseshoe(x - 4, 190, 5, 14)} ${horseshoe(x + 4, 190, 5, 14)}`,
+  ),
 
-  // Houses on the east side
-  tree(886, 10),
-  bellGable(902, 28, 68),
-  stepGable(932, 34, 92, 3),
+  // Jheronimus Bosch Art Center (Sint-Jacobskerk): gabled front, rose window, square tower
+  `M886 ${BASE} V160 H892 L910 141 L928 160 H934 M892 160 V${BASE} M928 160 V${BASE} M917 148 V138 H934 M915 138 L925 123 L934 136`,
+  `${circle(910, 157, 5)} ${round(910, 200, 23, 34)} ${round(910, 200, 13, 22)}`,
+  `M934 ${BASE} V98 H956 V${BASE} M932 98 H958 L945 76 Z M945 76 V70 M934 122 H956`,
+  `${round(939.5, 118, 4, 14)} ${round(945, 118, 4, 14)} ${round(950.5, 118, 4, 14)} M945 134 V142 M945 154 V162 M945 174 V182`,
+
+  // House on the east side
   bellGable(968, 27, 62),
 
   // Water tower (Hinthamereinde) with its battlements
@@ -197,7 +223,7 @@ const paths: string[] = [
 ];
 
 export function Skyline({ className, title = "Skyline van Den Bosch" }: { className?: string; title?: string }) {
-  // Phones show x 243–874 of the drawing: Drakenfontein up to the Art Center (Martijn, 2026-12-30).
+  // Phones show x 237–875 of the drawing: Drakenfontein up to the mosque (Martijn, 2026-12-30).
   return (
     <div className={cn("overflow-hidden", className)}>
       <svg
@@ -205,7 +231,7 @@ export function Skyline({ className, title = "Skyline van Den Bosch" }: { classN
         preserveAspectRatio="xMidYMax meet"
         role="img"
         aria-label={title}
-        className="skyline h-auto w-[190%] max-w-none -translate-x-[20.25%] sm:w-full sm:translate-x-0"
+        className="skyline h-auto w-[188%] max-w-none -translate-x-[19.75%] sm:w-full sm:translate-x-0"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.1}
