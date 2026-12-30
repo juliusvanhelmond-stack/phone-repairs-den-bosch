@@ -173,6 +173,10 @@ async function main() {
     "/veelgestelde-vragen/bestaat-niet",
     "/en/does-not-exist",
     "/en/repairs/apple/does-not-exist",
+    // Addresses with a dot skip the proxy; next.config.ts sends them to the 404 page (audit item 37).
+    "/oude-pagina.html",
+    "/wp-login.php",
+    "/en/test.html",
   ]) {
     await check(`unknown ${path} → 404`, async () => {
       const res = await page.request.get(BASE + path);
@@ -336,6 +340,32 @@ async function main() {
     await finder.getByRole("heading", { name: "Wat wil je laten repareren?" }).waitFor();
   });
 
+  await check("device finder: a price list that does not load says so and can be retried", async () => {
+    let down = true;
+    await page.route("**/api/prijzen/**", (route) => (down ? route.abort() : route.continue()));
+    await page.goto(BASE + "/?model=apple-iphone-15-pro-max&reparatie=batterij-vervangen#toestel-zoeken");
+    const finder = page.locator("#toestel-zoeken");
+    await finder.getByText("De onderdeelkwaliteiten konden niet worden geladen.").waitFor();
+    // The browser logs the failure this test causes itself.
+    const own = consoleErrors.findIndex((e) => e.includes("/api/prijzen/"));
+    if (own >= 0) consoleErrors.splice(own, 1);
+    down = false;
+    await finder.getByRole("button", { name: "Opnieuw proberen" }).click();
+    await finder.getByRole("group", { name: "Kies de onderdeelkwaliteit" }).waitFor();
+    await page.unroute("**/api/prijzen/**");
+  });
+
+  await check("device finder: the price step fits a 360px phone", async () => {
+    // The panel clips its content, so the page-wide overflow check does not see this.
+    const size = page.viewportSize()!;
+    await page.setViewportSize({ width: 360, height: 800 });
+    const out = await page
+      .locator("#toestel-zoeken dl")
+      .evaluate((dl) => [...dl.closest(".grid.gap-6")!.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth - 30).length);
+    await page.setViewportSize(size);
+    assert(out === 0, `${out} elements stick out of the panel`);
+  });
+
   await check("device finder: deep link restores selection", async () => {
     await page.goto(BASE + "/?model=samsung-galaxy-s23&reparatie=scherm-vervangen#toestel-zoeken");
     await page.locator("#toestel-zoeken").getByRole("heading", { name: /Scherm vervangen voor je (Samsung )?Galaxy S23/ }).waitFor();
@@ -476,7 +506,8 @@ async function main() {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
     const m = await ctx.newPage();
     await m.goto(BASE + "/reparaties/apple/iphone-15-pro");
-    const inPage = await m.locator("main").getByRole("link", { name: /^(WhatsApp ons|Bel 073)/ }).filter({ visible: true }).count();
+    // The WhatsApp card (aside) has always kept its own button on phones; it carries the same name since 2026-12-30.
+    const inPage = await m.locator("main a:not(aside a)").filter({ hasText: /^\s*(WhatsApp ons|Bel 073)/, visible: true }).count();
     assert(inPage === 0, `${inPage} WhatsApp/Bel buttons in the page on mobile`);
     await ctx.close();
   });
@@ -538,6 +569,7 @@ async function main() {
     // Scrolled by script, so without the mouse, touch or wheel events the loader waits for.
     await box.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await box.locator(".ti-widget").waitFor({ timeout: 5000 });
+    assert(await page.evaluate(() => "tiSnippet" in window), "Trustindex may add a second rating for Google");
     await page.unroute("https://cdn.trustindex.io/**");
   });
 

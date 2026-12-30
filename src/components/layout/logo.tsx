@@ -102,7 +102,7 @@ export function Logo({
           <LogoMark />
           <span
             className={cn(
-              "text-[1.0625rem] font-bold tracking-[-0.01em] whitespace-nowrap",
+              "text-base font-bold tracking-[-0.01em] whitespace-nowrap",
               tone === "dark" ? "text-ink" : "text-white",
             )}
           >

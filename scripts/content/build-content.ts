@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { DEVICES_DIR, fromEntry, type DeviceEntry } from "./devices";
 import { ACCESSORIES_DIR, BLOG_DIR, BLOG_EN_DIR, FAQ_DIR, GENERATED_DIR, LEGAL_DIR, PAGES_DIR, SEO_DIR, readEntries } from "./files";
+import { headingLevels } from "./heading-levels";
 import Markdoc from "@markdoc/markdoc";
 import yaml from "js-yaml";
 
@@ -148,7 +149,7 @@ const blogPosts = readdirSync(join(ROOT, BLOG_DIR))
     const html = Markdoc.renderers
       .html(Markdoc.transform(Markdoc.parse(body)))
       .replace(/^<article>|<\/article>$/g, "");
-    const htmlAlt = fillAlt(html, str(front.title));
+    const htmlAlt = fillAlt(headingLevels(html), str(front.title));
     const seo = (front.seo ?? {}) as Raw;
     const date = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : opt(v));
     const pl = (front.priceList ?? {}) as Raw;
@@ -209,7 +210,7 @@ if (existsSync(join(ROOT, BLOG_EN_DIR))) {
     const match = file.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
     if (!match) throw new Error(`${BLOG_EN_DIR}/${f}: front matter missing`);
     const front = yaml.load(match[1]) as Raw;
-    const bodyHtml = fillAlt(Markdoc.renderers.html(Markdoc.transform(Markdoc.parse(match[2]))).replace(/^<article>|<\/article>$/g, ""), str(front.title));
+    const bodyHtml = fillAlt(headingLevels(Markdoc.renderers.html(Markdoc.transform(Markdoc.parse(match[2]))).replace(/^<article>|<\/article>$/g, "")), str(front.title));
     blogEn[f.slice(0, -3)] = {
       title: str(front.title),
       excerpt: str(front.excerpt),

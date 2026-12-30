@@ -34,7 +34,7 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { translateLabel } from "@/lib/translate-label";
 import { CompactDeviceSearch } from "@/components/devices/compact-device-search";
 import { site, whatsappMessage } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, tidy } from "@/lib/utils";
 
 const formatDate = (iso: string, locale: "nl" | "en") =>
   new Date(iso).toLocaleDateString(locale === "nl" ? "nl-NL" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reparaties
       (locale === "nl" && device.seo?.description) ||
       t(
         `${fullName} kapot? Scherm, batterij en meer repareren bij Phone Repairs Den Bosch. Op afspraak, jij kijkt mee.`,
-        `${fullName} broken? Phone Repairs Den Bosch repairs screen, battery, charging port and more, by appointment. See prices and book.`,
+        `${fullName} broken? Phone Repairs Den Bosch repairs screen, battery, charging port and more, by appointment.${fullName.length > 40 ? "" : " See prices and book."}`,
       ),
     path: devicePath(device),
     locale,
@@ -124,7 +124,6 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
           },
           { name: device.name, href: devicePath(device) },
         ]}
-        eyebrow={brand.id === "apple" ? device.series : `${brand.name} · ${device.series}`}
         title={t(`${fullName} reparatie`, `${fullName} repair`)}
         intro={t(
           `Is je ${device.name} kapot? Bij Phone Repairs in Den Bosch wordt je toestel op afspraak gerepareerd. ${quick ? "De meeste reparaties zijn binnen 30 minuten klaar, terwijl je meekijkt. " : ""}Staat je toestel of defect er niet tussen? Weet je niet wat er defect is? Neem contact met ons op, dan kijken we graag met je mee.`,
@@ -142,7 +141,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
             </div>
             {/* Open Icecat licence: copyright notice on each page with the photo; full text in the footer. */}
             {device.photoCredit === "icecat" && (
-              <figcaption className="absolute right-3 bottom-2 text-[0.6875rem] text-muted dark:text-white/60">
+              <figcaption className="absolute right-3 bottom-2 text-sm text-muted dark:text-white/60">
                 {t("Productfoto: Icecat", "Product photo: Icecat")}
               </figcaption>
             )}
@@ -165,7 +164,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
       <section className="py-10 lg:py-14">
         <div className="container-page grid gap-12 lg:grid-cols-[1.4fr_0.6fr]">
           <div>
-            <h2 className="text-title font-semibold text-ink">{t(`Reparaties en prijzen ${fullName}`, `Repairs and prices ${fullName}`)}</h2>
+            <h2 className="text-title font-semibold text-balance text-ink">{tidy(t(`Reparaties en prijzen ${fullName}`, `Repairs and prices ${fullName}`))}</h2>
             <p className="mt-2 text-muted">{t("Alle prijzen zijn inclusief montage en 21% btw.", "All prices include fitting and 21% VAT.")}</p>
             {locale === "en" && (
               <p className="mt-2 text-sm text-muted">Repair descriptions are translated from our Dutch price list; the prices are the same.</p>
@@ -192,10 +191,10 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
               <ul className="mt-5 space-y-5">
                 {facts.map((f) => (
                   <li key={f.title} className="flex gap-3">
-                    <f.icon className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
+                    <f.icon className="mt-0.5 size-5 shrink-0 text-accent-strong" aria-hidden />
                     <span>
-                      <span className="block text-[0.9375rem] font-medium text-ink">{f.title}</span>
-                      <span className="block text-sm leading-relaxed text-muted">{f.body}</span>
+                      <span className="block text-base font-medium text-ink">{f.title}</span>
+                      <span className="block text-base leading-relaxed text-muted">{f.body}</span>
                     </span>
                   </li>
                 ))}
@@ -209,7 +208,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
               <h2 className="font-semibold text-ink">{t("Garantie", "Warranty")}</h2>
               {generalWarranty?.verified && generalWarranty.durationMonths ? (
                 <>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-2 text-base leading-relaxed text-muted">
                     {t(
                       `${generalWarranty.durationMonths} maanden garantie op de werking van het vervangen onderdeel. Voor moederbordreparaties geldt 60 dagen; bij waterschade is er geen garantie.`,
                       `${generalWarranty.durationMonths} months warranty on the working of the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
@@ -220,7 +219,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
                   </Link>
                 </>
               ) : (
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-2 text-base leading-relaxed text-muted">
                   {t(
                     "Vraag bij je afspraak naar de garantievoorwaarden voor jouw reparatie.",
                     "Ask about the warranty terms for your repair when you make your appointment.",

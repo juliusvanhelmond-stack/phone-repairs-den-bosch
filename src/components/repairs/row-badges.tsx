@@ -28,7 +28,7 @@ export function OriginalBadge({ label, href, small }: { label: string; href: str
         href={href}
         target="_blank"
         rel="noopener"
-        className={`${small ? "mr-0.5 px-1.5 text-[0.6875rem]" : "mr-1 px-2 text-xs"} my-0.5 relative z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle font-semibold text-white transition-colors hover:bg-accent dark:bg-[#106f31] dark:hover:bg-[#0c5a27]`}
+        className={`${small ? "relative mr-0.5 px-1.5" : "tap-target mr-1 px-2"} my-0.5 z-10 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-md bg-accent-strong py-0.5 align-middle text-sm font-semibold text-white transition-colors hover:bg-accent dark:bg-[#106f31] dark:hover:bg-[#0c5a27]`}
       >
         {label}
         <ArrowUpRight className="size-3" aria-hidden />

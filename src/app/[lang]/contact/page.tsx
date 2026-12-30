@@ -27,7 +27,6 @@ export default async function ContactPage() {
     <>
       <PageIntro
         crumbs={[{ name: "Contact", href: "/contact" }]}
-        eyebrow="Contact"
         title={t("We helpen je graag verder", "We're happy to help")}
         intro={t(
           "Je bereikt Phone Repairs het snelst via WhatsApp. Bellen kan natuurlijk ook, en voor minder dringende vragen kun je mailen.",

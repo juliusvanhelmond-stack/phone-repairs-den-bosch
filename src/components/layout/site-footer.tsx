@@ -66,35 +66,35 @@ export async function SiteFooter() {
       <div className="container-page relative z-10 grid py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-[1.3fr_1fr_0.8fr_1fr_1fr] lg:py-20">
         <div className="max-w-sm max-sm:mb-6">
           <Logo tone="light" />
-          <p className="mt-5 text-[0.9375rem] leading-relaxed text-white">
+          <p className="mt-5 text-base leading-relaxed text-white">
             {t(
               `Reparatie van telefoons, tablets en MacBooks in ${site.address.cityShort}. Op afspraak, telefoons zijn meestal binnen 30 minuten klaar.`,
               `Repair of smartphones, tablets and MacBooks in ${site.address.cityShort}. By appointment, phones are usually ready within 30 minutes.`,
             )}
           </p>
-          <ul className="mt-6 text-[0.9375rem] text-white sm:space-y-3">
+          <ul className="mt-6 text-base text-white lg:space-y-3">
             {wa && (
               <li>
                 <a
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 max-sm:min-h-11 font-medium text-white transition-colors hover:text-accent-light"
+                  className="inline-flex items-center gap-3 max-lg:min-h-11 font-medium text-white transition-colors hover:text-accent-light"
                 >
-                  <MessageCircle className="size-4 text-accent" aria-hidden />
-                  WhatsApp {site.whatsapp?.display}
+                  <MessageCircle className="size-4 shrink-0 text-accent-light" aria-hidden />
+                  {t("WhatsApp ons", "WhatsApp us")}
                 </a>
               </li>
             )}
             <li>
-              <a href={site.phone.href} className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light">
-                <Phone className="size-4 text-accent" aria-hidden />
+              <a href={site.phone.href} className="inline-flex items-center gap-3 max-lg:min-h-11 transition-colors hover:text-accent-light">
+                <Phone className="size-4 shrink-0 text-accent-light" aria-hidden />
                 {site.phone.display}
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light">
-                <Mail className="size-4 text-accent" aria-hidden />
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 max-lg:min-h-11 transition-colors hover:text-accent-light">
+                <Mail className="size-4 shrink-0 text-accent-light" aria-hidden />
                 {site.email}
               </a>
             </li>
@@ -103,9 +103,9 @@ export async function SiteFooter() {
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light"
+                className="inline-flex items-center gap-3 max-lg:min-h-11 transition-colors hover:text-accent-light"
               >
-                <MapPin className="size-4 text-accent" aria-hidden />
+                <MapPin className="size-4 shrink-0 text-accent-light" aria-hidden />
                 {fullAddress}
               </a>
             </li>
@@ -115,9 +115,9 @@ export async function SiteFooter() {
                   href={site.reviews.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light"
+                  className="inline-flex items-center gap-3 max-lg:min-h-11 transition-colors hover:text-accent-light"
                 >
-                  <Star className="size-4 text-accent" aria-hidden />
+                  <Star className="size-4 shrink-0 text-accent-light" aria-hidden />
                   {t("Reviews op", "Reviews on")} {site.reviews.platform}
                 </a>
               </li>
@@ -129,9 +129,9 @@ export async function SiteFooter() {
                   href={site.kiyoh.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 max-sm:min-h-11 transition-colors hover:text-accent-light"
+                  className="inline-flex items-center gap-3 max-lg:min-h-11 transition-colors hover:text-accent-light"
                 >
-                  <Star className="size-4 text-accent" aria-hidden />
+                  <Star className="size-4 shrink-0 text-accent-light" aria-hidden />
                   {t("Reviews op Kiyoh", "Reviews on Kiyoh")}
                 </a>
               </li>

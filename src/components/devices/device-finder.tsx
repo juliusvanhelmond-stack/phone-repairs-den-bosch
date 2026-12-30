@@ -5,7 +5,6 @@ import { Link } from "@/components/i18n/link";
 import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { Popover } from "radix-ui";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
@@ -18,6 +17,7 @@ import {
   Mail,
   MessageCircle,
   Phone,
+  RotateCcw,
   Search,
   SearchX,
   Timer,
@@ -30,7 +30,7 @@ import { FINDER_EVENT, type FinderEventDetail } from "@/components/home/mobile-q
 import { ContentIcon } from "@/components/repairs/icon";
 import { Button } from "@/components/ui/button";
 import { ClearSearch } from "@/components/ui/clear-search";
-import { loadFinderIndex } from "@/components/devices/finder-index-store";
+import { useFinderIndex } from "@/components/devices/finder-index-store";
 import { useI18n } from "@/components/i18n/locale-provider";
 import type { FinderChip, FinderDevice } from "@/lib/catalog";
 import { qualityText } from "@/lib/quality-text";
@@ -118,10 +118,7 @@ export function DeviceFinder({
   const { t, href } = useI18n();
   const router = useRouter();
   // Loaded after the page: keeps all prices out of the HTML. Hover, focus and touch retry a failed load.
-  const [devices, setDevices] = useState<FinderDevice[]>([]);
-  const load = useCallback(() => {
-    loadFinderIndex().then((index) => setDevices(index.devices)).catch(() => {});
-  }, []);
+  const { devices, failed, load, retry } = useFinderIndex();
   useEffect(load, [load]);
   const [sel, setSel] = useState<Selection>({});
   /** Part option picked in the search's quality list; the price step starts on it. */
@@ -133,7 +130,6 @@ export function DeviceFinder({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const [dirty, setDirty] = useState(false);
-  const reduce = useReducedMotion();
 
   const deviceById = useMemo(() => new Map(devices.map((d) => [d.id, d])), [devices]);
   const category = categories.find((c) => c.id === sel.category);
@@ -189,7 +185,7 @@ export function DeviceFinder({
     const onShortcut = (e: Event) => {
       const { category: id, search } = (e as CustomEvent<FinderEventDetail>).detail ?? {};
       const section = document.getElementById("toestel-zoeken");
-      const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+      const behavior: ScrollBehavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
       if (id && categories.some((c) => c.id === id)) {
         update({ category: id });
         (rootRef.current ?? section)?.scrollIntoView({ behavior, block: "start" });
@@ -218,7 +214,7 @@ export function DeviceFinder({
     };
     window.addEventListener(FINDER_EVENT, onShortcut);
     return () => window.removeEventListener(FINDER_EVENT, onShortcut);
-  }, [categories, update, sel, reduce]);
+  }, [categories, update, sel]);
 
   const goBack = () => {
     if (sel.repair) update({ ...sel, repair: undefined });
@@ -282,8 +278,8 @@ export function DeviceFinder({
               <>
                 <span
                   className={cn(
-                    "grid size-6 place-items-center rounded-full text-xs font-medium",
-                    i === stepIndex ? "bg-white/15" : done ? "bg-accent-soft text-accent" : "bg-mist",
+                    "grid size-6 place-items-center rounded-full text-sm font-medium",
+                    i === stepIndex ? "bg-white/15" : done ? "bg-accent-soft text-accent-strong" : "bg-mist",
                   )}
                 >
                   {done ? <Check className="size-3.5" aria-hidden /> : i + 1}
@@ -312,7 +308,7 @@ export function DeviceFinder({
                   {content}
                 </span>
               )}
-              {i < steps.length - 1 && <span className="h-px w-4 bg-line" aria-hidden />}
+              {i < steps.length - 1 && <span className="h-px w-2 bg-line lg:w-4" aria-hidden />}
             </li>
             );
           })}
@@ -363,15 +359,7 @@ export function DeviceFinder({
           {headings[step]}
         </h3>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={step}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6"
-          >
+          <div key={step} className={cn("mt-6", dirty && "motion-safe:animate-fade-up")}>
             {step === "category" && (
               <div className="space-y-8">
                 <div>
@@ -385,13 +373,13 @@ export function DeviceFinder({
                       >
                         <div className="relative flex h-auto w-24 shrink-0 items-center justify-center tone-light photo-stage overflow-hidden border-line p-2 max-sm:border-r sm:h-36 sm:w-auto sm:border-b sm:p-4">
                           {c.id === "console" ? (
-                            <DeviceArt art="console" className="w-full max-w-36 transition-transform duration-500 group-hover:scale-[1.04]" />
+                            <DeviceArt art="console" className="w-full max-w-36" />
                           ) : (
                             <Image
                               src={categoryPhoto(c.id)}
                               alt=""
                               sizes="(min-width: 640px) 16rem, 6rem"
-                              className="h-full max-h-20 w-full object-contain transition-transform duration-500 group-hover:scale-[1.04] sm:max-h-none"
+                              className="h-full max-h-20 w-full object-contain sm:max-h-none"
                             />
                           )}
                         </div>
@@ -413,6 +401,8 @@ export function DeviceFinder({
                   <ModelSearch
                     devices={devices}
                     brands={brands}
+                    failed={failed}
+                    onRetry={retry}
                     onSelect={(id) => chooseDevice(id)}
                     onSelectRepair={chooseRepair}
                     placeholder={t("Zoek je merk, model of modelnummer", "Search your brand, model or model number")}
@@ -430,7 +420,7 @@ export function DeviceFinder({
                   .map((b) => {
                     return (
                       <ChoiceCard key={b.id} onClick={() => update({ category: category.id, brand: b.id })}>
-                        <span className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-ink">
+                        <span className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink">
                           <Mark brand={b} className="size-5" />
                           {b.id === "nintendo" ? "Nintendo Switch" : brandName(b, category.id)}
                         </span>
@@ -450,6 +440,8 @@ export function DeviceFinder({
               <ModelSearch
                 devices={devices.filter((d) => d.brandId === brand.id && d.categoryId === category.id)}
                 brands={brands}
+                failed={failed}
+                onRetry={retry}
                 onSelect={(id) => chooseDevice(id)}
                 onSelectRepair={chooseRepair}
                 placeholder={t(
@@ -471,8 +463,8 @@ export function DeviceFinder({
                       <span className="grid size-11 place-items-center rounded-xl bg-mist text-ink ring-1 ring-line transition-colors group-hover:bg-accent group-hover:text-white group-hover:ring-accent max-sm:size-9">
                         <ContentIcon name={r.icon} className="size-5 max-sm:size-[1.125rem]" />
                       </span>
-                      <span className="mt-5 block font-medium text-ink max-sm:mt-3 max-sm:text-[0.9375rem] max-sm:leading-snug">{r.name}</span>
-                      <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:line-clamp-3 max-sm:text-[0.8125rem] max-sm:leading-snug">{r.summary}</span>
+                      <span className="mt-5 block font-medium text-ink max-sm:mt-3 max-sm:leading-snug">{r.name}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:line-clamp-3 max-sm:leading-snug">{r.summary}</span>
                     </ChoiceCard>
                   ))}
                 {/* For visitors who don't know what is broken: direct contact (client request 2026-12-08). */}
@@ -480,10 +472,10 @@ export function DeviceFinder({
                   <span className="grid size-11 place-items-center rounded-xl bg-accent text-white max-sm:size-9">
                     <HelpCircle className="size-5 max-sm:size-[1.125rem]" aria-hidden />
                   </span>
-                  <span className="mt-5 block font-medium text-ink max-sm:mt-3 max-sm:text-[0.9375rem] max-sm:leading-snug">
+                  <span className="mt-5 block font-medium text-ink max-sm:mt-3 max-sm:leading-snug">
                     {t("Ik weet niet wat er defect is", "I don't know what's broken")}
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:text-[0.8125rem] max-sm:leading-snug">
+                  <span className="mt-1 block text-sm leading-relaxed text-muted max-sm:leading-snug">
                     {t("Neem contact met ons op, we denken graag met je mee.", "Get in touch with us, we're happy to help you find out.")}
                   </span>
                   <span className="mt-auto flex flex-wrap gap-2 pt-4 max-sm:pt-3">
@@ -530,8 +522,7 @@ export function DeviceFinder({
                 })()}
               />
             )}
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </div>
     </div>
   );
@@ -629,6 +620,8 @@ function frameHeading(row: PriceOption | undefined, device: FinderDevice) {
 export function ModelSearch({
   devices,
   brands,
+  failed,
+  onRetry,
   onSelect,
   onSelectRepair,
   placeholder,
@@ -638,8 +631,12 @@ export function ModelSearch({
   compact = false,
   hero,
 }: {
+  /** Empty while the list is loading. */
   devices: FinderDevice[];
   brands: FinderBrand[];
+  /** The device list could not be loaded. */
+  failed: boolean;
+  onRetry: () => void;
   onSelect: (id: string) => void;
   /** A price in a result: straight to the price step of that repair. */
   onSelectRepair: (id: string, repairId: string, option?: number) => void;
@@ -717,6 +714,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   const row = (d: FinderDevice) => (
     <ModelRow
       key={d.id}
+      contact={contact}
       device={d}
       name={dropdown ? fullName(d, labelOf(d)) : d.name}
       brand={labelOf(d)}
@@ -741,8 +739,8 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
       shouldFilter={false}
       // Sized like the search on ntrepair.nl (client request 2026-12-13); dark in the dark theme (client request 2026-12-16).
       className={cn(
-        "relative rounded-2xl bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-line focus-within:ring-accent/50",
-        hero ? "rounded-2xl ring-2 ring-accent focus-within:ring-accent" : compact ? "rounded-2xl" : "overflow-hidden",
+        "relative rounded-2xl bg-surface text-ink shadow-[var(--shadow-lift)] ring-1 ring-field focus-within:ring-2 focus-within:ring-accent-strong",
+        hero ? "rounded-2xl ring-2 ring-accent focus-within:ring-4 focus-within:ring-accent-strong" : compact ? "rounded-2xl" : "overflow-hidden",
       )}
     >
       {hero ? (
@@ -754,7 +752,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               onFocus={() => setDismissed(false)}
               placeholder={hero.title}
               aria-label={hero.title}
-              className={cn("block h-7 bg-transparent text-[1.0625rem] font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[7em] @[22rem]:shrink-0 supports-[field-sizing:content]:@[22rem]:w-auto supports-[field-sizing:content]:@[22rem]:[field-sizing:content]")}
+              className={cn("block h-7 bg-transparent text-base font-semibold text-ink outline-none placeholder:text-ink md:font-medium", query ? "w-full" : "w-full @[22rem]:w-[7em] @[22rem]:shrink-0 supports-[field-sizing:content]:@[22rem]:w-auto supports-[field-sizing:content]:@[22rem]:[field-sizing:content]")}
             />
             {!query && (
               // Title and examples share one line (on very narrow screens the examples go below it); the last example drops out when the row is too narrow.
@@ -781,7 +779,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
           onValueChange={typed}
           placeholder={placeholder}
           autoFocus={autoFocus} onFocus={() => setDismissed(false)}
-          className={cn("w-full truncate bg-transparent pl-3 text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm max-[380px]:placeholder:text-[0.8125rem] dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
+          className={cn("w-full truncate bg-transparent pl-3 text-base font-medium text-[#666] outline-none placeholder:text-[#767676] max-sm:placeholder:text-sm dark:text-ink dark:placeholder:text-[#a3a3a3]", compact ? "h-11" : "h-[3.25rem]", query ? "pr-14" : "pr-2 sm:pr-4")}
         />
         {query && <ClearSearch onClear={() => typed("")} />}
       </div>
@@ -805,7 +803,26 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               <DamageLinks links={links} onSelect={(path) => router.push(href(path))} />
             </div>
           )}
-          {devices.length === 0 && <p className="px-4 py-6 text-center text-sm text-muted" role="status">{t("Toestellen laden…", "Loading devices…")}</p>}
+          {devices.length === 0 &&
+            (failed ? (
+              <LoadError text={t("De toestellen konden niet worden geladen.", "The devices could not be loaded.")} onRetry={onRetry} contact={contact} />
+            ) : (
+              <div role="status">
+                <span className="sr-only">{t("Toestellen laden", "Loading devices")}</span>
+                {/* Same height as ModelRow, so the list does not jump when the devices arrive. */}
+                <div aria-hidden className="divide-y divide-line">
+                  {["w-40", "w-52", "w-36", "w-48", "w-44"].map((w) => (
+                    <div key={w} className="px-3 py-1.5">
+                      <div className="flex h-[3.5625rem] items-center gap-2.5">
+                        <span className="skeleton h-full w-[2.6875rem]" />
+                        <span className={`skeleton h-5 ${w}`} />
+                      </div>
+                      <span className="skeleton mt-1.5 h-6 w-3/4" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           {devices.length > 0 && wanted.asked && !wanted.rest && (
             <div className="px-6 py-8 text-center">
               <p className="font-medium text-ink">{t("Welk toestel heb je?", "Which device do you have?")}</p>
@@ -885,7 +902,7 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
               <Command.Group
                 key={group}
                 heading={group}
-                className="[&_[cmdk-group-items]]:divide-y [&_[cmdk-group-items]]:divide-[#eee] dark:[&_[cmdk-group-items]]:divide-line [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
+                className="[&_[cmdk-group-items]]:divide-y [&_[cmdk-group-items]]:divide-[#eee] dark:[&_[cmdk-group-items]]:divide-line [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wide [&_[cmdk-group-heading]]:text-muted [&_[cmdk-group-heading]]:uppercase"
               >
                 {items.map(row)}
               </Command.Group>
@@ -896,8 +913,35 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   );
 }
 
+/** A list that did not load: what went wrong, try again, or ask the shop (no contact: the step has its own WhatsApp button). */
+function LoadError({ text, onRetry, contact }: { text: string; onRetry: () => void; contact?: FinderContact }) {
+  const { t } = useI18n();
+  const wa = contact && whatsappLink(contact, t("Hoi Phone Repairs, wat kost de reparatie van mijn ", "Hi Phone Repairs, what does it cost to repair my "));
+  return (
+    <div role="alert" className="px-4 py-6 text-center">
+      <p className="font-medium text-ink">{text}</p>
+      <p className="mt-1 text-sm text-muted">
+        {t("Kijk of je internet hebt en probeer het opnieuw, of vraag de prijs aan ons.", "Check your internet connection and try again, or ask us for the price.")}
+      </p>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Button type="button" onClick={onRetry}>
+          <RotateCcw aria-hidden /> {t("Opnieuw proberen", "Try again")}
+        </Button>
+        {wa && (
+          <Button asChild variant="secondary">
+            <a href={wa} target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden /> {t("WhatsApp ons", "WhatsApp us")}
+            </a>
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** One model in the search: the row opens the model, its prices open that repair's price step. */
 function ModelRow({
+  contact,
   device: d,
   name,
   brand,
@@ -908,6 +952,7 @@ function ModelRow({
   onSelect,
   onSelectRepair,
 }: {
+  contact: FinderContact;
   device: FinderDevice;
   name: string;
   brand: string;
@@ -970,9 +1015,9 @@ function ModelRow({
               </svg>
             )}
             {/* The logo already shows the name for these brands (client request 2026-12-18). */}
-            {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-[1rem] tracking-wide", markImage ? "font-medium" : "font-bold", !markImage && markColor)}>{brand}</span>}
+            {!(markImage && d.brandId !== "motorola" && d.brandId !== "google") && <span className={cn("text-base tracking-wide", markImage ? "font-medium" : "font-bold", !markImage && markColor)}>{brand}</span>}
           </span>
-          <span className={cn("min-w-0 font-bold text-[#404040] dark:text-ink", markImage ? "text-[0.9375rem]" : "text-[1rem]")}>{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
+          <span className={cn("min-w-0 font-bold text-[#404040] dark:text-ink", markImage ? "text-base" : "text-base")}>{d.name.startsWith(`${brand} `) ? d.name.slice(brand.length + 1) : d.name}</span>
         </span>
         {/* "Prijzen" with a clear arrow on the right (client request 2026-12-07). */}
         <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-accent-strong">
@@ -992,18 +1037,19 @@ function ModelRow({
             <button
               type="button"
               onClick={() => onSelectRepair(focus)}
-              className="h-6 rounded-md bg-accent px-2.5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:ring-2 focus-visible:ring-accent"
+              className="h-6 rounded-md bg-accent px-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:ring-2 focus-visible:ring-accent"
             >
               {t(`${onRequest.nl.replace(/ (vervangen|reparaties)$/, "")}: prijs op aanvraag`, `${onRequest.en.replace(/ (replacement|repairs)$/, "")}: price on request`)}
             </button>
           )}
-          {quick.length > 0 && <span className="text-xs font-bold text-muted">{t("Vanaf", "From")}</span>}
+          {quick.length > 0 && <span className="text-sm font-bold text-muted">{t("Vanaf", "From")}</span>}
           {quick.map((r) => {
             // One price row: nothing to choose, the chip goes straight to that repair on the model page (client request 2026-12-22).
             const single = (r.chip?.rows ?? d.options[r.id]) === 1;
             return (
             <QualityPicker
               key={r.chip?.id ?? r.id}
+              contact={contact}
               device={d}
               repairId={r.id}
               chip={r.chip}
@@ -1028,7 +1074,7 @@ function ModelRow({
               type="button"
               onClick={onSelect}
               aria-label={t(`Nog ${more} reparaties voor ${name}`, `${more} more repairs for ${name}`)}
-              className="h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-bold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent dark:bg-white/10 dark:text-accent-light"
+              className="h-6 rounded-md bg-accent/10 px-2.5 text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent dark:bg-white/10 dark:text-accent-light"
             >
               +{more}
             </button>
@@ -1067,13 +1113,13 @@ function QualityText({ row, device, small, children }: { row: PriceOption; devic
       </span>
       {/* Repair time per row (client rules 2026-12-15, see repairDuration). */}
       {dur && (
-        <span className="block text-xs font-medium uppercase text-accent-strong">
+        <span className="block text-sm font-medium uppercase text-accent-strong">
           {t(dur.nl, dur.en)}
           {dur.noteNl && <span className="font-normal normal-case text-muted"> {t(dur.noteNl, dur.noteEn ?? "")}</span>}
         </span>
       )}
-      {q.line && <span className="mt-0.5 block text-xs text-muted">{q.line}</span>}
-      {!q.line && q.part && <span className="block text-xs text-muted">{q.part}</span>}
+      {q.line && <span className="mt-0.5 block text-sm text-muted">{q.line}</span>}
+      {!q.line && q.part && <span className="block text-sm text-muted">{q.part}</span>}
     </>
   );
 }
@@ -1088,6 +1134,7 @@ function matchesChip(r: PriceOption, chip?: FinderChip) {
 }
 
 function QualityPicker({
+  contact,
   device,
   repairId,
   chip,
@@ -1098,6 +1145,7 @@ function QualityPicker({
   strong,
   onPick,
 }: {
+  contact: FinderContact;
   device: FinderDevice;
   repairId: string;
   /** Foldable chip: only the rows it covers, with their own lowest price. */
@@ -1118,7 +1166,7 @@ function QualityPicker({
   const [index, setIndex] = useState<PriceOption[]>([]);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (!open || rows) return;
+    if (!open || rows || failed) return;
     let live = true;
     loadPrices(device.id)
       .then((all) => {
@@ -1132,7 +1180,7 @@ function QualityPicker({
     return () => {
       live = false;
     };
-  }, [open, rows, device.id, repairId, chip]);
+  }, [open, rows, failed, device.id, repairId, chip]);
   // The menu always opens downwards (client request 2026-12-14). It opens in full (client request 2026-12-20): the page scrolls so
   // the whole menu fits above the pinned phone bar and the header; a menu taller than that scrolls inside itself.
   const menu = useRef<HTMLDivElement>(null);
@@ -1171,7 +1219,7 @@ function QualityPicker({
   }, [open]);
   const price = (r: PriceOption) =>
     r.amount !== null ? formatEuro(r.amount, locale) : r.status === "expected" ? t("Binnenkort", "Coming soon") : t("Op aanvraag", "On request");
-  const badge = "my-0.5 mr-0.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-[0.6875rem] font-semibold text-white";
+  const badge = "my-0.5 mr-0.5 inline-flex translate-y-[-1px] items-center rounded-md px-1.5 py-0.5 align-middle text-sm font-semibold text-white";
 
   return (
     <Popover.Root open={open} onOpenChange={(next) => (single ? onPick(0) : setOpen(next))}>
@@ -1179,7 +1227,7 @@ function QualityPicker({
         aria-label={ariaLabel}
         {...(single && { "aria-haspopup": undefined, "aria-expanded": undefined })}
         className={cn(
-          "h-6 rounded-md bg-accent/10 px-2.5 text-[0.8125rem] font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white",
+          "h-6 rounded-md bg-accent/10 px-2.5 text-sm font-semibold text-[#696969] dark:bg-white/10 dark:text-[#d4d4d4] transition-colors hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent data-[state=open]:bg-accent data-[state=open]:text-white [&:hover>span]:text-white [&[data-state=open]>span]:text-white",
           strong && "bg-accent text-white dark:bg-accent dark:text-white [&>span]:text-white dark:[&>span]:text-white",
         )}
       >
@@ -1199,14 +1247,34 @@ function QualityPicker({
           onKeyDown={(e) => e.stopPropagation()}
           className="z-50 max-h-[calc(100dvh-9rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl bg-surface text-left shadow-[var(--shadow-lift)] ring-1 ring-line"
         >
-          <p className="border-b border-line px-4 py-2.5 text-xs text-muted">
+          <p className="border-b border-line px-4 py-2.5 text-sm text-muted">
             {new Set(rows?.map((r) => qualityOption(r).title)).size > 1
               ? t("Kies de onderdeelkwaliteit · prijzen incl. montage en btw", "Choose the part quality · prices incl. fitting and VAT")
               : t("Prijzen incl. montage en btw", "Prices incl. fitting and VAT")}
           </p>
-          {!rows && !failed && <p className="px-4 py-4 text-sm text-muted">{t("Prijzen laden…", "Loading prices…")}</p>}
+          {!rows && !failed && (
+            <div role="status">
+              <span className="sr-only">{t("Prijzen laden", "Loading prices")}</span>
+              <div aria-hidden className="divide-y divide-line">
+                {Array.from({ length: chip?.rows ?? device.options[repairId] ?? 1 }, (_, i) => (
+                  <div key={i} className="flex items-start gap-3 px-4 py-3">
+                    <div className="flex-1 space-y-1.5">
+                      <span className="skeleton h-5 w-2/3" />
+                      <span className="skeleton h-3.5 w-1/3" />
+                      <span className="skeleton h-3.5 w-full" />
+                    </div>
+                    <span className="skeleton h-6 w-12" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           {failed && (
-            <p className="px-4 py-4 text-sm text-muted">{t("De prijzen konden niet worden geladen.", "The prices could not be loaded.")}</p>
+            <LoadError
+              text={t("De prijzen konden niet worden geladen.", "The prices could not be loaded.")}
+              onRetry={() => setFailed(false)}
+              contact={contact}
+            />
           )}
           {rows && (
             <ul className="divide-y divide-line">
@@ -1229,7 +1297,7 @@ function QualityPicker({
                     />
                     <span className="flex-1 text-sm text-ink-soft" lang="nl">
                       {heading && (
-                        <span className="mb-0.5 block text-[0.9375rem] font-semibold uppercase tracking-wide text-ink">
+                        <span className="mb-0.5 block text-base font-semibold uppercase tracking-wide text-ink">
                           {frameHeading(r, device) ? t(frameHeading(r, device)!.nl, frameHeading(r, device)!.en) : heading}
                         </span>
                       )}
@@ -1237,9 +1305,9 @@ function QualityPicker({
                         {r.popular && " "}
                         {r.popular && <span className={cn(badge, "bg-white text-accent ring-2 ring-inset ring-accent")}>{t("Meest gekozen", "Most chosen")}</span>}
                       </QualityText>
-                      {note && <span className="mt-0.5 block text-xs font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
+                      {note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>}
                     </span>
-                    <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
+                    <span className={r.amount !== null ? "shrink-0 text-base font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
                       {r.amount !== null ? <RaisedEuro price={price(r)} /> : price(r)}
                     </span>
                   </li>
@@ -1287,7 +1355,7 @@ const priceCache = new Map<string, Promise<PriceOption[]>>();
 function loadPrices(deviceId: string): Promise<PriceOption[]> {
   let p = priceCache.get(deviceId);
   if (!p) {
-    p = fetch(`/api/prijzen/${encodeURIComponent(deviceId)}`).then((r) => {
+    p = fetch(`/api/prijzen/${encodeURIComponent(deviceId)}`, { signal: AbortSignal.timeout(20_000) }).then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json() as Promise<PriceOption[]>;
     });
@@ -1323,6 +1391,7 @@ function FinderResult({
   const [chosen, setChosen] = useState<number | null>(null);
 
   useEffect(() => {
+    if (failed) return;
     let live = true;
     loadPrices(device.id)
       .then((all) => {
@@ -1337,7 +1406,7 @@ function FinderResult({
     return () => {
       live = false;
     };
-  }, [device.id, repair.id, initialOption]);
+  }, [failed, device.id, repair.id, initialOption]);
 
   const option = rows && chosen !== null ? rows[chosen] : undefined;
   const duration = repairDuration(device, option ?? { repairId: repair.id, label: "" });
@@ -1377,7 +1446,7 @@ function FinderResult({
   const whatsapp = whatsappLink(contact, message);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.8fr_1.2fr]">
       <div className="relative flex min-h-64 items-center justify-center tone-light photo-stage overflow-hidden rounded-[var(--radius-card)] px-8 pt-14 pb-8 ring-1 ring-line lg:self-start">
         <div className="relative h-52 w-full">
           <DevicePhoto
@@ -1392,7 +1461,7 @@ function FinderResult({
         </div>
         {/* White on the white photo panel, also in the dark theme, so the label stays readable (client report 2026-10-30). */}
         <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm text-ink ring-1 ring-line shadow-[var(--shadow-ring)]">
-          <ContentIcon name={repair.icon} className="size-4 text-accent" />
+          <ContentIcon name={repair.icon} className="size-4 text-accent-strong" />
           {repair.name}
         </span>
       </div>
@@ -1418,11 +1487,11 @@ function FinderResult({
                     onChange={() => setChosen(i)}
                     className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]"
                   />
-                  <span className="flex-1 text-[0.9375rem] text-ink-soft" lang="nl">
+                  <span className="flex-1 text-base text-ink-soft" lang="nl">
                     <QualityText row={r} device={device}>
                       {r.popular && " "}
                       {r.popular && (
-                        <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-white text-accent ring-2 ring-inset ring-accent px-2 py-0.5 align-middle text-xs font-semibold">
+                        <span className="my-0.5 mr-1 inline-flex translate-y-[-1px] items-center rounded-md bg-white text-accent ring-2 ring-inset ring-accent px-2 py-0.5 align-middle text-sm font-semibold">
                           {t("Meest gekozen", "Most chosen")}
                         </span>
                       )}
@@ -1432,7 +1501,7 @@ function FinderResult({
                       return note && <span className="mt-0.5 block text-sm font-medium text-accent-strong">{t(note.nl, note.en)}</span>;
                     })()}
                   </span>
-                  <span className={r.amount !== null ? "shrink-0 text-lg font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
+                  <span className={r.amount !== null ? "shrink-0 text-base font-bold text-ink tabular-nums" : "shrink-0 text-sm text-muted"}>
                     {priceLabel(r)}
                   </span>
                 </label>
@@ -1442,16 +1511,22 @@ function FinderResult({
         )}
         {!rows && !failed && (
           <div className="space-y-2" aria-hidden>
-            <div className="h-5 w-40 animate-pulse rounded bg-mist" />
-            <div className="h-16 animate-pulse rounded-2xl bg-mist" />
-            <div className="h-16 animate-pulse rounded-2xl bg-mist" />
+            <div className="skeleton h-5 w-40" />
+            <div className="skeleton h-16" />
+            <div className="skeleton h-16" />
           </div>
+        )}
+        {failed && (
+          <LoadError
+            text={t("De onderdeelkwaliteiten konden niet worden geladen.", "The part qualities could not be loaded.")}
+            onRetry={() => setFailed(false)}
+          />
         )}
 
         {/* Summary: what goes into the WhatsApp message. */}
         <div className={cn("rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line", rows && rows.length > 1 && "mt-5")}>
           <p className="text-sm font-medium text-muted">{t("Jouw aanvraag", "Your request")}</p>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[0.9375rem]">
+          <dl className="mt-3 grid gap-x-4 text-base sm:grid-cols-[auto_1fr] sm:gap-y-1.5 max-sm:[&_dd:not(:last-child)]:mb-2 max-sm:[&_dt]:text-sm">
             <dt className="text-muted">{t("Toestel", "Device")}</dt>
             <dd className="text-ink">{name}</dd>
             <dt className="text-muted">{t("Reparatie", "Repair")}</dt>
@@ -1468,7 +1543,7 @@ function FinderResult({
               <p className="text-4xl font-semibold tracking-tight text-ink tabular-nums">{priceLabel(option)}</p>
             ) : fromPrice !== undefined ? (
               <p className="text-4xl font-semibold tracking-tight text-ink tabular-nums">
-                {device.multi[repair.id] && <span className="mr-2 text-xl font-medium text-muted">{t("vanaf", "from")}</span>}
+                {device.multi[repair.id] && <span className="mr-2 text-title font-medium text-muted">{t("vanaf", "from")}</span>}
                 {formatEuro(fromPrice, locale)}
               </p>
             ) : (
@@ -1479,7 +1554,7 @@ function FinderResult({
               {duration && ` · ${t(duration.summaryNl ?? `klaar binnen ${duration.nl}`, duration.summaryEn ?? `ready within ${duration.en}`)}`}
             </p>
             {option?.amount === null || (!option && fromPrice === undefined) ? (
-              <p className="mt-3 flex gap-2 text-sm leading-relaxed text-muted">
+              <p className="mt-3 flex gap-2 text-base leading-relaxed text-muted">
                 <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
                 {t(
                   "Voor deze onderdeelkwaliteit geldt geen vaste prijs. De actuele prijs hoor je via WhatsApp, telefonisch of per e-mail.",
@@ -1515,21 +1590,25 @@ function FinderResult({
           <ChevronRight className="size-4" aria-hidden />
         </Link>
 
-        <p className="mt-5 flex gap-2 text-sm leading-relaxed text-ink-soft">
-          <Timer className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+        <p className="mt-5 flex gap-2 text-base leading-relaxed text-ink-soft">
+          <Timer className="mt-0.5 size-4 shrink-0 text-accent-strong" aria-hidden />
           {t(
             // Client's wording (mail 2026-12-11).
-            "Samen vinden we een moment dat bij jou past. Zodra je onze bevestiging binnen hebt, is je afspraak officieel ingepland. Tot snel!",
-            "Together we find a time that suits you. As soon as you have our confirmation, your appointment is officially booked. See you soon!",
+            "Samen vinden we een moment dat bij jou past. Zodra je onze bevestiging binnen hebt, is je afspraak officieel ingepland. Tot snel.",
+            "Together we find a time that suits you. As soon as you have our confirmation, your appointment is officially booked. See you soon.",
           )}
         </p>
 
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {whatsapp ? (
-            <Button asChild size="lg">
+            // Two lines on narrow phones: on one line it is wider than the panel, which cuts it off.
+            <Button asChild size="lg" className="max-sm:px-4 max-[26rem]:h-15 max-[26rem]:text-center max-[26rem]:leading-snug">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 <MessageCircle aria-hidden />
-                {t("Afspraak aanvragen via WhatsApp", "Request via WhatsApp")}
+                <span>
+                  {t("Afspraak aanvragen", "Request")} {locale === "nl" && <br className="min-[26rem]:hidden" />}
+                  via WhatsApp
+                </span>
               </a>
             </Button>
           ) : (

@@ -25,7 +25,7 @@ export async function Breadcrumbs({ items, className }: { items: Crumb[]; classN
                   </span>
                 ) : (
                   <>
-                    <Link href={item.href} className="transition-colors hover:text-ink">
+                    <Link href={item.href} className="tap-target transition-colors hover:text-ink">
                       {item.name}
                     </Link>
                     <ChevronRight className="size-3.5 text-line-strong" aria-hidden />

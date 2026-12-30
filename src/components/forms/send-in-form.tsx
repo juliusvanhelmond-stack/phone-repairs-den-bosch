@@ -188,7 +188,7 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
       )}
 
       <fieldset className="space-y-5">
-        <legend className="mb-4 text-lg font-semibold text-ink">{t("1. Jouw gegevens en retouradres", "1. Your details and return address")}</legend>
+        <legend className="mb-4 text-base font-semibold text-ink">{t("1. Jouw gegevens en retouradres", "1. Your details and return address")}</legend>
         {field("name", t("Voor- en achternaam", "First and last name"), { autoComplete: "name" }, true)}
         {field("company", t("Bedrijfsnaam (optioneel)", "Company name (optional)"), { autoComplete: "organization" })}
         <div className="grid gap-5 sm:grid-cols-[1fr_10rem]">
@@ -206,7 +206,7 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
       </fieldset>
 
       <fieldset className="space-y-5 border-t border-line pt-8">
-        <legend className="mb-4 text-lg font-semibold text-ink">{t("2. Jouw toestel", "2. Your device")}</legend>
+        <legend className="mb-4 text-base font-semibold text-ink">{t("2. Jouw toestel", "2. Your device")}</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           {field("brand", t("Merk", "Brand"), { placeholder: t("Bijvoorbeeld Apple", "For example Apple") }, true)}
           {field("model", t("Model / type", "Model / type"), { placeholder: t("Bijvoorbeeld iPhone 15", "For example iPhone 15") }, true)}
@@ -230,7 +230,7 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
             {WATER_DAMAGE.map((v) => (
               <label
                 key={v}
-                className="flex cursor-pointer items-center gap-2.5 rounded-2xl px-4 py-3 text-[0.9375rem] text-ink ring-1 ring-line transition-colors has-[:checked]:bg-accent-soft has-[:checked]:ring-accent has-[:focus-visible]:ring-2"
+                className="flex cursor-pointer items-center gap-2.5 rounded-2xl px-4 py-3 text-base text-ink ring-1 ring-line transition-colors has-[:checked]:bg-accent-soft has-[:checked]:ring-accent has-[:focus-visible]:ring-2"
               >
                 <input type="radio" value={v} {...register("waterDamage")} className="size-4 accent-[var(--color-accent)]" />
                 {english ? WATER_DAMAGE_EN[v] : v}
@@ -242,7 +242,7 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
       </fieldset>
 
       <fieldset className="border-t border-line pt-8">
-        <legend className="mb-4 text-lg font-semibold text-ink">{t("3. Klacht en gewenste reparatie", "3. Problem and desired repair")}</legend>
+        <legend className="mb-4 text-base font-semibold text-ink">{t("3. Klacht en gewenste reparatie", "3. Problem and desired repair")}</legend>
         <Field
           label={t("Omschrijf de klacht en wat je wilt laten repareren *", "Describe the problem and what you want repaired *")}
           id="si-complaint"
@@ -262,10 +262,10 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
       </fieldset>
 
       <fieldset className="border-t border-line pt-8">
-        <legend className="mb-4 text-lg font-semibold text-ink">{t("4. Klaar voor verzending", "4. Ready to ship")}</legend>
+        <legend className="mb-4 text-base font-semibold text-ink">{t("4. Klaar voor verzending", "4. Ready to ship")}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {CHECKLIST.map((item) => (
-            <label key={item} className="flex cursor-pointer items-start gap-3 rounded-2xl px-4 py-3 text-[0.9375rem] text-ink ring-1 ring-line has-[:checked]:bg-accent-soft has-[:checked]:ring-accent">
+            <label key={item} className="flex cursor-pointer items-start gap-3 rounded-2xl px-4 py-3 text-base text-ink ring-1 ring-line has-[:checked]:bg-accent-soft has-[:checked]:ring-accent">
               <input type="checkbox" value={item} {...register("checklist")} className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]" />
               {english ? CHECKLIST_EN[item] : item}
             </label>
@@ -274,8 +274,8 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
       </fieldset>
 
       <fieldset className="border-t border-line pt-8">
-        <legend className="mb-4 text-lg font-semibold text-ink">{t("5. Akkoord", "5. Agreement")}</legend>
-        <label className="flex cursor-pointer items-start gap-3 text-[0.9375rem] leading-relaxed text-ink">
+        <legend className="mb-4 text-base font-semibold text-ink">{t("5. Akkoord", "5. Agreement")}</legend>
+        <label className="flex cursor-pointer items-start gap-3 text-base leading-relaxed text-ink">
           <input
             type="checkbox"
             {...register("consent")}

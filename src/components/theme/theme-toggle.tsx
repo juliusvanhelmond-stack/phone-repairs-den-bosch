@@ -31,7 +31,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       className={cn(
-        "grid size-10 shrink-0 place-items-center rounded-full text-muted ring-1 ring-line transition-colors hover:bg-mist hover:text-ink",
+        "tap-target grid size-10 shrink-0 place-items-center rounded-full text-muted ring-1 ring-line transition-colors hover:bg-mist hover:text-ink",
         className,
       )}
     >

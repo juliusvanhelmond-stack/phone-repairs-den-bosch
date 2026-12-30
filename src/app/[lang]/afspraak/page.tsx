@@ -1,3 +1,4 @@
+import { tidy } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Mail, MessageCircle, Phone } from "lucide-react";
@@ -39,7 +40,6 @@ export default async function AppointmentPage() {
     <>
       <PageIntro
         crumbs={[{ name: t("Afspraak maken", "Appointment"), href: "/afspraak" }]}
-        eyebrow={t("Afspraak maken", "Make an appointment")}
         title={t("Plan je reparatie", "Plan your repair")}
         intro={t(
           "Een afspraak maak je het snelst via WhatsApp: stuur je toestel en wat er kapot is, dan plannen we samen een moment. Bellen kan natuurlijk ook.",
@@ -55,12 +55,12 @@ export default async function AppointmentPage() {
             <div className="rounded-[var(--radius-card)] bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-line sm:p-8">
               <h2 className="text-title font-semibold text-ink">{t("Liever een formulier?", "Prefer a form?")}</h2>
               <p className="mt-2 mb-8 text-muted">
-                {t(
+                {tidy(t(
                   "Vul je gegevens in. Daarna verstuur je de aanvraag zelf via WhatsApp of e-mail, alles staat er al in.",
                   "Fill in your details. Then you send the request yourself via WhatsApp or e-mail, with everything already filled in.",
-                )}
+                ))}
               </p>
-              <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-[var(--radius-card)] bg-mist" />}>
+              <Suspense fallback={<div className="skeleton h-[40rem]" />}>
                 <AppointmentForm
                   devices={formDevices}
                   repairs={repairs.map((r) => localizeRepair(r, locale)).map((r) => ({ id: r.id, name: r.name }))}
@@ -74,7 +74,7 @@ export default async function AppointmentPage() {
           <aside className="space-y-4">
             <div className="rounded-[var(--radius-card)] bg-surface p-7 ring-1 ring-line">
               <h2 className="font-semibold text-ink">{t("Goed om te weten", "Good to know")}</h2>
-              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+              <ul className="mt-4 space-y-3 text-base leading-relaxed text-muted">
                 <li>{t("De meeste reparaties zijn binnen 30 minuten klaar.", "Most repairs are done within 30 minutes.")}</li>
                 <li>{t("Je kunt meekijken terwijl je toestel wordt gerepareerd.", "You can watch while your device is repaired.")}</li>
                 <li>{t("Je gegevens blijven op je toestel staan.", "Your data stays on your device.")}</li>
@@ -84,17 +84,17 @@ export default async function AppointmentPage() {
             </div>
             {/* WhatsApp/Bel below "Goed om te weten" (client request 2026-11-03). */}
             <div className="rounded-[var(--radius-card)] bg-night p-7 text-white">
-              <h2 className="text-lg font-semibold tracking-tight">{t("Direct contact", "Get in touch directly")}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+              <h2 className="text-base font-semibold tracking-tight">{t("Direct contact", "Get in touch directly")}</h2>
+              <p className="mt-2 text-base leading-relaxed text-neutral-300">
                 {t("Het snelst via WhatsApp", "Fastest via WhatsApp")} ({copy?.hours ?? t("dagelijks", "daily")}),{" "}
                 {t("anders bellen of mailen.", "otherwise call or e-mail.")}
               </p>
               <ol className="mt-6 space-y-2">
                 {wa && (
                   <li>
-                    <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-accent px-4 py-3 font-medium transition-colors hover:bg-white hover:text-accent">
-                      <MessageCircle className="size-4" aria-hidden />
-                      WhatsApp {site.whatsapp?.display}
+                    <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition-colors hover:bg-accent">
+                      <MessageCircle className="size-4 text-accent-light" aria-hidden />
+                      {t("WhatsApp ons", "WhatsApp us")}
                     </a>
                   </li>
                 )}

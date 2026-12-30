@@ -5,7 +5,7 @@ import { devicePath, getBrand } from "@/lib/catalog";
 import type { DeviceModel } from "@/types/content";
 import type { Locale } from "@/lib/i18n";
 import { priceLines } from "@/lib/price-lines";
-import { cn } from "@/lib/utils";
+import { cn, tidy } from "@/lib/utils";
 
 /** Only what the photo needs crosses to the browser: long model lists stay light. */
 const photoOf = ({ brandId, name, art, photo }: DeviceModel) => ({ brandId, name, art, photo });
@@ -27,17 +27,16 @@ export function DeviceCard({ device, compact, className }: { device: DeviceModel
           device={photoOf(device)}
           decorative
           sizes={compact ? "(min-width: 1280px) 12rem, (min-width: 768px) 22vw, 45vw" : "(min-width: 1024px) 18rem, (min-width: 768px) 30vw, 45vw"}
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           artClassName={cn(
-            "h-full w-auto transition-transform duration-500 ease-out group-hover:scale-[1.04]",
+            "h-full w-auto",
             compact ? (wide ? "max-w-40" : medium ? "max-w-24" : "max-w-16") : wide ? "max-w-56" : medium ? "max-w-32" : "max-w-[5.5rem]",
           )}
         />
       </div>
       <div className={cn("flex flex-1 items-center justify-between gap-3", compact ? "px-3.5 py-3" : "p-5")}>
         <span>
-          <span className="block text-xs text-muted">{getBrand(device.brandId)?.name}</span>
-          <span className={cn("block font-medium tracking-tight text-ink", compact && "text-[0.9375rem] leading-snug")}>{device.name}</span>
+          <span className="block text-sm text-muted">{getBrand(device.brandId)?.name}</span>
+          <span className={cn("block font-medium tracking-tight text-ink", compact && "text-base leading-snug")}>{tidy(device.name)}</span>
         </span>
         <span className={cn("grid shrink-0 place-items-center rounded-full bg-mist text-ink transition-colors group-hover:bg-accent group-hover:text-white", compact ? "size-7 max-sm:hidden" : "size-9")}>
           <ArrowRight className="size-4" aria-hidden />
@@ -66,18 +65,23 @@ export function DeviceTile({ device, locale, className }: { device: DeviceModel;
           device={photoOf(device)}
           decorative
           sizes="(min-width: 1024px) 8rem, (min-width: 640px) 16vw, 30vw"
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.05]"
           artClassName={cn("h-full w-auto py-1.5", wide ? "max-w-24" : medium ? "max-w-14" : "max-w-10")}
         />
       </span>
-      <span className="text-[0.8125rem] leading-snug font-medium text-ink group-hover:text-accent-strong sm:text-sm">{device.name}</span>
+      <span className="text-sm leading-snug font-medium text-ink group-hover:text-accent-strong">{tidy(device.name)}</span>
       {prices.length > 0 && (
-        <span className="mt-auto text-xs leading-snug text-muted tabular-nums">
-          {prices.map((l) => (
-            <span key={l.short} className="block">
-              {l.short} <span className="whitespace-nowrap">{l.price}</span>
-            </span>
-          ))}
+        <span className="mt-auto text-sm leading-snug text-muted tabular-nums">
+          {prices.map((l) => {
+            // "vanaf € 129": the amount on its own line, larger than the rest.
+            const [, from, amount] = /^(.*?)(€.*)$/.exec(l.price) ?? [null, l.price, ""];
+            return (
+              <span key={l.short} className="block">
+                {/* Soft hyphen: "Buitenscherm" is wider than a tile on a tablet on its side. */}
+                {l.short.replace("scherm", "\u00adscherm")} {from}
+                <span className="block text-base font-bold whitespace-nowrap text-ink">{amount}</span>
+              </span>
+            );
+          })}
         </span>
       )}
     </Link>

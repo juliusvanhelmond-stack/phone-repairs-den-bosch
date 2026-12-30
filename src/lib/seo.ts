@@ -28,11 +28,12 @@ export const TITLE_SUFFIX = " | Phone Repairs";
 /**
  * Page title (SEO audit HV Media, 2026-10-13: shorter, "Den Bosch" at most once).
  * No suffix when the title already names the shop (titles copied from the current site)
- * or when it would push the title past 60 characters.
+ * or when it would push the title past 60 characters. A title that stays below 40 characters gets the place as well.
  */
 export function titleFor(title: string): Metadata["title"] {
   const clean = title.replace(/\s*[·|–-]\s*Phone Repairs Den Bosch$/, "").trim();
   if (/phone repairs/i.test(clean) || (clean + TITLE_SUFFIX).length > 60) return { absolute: clean };
+  if ((clean + TITLE_SUFFIX).length < 40 && !/den bosch/i.test(clean)) return { absolute: `${clean}${TITLE_SUFFIX} Den Bosch` };
   return clean;
 }
 

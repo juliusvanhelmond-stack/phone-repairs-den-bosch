@@ -14,7 +14,7 @@ import { FinalCta } from "@/components/home/final-cta";
 import { Location } from "@/components/home/location";
 import { Trust } from "@/components/home/trust";
 import { PageIntro } from "@/components/layout/page-intro";
-import { Reveal } from "@/components/motion/reveal";
+import { IconTile } from "@/components/ui/icon-tile";
 import { ContactActions } from "@/components/contact/contact-actions";
 import { WhatsAppCard } from "@/components/contact/whatsapp-card";
 import { checkmarks } from "@/components/ui/linked-text";
@@ -26,7 +26,7 @@ import { getI18n } from "@/lib/i18n-server";
 import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
 import { brandPriceSentence } from "@/lib/price-lines";
 import { site } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, tidy } from "@/lib/utils";
 import type { DeviceModel, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
@@ -57,6 +57,16 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
   "reparatie-opsturen": reparatieOpsturenIcon,
   // Sent by Martijn, e-mail 2026-12-06.
   "zakelijke-reparatie": zakelijkeReparatieIcon,
+};
+
+/**
+ * Desktop layout of the section cards on the two pages with blocks of very different heights, so no card is half empty:
+ * water damage has the short third text below the first, beside the prices. Other pages: two per row.
+ */
+// shortcut: by position; a section added or moved in the CMS falls back to half width until it is set here.
+const LAYOUT: Record<string, string[]> = {
+  "waterschade-reparatie-phone-repairs": ["", "md:row-span-2", "", "md:col-span-2"],
+  "moederbord-reparatie-den-bosch": ["md:col-span-2", "md:col-span-2", "md:col-span-2", "md:col-span-2"],
 };
 
 /** Pages about devices or jobs that take longer than 30 minutes. */
@@ -117,11 +127,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         title={page.title}
         intro={page.intro}
         aside={
-          PAGE_ICONS[page.id] && (
-            <div className="tone-light mx-auto grid size-40 place-items-center rounded-[var(--radius-panel)] bg-white p-4 shadow-[var(--shadow-lift)] sm:size-48 lg:size-56">
-              <Image src={PAGE_ICONS[page.id]} alt="" sizes="(min-width: 1024px) 14rem, 12rem" className="h-full w-full object-contain" />
-            </div>
-          )
+          PAGE_ICONS[page.id] && <IconTile src={PAGE_ICONS[page.id]} />
         }
       >
         <ContactActions message={message} />
@@ -150,7 +156,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
         <section id="modellen" className="pt-10 lg:pt-14">
           <div className="container-page">
             <h2 className="text-title font-semibold text-ink">{t("Kies je Nintendo Switch", "Choose your Nintendo Switch")}</h2>
-            <p className="mt-3 max-w-2xl text-muted">
+            <p className="mt-3 max-w-read text-muted">
               {brandPriceSentence(devicesForBrand("nintendo"), "Nintendo Switch", locale)} {t("Een reparatie duurt meestal 2 uur.", "A repair usually takes 2 hours.")}
             </p>
             <ModelTiles devices={devicesForBrand("nintendo")} />
@@ -160,19 +166,11 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
 
       {page.sections.length > 0 && (
         <section className="py-10 lg:py-14">
-          <div className="container-page grid gap-3 md:grid-cols-2">
+          <div className={cn("container-page grid gap-3 md:grid-cols-2", LAYOUT[page.id]?.includes("md:row-span-2") && "md:grid-cols-[1.35fr_1fr] lg:grid-cols-[1.12fr_0.88fr]")}>
             {page.sections.map((s, i) => (
-              <Reveal
-                key={s.heading}
-                delay={i * 0.04}
-                className={cn(
-                  (page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2",
-                  // In the first screen: shown at once instead of fading in while the visitor already reads.
-                  i < 2 && "[animation:none]",
-                )}
-              >
+              <div key={s.heading} className={cn(LAYOUT[page.id]?.[i], (page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2")}>
                 <SectionCard section={s} t={t} />
-              </Reveal>
+              </div>
             ))}
           </div>
         </section>
@@ -211,7 +209,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
       {focus && (
         <section className="bg-mist py-10 lg:py-14">
           <div className="container-page">
-            <SectionHeading eyebrow={t("Kies je toestel", "Choose your device")} title={focus.title} />
+            <SectionHeading title={focus.title} />
             <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
               {focus.devices.map((d) => (
                 <li key={d.id}>
@@ -306,10 +304,10 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
   return (
     // The id is the jump target of the screen block on the iPhone pages.
     <div id={comparison ? "schermen-vergelijken" : undefined} className={`h-full rounded-[var(--radius-card)] bg-surface ring-1 ring-line lg:p-9 ${comparison ? "scroll-mt-24 p-5 sm:p-7" : "p-7"}`}>
-      <h2 className={`text-title font-semibold text-ink ${center ? "text-center" : ""}`}>{section.heading}</h2>
+      <h2 className={`text-title font-semibold text-ink ${center ? "text-center" : ""}`}>{tidy(section.heading)}</h2>
       {section.intro.map((p, i) => (
         <Fragment key={p}>
-          <p className={`mt-4 leading-relaxed text-muted ${center ? "text-center" : ""}`}>{linkTerms(p)}</p>
+          <p className={`mt-4 max-w-read leading-relaxed text-muted ${center ? "mx-auto text-center" : ""}`}>{linkTerms(p)}</p>
           {/* The image can sit between the paragraphs (CMS "Plek: na alinea nummer", client request 2026-12-06). */}
           {after === i + 1 && image}
         </Fragment>
@@ -353,7 +351,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
         <CleaningPrices
           prices={section.prices}
           locale={t("nl", "en") as "nl" | "en"}
-          turnaround={t("Reparatie 3-5 werkdagen", "Repair 3-5 working days")}
+          turnaround={t("Onderzoek 2-3 werkdagen", "Diagnosis 2-3 working days")}
           footnote={t("Doorlooptijd voor de meeste moederbordreparaties: 3-5 werkdagen. Weekenden en feestdagen niet meegeteld.", "Most motherboard repairs take 3-5 working days. Weekends and public holidays not included.")}
         />
       ) : /chemische reiniging|chemical cleaning/i.test(section.heading) && section.prices?.length > 0 ? (
@@ -383,7 +381,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
           outcomes.includes(p) ? (
             p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
           ) : (
-            <p key={p} className="mt-4 leading-relaxed text-muted">
+            <p key={p} className="mt-4 max-w-read leading-relaxed text-muted">
               {linkTerms(p)}
             </p>
           ),

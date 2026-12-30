@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn, tidy } from "@/lib/utils";
 
 export function SectionHeading({
   eyebrow,
@@ -27,16 +27,17 @@ export function SectionHeading({
           tone === "dark" ? "text-white" : "text-ink",
         )}
       >
-        {title}
+        {tidy(title)}
       </Heading>
       {intro && (
         <p
           className={cn(
-            "mt-5 text-lg leading-relaxed text-pretty whitespace-pre-line",
+            "mt-5 max-w-read text-base leading-relaxed text-pretty whitespace-pre-line",
+            align === "center" && "mx-auto",
             tone === "dark" ? "text-neutral-300" : "text-muted",
           )}
         >
-          {intro}
+          {tidy(intro)}
         </p>
       )}
     </div>

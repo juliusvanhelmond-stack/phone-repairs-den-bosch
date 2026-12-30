@@ -103,10 +103,6 @@ export default config({
         icon3: fields.select({ label: "Icoontje bij punt 3", options: HERO_ICONS, defaultValue: "schild" }),
         point4: fields.text({ label: "Punt 4" }),
         icon4: fields.select({ label: "Icoontje bij punt 4", options: HERO_ICONS, defaultValue: "vinkje" }),
-        card1Title: fields.text({ label: "Kaartje 1 op de foto: kopje", description: "Het kaartje met het klokje." }),
-        card1Text: fields.text({ label: "Kaartje 1: regel eronder" }),
-        card2Title: fields.text({ label: "Kaartje 2 op de foto: kopje", description: "Het kaartje met het oog." }),
-        card2Text: fields.text({ label: "Kaartje 2: regel eronder" }),
         en: fields.object(
           {
             heading: fields.text({ label: "Grote kop" }),
@@ -115,10 +111,6 @@ export default config({
             point2: fields.text({ label: "Punt 2" }),
             point3: fields.text({ label: "Punt 3" }),
             point4: fields.text({ label: "Punt 4" }),
-            card1Title: fields.text({ label: "Kaartje 1: kopje" }),
-            card1Text: fields.text({ label: "Kaartje 1: regel" }),
-            card2Title: fields.text({ label: "Kaartje 2: kopje" }),
-            card2Text: fields.text({ label: "Kaartje 2: regel" }),
           },
           { label: "Engelse versie (optioneel)", description: "Voor de Engelse homepage. Een leeg veld toont de Nederlandse tekst." },
         ),
@@ -136,7 +128,7 @@ export default config({
         storyTitle: fields.text({ label: "Kop van het verhaal", validation: { isRequired: true } }),
         story: fields.text({
           label: "Verhaal",
-          description: "Zet een lege regel tussen twee alinea's.",
+          description: "Zet een lege regel tussen twee alinea's. Een regel in HOOFDLETTERS wordt een tussenkop.",
           multiline: true,
           validation: { isRequired: true },
         }),

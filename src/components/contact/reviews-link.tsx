@@ -92,7 +92,7 @@ export async function GoogleReviews({ className }: { className?: string }) {
         <p className="flex items-center gap-2.5 font-semibold">
           <GoogleMark className="size-7" />
           Google
-          {score && <span className="text-xl font-extrabold tabular-nums">{score}</span>}
+          {score && <span className="text-title font-extrabold tabular-nums">{score}</span>}
           {count && <span className="text-sm font-normal text-muted">{count} reviews</span>}
         </p>
         <a href={reviews.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-accent-strong hover:text-accent">
@@ -101,11 +101,12 @@ export async function GoogleReviews({ className }: { className?: string }) {
         </a>
       </div>
       {/* The widget's own styles cannot be set from here, so in the dark theme its colours are inverted (hue turned back)
-          and photos and logos are inverted again (client request 2026-10-29). */}
+          and photos and logos are inverted again (client request 2026-10-29). Its own score line is hidden: the same score
+          stands above it. The box keeps about the widget's height, so the page does not jump when the reviews arrive. */}
       <div className="mt-4">
         <TrustindexWidget
           widgetId={reviews.carouselId}
-          className="min-h-40 dark:[filter:invert(1)_hue-rotate(180deg)] dark:[&_img]:[filter:invert(1)_hue-rotate(180deg)] dark:[&_.ti-widget-header]:!bg-transparent"
+          className="min-h-[46rem] motion-safe:not-has-[.ti-widget]:animate-pulse not-has-[.ti-widget]:rounded-2xl not-has-[.ti-widget]:bg-black/10 [&_.ti-widget-header]:!hidden dark:[filter:invert(1)_hue-rotate(180deg)] dark:[&_img]:[filter:invert(1)_hue-rotate(180deg)]"
         />
       </div>
     </div>

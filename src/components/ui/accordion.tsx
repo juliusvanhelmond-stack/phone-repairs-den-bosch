@@ -20,7 +20,7 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 items-center justify-between gap-6 py-6 text-left text-[1.0625rem] font-medium tracking-tight text-ink transition-colors hover:text-accent",
+          "group flex flex-1 items-center justify-between gap-6 py-6 text-left text-base font-medium tracking-tight text-ink transition-colors hover:text-accent",
           className,
         )}
         {...props}
@@ -47,7 +47,7 @@ export function AccordionContent({
       {...props}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className={cn("max-w-2xl pb-6 text-[0.975rem] leading-relaxed text-muted", className)}>{children}</div>
+        <div className={cn("max-w-read pb-6 text-base leading-relaxed text-muted", className)}>{children}</div>
       </div>
     </AccordionPrimitive.Content>
   );

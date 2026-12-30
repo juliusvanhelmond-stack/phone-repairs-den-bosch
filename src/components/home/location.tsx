@@ -1,12 +1,10 @@
 import { Link } from "@/components/i18n/link";
 import { ArrowUpRight, CalendarCheck, Car, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getI18n } from "@/lib/i18n-server";
 import { MapEmbed } from "@/components/contact/map-embed";
 import { OpeningHoursList } from "@/components/contact/opening-hours";
 import { fullAddress, mapsUrl, site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
-import { Aura } from "@/components/ui/aura";
 import { ReviewsLink } from "@/components/contact/reviews-link";
 import { Skyline } from "@/components/ui/skyline";
 
@@ -34,7 +32,7 @@ export async function ContactDetails({ className }: { className?: string }) {
         </span>
         <span className="min-w-0">
           <span className="block text-base font-semibold text-ink">{t("Openingstijden (op afspraak)", "Opening hours (by appointment)")}</span>
-          <OpeningHoursList className="mt-1.5 text-[0.9375rem]" />
+          <OpeningHoursList className="mt-1.5 text-base" />
         </span>
       </li>
       {rows.map((r) => (
@@ -51,7 +49,7 @@ export async function ContactDetails({ className }: { className?: string }) {
                 className="group inline-flex items-center gap-1 font-medium break-words text-ink hover:text-accent"
               >
                 {r.value}
-                <ArrowUpRight className="size-4 text-muted group-hover:text-accent" aria-hidden />
+                <ArrowUpRight className="size-4 text-muted group-hover:text-accent-strong" aria-hidden />
               </a>
             ) : (
               <span className="block font-medium text-ink">{r.value}</span>
@@ -66,30 +64,25 @@ export async function ContactDetails({ className }: { className?: string }) {
 export async function Location() {
   const { t } = await getI18n();
   return (
-    <section className="relative isolate overflow-hidden py-10 lg:py-14">
-      <Aura variant="soft" />
+    <section className="overflow-hidden py-10 lg:py-14">
       <div className="container-page">
-        <Reveal>
-          <SectionHeading eyebrow={t("Locatie & contact", "Location & contact")} title={t("Kom bij ons langs op afspraak in Den Bosch", "Visit us by appointment in Den Bosch")} />
-        </Reveal>
+        <SectionHeading title={t("Kom bij ons langs op afspraak in Den Bosch", "Visit us by appointment in Den Bosch")} />
         <Skyline className="mt-10 text-accent-strong/45 lg:mt-12" title={t("Skyline van Den Bosch", "Den Bosch skyline")} />
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
-          <Reveal className="h-full">
-            <MapEmbed />
-          </Reveal>
-          <Reveal delay={0.05}>
+          <MapEmbed />
+          <div>
             <div className="rounded-[var(--radius-card)] bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-line sm:p-8">
               <ContactDetails />
               <Link
                 href="/contact"
-                className="mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent-strong hover:text-accent"
+                className="mt-4 inline-flex items-center gap-1.5 text-base font-medium text-accent-strong hover:text-accent"
               >
                 {t("Alle contactmogelijkheden", "All ways to get in touch")}
                 <ArrowUpRight className="size-4" aria-hidden />
               </Link>
-              <ReviewsLink className="mt-3 flex w-fit text-[0.9375rem]" />
+              <ReviewsLink className="mt-3 flex w-fit text-base" />
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

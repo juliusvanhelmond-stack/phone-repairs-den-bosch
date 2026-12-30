@@ -1,4 +1,5 @@
 import { Clock, Gamepad2, Laptop, Smartphone, Tablet, TabletSmartphone } from "lucide-react";
+import { tidy } from "@/lib/utils";
 
 const isMac = (l: string) => /macbook/i.test(l);
 const icon = (l: string) => (isMac(l) ? Laptop : /foldable/i.test(l) ? TabletSmartphone : /tablet/i.test(l) ? Tablet : /switch/i.test(l) ? Gamepad2 : Smartphone);
@@ -20,12 +21,12 @@ export function CleaningPrices({
   // MacBook always last (client request, 2026-12-27).
   const rows = [...prices].sort((a, b) => Number(isMac(a.label)) - Number(isMac(b.label)));
   return (
-    <div className="mt-5 text-base">
-      <ul className="space-y-2.5">
+    <div className="@container mt-5 text-base">
+      <ul className="grid border-t border-line @3xl:grid-cols-2 @3xl:gap-x-12">
         {rows.map((r) => {
           const Icon = icon(r.label);
           return (
-            <li key={r.label} className="flex items-center gap-3 rounded-2xl bg-mist p-4 ring-1 ring-line">
+            <li key={r.label} className="flex items-center gap-3 border-b border-line py-3.5">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong">
                 <Icon className="size-5" aria-hidden />
               </span>
@@ -34,16 +35,16 @@ export function CleaningPrices({
                 <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
                   <Clock className="size-3.5 shrink-0" aria-hidden />
                   {/* shortcut: turnaround lives here and in lib/repair-duration.ts, change both. */}
-                  {turnaround ?? (isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days"))}
+                  {tidy(turnaround ?? (isMac(r.label) ? t("2 tot 4 werkdagen", "2 to 4 working days") : t("1-2 werkdagen", "1-2 working days")))}
                 </span>
               </span>
-              <span className="shrink-0 text-2xl font-semibold text-ink tabular-nums">{r.price}</span>
+              <span className="shrink-0 text-title font-bold text-ink tabular-nums">{r.price}</span>
             </li>
           );
         })}
       </ul>
-      <p className="mt-3 text-sm text-muted">
-        {footnote ?? t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays.")}
+      <p className="mt-3 max-w-read text-sm text-muted">
+        {tidy(footnote ?? t("Doorlooptijd is een gemiddelde, uitgezonderd zon- en feestdagen.", "Turnaround times are averages, excluding Sundays and public holidays."))}
       </p>
     </div>
   );

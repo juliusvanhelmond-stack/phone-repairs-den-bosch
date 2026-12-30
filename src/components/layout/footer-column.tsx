@@ -20,10 +20,10 @@ export function FooterColumn({ title, links }: { title: string; links: { label: 
         {title}
         <Plus className={cn("size-5 transition-transform motion-reduce:transition-none", open && "rotate-45")} aria-hidden />
       </button>
-      <ul className={cn("text-[0.9375rem] max-sm:pb-3 sm:space-y-2.5", !open && "max-sm:hidden noscript:block!")}>
+      <ul className={cn("text-base max-sm:pb-3 lg:space-y-2.5", !open && "max-sm:hidden noscript:block!")}>
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="transition-colors hover:text-accent-light max-sm:flex max-sm:min-h-11 max-sm:items-center">
+            <Link href={l.href} className="transition-colors hover:text-accent-light max-lg:flex max-lg:min-h-11 max-lg:items-center">
               {l.label}
             </Link>
           </li>

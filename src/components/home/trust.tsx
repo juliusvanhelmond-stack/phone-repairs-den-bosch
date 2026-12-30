@@ -1,6 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
 import { ContentIcon } from "@/components/repairs/icon";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { claims, localizeClaim } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n-server";
 import { GoogleReviews } from "@/components/contact/reviews-link";
@@ -10,30 +8,29 @@ import { KiyohReviews } from "@/components/contact/kiyoh-reviews";
 export async function Trust({ quick = true }: { quick?: boolean }) {
   const { locale, t } = await getI18n();
   return (
-    <section className="relative isolate overflow-hidden bg-night py-10 text-white lg:py-14">
-            <div className="absolute -top-40 left-1/2 -z-10 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-accent/25 blur-[120px]" aria-hidden />
+    <section className="overflow-clip bg-night py-10 text-white lg:py-14">
       <div className="container-page">
-        {/* On phones the benefits sit in the hero (client request 2026-12-07); only the reviews show here. */}
-        <Reveal className="max-md:hidden">
-          <SectionHeading
-            tone="dark"
-            eyebrow={t("Waarom Phone Repairs", "Why Phone Repairs")}
-            title={t("Je kijkt gewoon mee hoe ik je toestel repareer", "You can simply watch me repair your device")}
-            intro={t("Persoonlijke service, technisch vakmanschap en een transparante werkwijze, die je zelden nog ziet.", "Personal service, technical craftsmanship and a transparent way of working that you rarely see anymore.")}
-          />
-        </Reveal>
-        <ul className="mt-14 grid gap-3 max-md:hidden sm:grid-cols-2 lg:grid-cols-3">
-          {claims.filter((c) => quick || c.id !== "dertig-minuten").map((claim) => localizeClaim(claim, locale)).map((c, i) => (
-            <li key={c.id} className="smoky-island-dark rounded-[var(--radius-card)] p-7 lg:p-8">
-              <Reveal delay={i * 0.04}>
-                <ContentIcon name={c.icon} className="size-6 text-accent-light" />
-                <h3 className="mt-8 text-lg font-semibold tracking-tight">{c.title}</h3>
-                <p className="mt-2 leading-relaxed text-neutral-400">{c.body}</p>
-              </Reveal>
+        {/* The sentence lights up while reading (Martijn, 2026-12-30, proposal 3). See .light-up in globals.css. */}
+        <div className="light-up max-w-5xl py-8 text-headline font-semibold text-balance max-md:pb-14 lg:py-16">
+          <p className="eyebrow mb-4 tracking-normal text-white">{t("Waarom Phone Repairs", "Why Phone Repairs")}</p>
+          <h2>
+            <span>{t("Je kijkt gewoon mee hoe ik je toestel repareer", "You can simply watch me repair your device")}</span>
+          </h2>
+          <p className="mt-3">
+            <span>{t("Persoonlijke service, technisch vakmanschap en een transparante werkwijze, die je zelden nog ziet.", "Personal service, technical craftsmanship and a transparent way of working that you rarely see anymore.")}</span>
+          </p>
+        </div>
+        {/* On phones the benefits sit in the hero (client request 2026-12-07); there only the reviews follow. */}
+        <ul className="mt-6 grid gap-x-14 border-t border-white/15 max-md:hidden md:grid-cols-2">
+          {claims.filter((c) => quick || c.id !== "dertig-minuten").map((claim) => localizeClaim(claim, locale)).map((c) => (
+            <li key={c.id} className="grid grid-cols-[1.5rem_1fr] content-start gap-x-5 border-b border-white/15 py-5">
+              <ContentIcon name={c.icon} className="mt-0.5 size-6 text-accent-light" />
+              <h3 className="text-base font-semibold tracking-tight">{c.title}</h3>
+              <p className="col-start-2 mt-1 leading-relaxed text-neutral-300">{c.body}</p>
             </li>
           ))}
         </ul>
-        <GoogleReviews className="mt-3 max-md:mt-0" />
+        <GoogleReviews className="mt-14 max-md:mt-0" />
         <KiyohReviews className="mt-3" />
         {/* The "Wat klanten zeggen" banner was dropped from the homepage (client request 2026-12-08). */}
       </div>

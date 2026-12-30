@@ -23,7 +23,7 @@ export async function appleLineMetadata(categoryId: Line): Promise<Metadata> {
   const from = brandFromPrice(devicesForBrand("apple", categoryId), categoryId === "laptop" ? "batterij-vervangen" : "scherm-vervangen");
   const price = from && (categoryId === "laptop" ? t(`Batterij vanaf ${euro(from, locale)}`, `Battery from ${euro(from, locale)}`) : t(`Scherm vanaf ${euro(from, locale)}`, `Screen from ${euro(from, locale)}`));
   return pageMetadata({
-    title: t(`${name} reparatie Den Bosch`, `${name} repair Den Bosch`),
+    title: t(`${name} reparatie Den Bosch`, `${name} repair in Den Bosch`),
     description: t(
       `${name} laten repareren in Den Bosch? Bekijk de prijs per model, inclusief montage en btw.${price ? ` ${price}.` : ""} Op afspraak, ${categoryId === "smartphone" ? "meestal binnen 30 minuten klaar" : "meestal in 2 uur klaar"}.`,
       `Have your ${name} repaired in Den Bosch. See the price per model, including fitting and VAT.${price ? ` ${price}.` : ""} By appointment, ${categoryId === "smartphone" ? "usually done within 30 minutes" : "usually done in 2 hours"}.`,
@@ -56,7 +56,6 @@ export async function AppleLinePage({ categoryId }: { categoryId: Line }) {
           { name: t("Reparaties", "Repairs"), href: "/reparaties" },
           { name: t(`${name} reparatie`, `${name} repair`), href: path },
         ]}
-        eyebrow={t("Kies je model", "Choose your model")}
         title={title}
         intro={
           <>

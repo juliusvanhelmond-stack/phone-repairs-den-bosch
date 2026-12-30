@@ -5,9 +5,9 @@ import microscope from "@/assets/photos/martijn-microscope.jpg";
 
 function Tiles({ items }: { items: { Icon: LucideIcon; title: string; text: string }[] }) {
   return (
-    <ul className="grid gap-3 @xl:grid-cols-3">
+    <ul className="grid gap-x-8 @xl:grid-cols-3">
       {items.map(({ Icon, title, text }) => (
-        <li key={title} className="rounded-2xl bg-mist p-5 ring-1 ring-line">
+        <li key={title} className="border-t border-line py-5">
           <span className="grid size-11 place-items-center rounded-full bg-accent-soft text-accent-strong">
             <Icon className="size-5" aria-hidden />
           </span>
@@ -64,9 +64,9 @@ export function motherboardBlock(heading: string, body: string[], locale: "nl" |
         <div className="overflow-hidden rounded-2xl ring-1 ring-line">
           <div className="flex items-center gap-4 bg-night p-5 text-white">
             <Database className="size-8 shrink-0 text-accent-light" aria-hidden />
-            <p className="text-lg font-semibold">{t("Behoud van data is nooit gegarandeerd", "Data retention is never guaranteed")}</p>
+            <p className="text-base font-semibold">{t("Behoud van data is nooit gegarandeerd", "Data retention is never guaranteed")}</p>
           </div>
-          <div className="space-y-3 bg-mist p-5 text-base leading-relaxed text-muted">
+          <div className="grid gap-x-12 gap-y-3 bg-mist p-5 text-base leading-relaxed text-muted @3xl:grid-cols-2">
             <p>{body[3]}</p>
             <p>{body[4]}</p>
           </div>
@@ -77,9 +77,11 @@ export function motherboardBlock(heading: string, body: string[], locale: "nl" |
 
   if (/ondeskundige|unprofessional/i.test(heading) && body.length === 3) {
     return (
-      <div key="prior" className="mt-4 space-y-4">
-        <p className="leading-relaxed text-muted">{body[0]}</p>
-        <p className="leading-relaxed text-muted">{body[1]}</p>
+      <div key="prior" className="mt-4 grid items-start gap-x-12 gap-y-4 lg:grid-cols-2">
+        <div className="space-y-4 leading-relaxed text-muted">
+          <p>{body[0]}</p>
+          <p>{body[1]}</p>
+        </div>
         <p className="rounded-2xl bg-warning-soft p-5 text-base leading-relaxed text-warning ring-1 ring-amber-200">{body[2]}</p>
       </div>
     );

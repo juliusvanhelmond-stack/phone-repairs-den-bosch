@@ -23,6 +23,8 @@ export function TrustindexWidget({ widgetId, className }: { widgetId: string; cl
       setFailed(error);
     };
     const load = () => {
+      // Keeps Trustindex from adding its own review markup: the shop shows one rating to Google, Kiyoh's (2026-12-29).
+      Object.assign(window, { tiSnippet: true });
       const script = document.createElement("script");
       script.src = "https://cdn.trustindex.io/loader.js?" + widgetId;
       script.async = true;

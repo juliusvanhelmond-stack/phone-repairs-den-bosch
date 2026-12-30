@@ -52,9 +52,9 @@ export async function Clients() {
           <Image
             src={c.src}
             alt={hidden ? "" : c.name}
-            width={c.width}
-            height={c.height}
-            sizes="192px"
+            // Fixed size, no `sizes`: two candidates per logo instead of fourteen (saves 150 KB of HTML).
+            width={192}
+            height={Math.round((192 * c.height) / c.width)}
             loading="lazy"
             fetchPriority="low"
             decoding="async"
@@ -94,11 +94,11 @@ export async function Clients() {
     >
       {/* Twice per copy so one copy is wider than a large screen. */}
       {[...bandBrands, ...bandBrands].map((b, i) => (
-        <li key={`${b.key}-${i}`} className="shrink-0">
+        <li key={`${b.key}-${i}`} className="shrink-0" aria-hidden={i >= bandBrands.length || undefined}>
           <Link
             href={b.href}
-            tabIndex={hidden ? -1 : undefined}
-            className="flex h-20 items-center gap-2.5 px-8 text-xl font-semibold tracking-tight text-white"
+            tabIndex={hidden || i >= bandBrands.length ? -1 : undefined}
+            className="flex h-20 items-center gap-2.5 px-8 text-title font-semibold tracking-tight text-white"
           >
             {b.id in BRAND_IMAGES ? (
               <Image
@@ -106,7 +106,6 @@ export async function Clients() {
                 alt={b.name}
                 width={BRAND_IMAGES[b.id]}
                 height={b.id === "google" ? 32 : 28}
-                sizes={`${BRAND_IMAGES[b.id]}px`}
                 loading="lazy"
                 className={`${b.id === "google" ? "h-8" : "h-7"} w-auto max-w-40 object-contain brightness-0 invert`}
                 draggable={false}
@@ -118,7 +117,7 @@ export async function Clients() {
                   className={
                     BRAND_MARKS[b.id]
                       ? ""
-                      : "text-2xl font-bold tracking-wide uppercase"
+                      : "text-title font-bold tracking-wide uppercase"
                   }
                 >
                   {b.name}
@@ -132,19 +131,19 @@ export async function Clients() {
   );
   return (
     <>
-      <MarqueeSpeed />
       <section className="py-10 lg:py-14" aria-labelledby="klanten-titel">
-        <div className="container-page">
+        <div className="container-page flex items-center justify-center gap-2">
           <h2
             id="klanten-titel"
             className="text-center text-sm font-semibold tracking-wide text-muted uppercase"
           >
             {t("Wij repareren o.a. voor:", "Among others, we repair for:")}
           </h2>
+          <MarqueeSpeed />
         </div>
         {/* With reduced motion (e.g. an iPad with "Reduce motion" on) the row stays still and can be swiped sideways. */}
         <div
-          className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+          className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:scroll-px-12 motion-reduce:overflow-x-auto"
           tabIndex={0}
           role="region"
           aria-labelledby="klanten-titel"
@@ -161,7 +160,7 @@ export async function Clients() {
         aria-label={t("Merken die we repareren", "Brands we repair")}
       >
         <div
-          className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto"
+          className="marquee overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:scroll-px-12 motion-reduce:overflow-x-auto"
           tabIndex={0}
         >
           <div className="marquee-track marquee-reverse flex w-max">

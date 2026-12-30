@@ -1,5 +1,4 @@
 import { Link } from "@/components/i18n/link";
-import { Reveal } from "@/components/motion/reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { JsonLd } from "@/components/ui/json-ld";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -67,9 +66,7 @@ export async function Faq({ items, title }: { items: FaqItem[]; title?: string }
   return (
     <section className="tone-grey py-10 lg:py-14">
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <Reveal>
           <SectionHeading
-            eyebrow="FAQ"
             title={title ?? t("Veelgestelde vragen", "Frequently asked questions")}
             intro={
               <>
@@ -85,10 +82,9 @@ export async function Faq({ items, title }: { items: FaqItem[]; title?: string }
               </>
             }
           />
-        </Reveal>
-        <Reveal delay={0.05}>
+        <div className="min-w-0">
           <FaqList items={items} />
-        </Reveal>
+        </div>
       </div>
     </section>
   );
