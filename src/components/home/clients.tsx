@@ -132,15 +132,13 @@ export async function Clients() {
   return (
     <>
       <section className="py-10 lg:py-14" aria-labelledby="klanten-titel">
-        <div className="container-page flex items-center justify-center gap-2">
-          <h2
-            id="klanten-titel"
-            className="text-center text-sm font-semibold tracking-wide text-muted uppercase"
-          >
-            {t("Ik repareer o.a. voor:", "Among others, I repair for:")}
-          </h2>
-          <MarqueeSpeed />
-        </div>
+        <h2
+          id="klanten-titel"
+          className="container-page text-center text-sm font-semibold tracking-wide text-muted uppercase"
+        >
+          {t("Ik repareer o.a. voor:", "Among others, I repair for:")}
+        </h2>
+        <MarqueeSpeed />
         {/* With reduced motion (e.g. an iPad with "Reduce motion" on) the row stays still and can be swiped sideways. */}
         <div
           className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] motion-reduce:scroll-px-12 motion-reduce:overflow-x-auto"
