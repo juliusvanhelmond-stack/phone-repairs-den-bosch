@@ -160,7 +160,8 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      /* Exactly 0: any length also delays inherited visibility, and what opens could not take the focus. */
+      transition-duration: 0s !important;
     }
   }
 }
@@ -559,9 +560,9 @@
   }
 }
 
-/* Header, pinned bar and floating button: the phone icon rings, then the WhatsApp icon hops; twice after the page loads.
-   The floating button follows once the others are done, so they never move together (client request 2026-12-30, "subtiel",
-   later that day "vloeiender"). The buttons themselves stand still. Every keyframe is a turning point and the easing is a
+/* Header and pinned bar: the phone icon rings, then the WhatsApp icon hops; twice after the page loads. The floating button
+   follows once they are done, so they never move together (client request 2026-12-30, "subtiel",
+   later that day "vloeiender"). Every keyframe is a turning point and the easing is a
    sine, so the icon swings without stops. will-change keeps the icon on its own layer: Safari otherwise makes that layer
    at the first movement, which shows as a jump. */
 @keyframes phone-ring {
@@ -579,6 +580,12 @@
   70% { transform: translateY(2%) scale(0.985); }
   82% { transform: translateY(-3%) scale(1.02); }
 }
+/* The floating button itself rises and settles, the label just behind it (client request 2026-12-30, "soepeler"). */
+@keyframes wa-float {
+  0%, 62%, 100% { transform: none; }
+  20% { transform: translateY(-15%); }
+  40% { transform: translateY(3%); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .phone-ring,
   .wa-hop,
@@ -590,8 +597,21 @@
     animation-name: phone-ring;
   }
   .wa-nudge {
-    animation-delay: 6s;
+    animation-name: wa-float;
+    animation-delay: 7s;
   }
+  .wa-nudge:first-child {
+    animation-delay: 7.09s;
+  }
+}
+
+/* The chat window: "Martijn is typing" and the message that follows. */
+@keyframes wa-typing {
+  0%, 60%, 100% { transform: none; opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes wa-message {
+  from { opacity: 0; transform: scale(0.94); }
 }
 
 /* No nudge while the chat window is open (2026-12-17); outside WhatsApp hours it does play (2026-12-24). */
