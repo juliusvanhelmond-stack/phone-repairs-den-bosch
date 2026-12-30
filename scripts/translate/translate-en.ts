@@ -22,7 +22,7 @@ const API = (process.env.ANTHROPIC_BASE_URL ?? "https://api.anthropic.com") + "/
 
 const SYSTEM = `You translate website texts of Phone Repairs, a phone repair shop in Den Bosch (Netherlands), from Dutch to natural, friendly British English.
 Rules:
-- Keep the tone ("je" becomes "you"), keep meaning and facts exactly. Never add, remove or change prices, numbers, phone numbers, URLs or claims.
+- Keep the tone ("je" becomes "you"), keep meaning and facts exactly. Never add, remove or change prices, numbers, phone numbers, URLs or claims. Copy codes such as {prijs:waterschade|€60} unchanged.
 - Keep brand and model names (iPhone, Samsung Galaxy, WhatsApp, ...), "Phone Repairs" and "Den Bosch" as they are.
 - In repairs, "back" / "achterkant" is always "back cover".
 - Markdown: keep the structure, image links and link targets (internal links keep their Dutch path) unchanged; translate only the visible text.

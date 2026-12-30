@@ -1,8 +1,9 @@
 /** The spoken prices against the real price lists: no lens price as camera price, "vanaf" where the shop says so, old Apple addresses. */
 import assert from "node:assert/strict";
-import { devices, getPriceList } from "../../src/lib/catalog";
+import { blogPosts, devices, englishContent, faqs, getPriceList, landingPages, localizeBlog, oppoText } from "../../src/lib/catalog";
 import { resolveLegacyTarget } from "../../src/lib/legacy-targets";
 import { popularPrices, priceLines, tilePrice } from "../../src/lib/price-lines";
+import { withPrices } from "../../src/lib/text-prices";
 
 let cameras = 0;
 for (const device of devices) {
@@ -36,3 +37,9 @@ assert.equal(resolveLegacyTarget("/reparaties/apple/mac-book-air", has), "/macbo
 assert.equal(resolveLegacyTarget("/reparaties/apple/iphone-8", has), "/iphone-reparatie-den-bosch");
 assert.equal(resolveLegacyTarget("/reparaties/samsung/weg", has), "/reparaties/samsung");
 console.log(`Price lines test passed (${cameras} camera prices).`);
+
+// Amounts in running text follow the price lists; an unknown source falls back to the typed amount.
+const waterRows = landingPages.find((p) => p.id === "waterschade-reparatie-phone-repairs")!.sections.flatMap((s) => s.prices);
+const cheapestWater = Math.min(...waterRows.map((r) => Number(r.price.replace(/\D/g, ""))));
+assert.deepEqual(withPrices(["vanaf {prijs:waterschade|€1}.", "{prijs:bestaat-niet|€1}"]), [`vanaf €${cheapestWater}.`, "€1"]);
+assert.doesNotMatch(JSON.stringify([faqs, landingPages, oppoText, blogPosts, blogPosts.map((p) => localizeBlog(p, "en")), englishContent]), /\{prijs:/);
