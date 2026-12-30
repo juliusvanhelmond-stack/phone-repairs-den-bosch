@@ -156,9 +156,10 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         {sections.map((s, i) => (
           <section key={s.category.id} id={s.category.id} data-model-group className={i % 2 ? "bg-mist py-10 lg:py-14" : "py-10 lg:py-14"}>
             <div className="container-page">
-              {/* The brand's own logo in place of its name (Martijn, 2026-12-30); lowercase after the brand (client request 2026-12-02). */}
+              {/* The brand's own logo in place of its name (Martijn, 2026-12-30); lowercase after the brand (client request 2026-12-02).
+                  Google: the G with "Google Pixel" written out instead of the Pixel wordmark (Martijn, 2026-12-30). */}
               <h2 className="flex flex-wrap items-center gap-x-[0.35em] text-title font-semibold text-ink">
-                <BrandLabel brandId={brand.id} name={name} mark={BRAND_MARKS[brand.id]} /> {s.category.plural.toLowerCase()}
+                <BrandLabel brandId={brand.id === "google" ? "google-pixel" : brand.id} name={device} mark={BRAND_MARKS[brand.id]} /> {s.category.plural.toLowerCase()}
               </h2>
               <ModelTiles devices={s.devices} />
             </div>
