@@ -28,11 +28,12 @@ const SOURCES: Record<string, () => number[]> = {
 /**
  * Amounts in running text that follow the shop's price lists (Martijn, 2026-12-30): "{prijs:waterschade|€60}" becomes
  * the lowest current price of that source. The amount after the bar shows when the source has no price (row renamed or deleted).
+ * A typed "€ 12" becomes "€12", as in the price lists.
  */
 export const withPrices = <T>(json: T): T =>
   JSON.parse(
     JSON.stringify(json).replace(/\{prijs:([a-z-]+)\|([^{}|"]*)\}/g, (_, key: string, typed: string) => {
       const amounts = SOURCES[key]?.() ?? [];
       return amounts.length ? `€${Math.min(...amounts)}` : typed;
-    }),
+    }).replace(/€\s(?=\d)/g, "€"),
   );

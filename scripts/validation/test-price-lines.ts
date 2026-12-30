@@ -42,4 +42,5 @@ console.log(`Price lines test passed (${cameras} camera prices).`);
 const waterRows = landingPages.find((p) => p.id === "waterschade-reparatie-phone-repairs")!.sections.flatMap((s) => s.prices);
 const cheapestWater = Math.min(...waterRows.map((r) => Number(r.price.replace(/\D/g, ""))));
 assert.deepEqual(withPrices(["vanaf {prijs:waterschade|€1}.", "{prijs:bestaat-niet|€1}"]), [`vanaf €${cheapestWater}.`, "€1"]);
+assert.deepEqual(withPrices(["kost € 12,50 of €\u00a015", "in €"]), ["kost €12,50 of €15", "in €"]);
 assert.doesNotMatch(JSON.stringify([faqs, landingPages, oppoText, blogPosts, blogPosts.map((p) => localizeBlog(p, "en")), englishContent]), /\{prijs:/);

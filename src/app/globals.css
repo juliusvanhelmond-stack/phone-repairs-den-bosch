@@ -33,7 +33,7 @@
   --color-warning-soft: #fffbeb;
   --color-danger: #dc2626;
 
-  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-euro), var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
 
   --radius-card: 1.5rem;
