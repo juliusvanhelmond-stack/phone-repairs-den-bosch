@@ -16,12 +16,12 @@
   ],
   "prices": [
     {
-      "label": "Scherm (glas) vervangen origineel Apple service pack",
+      "label": "Scherm (glas) vervangen origineel Apple pulled. Origineel Apple scherm afkomstig uit een gedemonteerde iPhone.",
       "price": "€140,-",
       "repairId": "scherm-vervangen",
       "popular": false,
-      "original": true,
-      "originalPulled": false,
+      "original": false,
+      "originalPulled": true,
       "softOled": false,
       "premiumBattery": false,
       "waterschade": false,
@@ -31,6 +31,18 @@
           "href": "/originele-onderdelen-phone-repairs"
         }
       ]
+    },
+    {
+      "label": "Scherm (glas) vervangen origineel Apple service pack",
+      "price": "€275,-",
+      "repairId": "auto",
+      "popular": false,
+      "original": true,
+      "originalPulled": false,
+      "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
+      "links": []
     },
     {
       "label": "Beeldscherm (LCD) vervangen origineel pulled (origineel scherm afkomstig uit een gedemonteerd toestel)",
@@ -51,7 +63,7 @@
     },
     {
       "label": "Beeldscherm (LCD) vervangen incl. nieuw scherm (glas) origineel Apple service pack",
-      "price": "€295,-",
+      "price": "€395,-",
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
