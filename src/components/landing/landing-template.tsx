@@ -395,15 +395,17 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
         const body = /chemische reiniging|chemical cleaning/i.test(section.heading) ? section.body.filter((p) => !/doorlooptijd|turnaround time/i.test(p)) : section.body;
         const motherboard = motherboardBlock(section.heading, body, t("nl", "en") as "nl" | "en");
         if (motherboard) return motherboard;
-        return body.map((p) =>
-          outcomes.includes(p) ? (
-            p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />
-          ) : (
-            <p key={p} className="mt-4 max-w-read leading-relaxed text-ink-soft">
-              {linkTerms(p)}
-            </p>
-          ),
-        );
+        return body.map((p) => {
+          if (outcomes.includes(p)) return p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />;
+          // "**Kop**" on the first line becomes a small bold heading (Martijn, 2026-12-31, replaces loose asterisks).
+          const [, title, text] = /^\*\*(.+)\*\*\s*\n([\s\S]+)$/.exec(p) ?? [null, null, p];
+          return (
+            <Fragment key={p}>
+              {title && <h3 className="mt-6 max-w-read font-semibold text-ink">{tidy(title)}</h3>}
+              <p className={`${title ? "mt-1" : "mt-4"} max-w-read leading-relaxed text-ink-soft`}>{linkTerms(text)}</p>
+            </Fragment>
+          );
+        });
       })()}
       {mentionsTerms && (
         <a
