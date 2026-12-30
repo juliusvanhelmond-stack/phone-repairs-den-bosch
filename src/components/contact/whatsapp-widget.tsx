@@ -60,7 +60,7 @@ export function WhatsAppWidget() {
     return () => {
       window.clearTimeout(timer);
       // Only once the window has faded out, so its text does not change while closing.
-      window.setTimeout(() => setTyped(false), 250);
+      window.setTimeout(() => setTyped(false), 400);
     };
   }, [open]);
 
