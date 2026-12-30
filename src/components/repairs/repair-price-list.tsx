@@ -7,7 +7,7 @@ import { site, whatsappHref, whatsappMessage } from "@/lib/site";
 import { getI18n } from "@/lib/i18n-server";
 import type { Translate } from "@/lib/i18n";
 import { packDelivery, qualityText } from "@/lib/quality-text";
-import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay } from "@/lib/utils";
+import { QUALITY_LINK, badgeLinks, formatEuro, priceRowNote, priceRowsDisplay, tidy } from "@/lib/utils";
 import type { DeviceModel, PriceRow, RepairService } from "@/types/content";
 import { repairDuration } from "@/lib/repair-duration";
 import { OriginalBadge, RaisedEuro, RowBadges } from "@/components/repairs/row-badges";
@@ -60,11 +60,11 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                   <ContentIcon name={r.icon} className="size-5" />
                 </span>
                 <div>
-                  <h3 id={`titel-${r.id}`} className="font-medium text-ink">
+                  <h3 id={`titel-${r.id}`} className="font-medium text-balance text-ink">
                     <Link href={battery ? "/iphone-batterij-vervanging" : repairPath(r.slug)} className="hover:text-accent">
                       {r.name}
                     </Link>{" "}
-                    {name}
+                    {tidy(name)}
                   </h3>
                   <p className="text-sm text-muted">
                     {from ? (

@@ -1,3 +1,4 @@
+import { tidy } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Mail, MessageCircle, Phone } from "lucide-react";
@@ -54,10 +55,10 @@ export default async function AppointmentPage() {
             <div className="rounded-[var(--radius-card)] bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-line sm:p-8">
               <h2 className="text-title font-semibold text-ink">{t("Liever een formulier?", "Prefer a form?")}</h2>
               <p className="mt-2 mb-8 text-muted">
-                {t(
+                {tidy(t(
                   "Vul je gegevens in. Daarna verstuur je de aanvraag zelf via WhatsApp of e-mail, alles staat er al in.",
                   "Fill in your details. Then you send the request yourself via WhatsApp or e-mail, with everything already filled in.",
-                )}
+                ))}
               </p>
               <Suspense fallback={<div className="skeleton h-[40rem]" />}>
                 <AppointmentForm

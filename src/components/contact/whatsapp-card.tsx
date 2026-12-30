@@ -2,7 +2,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { TodayHours } from "@/components/contact/today-hours";
 import { getI18n } from "@/lib/i18n-server";
 import { site, whatsappCopy, whatsappHref, whatsappMessage } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, tidy } from "@/lib/utils";
 
 /**
  * In-page version of the WhatsApp prompt (same copy as the floating widget),
@@ -27,7 +27,7 @@ export async function WhatsAppCard({
       <p className="bg-accent px-6 py-5 text-base font-semibold tracking-tight text-white">{wa.title}</p>
       <div className="p-5 sm:p-6">
         <div className="rounded-3xl rounded-bl-md bg-surface px-5 py-4 text-base leading-relaxed text-ink-soft shadow-[var(--shadow-soft)]">
-          <p>{wa.intro}</p>
+          <p>{tidy(wa.intro)}</p>
           <TodayHours className="mt-2 text-balance text-ink" />
         </div>
         <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">

@@ -166,7 +166,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
 
       {page.sections.length > 0 && (
         <section className="py-10 lg:py-14">
-          <div className={cn("container-page grid gap-3 md:grid-cols-2", LAYOUT[page.id]?.includes("md:row-span-2") && "lg:grid-cols-[1.12fr_0.88fr]")}>
+          <div className={cn("container-page grid gap-3 md:grid-cols-2", LAYOUT[page.id]?.includes("md:row-span-2") && "md:grid-cols-[1.35fr_1fr] lg:grid-cols-[1.12fr_0.88fr]")}>
             {page.sections.map((s, i) => (
               <div key={s.heading} className={cn(LAYOUT[page.id]?.[i], (page.sections.length === 1 || s.image || comparisonRows(s.bullets)) && "md:col-span-2")}>
                 <SectionCard section={s} t={t} />

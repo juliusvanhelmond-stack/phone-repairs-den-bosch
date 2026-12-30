@@ -12,7 +12,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /**
- * Keeps names and ranges on one line: "15 Pro Max" and "Den Bosch" with hard spaces, "3-5" with word joiners.
+ * Keeps names and ranges on one line: "15 Pro Max", "Den Bosch" and "20 uur" with hard spaces, "3-5" and "e-mail" with word joiners.
  * For shown text only (not for metadata or links). Anything but a string passes through.
  */
 export function tidy<T>(text: T): T {
@@ -20,6 +20,8 @@ export function tidy<T>(text: T): T {
   return text
     .replace(/\bDen Bosch\b/g, "Den\u00a0Bosch")
     .replace(/\b(\w?\d+\w?|Pro) (?=(Pro|Plus|Max|Ultra|mini|Air|FE|Lite)\b)/g, "$1\u00a0")
+    .replace(/(\d) (?=uur\b)/g, "$1\u00a0")
+    .replace(/\be-(?=mail)/gi, "$&\u2060")
     .replace(/(\d)([-–])(?=\d)/g, "$1\u2060$2\u2060") as T;
 }
 
