@@ -34,7 +34,7 @@ https://youtube.com/shorts/OR8jfMv1rUs?si=ZWY4id-iqOSPmRGv
 
 ## What does this mean for repairs?
 
-With a foldable phone, not only the screens matter, but also the hinge and the way everything works together. For me as a repair specialist, these are important points of attention when assessing a fault. Is a screen not working properly or does the device not close as it should? Then first have the cause investigated. Which repair is possible depends on the damage and the availability of parts. On the page on [iPhone Duo repair](/reparaties/apple/iphone-duo) you will find more information. Get in touch beforehand to discuss the current options, costs and repair time.
+With a foldable phone, not only the screens matter, but also the hinge and the way everything works together. For me as a Mobile Device Engineer, these are important points of attention when assessing a fault. Is a screen not working properly or does the device not close as it should? Then first have the cause investigated. Which repair is possible depends on the damage and the availability of parts. On the page on [iPhone Duo repair](/reparaties/apple/iphone-duo) you will find more information. Get in touch beforehand to discuss the current options, costs and repair time.
 
 ## Keep using your current iPhone for longer?
 
