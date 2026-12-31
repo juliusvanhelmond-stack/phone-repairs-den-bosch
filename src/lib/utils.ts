@@ -25,6 +25,15 @@ export function tidy<T>(text: T): T {
     .replace(/(\d)([-–])(?=\d)/g, "$1\u2060$2\u2060") as T;
 }
 
+/**
+ * CMS paragraph with its own small heading: a short first line without closing punctuation, then a full sentence on the
+ * next line (Martijn, 2026-12-31). Asterisks around the first line are allowed, not needed. An address or a wrapped sentence is no heading.
+ */
+export function splitHeading(paragraph: string): { title?: string; text: string } {
+  const [, title, text] = /^\s*\*{0,2}([^\n]{1,60}?)\*{0,2}[^\S\n]*\n\s*(\p{Lu}[\s\S]*[.!?])\s*$/u.exec(paragraph) ?? [];
+  return title && !/[.,;:!?]$/.test(title) ? { title, text } : { text: paragraph };
+}
+
 const formatters = Object.fromEntries(
   (["nl", "en"] as const).flatMap((locale) =>
     [0, 2].map((digits) => [

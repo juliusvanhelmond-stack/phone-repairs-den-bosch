@@ -29,7 +29,7 @@ import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
 import { site } from "@/lib/site";
-import { cn, tidy } from "@/lib/utils";
+import { cn, splitHeading, tidy } from "@/lib/utils";
 import type { DeviceModel, LandingImage, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
@@ -397,8 +397,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
         if (motherboard) return motherboard;
         return body.map((p) => {
           if (outcomes.includes(p)) return p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />;
-          // "**Kop**" on the first line becomes a small bold heading (Martijn, 2026-12-31, replaces loose asterisks).
-          const [, title, text] = /^\*\*(.+)\*\*\s*\n([\s\S]+)$/.exec(p) ?? [null, null, p];
+          const { title, text } = splitHeading(p);
           return (
             <Fragment key={p}>
               {title && <h3 className="mt-6 max-w-read font-semibold text-ink">{tidy(title)}</h3>}
