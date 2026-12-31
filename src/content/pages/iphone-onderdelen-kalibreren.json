@@ -2,12 +2,12 @@
   "id": "iphone-onderdelen-kalibreren",
   "path": "/iphone-onderdelen-kalibreren",
   "kind": "service",
-  "title": "Uitleg Apple iPhone onderdelen kalibreren na reparatie",
+  "title": "iPhone onderdelen kalibreren na reparatie",
   "eyebrow": "iPhone onderdelen",
-  "intro": "Heeft je iPhone, iPad of MacBook een nieuwe batterij, nieuw scherm of een andere reparatie gehad? Met iOS 27 krijg je op een iPhone 12 of nieuwer meer inzicht in de vervangen onderdelen. Je kunt zelf controleren of de kalibratie is afgerond en het onderdeel correct aan je toestel is gekoppeld. Ook zie je of het gaat om een nieuw origineel onderdeel, een eerder gebruikt origineel onderdeel (‘pulled’) of een niet-origineel onderdeel (onbekend).",
+  "intro": "Is er een onderdeel van je iPhone, iPad of MacBook vervangen? Een origineel onderdeel wordt na de reparatie aan je toestel gekoppeld. Dat heet kalibreren. In de instellingen zie je daarna zelf wat erin zit: origineel, gebruikt of onbekend.",
   "seo": {
     "title": "iPhone onderdelen kalibreren na reparatie uitleg",
-    "description": "iPhone laten repareren? Ontdek hoe je in iOS 26 de kalibratie en herkomst van vervangen onderdelen controleert. "
+    "description": "iPhone laten repareren? Zo zie je zelf in de instellingen of een onderdeel goed is gekoppeld en of het origineel, gebruikt of onbekend is."
   },
   "placeKind": "plaats",
   "focus": "",
@@ -15,15 +15,12 @@
     {
       "heading": "Waarom kalibreren?",
       "intro": [
-        "Na het vervangen van je scherm, batterij, backcover, midframe, achtercamera of Face ID true depth camera moet het nieuwe onderdeel goed worden afgestemd op je iPhone, iPad en Mac. Dit proces heet kalibreren en zorgt ervoor dat je toestel en het onderdeel correct kunnen samenwerken."
+        "Een nieuw onderdeel moet goed worden afgestemd op je toestel, zodat ze correct samenwerken. Dat geldt voor het scherm, de batterij, de achterkant, het midframe, de camera achterkant en de Face ID-camera.",
+        "Zie het als een digitaal onderhoudsboekje: je ziet welk onderdeel is vervangen en waar het vandaan komt. Dit heb je ervoor nodig:"
       ],
       "bullets": [
-        "Voorwaarde is dat de nieuwste iOS-versie op je iPhone is geïnstalleerd. ",
-        "Voorwaarde is dat de nieuwste iPadOS-versie op je iPad is geïnstalleerd. ",
-        "Voorwaarde is dat de nieuwste MacOS-versie op je Mac is geïnstalleerd. ",
-        "Het resultaat: meer inzicht in de herkomst en status van het vervangen onderdeel. Zie het als een digitaal onderhoudsboekje voor je iPhone, iPad en MacBook.",
-        "Na de reparatie controleer je eenvoudig zelf de status van je onderdelen via Instellingen > Algemeen > Info > Onderdelen- en servicegeschiedenis.",
-        "Het menu onderdelen- en servicegeschiedenis is pas zichtbaar op je toestel als je toestel een reparatie heeft gehad. Zonder reparatie zie je dit menu niet op je iPhone."
+        "Een iPhone 12 of nieuwer, met de nieuwste iOS-versie.",
+        "Een iPad of MacBook, met de nieuwste versie van iPadOS of macOS. Per model verschilt welke onderdelen je terugziet."
       ],
       "steps": [],
       "prices": [],
@@ -37,20 +34,35 @@
       }
     },
     {
+      "heading": "Zo controleer je het zelf",
+      "intro": [
+        "Na de reparatie kijk je zo of het onderdeel goed is gekoppeld:"
+      ],
+      "bullets": [],
+      "steps": [
+        "Open Instellingen en tik op Algemeen en daarna op Info.",
+        "Tik op Onderdelen- en servicegeschiedenis. Dit menu zie je pas als je toestel een reparatie heeft gehad.",
+        "Kijk wat er bij het onderdeel staat: ‘Origineel’, ‘Gebruikt’ of ‘Onbekend’."
+      ],
+      "prices": [],
+      "body": [
+        "Op een MacBook open je Systeeminstellingen, daarna Algemeen en Info."
+      ],
+      "image": {}
+    },
+    {
       "heading": "Jouw iPhone, jij kiest de kwaliteit van de onderdelen",
       "intro": [
-        "Voor alle iPhone reparaties werk ik met de originele onderdelen. Deze onderdelen moeten na de reparatie gekoppeld worden aan je toestel. Je hebt bij mij de keuze uit twee originele opties:"
+        "Je kiest zelf welk onderdeel ik in je iPhone zet. Welke keuzes er zijn, zie je bij je model. Met een origineel onderdeel houd je de beste prestaties en een optimale levensduur. Dit staat na de reparatie in de instellingen:"
       ],
-      "bullets": [
-        "Apple Service Pack: gloednieuwe, originele Apple-onderdelen die ik rechtstreeks bij Apple of een erkende groothandel inkoop. Nieuw uit de fabrieksverpakking, met de kwaliteit die je van Apple mag verwachten.",
-        "Originele Apple servicepack-onderdelen worden vanaf iOS 26 in de onderdelen- en servicegeschiedenis van de Instellingen-app weergegeven als ‘Origineel Apple-onderdeel’.",
-        "Origineel pulled: originele Apple-onderdelen die ik zorgvuldig uit iPhones en MacBooks demonteer of inkoop bij gespecialiseerde demontagebedrijven. Zo krijg je een origineel Apple-onderdeel voor een scherpere prijs.",
-        "Originele pulled Apple onderdelen worden vanaf iOS 26 in de onderdelen- en servicegeschiedenis van de Instellingen-app weergegeven als ‘Gebruikt’ Apple-onderdeel.",
-        "Waarom kiezen voor Apple service packs of originele pulled onderdelen? Met originele schermen en componenten behoud je de beste prestaties en een optimale levensduur van jouw iPhone."
-      ],
+      "bullets": [],
       "steps": [],
       "prices": [],
-      "body": [],
+      "body": [
+        "* Origineel Apple service pack: ‘Origineel’ – Een gloednieuw onderdeel dat ik rechtstreeks bij Apple of een erkende groothandel inkoop. Nieuw uit de fabrieksverpakking.",
+        "* Origineel Apple pulled: ‘Gebruikt’ – Een origineel onderdeel dat ik zorgvuldig uit een ander toestel haal of inkoop bij een gespecialiseerd demontagebedrijf. Zo krijg je origineel Apple voor een scherpere prijs.",
+        "* Premium alternatief: ‘Onbekend’ – Een Premium Soft OLED scherm of Premium batterij. Dit onderdeel komt niet van Apple, daarom is kalibreren niet mogelijk. Je iPhone kun je gewoon blijven gebruiken."
+      ],
       "image": {}
     }
   ],
