@@ -9,7 +9,7 @@
   "photo": "/images/toestellen/nintendo-switch/photo.jpeg",
   "popular": false,
   "aliases": [
-    "Nintendo Switch reparatie (HAC-001) / (HAC-001(-01)",
+    "Nintendo Switch reparatiepage",
     "HAC-001"
   ],
   "prices": [
@@ -19,7 +19,10 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -28,16 +31,22 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
       "label": "Batterij vervangen",
-      "price": "€65,-",
+      "price": "€75,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -46,7 +55,10 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": [
         {
           "text": "(moederbord reparatie)",
@@ -60,7 +72,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -68,8 +83,11 @@
       "price": "€60,-",
       "repairId": "overige-reparaties",
       "popular": false,
-      "original": false,
+      "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -78,7 +96,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -87,7 +108,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -96,7 +120,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -105,7 +132,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -114,7 +144,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -123,7 +156,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -132,7 +168,10 @@
       "repairId": "auto",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -141,7 +180,9 @@
       "repairId": "auto",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
       "links": []
     }
