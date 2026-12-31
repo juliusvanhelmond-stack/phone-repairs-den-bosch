@@ -1883,7 +1883,14 @@
             "After the repair you can easily check the status of your parts yourself via Settings > General > About > Parts and Service History.",
             "The Parts and Service History menu only becomes visible once your device has had a repair. Without a repair you do not see this menu on your iPhone."
           ],
-          "steps": []
+          "steps": [],
+          "image": {
+            "src": "/wp-content/uploads/2026/12/iphone-parts-recognition-en.webp",
+            "alt": "Overview of iPhone parts and their part recognition: battery, back cover, midframe, rear camera and Face ID / TrueDepth camera are recognised as Apple original, pulled parts as used.",
+            "width": 800,
+            "height": 533,
+            "after": 0
+          }
         },
         {
           "heading": "Your iPhone, you choose the quality of the parts",
@@ -1899,21 +1906,6 @@
             "Why choose Apple service pack or original pulled parts? With original screens and components you keep the best performance and an optimal lifespan for your iPhone."
           ],
           "steps": []
-        },
-        {
-          "heading": "Which parts are recognised?",
-          "intro": [
-            "Below you find an overview of part recognition."
-          ],
-          "body": [],
-          "bullets": [],
-          "steps": [],
-          "image": {
-            "src": "/wp-content/uploads/2026/12/iphone-parts-recognition-en.webp",
-            "alt": "Overview of iPhone parts and their part recognition: battery, back cover, midframe, rear camera and Face ID / TrueDepth camera are recognised as Apple original, pulled parts as used.",
-            "width": 800,
-            "height": 533
-          }
         }
       ],
       "unconfirmed": []
