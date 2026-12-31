@@ -20,16 +20,22 @@
       "repairId": "scherm-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
       "label": "Batterij vervangen",
-      "price": "€115,-",
+      "price": "€125,-",
       "repairId": "batterij-vervangen",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -38,7 +44,10 @@
       "repairId": "oplaadpoort-repareren",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": [
         {
           "text": "(moederbord reparatie)",
@@ -52,7 +61,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -61,7 +73,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -70,7 +85,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -79,7 +97,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -88,7 +109,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -97,7 +121,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -106,7 +133,10 @@
       "repairId": "overige-reparaties",
       "popular": false,
       "original": true,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -115,7 +145,10 @@
       "repairId": "auto",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
+      "waterschade": false,
       "links": []
     },
     {
@@ -124,7 +157,9 @@
       "repairId": "auto",
       "popular": false,
       "original": false,
+      "originalPulled": false,
       "softOled": false,
+      "premiumBattery": false,
       "waterschade": true,
       "links": []
     }
