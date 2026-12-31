@@ -1,4 +1,5 @@
-import { Check, Cpu, Wrench } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, CircleQuestionMark, Cpu, Recycle, Wrench } from "lucide-react";
+import { Link } from "@/components/i18n/link";
 import { checkmarks } from "@/components/ui/linked-text";
 
 const LOOK = [
@@ -7,14 +8,23 @@ const LOOK = [
   { Icon: Cpu, tone: "bg-canvas text-ink ring-1 ring-line" },
 ];
 
-/** The three possible outcomes after chemical cleaning, between lines (no cards inside the card). */
-/** Each item reads "Title – text". */
-export function Outcomes({ items }: { items: string[] }) {
+/** The part qualities in the shop's fixed order: service pack, pulled, not from Apple. */
+const PARTS = [
+  { Icon: BadgeCheck, tone: "bg-accent-soft text-accent-strong" },
+  { Icon: Recycle, tone: "bg-accent-soft text-accent-strong" },
+  { Icon: CircleQuestionMark, tone: "bg-canvas text-ink ring-1 ring-line" },
+];
+
+/**
+ * Three things side by side between lines (no cards inside the card): the possible outcomes after chemical cleaning, or
+ * the part qualities, with links to their own pages. Each item reads "Title – text".
+ */
+export function Outcomes({ items, partLinks }: { items: string[]; partLinks?: { label: string; href: string }[] }) {
   return (
     <div className="@container mt-5">
       <ol className="grid gap-x-8 @2xl:grid-cols-3">
         {items.map((text, i) => {
-          const { Icon, tone } = LOOK[i];
+          const { Icon, tone } = (partLinks ? PARTS : LOOK)[i];
           const [title, ...rest] = text.split(" – ");
           return (
             <li key={text} className="flex gap-4 border-t border-line py-5 @2xl:flex-col">
@@ -29,6 +39,18 @@ export function Outcomes({ items }: { items: string[] }) {
           );
         })}
       </ol>
+      {partLinks && (
+        <ul className="flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-5">
+          {partLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="inline-flex items-center gap-1.5 font-medium text-accent-strong hover:underline">
+                {l.label}
+                <ArrowRight className="size-4 shrink-0" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

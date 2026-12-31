@@ -29,7 +29,7 @@ import type { Translate } from "@/lib/i18n";
 import { getI18n } from "@/lib/i18n-server";
 import { APPLE_PAGES, SWITCH_PAGE } from "@/lib/moved-paths";
 import { site } from "@/lib/site";
-import { cn, splitHeading, tidy } from "@/lib/utils";
+import { APPLE_BATTERY_PAGE, APPLE_SCREEN_PAGE, cn, splitHeading, tidy } from "@/lib/utils";
 import type { DeviceModel, LandingImage, LandingPage, LandingSection } from "@/types/content";
 import type { StaticImageData } from "next/image";
 import moederbordIcon from "@/assets/page-icons/moederbord-reparatie-den-bosch.webp";
@@ -63,13 +63,14 @@ const PAGE_ICONS: Record<string, StaticImageData> = {
 };
 
 /**
- * Desktop layout of the section cards on the two pages with blocks of very different heights, so no card is half empty:
+ * Desktop layout of the section cards on the pages with blocks of very different heights, so no card is half empty:
  * water damage has the short third text below the first, beside the prices. Other pages: two per row.
  */
 // shortcut: by position; a section added or moved in the CMS falls back to half width until it is set here.
 const LAYOUT: Record<string, string[]> = {
   "waterschade-reparatie-phone-repairs": ["", "md:row-span-2", "", "md:col-span-2"],
   "moederbord-reparatie-den-bosch": ["md:col-span-2", "md:col-span-2", "md:col-span-2", "md:col-span-2"],
+  "iphone-onderdelen-kalibreren": ["", "", "md:col-span-2"],
 };
 
 /** Pages about devices or jobs that take longer than 30 minutes. */
@@ -294,6 +295,14 @@ const linkTerms = (text: string) =>
       )
     : checkmarks(text);
 
+/** The pages about the part qualities, below the three qualities on the calibration page. */
+const partLinks = (t: Translate) => [
+  { label: t("Origineel Apple scherm", "Original Apple screen"), href: APPLE_SCREEN_PAGE },
+  { label: t("Originele Apple batterij", "Original Apple battery"), href: APPLE_BATTERY_PAGE },
+  { label: t("Premium Soft OLED scherm", "Premium Soft OLED screen"), href: "/iphone-premium-oled-scherm" },
+  { label: t("Premium batterij", "Premium battery"), href: "/iphone-batterij-vervanging" },
+];
+
 /** Opens in full on a tap. */
 function SectionImage({ image, className, priority }: { image: LandingImage; className?: string; priority?: boolean }) {
   const wide = image.width >= 1000;
@@ -396,7 +405,7 @@ export function SectionCard({ section, t }: { section: LandingSection; t: Transl
         const motherboard = motherboardBlock(section.heading, body, t("nl", "en") as "nl" | "en");
         if (motherboard) return motherboard;
         return body.map((p) => {
-          if (outcomes.includes(p)) return p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} />;
+          if (outcomes.includes(p)) return p === outcomes[0] && <Outcomes key={p} items={outcomes.map((o) => o.slice(2))} partLinks={/service pack/i.test(outcomes[0]) ? partLinks(t) : undefined} />;
           const { title, text } = splitHeading(p);
           return (
             <Fragment key={p}>
