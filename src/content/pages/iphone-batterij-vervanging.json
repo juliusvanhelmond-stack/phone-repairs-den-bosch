@@ -4,7 +4,7 @@
   "kind": "service",
   "title": "Uitleg iPhone batterij vervanging",
   "eyebrow": "iPhone batterij",
-  "intro": "Een iPhone batterij dient vervangen te worden als de gezondheid van de batterij 80% of lager is. Dit kan je zelf heel makkelijk controleren ga naar instellingen tik dan op 'Batterij' en tik vervolgens op 'Batterijconditie’.",
+  "intro": "Een iPhone batterij dient vervangen te worden als de gezondheid van de batterij 80% of lager is. Dit kan je zelf heel makkelijk controleren: ga naar instellingen, tik dan op 'Batterij' en tik vervolgens op 'Batterijconditie'.",
   "seo": {
     "title": "iPhone batterij vervanging met originele onderdelen",
     "description": "Ontdek de mogelijkheden van iPhone batterij vervanging met originele onderdelen en verbeter je iPhone prestaties."
@@ -19,7 +19,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Vanaf de iPhone 12 is het, met de nieuwste iOS-versie, mogelijk na de batterij vervanging het onderdeel te kalibreren (de nieuwe batterij koppelen) aan je iPhone. \n\nAls de batterij vervangen is dan verschijnt het gedeelte 'Onderdelen- en servicegeschiedenis' onder 'Instellingen' > 'Algemeen' > 'Info'. Als de batterij vervanging met originele Apple servicepack-onderdelen en processen is uitgevoerd dan zie je 'origineel' naast het onderdeel staan.",
+        "Vanaf de iPhone 12 is het, met de nieuwste iOS-versie, mogelijk na de batterij vervanging het onderdeel te kalibreren (de nieuwe batterij koppelen) aan je iPhone. \n\nAls de batterij vervangen is, dan verschijnt het gedeelte 'Onderdelen- en servicegeschiedenis' onder 'Instellingen' > 'Algemeen' > 'Info'. Als de batterij vervanging met originele Apple servicepack-onderdelen en processen is uitgevoerd dan zie je 'origineel' naast het onderdeel staan.",
         "Origineel Apple service pack: \"Origineel\"\nDeze batterij wordt direct vanuit Apple geleverd en heeft een batterijcapaciteit van 100%.",
         "Origineel Apple pulled: \"Gebruikt\"\nDeze batterij komt uit een andere iPhone, daarom staat er \"gebruikt\". De batterijcapaciteit is 95% tot 100%.",
         "Premium batterij: \"Onbekend onderdeel\"\nDit is de beste alternatieve (niet originele) batterij: redelijk goede prestaties, een prima gebruiksduur en bijna originele kwaliteit voor een scherpe prijs. De batterij komt niet van Apple, daarom is kalibratie niet mogelijk. De batterijconditie is wel zichtbaar en ligt tussen 98% en 100%."
@@ -39,7 +39,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "Als je iPhone is gerepareerd, verschijnt het gedeelte ‘Onderdelen- en servicegeschiedenis’ onder ‘Instellingen’ > ‘Algemeen’ > ‘Info’. Als de reparatie met originele Apple servicepack-onderdelen en processen zijn uitgevoerd, zie je ‘origineel’ naast het onderdeel staan. ",
+        "Als je iPhone is gerepareerd, verschijnt het gedeelte ‘Onderdelen- en servicegeschiedenis’ onder ‘Instellingen’ > ‘Algemeen’ > ‘Info’. Als de reparatie met originele Apple servicepack-onderdelen en processen is uitgevoerd, zie je ‘origineel’ naast het onderdeel staan. ",
         "Ik ben enorm blij met deze softwarematige veranderingen, omdat dit jou als klant de mogelijkheid geeft om de kwaliteit van mijn werk te controleren. Zo weet je helemaal zeker dat je bij Phone Repairs Den Bosch aan het juiste adres bent."
       ],
       "image": {}

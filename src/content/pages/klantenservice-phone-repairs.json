@@ -4,7 +4,7 @@
   "kind": "service",
   "title": "Klantenservice",
   "eyebrow": "Klantenservice",
-  "intro": "Mijn reparatieservice staat voor kwaliteit, deskundigheid en transparantie. Ik bied eerlijk advies, duidelijke communicatie en persoonlijke service, zowel voor als na je reparatie. Heb je vragen over een reparatie, de kosten, garantie of de reparatie status van je toestel? Neem gerust contact met me op. Ik help je graag verder.",
+  "intro": "Mijn reparatieservice staat voor kwaliteit, deskundigheid en transparantie. Ik bied eerlijk advies, duidelijke communicatie en persoonlijke service, zowel voor als na je reparatie. Heb je vragen over een reparatie, de kosten, garantie of de reparatiestatus van je toestel? Neem gerust contact met me op. Ik help je graag verder.",
   "seo": {
     "title": "Klantenservice van Phone Repairs Den Bosch",
     "description": "Vraag over je reparatie, de kosten, garantie of status? De klantenservice van Phone Repairs in Den Bosch geeft eerlijk advies en helpt je graag."
@@ -22,9 +22,8 @@
         "Bij Phone Repairs ben je aan het juiste adres voor professionele reparaties van smartphones, tablets, MacBooks en Nintendo Switch-consoles. Van een gebroken scherm of versleten batterij tot laadproblemen, softwareproblemen en andere technische defecten: ik help je graag om jouw toestel weer optimaal te laten functioneren.",
         "Mijn reparatieservice staat voor kwaliteit, deskundigheid en transparantie. Ik behandel ieder toestel met zorg en besteed aandacht aan zowel de reparatie als de uiteindelijke werking van het apparaat. Daarbij streef ik naar een duurzame en betrouwbare oplossing.",
         "Ik begrijp hoe belangrijk jouw toestel is in het dagelijks leven. Of je het nu gebruikt voor werk, studie, communicatie of ontspanning, een defect komt vrijwel nooit gelegen. Daarom zet ik me in om je zo goed en efficiënt mogelijk te helpen, met persoonlijke aandacht en een passende oplossing voor jouw situatie.",
-        "Ik begrijp hoe belangrijk jouw toestel is in het dagelijks leven. Of je het nu gebruikt voor werk, studie, communicatie of ontspanning, een defect komt vrijwel nooit gelegen. Daarom zet ik me in om je zo goed en efficiënt mogelijk te helpen, met persoonlijke aandacht en een passende oplossing voor jouw situatie.",
         "Bij Phone Repairs vind ik het belangrijk dat je vooraf weet waar je aan toe bent. Ik bied eerlijk advies, duidelijke communicatie en inzicht in de reparatiemogelijkheden en bijbehorende kosten. Ook wanneer een reparatie technisch of financieel niet de beste oplossing is, denk ik graag met je mee.",
-        "Heb je vragen over een reparatie, de kosten, garantie of de reparatie status van je toestel? Neem gerust contact met me op. Ik help je graag verder."
+        "Heb je vragen over een reparatie, de kosten, garantie of de reparatiestatus van je toestel? Neem gerust contact met me op. Ik help je graag verder."
       ],
       "image": {}
     },
@@ -40,7 +39,7 @@
         "Informatie over reparaties en reparatiemogelijkheden",
         "Vragen over reparatiekosten en prijsopgaven",
         "Advies over technische problemen en defecten",
-        "Informatie over de status van je reparatie;",
+        "Informatie over de status van je reparatie",
         "Vragen over garantie en garantievoorwaarden",
         "Ondersteuning na een uitgevoerde reparatie",
         "Algemene vragen over mijn producten en diensten"
@@ -58,7 +57,7 @@
       "prices": [],
       "body": [
         "Ik repareer je toestel snel, professioneel en met originele servicepack-onderdelen. Je kunt meekijken tijdens de reparatie, die klaar is binnen 30 minuten. Tijdens de reparatie kun je onder het genot van een lekker kopje vers gemalen bonen koffie, thee, of water meekijken hoe je toestel gerepareerd wordt. De reparatie duurt niet langer dan 30 minuten.",
-        "Ik werk op afspraak om je te garanderen dat ik alle tijd en aandacht voor jou en je reparatie heb. Door mijn werkwijze heb je nooit te maken met wachttijden. je komt binnen en ik repareer je toestel direct. Tijdens de reparatie kun je eventueel al jouw vragen stellen over je toestel, instellingen, enz. Op verzoek geef ik talloze tips en trucs als gratis service."
+        "Ik werk op afspraak om je te garanderen dat ik alle tijd en aandacht voor jou en je reparatie heb. Door mijn werkwijze heb je nooit te maken met wachttijden. Je komt binnen en ik repareer je toestel direct. Tijdens de reparatie kun je eventueel al jouw vragen stellen over je toestel, instellingen, enz. Op verzoek geef ik talloze tips en trucs als gratis service."
       ],
       "image": {}
     },

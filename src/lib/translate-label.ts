@@ -51,7 +51,7 @@ const RULES: [RegExp, string][] = [
   // "Camera Ultra Wide achterzijde" is the rear camera, not the back cover.
   rule("(?:camera )?((?:ultra )?wide) camera(?: -)? (\\d+ ?mp) achterzijde", "$1 $2 rear camera"),
   rule("ultra camera wide achterzijde", "Ultra Wide rear camera"),
-  rule("camera ((?:ultra|wide|main|macro|bokey|\\d)[\\w ]*?) (?:achterzijde|achterkant)", "$1 rear camera"),
+  rule("camera ((?:ultra|wide|main|macro|bokeh|\\d)[\\w ]*?) (?:achterzijde|achterkant)", "$1 rear camera"),
   rule("camera's (\\d+ ?mp \\+ \\d+ ?mp) achterzijde", "$1 rear cameras"),
   rule("(?:hoofd|main) camera achterzijde", "main rear camera"),
   rule("telephoto achterzijde", "telephoto rear camera"),
@@ -65,8 +65,6 @@ const RULES: [RegExp, string][] = [
   rule("camera lenzen (?:aan de )?(?:achterkant|achterzijde)|achterkant camera lenzen|cameralenzen achterzijde|lenzen achterzijde", "rear camera lenses"),
   rule("camera ?lens (?:aan de )?(?:achterkant|achterzijde)", "rear camera lens"),
   rule("camera's", "cameras"),
-  rule("bokey", "bokeh"),
-  rule("pericope", "periscope"),
   rule("camera ?lenzen", "camera lenses"),
   rule("camera ?lens", "camera lens"),
   rule("achterkant glas", "back cover"),

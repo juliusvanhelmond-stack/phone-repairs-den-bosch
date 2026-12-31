@@ -2084,7 +2084,6 @@
             "At Phone Repairs you have come to the right place for professional repairs of smartphones, tablets, MacBooks and Nintendo Switch consoles. From a broken screen or worn-out battery to charging problems, software problems and other technical faults: I am happy to help get your device working optimally again.",
             "My repair service stands for quality, expertise and transparency. I treat every device with care and pay attention to both the repair and how well the device works afterwards. I aim for a durable and reliable solution.",
             "I understand how important your device is in daily life. Whether you use it for work, study, communication or relaxation, a fault is almost never convenient. That is why I do my best to help you as well and as efficiently as possible, with personal attention and a solution that suits your situation.",
-            "I understand how important your device is in daily life. Whether you use it for work, study, communication or relaxation, a fault is almost never convenient. That is why I do my best to help you as well and as efficiently as possible, with personal attention and a solution that suits your situation.",
             "At Phone Repairs I think it is important that you know where you stand beforehand. I offer honest advice, clear communication and insight into the repair options and the costs involved. Even when a repair is not the best solution technically or financially, I am happy to help you find an alternative.",
             "Do you have questions about a repair, the costs, the warranty or the repair status of your device? Feel free to contact me. I am happy to help."
           ],
@@ -2432,8 +2431,7 @@
           "prices": [
             {
               "label": "Pairing a smartwatch and (medical) accessories: help connecting, for example, your smartwatch, wireless earbuds, hearing aid, glucose meter or other devices.",
-              "price": "€40",
-              "note": "Pairing a smartwatch and (medical) accessories: help connecting, for example, your smartwatch, wireless earbuds, hearing aid, glucose meter or other devices."
+              "price": "€40"
             },
             {
               "label": "Explanation and demonstration of your device’s features (per half hour)",
