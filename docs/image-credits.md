@@ -9,7 +9,7 @@ the set can be added the same way.
 | File | Original | Used in | Description |
 | --- | --- | --- | --- |
 | `martijn-workplace.jpg` | RVM 810_6381 (3) | Homepage hero, /over-ons | Martijn at his workbench, looking into the camera |
-| `martijn-portrait.jpg` | RVM 810_6382 (4) | About section (home) | Portrait of Martijn |
+| `martijn-portrait.jpg` | RVM 810_6382 (4) | Header of /contact (Martijn, 2026-12-31), About section on /over-ons | Portrait of Martijn |
 | `martijn-banner.jpg`, `martijn-home.jpg` | New photo from Martijn (2026-12-20) | Header of /over-ons | Martijn in front of the shop banner |
 | `martijn-microscope.jpg` | RVM 810_6528 (14) | "Zo werkt het" photo band | Martijn soldering under the microscope |
 | `yuki.jpg` | RVM 810_6553 (18) | /over-ons, "Persoonlijke service" | The office dog |

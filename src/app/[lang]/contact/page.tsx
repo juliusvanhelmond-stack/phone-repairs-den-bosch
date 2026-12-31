@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import portrait from "@/assets/photos/martijn-portrait.jpg";
 import { MapEmbed } from "@/components/contact/map-embed";
 import { ContactDetails } from "@/components/home/location";
 import { ReviewsLink } from "@/components/contact/reviews-link";
@@ -33,6 +35,18 @@ export default async function ContactPage() {
           "Je bereikt Phone Repairs het snelst via WhatsApp. Bellen kan natuurlijk ook, en voor minder dringende vragen kun je mailen.",
           "WhatsApp is the fastest way to reach Phone Repairs. You can of course also call, and for less urgent questions you can send an e-mail.",
         )}
+        beside
+        aside={
+          // Martijn beside the text, in the dark block (Martijn, 2026-12-31).
+          <Image
+            src={portrait}
+            alt={t("Martijn, eigenaar en technicus van Phone Repairs", "Martijn, owner and technician of Phone Repairs")}
+            priority
+            placeholder="blur"
+            sizes="(min-width: 600px) 42vw, 100vw"
+            className="aspect-[5/4] w-full max-w-md rounded-[var(--radius-panel)] object-cover object-[55%_35%] shadow-[var(--shadow-lift)] ring-1 ring-white/10 tablet:max-w-none"
+          />
+        }
       >
         <ContactActions />
       </PageIntro>
