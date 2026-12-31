@@ -4,7 +4,7 @@ excerpt: "We handle our banking, keep memories and communicate with family via o
 seoTitle: "Digital legacy: your phone and accounts after death"
 seoDescription: "What happens to your photos, accounts and locked smartphone after death? Read how Apple, Google and Microsoft handle this and what relatives can do."
 ---
-![](/images/blog/digitale-nalatenschap-wat-gebeurt-er-met-je-smartphone-foto-s-en-online-accounts-na-je-overlijden/66325ac8-0a8f-4563-86ae-a26938495f98.png)
+![](/images/blog/digitale-nalatenschap-wat-gebeurt-er-met-je-smartphone-foto-s-en-online-accounts-na-je-overlijden/header-en.png)
 
 ## **Digital legacy: what happens to your smartphone, photos and online accounts after you die?**
 
@@ -24,7 +24,7 @@ The big difference from a traditional inheritance is that owning a phone does no
 
 Not every manufacturer offers the same options. The distinction between access to an online account and access to a locked smartphone is especially important.
 
-![](/images/blog/digitale-nalatenschap-wat-gebeurt-er-met-je-smartphone-foto-s-en-online-accounts-na-je-overlijden/12980799-2482-4a29-92ea-73bf3fe0d364.png)
+![](/images/blog/digitale-nalatenschap-wat-gebeurt-er-met-je-smartphone-foto-s-en-online-accounts-na-je-overlijden/table-en.png)
 
 ### Apple: set up a legacy contact on your iPhone
 
@@ -58,7 +58,7 @@ Different rules apply to Outlook and other Microsoft account data. Without arran
 
 [Microsoft: arrange your digital legacy](https://support.microsoft.com/en-us/onedrive/preserve-your-digital-legacy-with-onedrive)
 
-![](/images/blog/digitale-nalatenschap-wat-gebeurt-er-met-je-smartphone-foto-s-en-online-accounts-na-je-overlijden/2ad40df0-1705-4995-af82-d4d62a74c2e6.png)
+![](/images/blog/digitale-nalatenschap-wat-gebeurt-er-met-je-smartphone-foto-s-en-online-accounts-na-je-overlijden/checklist-en.png)
 
 ### What if a deceased relative leaves a locked phone?
 

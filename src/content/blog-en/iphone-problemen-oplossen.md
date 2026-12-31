@@ -104,6 +104,8 @@ If the device has no visible damage:
 
 If you still have problems, the screen needs to be replaced.
 
+For a screen replacement, different qualities can be available, depending on the model: Premium Soft OLED, original pulled and new original Apple Service Pack. See the options and prices for [your iPhone](/iphone-reparatie-den-bosch).
+
 ## 7. The iPhone gets stuck on the Apple logo
 
 A device that keeps showing the Apple logo or keeps starting up again and again calls for a different approach than an ordinary freeze.

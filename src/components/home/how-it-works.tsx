@@ -73,7 +73,7 @@ export async function ProcessPhoto({ className }: { className?: string }) {
       <figure className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-mist ring-1 ring-line sm:aspect-[21/9]">
         <Image
           src={processPhoto}
-          alt={t("Martijn repareert een moederbord onder de microscoop", "Martijn repairing a logic board under the microscope")}
+          alt={t("Martijn repareert een moederbord onder de microscoop", "Martijn repairing a motherboard under the microscope")}
           fill
           placeholder="blur"
           sizes="(min-width: 1280px) 76rem, 100vw"

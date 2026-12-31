@@ -117,7 +117,7 @@ export async function LandingTemplate({ page: source, children }: { page: Landin
           `Hoi Phone Repairs, ik kom uit ${page.place} en wil graag een afspraak maken voor mijn ${noun[0]}.`,
           `Hi Phone Repairs, I'm from ${page.place} and would like to make an appointment for my ${noun[1]}.`,
         )
-      : t(`Hoi Phone Repairs, ik heb een vraag over: ${page.title.toLowerCase()}.`, `Hi Phone Repairs, I have a question about: ${page.title.toLowerCase()}.`);
+      : t(`Hoi Phone Repairs, ik heb een vraag over: ${page.title}.`, `Hi Phone Repairs, I have a question about: ${page.title}.`);
   const quick = !SLOWER_PAGES.has(page.id);
   const otherAreas = page.kind === "area" ? areasByPlace() : [];
   // An image with place 0 goes to the top of the page, beside the title (Martijn, 2026-12-31).

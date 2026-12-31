@@ -22,7 +22,7 @@ At Phone Repairs in Den Bosch you are simply welcome to watch during most repair
 
 At Phone Repairs I work by appointment only. On my website you can easily select the brand and model of your phone, followed by the repair you need. You then see the available options and the associated prices, including fitting and VAT.
 
-Not sure exactly which part is faulty? Then you can of course just send me a WhatsApp message or give me a call. Describe what your phone does and no longer does, so I can already think along with you.
+Not sure exactly which part is faulty? Then you can of course just send me a WhatsApp message or give me a call. Describe what your phone does and no longer does, so I can already help you think it through.
 
 By working by appointment, I can take into account the parts needed and the time required for your repair. That way you do not have to wait unnecessarily long. My workshop is at the Ploossche Hof in Den Bosch, where you can park for free right in front of the door. Repairs by appointment are also possible in the evenings and at weekends.
 
@@ -51,6 +51,12 @@ Opening a phone is therefore an important part of the repair, even if it may loo
 ### Which phone repairs are the most common?
 
 A broken screen and a worn-out battery are among the most common problems. Yet I can replace or repair many more parts of a smartphone.![](/images/blog/hoe-gaat-een-telefoonreparatie-in-zijn-werk/repairs-en.png)
+
+### Which screen qualities can you choose for your iPhone?
+
+Depending on the model there are three options: an alternative Premium Soft OLED screen, an original pulled screen (an original Apple screen from a dismantled iPhone) or a new original Apple Service Pack screen.
+
+See the options available for [your iPhone model](/iphone-reparatie-den-bosch).
 
 ### Why are iPhone parts calibrated?
 
@@ -102,4 +108,4 @@ A faulty part does not mean your whole phone is due for replacement. Especially 
 
 A new battery can mean you can use your phone for longer again without charging in between. A new screen can make a device that otherwise works excellently pleasant to use again.
 
-Repairing also prevents a largely working device from unnecessarily ending up as electronic waste. Of course there are also situations in which repairing is less attractive financially. That depends on the age, current value and technical condition of the device. I am happy to think along with you on that.
+Repairing also prevents a largely working device from unnecessarily ending up as electronic waste. Of course there are also situations in which repairing is less attractive financially. That depends on the age, current value and technical condition of the device. I am happy to help you decide.

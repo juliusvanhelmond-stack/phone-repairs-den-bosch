@@ -8,7 +8,7 @@ seoDescription: "The Phone Repairs Premium battery: an alternative (non-original
 
 **Give your iPhone a new lease of life with a Premium battery from Phone Repairs. An affordable alternative to an original Apple battery.**
 
-Does your battery drain quickly or does your iPhone shut down, but you would rather not pay top price? A Premium battery costs less. You get reliable performance, long battery life and almost original quality at a sharp price.
+Does your battery drain quickly or does your iPhone shut down, but you would rather not pay top price? A Premium battery costs less. You get reliable performance, long battery life and almost original quality at a great price.
 
 A Premium battery is an alternative battery and does not come from Apple. That is why [calibration](/iphone-onderdelen-kalibreren) is not possible. In the settings you will see it as an *'unknown' part* and battery health is still shown (98% to 100%). Go to: Settings > General > About > Parts and Service History.
 

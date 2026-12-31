@@ -179,6 +179,7 @@ export default config({
       schema: {
         active: fields.checkbox({ label: "Tonen op de website", defaultValue: false }),
         text: fields.text({ label: "Tekst", description: "Kort en duidelijk, bijv. 'Van 20 t/m 27 december ben ik gesloten.'", multiline: true }),
+        textEn: fields.text({ label: "Tekst voor de Engelse pagina's (optioneel)", description: "Leeg = de Nederlandse tekst staat ook op de Engelse pagina's.", multiline: true }),
         linkLabel: fields.text({ label: "Linktekst (optioneel)", description: "Bijv. 'Meer informatie'." }),
         linkHref: fields.text({ label: "Link (optioneel)", description: "Een pad op de site, bijv. /contact, of een volledige URL." }),
       },

@@ -3,7 +3,7 @@
   "path": "/telefoon-en-tablet-hulp",
   "kind": "service",
   "title": "Telefoon- en tablethulp",
-  "intro": "Loop je vast met je telefoon of tablet? Heb je een nieuw toestel gekocht en lukt het niet om alles goed over te zetten? Of heb je hulp nodig bij instellingen, apps of het koppelen van accessoires? Bij Phone Repairs Den Bosch help ik je graag verder. Of het nu gaat om een iPhone, Samsung, Oppo, Google Pixel of een ander merk: ik neem de tijd om het probleem samen met je op te lossen.",
+  "intro": "Loop je vast met je telefoon of tablet? Heb je een nieuw toestel gekocht en lukt het niet om alles goed over te zetten? Of heb je hulp nodig bij instellingen, apps of het koppelen van accessoires? Bij Phone Repairs Den Bosch help ik je graag verder. Of het nu gaat om een iPhone, Samsung, OPPO, Google Pixel of een ander merk: ik neem de tijd om het probleem samen met je op te lossen.",
   "seo": {
     "title": "Telefoonhulp: ik help je met al je telefoonproblemen",
     "description": "Hulp bij gegevens overzetten, een nieuw toestel instellen, accessoires koppelen en instellingen. Op afspraak bij Phone Repairs in Den Bosch."
@@ -17,7 +17,7 @@
       "bullets": [
         "Gegevens overzetten: ik help je met het overzetten van foto’s, contacten, bestanden, apps en WhatsApp-gesprekken van je oude naar je nieuwe toestel.",
         "Nieuw toestel instellen: van accounts en e-mail tot de belangrijkste instellingen en apps. Zo is je nieuwe telefoon of tablet direct klaar voor gebruik.",
-        "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter, saturatiemeter, bloeddruk meter of andere medische apparaten.",
+        "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter, saturatiemeter, bloeddrukmeter of andere medische apparaten.",
         "Instellingen en problemen oplossen: werkt een bepaalde functie niet zoals verwacht? Dan kijken we samen naar de instellingen en zoeken we naar een passende oplossing.",
         "Persoonlijke uitleg: ik leg alles helder en eenvoudig uit, met praktische tips waarmee je direct aan de slag kunt."
       ],
@@ -33,31 +33,31 @@
       "steps": [],
       "prices": [
         {
-          "label": " Professioneel schoonmaken oplaadpoort, microfoon, oorluidspreker en mediaspeaker onderzijde (uitwendig)",
+          "label": "Professioneel schoonmaken oplaadpoort, microfoon, oorluidspreker en mediaspeaker onderzijde (uitwendig)",
           "price": "€15"
         },
         {
-          "label": " Professioneel schoonmaken oorluidspreker (uitwendig)",
+          "label": "Professioneel schoonmaken oorluidspreker (uitwendig)",
           "price": "€15"
         },
         {
-          "label": " Professioneel schoonmaken oorluidspreker (inwendig)",
+          "label": "Professioneel schoonmaken oorluidspreker (inwendig)",
           "price": "€25"
         },
         {
-          "label": " Professioneel schoonmaken medialuidspreker (inwendig)",
+          "label": "Professioneel schoonmaken medialuidspreker (inwendig)",
           "price": "€25"
         },
         {
-          "label": " Professioneel schoonmaken microfoon (inwendig)",
+          "label": "Professioneel schoonmaken microfoon (inwendig)",
           "price": "€25"
         },
         {
-          "label": " Professioneel schoonmaken selfiecamera voorzijde (inwendig)",
+          "label": "Professioneel schoonmaken selfiecamera voorzijde (inwendig)",
           "price": "€25"
         },
         {
-          "label": " Professioneel schoonmaken camera's achterzijde (inwendig)",
+          "label": "Professioneel schoonmaken camera's achterzijde (inwendig)",
           "price": "€25"
         },
         {
@@ -111,8 +111,7 @@
       "prices": [
         {
           "label": "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter of andere apparaten.",
-          "price": "€40",
-          "note": "Smartwatch en (medische) accessoires koppelen: hulp bij het verbinden van bijvoorbeeld je smartwatch, draadloze oordopjes, gehoorapparaat, glucosemeter of andere apparaten."
+          "price": "€40"
         },
         {
           "label": "Uitleg en demonstratie van mogelijkheden toestel (per half uur)",
@@ -147,7 +146,7 @@
       "steps": [],
       "prices": [],
       "body": [
-        "iPhone Repairs heeft zeer ruime openingstijden, ik repareer overdag maar ook in de avonduren, weekenden en zelfs op zon- en feestdagen. ",
+        "Phone Repairs heeft zeer ruime openingstijden, ik repareer overdag maar ook in de avonduren, weekenden en zelfs op zon- en feestdagen. ",
         "Ik neem graag de tijd voor jou en je telefoon, tablet, MacBook, Nintendo Switch, enz. Daarom werk ik op afspraak. Zo weet je zeker dat ik alle aandacht voor je heb, je direct kan helpen en je nooit onnodig hoeft te wachten.",
         "Bij binnenkomst ga ik direct met je toestel aan de slag, terwijl jij gewoon mee kunt kijken. Ik vind jouw privacy belangrijk en daarom hoef je je toestel geen moment uit het oog te verliezen. Wel zo’n vertrouwd gevoel. Bovendien kun je gratis voor de deur parkeren, en eventueel je elektrische auto (EV) opladen."
       ],

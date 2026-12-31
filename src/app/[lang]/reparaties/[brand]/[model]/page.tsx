@@ -151,7 +151,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
       <section className="py-10 lg:py-14">
         <div className="container-page grid gap-12 lg:grid-cols-[1.4fr_0.6fr]">
           <div>
-            <h2 className="text-title font-semibold text-balance text-ink">{tidy(t(`Reparaties en prijzen ${fullName}`, `Repairs and prices ${fullName}`))}</h2>
+            <h2 className="text-title font-semibold text-balance text-ink">{tidy(t(`Reparaties en prijzen ${fullName}`, `Repairs and prices for the ${fullName}`))}</h2>
             <p className="mt-2 text-muted">{t("Alle prijzen zijn inclusief montage en 21% btw.", "All prices include fitting and 21% VAT.")}</p>
             {locale === "en" && (
               <p className="mt-2 text-sm text-muted">Repair descriptions are translated from my Dutch price list; the prices are the same.</p>
@@ -198,7 +198,7 @@ export default async function DevicePage({ params }: PageProps<"/[lang]/reparati
                   <p className="mt-2 text-base leading-relaxed text-ink-soft">
                     {checkmarks(t(
                       `${generalWarranty.durationMonths} maanden garantie op de werking van het vervangen onderdeel. Voor moederbordreparaties geldt 60 dagen; bij waterschade is er geen garantie.`,
-                      `${generalWarranty.durationMonths} months warranty on the working of the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
+                      `${generalWarranty.durationMonths} months of warranty on the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
                     ))}
                   </p>
                   <Link href="/garantie" className="mt-3 inline-flex text-sm font-medium text-accent-strong hover:text-accent">

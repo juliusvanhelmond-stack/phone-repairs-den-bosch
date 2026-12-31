@@ -1,16 +1,19 @@
 import { Link } from "@/components/i18n/link";
+import { getI18n } from "@/lib/i18n-server";
 import announcement from "@/data/generated/announcement.json";
 
-type Announcement = { text: string; linkLabel?: string; linkHref?: string } | null;
+type Announcement = { text: string; textEn?: string; linkLabel?: string; linkHref?: string } | null;
 
 /**
  * Announcement above the top bar (holidays, changed hours…), switched on and written by the shop
  * in the CMS ("Mededeling bovenaan"; client request, 2026-10-16). Nothing is rendered when it is off.
  */
-export function AnnouncementBar() {
+export async function AnnouncementBar() {
   const a = announcement as Announcement;
   if (!a) return null;
-  const [first, ...more] = a.text.split(/(?<=[.!?])\s+/);
+  const { t } = await getI18n();
+  const text = t(a.text, a.textEn ?? a.text);
+  const [first, ...more] = text.split(/(?<=[.!?])\s+/);
   const rest = more.join(" ");
   const external = a.linkHref && /^https?:\/\//.test(a.linkHref);
   return (

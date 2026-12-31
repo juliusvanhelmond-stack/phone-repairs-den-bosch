@@ -3,8 +3,8 @@ import { NO_PART, qualityOption } from "@/lib/utils";
 
 const EN_INFO: Record<string, string> = {
   "Premium Soft OLED":
-    "The alternative screen. Premium Soft OLED offers deep blacks, high contrast and almost original picture quality at a sharp price",
-  "Premium batterij": "The alternative Premium battery offers reliable performance, long battery life and almost original quality at a sharp price",
+    "The alternative screen. Premium Soft OLED offers deep blacks, high contrast and almost original picture quality at a great price",
+  "Premium batterij": "The alternative Premium battery offers reliable performance, long battery life and almost original quality at a great price",
 };
 
 /**

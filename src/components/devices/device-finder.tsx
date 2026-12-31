@@ -1085,6 +1085,11 @@ function partQuality(row: PriceOption, apple: boolean) {
   return pack ? (/^origineel/i.test(pack) ? pack : `origineel ${pack}`).replace(/^o/, "O") : "Origineel service pack";
 }
 
+/** The same value in English: only "Origineel" and "batterij" are Dutch words. */
+function partQualityEn(row: PriceOption, apple: boolean) {
+  return partQuality(row, apple).replace(/^Origineel/, "Original").replace("Premium batterij", "Premium battery");
+}
+
 /** The finder spells out an original Apple part's quality name in full (client request 2026-12-25); the price list badge stays short. */
 function finderTitle(title: string) {
   return /^Origin(eel|al) Apple$/.test(title) ? `${title} service pack` : title;
@@ -1426,7 +1431,7 @@ function FinderResult({
       "Hi Phone Repairs, I'd like to request an appointment.",
       `Device: ${name}`,
       `Repair: ${repairName}`,
-      option && `Option: ${option.label}`,
+      option && `Part quality: ${partQualityEn(option, isApple(device))}`,
       option && `Price: ${priceLabel(option)}`,
       "When can I come by?",
     ]
@@ -1524,7 +1529,7 @@ function FinderResult({
             {option && (
               <>
                 <dt className="text-muted">{t("Onderdeelkwaliteit", "Part quality")}</dt>
-                <dd className="text-ink" lang="nl">{partQuality(option, isApple(device))}</dd>
+                <dd className="text-ink">{t(partQuality(option, isApple(device)), partQualityEn(option, isApple(device)))}</dd>
               </>
             )}
           </dl>
