@@ -540,7 +540,7 @@ export default config({
               }),
               { label: "Tarieven", itemLabel: (p) => `${p.fields.label.value} — ${p.fields.price.value}` },
             ),
-            body: lines("Alinea's na de lijst", "De code {openingstijden} zet er vanzelf de openingstijden uit het beheer neer: laat die staan. Zet je de eerste regel tussen ** (bijv. **Premium batterij**), dan wordt dat een vet kopje boven de tekst."),
+            body: lines("Alinea's na de lijst", "De code {openingstijden} zet er vanzelf de openingstijden uit het beheer neer: laat die staan. Een korte eerste regel zonder punt erachter, met de tekst op de regel eronder, wordt vanzelf een vet kopje."),
             image: fields.object(
               {
                 src: fields.text({ label: "Afbeelding (pad)", description: "Alleen bestaande afbeeldingen onder /wp-content/uploads/…" }),
