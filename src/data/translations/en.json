@@ -28,6 +28,7 @@
       "summary": "Cracks, lines, black spots or a touchscreen that no longer responds.",
       "description": [
         "A cracked or unresponsive screen is the most common repair. The complete display assembly is replaced, so the picture, brightness and touch response work the way you are used to again.",
+        "For suitable iPhones you can choose from Premium Soft OLED, original pulled or a new original Apple Service Pack screen. See the available options for each model.",
         "Phone Repairs carries out the repair by appointment. Many screen repairs are done within 30 minutes while you watch."
       ],
       "advice": []
@@ -67,12 +68,12 @@
       "shortName": "Water damage",
       "summary": "Your device got wet. Acting fast improves the chance of recovery.",
       "description": [
-        "Moisture can cause corrosion on the logic board. The sooner the device is examined, the better the chance it can be saved.",
+        "Moisture can cause corrosion on the motherboard. The sooner the device is examined, the better the chance that it can be saved.",
         "After the examination you will hear what is damaged and which repair is possible."
       ],
       "advice": [
-        "Do not switch your device on and do not charge it.",
-        "Get in touch straight away so the device can be examined as soon as possible."
+        "Do not switch your device on and certainly do not charge it.",
+        "Get in touch straight away so the device can be chemically cleaned as soon as possible and then examined."
       ],
       "details": [
         {
@@ -87,14 +88,14 @@
         {
           "heading": "How chemical cleaning works",
           "body": [
-            "I take your device apart and chemically clean all internal parts, including the logic board. This removes leftover moisture, salt, limescale, minerals and corrosion. Then I dry the device carefully and test the parts.",
+            "I take your device apart and chemically clean all internal parts, including the motherboard. This removes leftover moisture, salt, limescale, minerals and corrosion. Then I dry the device carefully and test the parts.",
             "A phone or tablet is ready in 1-2 working days on average. A MacBook takes 2 to 4 working days on average and a Nintendo Switch 1-2 working days (excluding Sundays and public holidays).",
             "There are then three possible outcomes:"
           ],
           "bullets": [
             "Full recovery – After cleaning, the device works fully again and no further repairs are needed.",
             "Further repair required – Cleaning and diagnosis show that one or more parts are permanently damaged. These need to be replaced for the device to work fully, for example the screen or the battery.",
-            "Logic board damage – The logic board shows no sign of life, so the other parts cannot be tested either. If you wish, an additional logic board repair can be carried out. This comes at extra cost, which is discussed with you beforehand."
+            "Motherboard damage – The motherboard shows no sign of life, so the other parts cannot be tested either. If you wish, an additional motherboard repair can be carried out. This comes at extra cost, which is discussed with you beforehand."
           ]
         },
         {
@@ -144,19 +145,19 @@
     "afspraak-nodig": {
       "question": "Do I need an appointment?",
       "answer": [
-        "Yes. Phone Repairs works by appointment, so there is enough time and attention for your repair. You make an appointment via WhatsApp, by phone or by e-mail."
+        "Yes. Phone Repairs works by appointment, so there is enough time and attention for your repair. That way you never have to wait and it is your turn straight away. It also means the right part, in the right colour, is in stock. Making an appointment is quick and easy via WhatsApp, by phone or by e-mail."
       ]
     },
     "prijzen-inclusief": {
       "question": "Do prices include VAT and fitting?",
       "answer": [
-        "Yes. Prices include fitting and 21% VAT."
+        "Yes, all my prices include fitting and 21% VAT."
       ]
     },
     "parkeren": {
       "question": "Can I park at the shop?",
       "answer": [
-        "Yes, there is free parking right outside."
+        "Yes, there is always free parking right outside. There are also charging points for your electric car (EV)."
       ]
     },
     "openingstijden": {
@@ -186,7 +187,8 @@
     "faq-wat-kost-een-iphone-reparatie": {
       "question": "What does an iPhone repair cost?",
       "answer": [
-        "The cost of an iPhone repair depends on the type of iPhone and the fault. iPhone repairs start from {prijs:iphone-laagste|€10} including fitting and VAT. Repairs are done in 30 minutes while you watch."
+        "The cost of an iPhone repair depends on the type of iPhone and the fault. iPhone repairs start from {prijs:iphone-laagste|€10} including fitting and VAT. Repairs are done in 30 minutes while you watch. Use the search function to find your device and the fault, and you see the price including fitting and VAT straight away.",
+        "For an iPhone screen repair, the price also depends on the screen quality you choose: Premium Soft OLED, original pulled or a new original Apple Service Pack screen, depending on the model."
       ]
     },
     "faq-hoe-lang-duurt-een-iphone-reparatie": {
@@ -198,13 +200,13 @@
     "faq-mijn-batterij-is-slecht-kan-ik-dat-laten": {
       "question": "My battery is worn. Can I have it replaced?",
       "answer": [
-        "Yes, I can replace the worn battery within 30 minutes, so your device lasts longer again and you get through the day with your phone."
+        "Yes, I can replace the worn battery within 30 minutes, so your device lasts longer again and you get through the day with your phone. Your battery is due for replacement when its capacity is 80% or lower. You can check the capacity under Settings > Battery."
       ]
     },
     "faq-mijn-toestel-laadt-niet-meer-op-kan-ik": {
       "question": "My device no longer charges. Can it be repaired?",
       "answer": [
-        "You can often solve this yourself quite easily. Take a wooden toothpick and carefully clean the dirt out of the charging port. You will see a lot of dirt and dust come out. Usually your device will then charge properly again. Didn't that help? Get in touch to make an appointment and I will fix it for you."
+        "Dust and dirt in the charging port can stop the plug from fitting properly. A professional cleaning often solves this. I charge {prijs:oplaadpoort-schoonmaken|€15} for it. Make an appointment: the charging port is usually clean and ready to use again within 10 minutes."
       ]
     },
     "faq-gebruiken-jullie-originele-onderdelen": {
@@ -212,26 +214,27 @@
       "answer": [
         "I use original service pack parts, for all brands. Supplied directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
         "For iPhone screen repairs you can, depending on your model, choose from three screen qualities:",
-        "✔ Apple Service Pack screen: brand-new, original Apple parts that I buy directly from Apple. New from the factory packaging, with the quality you may expect from Apple.",
-        "✔ Original pulled screen: original Apple parts that I carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price.",
+        "✔ Original Apple Service Pack screen: a brand-new original Apple screen in the factory packaging.",
+        "✔ Original pulled screen: an original Apple screen from a dismantled iPhone.",
         "✔ Premium Soft OLED screen: a high-quality, non-original alternative OLED screen.",
         "For iPhone battery replacements I offer three quality options in three price ranges:",
         "✔ Original Apple Service Pack batteries are supplied directly from Apple. Apple Service Pack batteries have a battery capacity of 100%.",
-        "✔ Original pulled batteries are removed from another iPhone. These pulled batteries have a battery capacity of 95% to 100%.",
+        "✔ Original pulled batteries come from other, dismantled iPhones. These pulled batteries have a battery capacity of 95% to 100%.",
         "✔ Premium battery: an alternative battery, not made by Apple. Calibration is not possible: the settings show 'unknown part' and battery health is still shown (98% to 100%).",
-        "I offer the pulled, Premium battery or Premium Soft OLED options above because unfortunately not everyone is able to pay for original Apple service pack parts."
+        "I offer the pulled, Premium battery and Premium Soft OLED options above because, unfortunately, not everyone is able to pay for original Apple service pack parts."
       ]
     },
     "faq-krijg-ik-garantie-op-de-reparatie": {
       "question": "Do I get a warranty on the repair?",
       "answer": [
-        "The warranty period differs per repair. Most repairs and all screen repairs come with a 12-month warranty. Batteries have 12 months and motherboard repairs 60 days. Water damage never comes with a warranty."
+        "Most repairs come with a 12-month warranty on the replaced part. Motherboard repairs have 60 days. Water damage repairs never come with a warranty."
       ]
     },
     "faq-mijn-scherm-is-beschadigd-kan-ik-dat": {
       "question": "My screen is damaged. Can it be repaired?",
       "answer": [
-        "I can replace your phone's screen within 30 minutes while you watch, so you don't have to be without your device for long. And you can soon enjoy your phone again, without those annoying cracks in the screen."
+        "I can replace your phone's screen within 30 minutes while you watch, so you don't have to be without your device for long. And you can soon enjoy your phone again, without those annoying cracks in the screen.",
+        "For suitable iPhones you can choose from Premium Soft OLED, original pulled or a new original Apple Service Pack screen. Look up your model to see which options are available."
       ]
     },
     "faq-verlies-ik-mijn-data-bij-een-reparatie": {
@@ -243,7 +246,7 @@
     "faq-mijn-iphone-doet-ineens-niks-meer-wat-ik": {
       "question": "My iPhone suddenly does nothing. What can I do?",
       "answer": [
-        "Do a forced restart (hard reset). Sometimes a software error makes an iPhone seem completely unresponsive. A hard reset forces the logic board to restart without data loss:",
+        "Do a forced restart (hard reset). Sometimes a software error makes an iPhone seem completely unresponsive. A hard reset forces the motherboard to restart without data loss:",
         "– iPhone 8 and newer (including iPhones with Face ID): briefly press Volume Up, briefly press Volume Down, then hold the side button until the Apple logo appears.",
         "– iPhone 7 (Plus) and older: hold the Volume Down button and the power button at the same time until the Apple logo appears."
       ]
@@ -261,9 +264,9 @@
       ]
     },
     "faq-de-achterkant-van-mijn-iphone-is-kan-dit": {
-      "question": "The back of my iPhone is cracked. Is that a problem?",
+      "question": "The back cover of my iPhone is cracked. Is that a problem?",
       "answer": [
-        "Yes. The back cover, holds important sensors that the iPhone needs to work properly. Damage to the back cover can damage these sensors and cause your iPhone to overheat. The battery can also be damaged, which can cause serious problems and even fire. Stop using the device and make an appointment with me soon to have the back replaced."
+        "Yes. The back cover holds important sensors that the iPhone needs to work properly. Damage to the back cover can damage these sensors and cause your iPhone to overheat. The battery can also be damaged, which can cause serious problems and even fire. Stop using the device and make an appointment with me soon to have the back cover replaced."
       ]
     },
     "leentoestel": {
@@ -284,7 +287,7 @@
     "garantie-schermreparatie": {
       "question": "What does the screen repair warranty cover?",
       "answer": [
-        "If your screen stops working, I replace it free of charge. If your screen has drop, impact, water or visible user damage, it is no longer covered by my warranty. Your screen may also show black spots or lines while the glass is not broken. This too is caused by drop or impact damage and is unfortunately not covered by the warranty terms."
+        "If your screen stops working, I replace it free of charge. If your screen has drop, impact, water or visible user damage, it is no longer covered by my warranty. Your screen may also show black spots or lines, or be completely black, while the glass is not broken. This too is caused by drop or impact damage and is not covered by the warranty. This is described in the warranty terms, which you find at the bottom of the website. On request I provide them on paper or digitally, by e-mail or WhatsApp."
       ]
     },
     "kan-ik-op-mijn-reparatie-wachten": {
@@ -490,7 +493,7 @@
     "waarom-geeft-mijn-i-phone-een-melding-over-een-onbekend-onderdeel-na-reparatie": {
       "question": "Why does my iPhone show a message about an unknown part after repair?",
       "answer": [
-        "After a repair, an iPhone can indicate that a part has not been verified. This can happen with non-original parts, incomplete calibration or parts that are not recognised correctly. The message does not automatically mean the part is not working correctly. At Phone Repairs this will only happen if you choose a repair with a Premium Soft OLED screen."
+        "After a repair, an iPhone can indicate that a part has not been verified. This can happen with non-original parts, incomplete calibration or parts that are not recognised correctly. The message does not automatically mean the part is not working correctly. With a non-original Premium Soft OLED screen this message can appear. Part recognition and calibration depend on the model, the iOS version and the specific part."
       ]
     },
     "waarom-heeft-mijn-telefoon-geen-bereik-of-werkt-wifi-niet": {
@@ -548,9 +551,9 @@
       ]
     },
     "welke-telefoonmerken-en-modellen-repareren-jullie": {
-      "question": "Which phone brands and models do you repair?",
+      "question": "Which brands do you repair?",
       "answer": [
-        "I repair: iPhone, iPad, MacBook, Samsung, Google Pixel, OPPO, OnePlus, Motorola, Xiaomi, Poco, Vivo, Huawei, Honor, Nokia, Sony, Realme and ASUS.",
+        "I repair: iPhone, iPad, MacBook, Samsung, Google Pixel, OPPO, OnePlus, Motorola, Xiaomi, Redmi, Poco, Vivo, Huawei, Honor, Nokia, Sony, Realme, Microsoft, Lenovo and ASUS.",
         "But if your brand or device is not on the list, get in touch. I can probably still help you."
       ]
     }
@@ -970,7 +973,7 @@
             "Joy-Con controllers"
           ],
           "body": [
-            "Original service pack parts are used."
+            "I work with original service pack parts."
           ],
           "steps": []
         },
@@ -1061,7 +1064,7 @@
           "body": [
             "For an extra charge the battery can be replaced with an original Apple Service Pack battery or an original pulled battery (original Apple battery from a dismantled iPhone). A Premium battery (alternative, not made by Apple) is also possible. Costs differ per model, just ask me.",
             "Every device is tested on dozens of points, including the battery, charging port, buttons, the screen and the cameras.",
-            "Devices are supplied on a margin invoice.\nNo VAT deduction possible for businesses."
+            "Devices are supplied with a margin scheme invoice.\nNo VAT deduction possible for businesses."
           ],
           "bullets": [
             "The devices are A-grade",
@@ -1114,7 +1117,7 @@
           "heading": "How does this search service work?",
           "intro": [],
           "body": [
-            "For tracking down rare or hard-to-get parts I charge a fixed research fee of € 30 on top of the final repair costs. This covers the time and the international search and is paid in advance. You can pay easily by card, cash or a payment request."
+            "For tracking down rare or hard-to-get parts I charge a fixed research fee of €30 on top of the final repair costs. This covers the time and the international search and is paid in advance. You can pay easily by card, cash or a payment request."
           ],
           "bullets": [],
           "steps": []
@@ -1143,14 +1146,14 @@
         {
           "heading": "The business benefits at a glance",
           "intro": [
-            "At Phone Repairs I understand that like no other. That is why I combine professional repairs with speed, quality, flexibility and personal service. Whether you are a self-employed entrepreneur or responsible for hundreds of business devices, at Phone Repairs you are at the right address.\nBusiness repairs are usually done within 30 minutes, while you or your employee watches."
+            "At Phone Repairs I understand that like no other. That is why I combine professional repairs with speed, quality, flexibility and personal service. Whether you are a self-employed entrepreneur or responsible for hundreds of business devices, at Phone Repairs you have come to the right place.\nBusiness repairs are usually done within 30 minutes, while you or your employee watches."
           ],
           "body": [],
           "bullets": [
             "Most repairs within 30 minutes",
             "Original service pack parts",
             "Your company receives a business VAT invoice",
-            "One fixed, expert point of contact",
+            "One permanent, expert point of contact",
             "Open seven days a week",
             "Careful handling of competition-sensitive company data",
             "Clear prices upfront"
@@ -1162,7 +1165,7 @@
           "heading": "Original parts",
           "intro": [
             "I use original service pack parts, for all brands. Supplied directly from the manufacturer. New in the factory packaging, with the top quality you may expect from the brand in question.",
-            "For iPhone screen repairs I offer three quality options in three price ranges:"
+            "For iPhone screen repairs you can, depending on your model, choose from three screen qualities:"
           ],
           "body": [
             "For iPhone battery replacements I offer three quality options in three price ranges:",
@@ -1172,7 +1175,8 @@
           ],
           "bullets": [
             "Apple Service Pack screen: brand-new, original Apple parts that I buy directly from Apple. New from the factory packaging, with the quality you may expect from Apple.",
-            "Original pulled screen: original Apple parts that I carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much sharper price."
+            "Original pulled screen: original Apple parts that I carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a much lower price.",
+            "Premium Soft OLED screen: a high-quality, non-original alternative OLED screen."
           ],
           "steps": [],
           "prices": []
@@ -1190,10 +1194,10 @@
           "prices": []
         },
         {
-          "heading": "Your fixed partner for business repairs",
+          "heading": "Your regular partner for business repairs",
           "intro": [],
           "body": [
-            "From an occasional repair to a long-term collaboration: Phone Repairs is happy to think along with your organisation.",
+            "From an occasional repair to a long-term collaboration: Phone Repairs is happy to help your organisation find the right approach.",
             "You have direct contact with the Mobile Device Engineer who carries out the repair. This keeps the lines of communication short, you know exactly who is working on your devices and you get expert advice without intermediaries.",
             "Together we look at a way of working that suits your organisation, the number of devices and the needs of your employees."
           ],
@@ -1238,7 +1242,7 @@
           "heading": "Important before you send in your device",
           "intro": [],
           "body": [
-            "Do not live nearby? No problem. At Phone Repairs I also help you remotely. Get in touch with me, send in your device well packed and after the repair I deliver it neatly back to your home."
+            "Don't live nearby? No problem. At Phone Repairs I also help you remotely. Get in touch with me, send in your device well packed and after the repair I deliver it neatly back to your home."
           ],
           "bullets": [],
           "steps": [
@@ -1300,7 +1304,7 @@
         {
           "heading": "Screen repair: 12 months warranty",
           "intro": [
-            "All screen repairs come with a 12-month warranty on the working of the screen I fitted. The warranty lapses in case of physical damage."
+            "All screen repairs come with a 12-month warranty on the screen I fitted. The warranty lapses in case of physical damage."
           ],
           "body": [],
           "bullets": [],
@@ -1322,7 +1326,7 @@
           "heading": "What does the warranty cover?",
           "intro": [],
           "body": [
-            "The warranty only covers the working of the part that Phone Repairs replaced or repaired during the repair in question. If I replaced a screen, for example, the warranty relates to the working of that screen.",
+            "The warranty only covers the part that Phone Repairs replaced or repaired during the repair in question. If I replaced a screen, for example, the warranty only applies to that screen.",
             "Other parts and functions of the device that were not replaced or repaired during the repair are not covered by this warranty. This also applies to so-called peripheral components.",
             "With a screen repair, for example, the proximity sensor, Face ID, Touch ID, speakers and other parts that were not replaced are not covered by the warranty on the new screen."
           ],
@@ -1416,7 +1420,7 @@
             "With moisture damage, acting quickly is crucial. The longer moisture stays in your phone, tablet or MacBook, the greater the risk of corrosion and permanent damage. So bring your device to me as soon as possible.",
             "With a professional cleaning and thorough inspection of the internal components, including the motherboard (PCB), I can limit further damage and increase the chance of a successful recovery. Call me right away for an appointment on 073 822 0013",
             "Water damage? Switch your device off immediately and absolutely do not connect it to a charger. Do not switch the device back on either. Have your device professionally chemically cleaned as soon as possible. Waiting or continuing to use the device increases the risk of short circuits, irreparable damage and unnecessarily high repair costs.",
-            "I no longer accept devices that came into contact with moisture more than 72 hours ago. After this period the chance of advanced corrosion and permanent damage is considerably greater, which often makes a successful recovery no longer feasible.",
+            "I no longer accept devices that came into contact with moisture more than 72 hours ago. After this period the chance of advanced corrosion and permanent damage is considerably greater, so a successful recovery is often no longer (economically) feasible.",
             "The primary goal with moisture damage is to get the device working again so your important data can be secured. Keep in mind that recovery may only be partial or temporary.",
             "Even after a successful treatment, new faults can appear later as a result of the moisture damage. I can therefore not guarantee a lasting and fully working device.",
             "Because of the unpredictable consequences of moisture damage I cannot offer a warranty on lasting recovery. I therefore urgently advise you to make a full backup of your data immediately after collecting your device. Do not put this off, as the device could fail again at any moment."
@@ -1430,10 +1434,10 @@
           "intro": [],
           "body": [
             "Your device is chemically cleaned. For phones and tablets the turnaround time is on average 1-2 working days, for a MacBook on average 2 to 4 working days and for the Nintendo Switch on average 1-2 working days (excluding Sundays and public holidays).",
-            "To limit damage from water, steam and moisture, I recommend having the device chemically cleaned as soon as possible. During this cleaning I take the device apart and chemically clean all internal parts, such as the logic board. This removes leftover moisture, salt, limescale, minerals and the corrosion that has formed. Then I carefully dry the device.\n\nAfter the chemical cleaning the device can be switched on safely and all parts can be tested. Put simply, there are three possible outcomes:",
+            "To limit damage from water, steam and moisture, I recommend having the device chemically cleaned as soon as possible. During this cleaning I take the device apart and chemically clean all internal parts, such as the motherboard. This removes leftover moisture, salt, limescale, minerals and the corrosion that has formed. Then I carefully dry the device.\n\nAfter the chemical cleaning the device can be switched on safely and all parts can be tested. Put simply, there are three possible outcomes:",
             "* Full recovery – After cleaning, the device works fully again and no further repairs are needed.",
             "* Further repair required – Cleaning and diagnosis show that one or more parts are permanently damaged. These need to be replaced for the device to work fully, for example the screen or the battery.",
-            "* Logic board damage – The logic board shows no sign of life, so the other parts cannot be tested either. If you wish, an additional logic board repair can be carried out. This comes at extra cost, which is discussed with you beforehand."
+            "* Motherboard damage – The motherboard shows no sign of life, so the other parts cannot be tested either. If you wish, an additional motherboard repair can be carried out. This comes at extra cost, which is discussed with you beforehand."
           ],
           "bullets": [],
           "steps": [],
@@ -1465,11 +1469,11 @@
           "intro": [],
           "body": [
             "Moisture damage falls outside the manufacturer’s warranty. Mobile devices are fitted with moisture indicators (LCI, Liquid Contact Indicator) that permanently change colour as soon as they come into contact with liquid or steam.",
-            "This allows a Mobile Device Engineer to easily establish exposure to moisture. My warranty also does not cover defects resulting from moisture damage, drop or impact damage.",
+            "This makes it easy to see whether the device was exposed to moisture, steam, etc. My warranty does not cover defects resulting from moisture damage, drop or impact damage.",
             "What to do with moisture damage?",
             "Prevention is better than repair. Keep your device as far as possible away from liquids, steam and damp environments, such as bathrooms and kitchens.",
             "Has your device come into contact with moisture anyway? Switch it off immediately, dry the outside carefully and absolutely do not connect it to a charger. Do not switch the device back on either, and contact me right away.",
-            "With moisture damage, acting quickly is crucial. The sooner I can have your device professionally chemically cleaned, the smaller the risk of further damage and the greater the chance of a successful recovery."
+            "With moisture damage, acting quickly is crucial. The sooner I can professionally clean your device with chemicals, the smaller the risk of further damage and the greater the chance of a successful recovery."
           ],
           "bullets": [],
           "steps": [],
@@ -1506,7 +1510,7 @@
       "intro": "In a motherboard repair, also called logic board repair, microscopic faults are traced and repaired at component level.",
       "seo": {
         "title": "Motherboard repair in Den Bosch",
-        "description": "Logic board repair for phone, tablet, MacBook and Nintendo Switch. Diagnosis first, then you decide. Micro-soldering in Den Bosch."
+        "description": "Motherboard repair for phone, tablet, MacBook and Nintendo Switch. Diagnosis first, then you decide. Micro-soldering in Den Bosch."
       },
       "sections": [
         {
@@ -1514,8 +1518,8 @@
           "intro": [],
           "body": [
             "* Diagnosis and explanation – I take the time to examine your device carefully and find out what is wrong. Once I know what is going on, I explain it in plain language. I also explain what I can do for you and what the costs are, so you can decide for yourself what you want.",
-            "* Going ahead – Motherboard repairs start from €175 incl. fitting and VAT.\nI do not charge the diagnosis costs if you decide to have your device repaired by me. Most motherboard repairs take 3-5 working days, not counting weekends and public holidays.",
-            "* Not going ahead – Decide not to go ahead with the repair? Then you only pay the motherboard diagnosis costs."
+            "* Going ahead – Motherboard repairs start from €175 incl. fitting and VAT.\nI deduct the diagnosis costs if you decide to have your device repaired. Most motherboard repairs take 3-5 working days, not counting weekends and public holidays.",
+            "* Not going ahead – Decide not to go ahead with the repair? Then you only pay the motherboard diagnosis costs. When you hand in your device you receive the invoice for the diagnosis, which must be paid before the diagnosis starts."
           ],
           "bullets": [],
           "steps": [],
@@ -1546,7 +1550,7 @@
           "body": [
             "I carry out motherboard repairs under my high-end trinocular Amscope microscope. Depending on the component and the solder joint, a precision soldering iron, soldering tweezers or hot air rework station is used. With accurately controlled temperature and airflow, components can be desoldered and replaced in a targeted way.",
             "With BGA chips the solder joints are under the chip, so controlled heating and precise alignment are essential. That way a defective motherboard component can be replaced and the motherboard repaired.",
-            "I use professional tools and equipment from Amscope, Wiha, Weller, Quick, FLIR, Fluke, Guide, Atten and JBC, among others, for my specialist logic board repairs, which allow me to work carefully on your device."
+            "I use professional tools and equipment from Amscope, Wiha, Weller, Quick, FLIR, Fluke, Guide, Atten and JBC, among others, for my specialist motherboard repairs, which allow me to work carefully on your device."
           ],
           "bullets": [],
           "steps": [],
@@ -1556,11 +1560,11 @@
           "heading": "Risks of motherboard repairs",
           "intro": [],
           "body": [
-            "With logic board repairs it cannot be determined beforehand whether a full recovery is possible. Your device may prove irreparable or be damaged further during the diagnosis or repair and become completely unusable.",
+            "With motherboard repairs it cannot be determined beforehand whether a full recovery is possible. Your device may prove irreparable or be damaged further during the diagnosis or repair and become completely unusable.",
             "Electronic components and connections can weaken through ageing, wear or earlier damage and fail unexpectedly. In devices with liquid damage, residual moisture and contamination can cause corrosion and short circuits.",
             "The consequences are not always immediately visible: even after an initially successful repair, faults can still appear later.",
             "With motherboard repairs, data retention is possible in about 95% of cases. However, retention of data can never be guaranteed, neither before nor during the repair.",
-            "When the data on the device is of great importance, I advise choosing my specialised data recovery procedure instead of a logic board repair."
+            "When the data on the device is of great importance, I advise choosing my specialised data recovery procedure instead of a motherboard repair."
           ],
           "bullets": [],
           "steps": [],
@@ -1584,7 +1588,7 @@
     "data-recovery": {
       "title": "Data recovery",
       "eyebrow": "Data recovery",
-      "intro": "Data loss always comes at a bad time. Photos, documents, business files or other important data can be of great personal or business value. When your phone, tablet, laptop, hard drive, SSD, NAS or SD card stops working, data recovery can be the answer. Phone Repairs and Stellar handle your storage device with the greatest care and work professionally and confidentially, with one goal: to get your lost or inaccessible data back as safely as possible.",
+      "intro": "Data loss always comes at a bad time. Photos, documents, business files or other important data can be of great personal or business value. When your phone, tablet, laptop, hard drive, SSD, NAS, SD card or other storage device stops working, data recovery is the last chance to get your data back. Phone Repairs and Stellar handle your storage device with the greatest care and work professionally and confidentially, with one goal: to get your lost or inaccessible data back as safely as possible.",
       "seo": {
         "title": "Data recovery: your data back after data loss",
         "description": "Professional data recovery for phones, tablets, laptops and drives, carried out with care and confidentiality. No cure, no pay."
@@ -1840,7 +1844,7 @@
         {
           "heading": "Give your iPhone a Premium Soft OLED screen (non-original) – without the Apple price tag",
           "intro": [
-            "With the Premium Soft OLED screen you get an absolute top-quality alternative (non-original) iPhone screen. Much cheaper than an official Apple screen or an original Apple pulled screen.",
+            "With the Premium Soft OLED screen you get a high-quality, non-original alternative iPhone screen.",
             "A Premium Soft OLED screen is an alternative screen and does not come from Apple. That is why calibration is not possible. In Settings it shows as an 'unknown' part. Go to: Settings > General > About > Parts and Service History.",
             "The Premium Soft OLED screen from Phone Repairs of course also supports the 60 Hz or 120 Hz refresh rate, depending on the model.",
             "The Premium Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by Mobile Device Engineer Martijn and enjoy a brand-new iPhone experience straight away.",
@@ -1863,7 +1867,7 @@
     "iphone-onderdelen-kalibreren": {
       "title": "Calibrating iPhone parts after a repair explained",
       "eyebrow": "iPhone parts",
-      "intro": "Has your iPhone, iPad or MacBook had a new battery, a new screen or another repair? After a repair, your settings show which parts were replaced. You calibrate them with Apple's Repair Assistant on the latest software version. On an iPhone you also see whether it is a new original part ('Genuine'), a previously used original part ('Used') or a non-original part ('Unknown').",
+      "intro": "Has your iPhone, iPad or MacBook had a new battery, a new screen or another repair? With iOS 27 on an iPhone 12 or newer you get more insight into the replaced parts. You can check for yourself whether the calibration is complete and the part is correctly paired with your device. You also see whether it is a new original part, a previously used original part ('pulled') or a non-original part (unknown).",
       "seo": {
         "title": "Calibrating iPhone parts after a repair explained",
         "description": "Had your iPhone repaired? Calibrate replaced parts with Repair Assistant and check what is inside your device."
@@ -1872,59 +1876,48 @@
         {
           "heading": "Why calibrate?",
           "intro": [
-            "After replacing your screen, battery, camera or back cover, the new part has to be properly matched to your iPhone, iPad and Mac. This process is called calibration and makes sure your device and the part can work together correctly."
+            "After replacing your screen, battery, back cover, midframe, rear camera or Face ID TrueDepth camera, the new part has to be properly matched to your iPhone, iPad and Mac. This process is called calibration and makes sure your device and the part can work together correctly."
           ],
           "body": [],
           "bullets": [
-            "First install the latest version of iOS, iPadOS or macOS.",
+            "The latest iOS version must be installed on your iPhone.",
+            "The latest iPadOS version must be installed on your iPad.",
+            "The latest macOS version must be installed on your Mac.",
             "The result: more insight into the origin and status of the replaced part. Think of it as a digital service book for your iPhone, iPad and MacBook.",
-            "After the repair you can easily check the status on your iPhone or iPad via Settings > General > About > Parts and Service History.",
-            "This menu only becomes visible once your device has had a repair.",
-            "On a Mac with Apple silicon and macOS Tahoe 26 or later you find it via System Settings > General > About > Parts & Service."
+            "After the repair you can easily check the status of your parts yourself via Settings > General > About > Parts and Service History.",
+            "The Parts and Service History menu only becomes visible once your device has had a repair. Without a repair you do not see this menu on your iPhone."
           ],
           "steps": []
-        },
-        {
-          "heading": "How to calibrate on iPhone or iPad",
-          "intro": [
-            "You need Wi-Fi, more than 20% battery and the latest version of iOS or iPadOS. Until a replaced Face ID or Touch ID part is calibrated, that feature does not work."
-          ],
-          "body": [],
-          "bullets": [],
-          "steps": [
-            "Open Settings, tap General and then About.",
-            "Tap Parts and Service History.",
-            "Tap 'Restart & Finish Repair' and follow the steps on screen."
-          ]
         },
         {
           "heading": "Your iPhone, you choose the quality of the parts",
           "intro": [
-            "I work with original parts and, depending on the model, also offer Premium Soft OLED for iPhone screen repairs. What your iPhone shows under Parts and Service History after the repair differs per quality."
+            "For all iPhone repairs I work with original parts. After the repair, these parts have to be paired with your device. You can choose between two original options:"
           ],
           "body": [],
           "bullets": [
-            "Apple Service Pack: brand-new, original Apple parts that I buy directly from Apple or an authorised wholesaler. New from the factory packaging, with the quality you may expect from Apple. After calibration it shows 'Genuine'.",
-            "Original pulled: original Apple parts that I carefully remove from new iPhones or buy from specialised dismantling companies. That way you get an original Apple part at a sharper price. After calibration it shows 'Used', because the part has already been in another iPhone, even if that was a new one.",
-            "Premium Soft OLED screen: a non-original alternative. Your iPhone shows it as an 'Unknown' part and it cannot be calibrated."
+            "Apple Service Pack: brand-new, original Apple parts that I buy directly from Apple or an authorised wholesaler. New from the factory packaging, with the quality you may expect from Apple.",
+            "From iOS 26, original Apple service pack parts are shown as a 'Genuine Apple Part' under Parts and Service History in the Settings app.",
+            "Original pulled: original Apple parts that I carefully remove from iPhones and MacBooks or buy from specialised dismantling companies. That way you get an original Apple part at a lower price.",
+            "From iOS 26, original pulled Apple parts are shown as a 'Used' Apple part under Parts and Service History in the Settings app.",
+            "Why choose Apple service pack or original pulled parts? With original screens and components you keep the best performance and an optimal lifespan for your iPhone."
           ],
           "steps": []
         },
         {
-          "heading": "Which iPhone parts can you calibrate?",
+          "heading": "Which parts are recognised?",
           "intro": [
-            "With Repair Assistant you can calibrate these original Apple parts:"
+            "Below you find an overview of part recognition."
           ],
           "body": [],
-          "bullets": [
-            "Screen: iPhone 12 and later",
-            "Battery: iPhone 12 and later",
-            "Rear camera: iPhone 12 and later",
-            "Front camera (Face ID / TrueDepth): iPhone 12 and later",
-            "Back cover: iPhone 14 and later",
-            "Midframe (enclosure): iPhone 16 and later"
-          ],
-          "steps": []
+          "bullets": [],
+          "steps": [],
+          "image": {
+            "src": "/wp-content/uploads/2026/12/iphone-parts-recognition-en.webp",
+            "alt": "Overview of iPhone parts and their part recognition: battery, back cover, midframe, rear camera and Face ID / TrueDepth camera are recognised as Apple original, pulled parts as used.",
+            "width": 800,
+            "height": 533
+          }
         }
       ],
       "unconfirmed": []
@@ -2054,7 +2047,7 @@
           "intro": [],
           "body": [
             "Using electronics more sustainably starts with using what you already have for longer. A cracked screen or worn battery does not always mean you need a new smartphone.",
-            "That is why Phone Repairs Den Bosch first looks at what can be repaired. By replacing a faulty part, your trusted device can often last a long time again. That saves buying a new phone and helps keep electronics in use for longer.",
+            "That is why, at Phone Repairs Den Bosch, I first look at what can be repaired. By replacing a faulty part, your trusted device can often last a long time again. That saves buying a new phone and helps keep electronics in use for longer.",
             "In short: repair first, replace later. You get more out of your smartphone and help reduce electronic waste."
           ],
           "bullets": [],
@@ -2088,11 +2081,11 @@
           "heading": "Customer service",
           "intro": [],
           "body": [
-            "At Phone Repairs you are at the right address for professional repairs of smartphones, tablets, MacBooks and Nintendo Switch consoles. From a broken screen or worn-out battery to charging problems, software problems and other technical faults: I am happy to help get your device working optimally again.",
-            "My repair service stands for quality, expertise and transparency. I treat every device with care and pay attention to both the repair and the final working of the device. I aim for a durable and reliable solution.",
+            "At Phone Repairs you have come to the right place for professional repairs of smartphones, tablets, MacBooks and Nintendo Switch consoles. From a broken screen or worn-out battery to charging problems, software problems and other technical faults: I am happy to help get your device working optimally again.",
+            "My repair service stands for quality, expertise and transparency. I treat every device with care and pay attention to both the repair and how well the device works afterwards. I aim for a durable and reliable solution.",
             "I understand how important your device is in daily life. Whether you use it for work, study, communication or relaxation, a fault is almost never convenient. That is why I do my best to help you as well and as efficiently as possible, with personal attention and a solution that suits your situation.",
             "I understand how important your device is in daily life. Whether you use it for work, study, communication or relaxation, a fault is almost never convenient. That is why I do my best to help you as well and as efficiently as possible, with personal attention and a solution that suits your situation.",
-            "At Phone Repairs I think it is important that you know where you stand beforehand. I offer honest advice, clear communication and insight into the repair options and the costs involved. Even when a repair is not the best solution technically or financially, I am happy to think along with you.",
+            "At Phone Repairs I think it is important that you know where you stand beforehand. I offer honest advice, clear communication and insight into the repair options and the costs involved. Even when a repair is not the best solution technically or financially, I am happy to help you find an alternative.",
             "Do you have questions about a repair, the costs, the warranty or the repair status of your device? Feel free to contact me. I am happy to help."
           ],
           "bullets": [],
@@ -2112,7 +2105,7 @@
             "Information about repairs and repair options",
             "Questions about repair costs and quotes",
             "Advice on technical problems and faults",
-            "Information about the status of your repair;",
+            "Information about the status of your repair",
             "Questions about the warranty and warranty terms",
             "Support after a completed repair",
             "General questions about my products and services"
@@ -2135,7 +2128,7 @@
           "heading": "Service, also after your repair",
           "intro": [],
           "body": [
-            "My service does not stop once your repair is completed. Afterwards you can also come to me with questions about the working of your device, the repair carried out or the warranty.",
+            "My service does not stop once your repair is completed. Afterwards you can also come to me with questions about how your device works, the repair carried out or the warranty.",
             "Experiencing problems again unexpectedly after a repair? Feel free to contact me. I am happy to look at the situation together with you and find a suitable solution."
           ],
           "bullets": [],
@@ -2335,7 +2328,7 @@
     "telefoon-en-tablet-hulp": {
       "title": "Phone and tablet help",
       "eyebrow": "",
-      "intro": "Stuck with your phone or tablet? Bought a new device and can't get everything transferred properly? Or do you need help with settings, apps or pairing accessories? At Phone Repairs Den Bosch I'm happy to help. Whether it's an iPhone, Samsung, Oppo, Google Pixel or another brand: I take the time to solve the problem together with you.",
+      "intro": "Stuck with your phone or tablet? Bought a new device and can't get everything transferred properly? Or do you need help with settings, apps or pairing accessories? At Phone Repairs Den Bosch I'm happy to help. Whether it's an iPhone, Samsung, OPPO, Google Pixel or another brand: I take the time to solve the problem together with you.",
       "seo": {
         "title": "Phone help: I help you with all your phone problems",
         "description": "Help with transferring data, setting up a new device, pairing accessories and settings. By appointment at Phone Repairs in Den Bosch."
@@ -2363,36 +2356,36 @@
           "steps": [],
           "prices": [
             {
-              "label": "Clean charging port, microphone, earpiece speaker and bottom media speaker (externally)",
-              "price": "€10"
+              "label": "Professional cleaning of charging port, microphone, earpiece speaker and bottom media speaker (externally)",
+              "price": "€15"
             },
             {
-              "label": "Clean earpiece speaker (externally)",
-              "price": "€10"
+              "label": "Professional cleaning of earpiece speaker (externally)",
+              "price": "€15"
             },
             {
-              "label": "Clean earpiece speaker (internally)",
-              "price": "€40"
+              "label": "Professional cleaning of earpiece speaker (internally)",
+              "price": "€25"
             },
             {
-              "label": "Clean media speaker (internally)",
-              "price": "€40"
+              "label": "Professional cleaning of media speaker (internally)",
+              "price": "€25"
             },
             {
-              "label": "Clean microphone (internally)",
-              "price": "€40"
+              "label": "Professional cleaning of microphone (internally)",
+              "price": "€25"
             },
             {
-              "label": "Clean front selfie camera (internally)",
-              "price": "€40"
+              "label": "Professional cleaning of front selfie camera (internally)",
+              "price": "€25"
             },
             {
-              "label": "Clean rear cameras (internally)",
-              "price": "€40"
+              "label": "Professional cleaning of rear cameras (internally)",
+              "price": "€25"
             },
             {
-              "label": "Clean the whole device internally: speakers, charging port, cameras, microphones etc.",
-              "price": "€70"
+              "label": "Professional cleaning of the whole device, externally and internally: speakers, charging port, cameras, microphones, etc.",
+              "price": "€60"
             }
           ]
         },
@@ -2404,28 +2397,28 @@
           "steps": [],
           "prices": [
             {
-              "label": "Set up a new phone or tablet",
+              "label": "Professional setup of a new phone or tablet",
               "price": "€30"
             },
             {
-              "label": "Update software to the latest version",
+              "label": "Professional software update to the latest version",
               "price": "€25"
             },
             {
-              "label": "Software restore",
+              "label": "Professional software restore",
               "price": "€30"
             },
             {
-              "label": "Recover a bricked Android device",
+              "label": "Professional recovery of a bricked Android device",
               "price": "€50",
               "note": "Is recovery not possible? Then you pay €20 for the time I spent on it."
             },
             {
-              "label": "Set up an e-mail account (per account)",
+              "label": "Professional setup of an e-mail account (per account)",
               "price": "€20"
             },
             {
-              "label": "Transfer data to a new phone or tablet",
+              "label": "Professional data transfer to a new phone or tablet",
               "price": "€30"
             }
           ]
@@ -2538,9 +2531,9 @@
           "intro": [],
           "body": [
             "With the latest iOS version, on the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
-            "**Original Apple service pack: \"Genuine\"**\nThese batteries are supplied directly from Apple and have a battery capacity of 100%.",
-            "**Original Apple pulled: \"Used\"**\nThis battery comes from another iPhone, which is why it says \"used\". The battery capacity is 95% to 100%.",
-            "**Premium battery: \"Unknown part\"**\nThis is the best alternative (non-original) battery: reliable performance, long battery life and almost original quality at a sharp price. It is not made by Apple, so calibration is not possible. Battery health is still shown and is between 98% and 100%."
+            "Original Apple service pack: \"Genuine\"\nThis battery is supplied directly from Apple and has a battery capacity of 100%.",
+            "Original Apple pulled: \"Used\"\nThis battery comes from another iPhone, which is why it says \"used\". The battery capacity is 95% to 100%.",
+            "Premium battery: \"Unknown part\"\nThis is the best alternative (non-original) battery: reasonably good performance, good battery life and almost original quality at a great price. It is not made by Apple, so calibration is not possible. Battery health is still shown and is between 98% and 100%."
           ],
           "bullets": [],
           "steps": [],
@@ -2558,7 +2551,7 @@
           "intro": [],
           "body": [
             "When your iPhone has been repaired, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the repair was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
-            "I am very happy with these software changes, because they give you as a customer the opportunity to check the quality of my work. That way you know for sure that you are at the right address at Phone Repairs Den Bosch."
+            "I am very happy with these software changes, because they give you as a customer the opportunity to check the quality of my work. That way you know for sure that you have come to the right place at Phone Repairs Den Bosch."
           ],
           "bullets": [],
           "steps": [],

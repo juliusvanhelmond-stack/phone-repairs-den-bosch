@@ -282,14 +282,14 @@ export function SendInForm({ email, whatsappNumber, termsHref, shippingAddress }
             {...(errors.consent ? { "aria-invalid": true, "aria-describedby": "si-consent-error" } : {})}
             className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]"
           />
-          <span lang="nl">{CONSENT} *</span>
+          <span>
+            {t(
+              CONSENT,
+              "I give permission for my phone to be examined and will first receive a quote. The repair is carried out after my approval. I have read the Phone Repairs terms and conditions.",
+            )}{" "}
+            *
+          </span>
         </label>
-        {english && (
-          <p className="mt-2 text-sm text-muted">
-            I give permission to examine my phone and first receive a quote. The repair is carried out after my approval. I have read the
-            Phone Repairs terms and conditions.
-          </p>
-        )}
         <a href={termsHref} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-accent-strong underline underline-offset-4 hover:text-accent">
           {t("Lees de algemene voorwaarden", "Read the terms and conditions (Dutch)")}
         </a>

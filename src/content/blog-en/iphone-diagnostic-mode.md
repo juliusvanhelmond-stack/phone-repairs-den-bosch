@@ -32,7 +32,7 @@ Not every iPhone supports the same tests. The available options depend on the mo
 
 Apple has changed access to diagnostic mode over time. On the latest supported iPhones you can open it from the recovery environment. Older diagnostic procedures use the volume buttons and a cable.
 
-### Method 1: Open Diagnostic Mode via Recovery Assistant
+### Open Diagnostic Mode via Recovery Assistant
 
 For the current diagnostic feature via Recovery Assistant you need an iPhone 14 or newer, with suitable software and access to Wi-Fi.
 
@@ -55,30 +55,6 @@ Follow the on-screen instructions and, if necessary, connect to a Wi-Fi network.
 Step 5: Start the tests
 
 You can now run the available checks. Some tests ask you to touch the screen, listen to sounds or take photos.
-
-### Method 2: Start Diagnostic Mode with the volume buttons
-
-Apple has also documented a procedure for opening the diagnostic environment with a cable. It is used, among other things, in earlier Self Service Repair instructions.
-
-Step 1: Switch the iPhone off completely
-
-Hold the side button and a volume button until the power-off slider appears. Switch the device off and wait about 30 seconds.
-
-Step 2: Hold both volume buttons
-
-Press volume up and volume down at the same time.
-
-Step 3: Connect the iPhone to power
-
-Keep both volume buttons held down while you connect the iPhone to a power adapter or to a switched-on computer that is connected to power.
-
-Step 4: Release the buttons
-
-As soon as the Apple logo appears, release both volume buttons.
-
-Step 5: Start the diagnostic session
-
-When the diagnostic screen appears, tap 'Start Session' or the equivalent option.
 
 ### Which parts can you test?
 
@@ -120,7 +96,7 @@ The audio test checks the speakers and microphones.
 
 During the test the iPhone plays sound tones that you have to assess. You then make a short sound recording to check that the microphones work. Take your surroundings into account: the test tones can be quite loud. The recording is used only for the test and is then deleted.
 
-![](/images/blog/iphone-diagnostic-mode/e19f7425-95b8-4cf4-8aa3-3b05d23a5b90.png)
+![](/images/blog/iphone-diagnostic-mode/table-1-en.png)
 
 ### When is iPhone Diagnostic Mode useful?
 
@@ -156,7 +132,7 @@ A passed test means that the component met the test conditions during the check.
 
 A failed test likewise does not mean a component must always be replaced straight away. Further investigation may be needed to find the actual cause.
 
-![](/images/blog/iphone-diagnostic-mode/18cdd5be-0c6a-49ce-83e4-4c9232784f06.png)
+![](/images/blog/iphone-diagnostic-mode/table-2-en.png)
 
 ### Diagnostic Mode versus Recovery Mode and DFU Mode
 
@@ -170,7 +146,7 @@ The terms Diagnostic Mode, Recovery Mode and DFU Mode are regularly confused. Ye
 
 To test a touchscreen or camera, Diagnostic Mode is therefore the right environment, not Recovery Mode or DFU Mode.
 
-![](/images/blog/iphone-diagnostic-mode/c8826d14-a15a-48c1-ad31-ffed188e613e.png)
+![](/images/blog/iphone-diagnostic-mode/table-3-en.png)
 
 ### Can Diagnostic Mode repair your iPhone?
 
@@ -184,7 +160,7 @@ When a diagnostic test finds an anomaly, it is wise to first look at the circums
 
 Run the test again if necessary. If the same anomaly remains, a more extensive technical diagnosis may be wise. With hardware problems it is important to establish not only *that* something does not work, but above all *why* it does not work. A defect can, for example, be caused by a damaged component, a connector problem or a fault elsewhere in the device.
 
-![](/images/blog/iphone-diagnostic-mode/d756e8fb-857d-48f0-8dcd-c6afe8cfcd18.png)
+![](/images/blog/iphone-diagnostic-mode/table-4-en.png)
 
 ### Frequently asked questions about iPhone Diagnostic Mode
 

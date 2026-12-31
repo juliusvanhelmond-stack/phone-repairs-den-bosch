@@ -90,11 +90,11 @@ const seo = readEntries<Raw>(ROOT, SEO_DIR)
   .filter((s) => s.path.startsWith("/") && (s.title || s.description));
 
 // Announcement bar (CMS singleton src/content/announcement.json): only written when switched on.
-let announcement: { text: string; linkLabel?: string; linkHref?: string } | null = null;
+let announcement: { text: string; textEn?: string; linkLabel?: string; linkHref?: string } | null = null;
 try {
   const a = JSON.parse(readFileSync(join(ROOT, "src/content/announcement.json"), "utf8")) as Raw;
   if (a.active === true && str(a.text)) {
-    announcement = { text: str(a.text), ...(opt(a.linkLabel) && opt(a.linkHref) ? { linkLabel: str(a.linkLabel), linkHref: str(a.linkHref) } : {}) };
+    announcement = { text: str(a.text), ...(opt(a.textEn) ? { textEn: str(a.textEn) } : {}), ...(opt(a.linkLabel) && opt(a.linkHref) ? { linkLabel: str(a.linkLabel), linkHref: str(a.linkHref) } : {}) };
   }
 } catch {
   // No announcement file: no bar.

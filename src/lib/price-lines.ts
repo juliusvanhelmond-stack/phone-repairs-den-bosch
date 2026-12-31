@@ -203,7 +203,7 @@ export function brandQuestions(list: DeviceModel[], name: string, locale: Locale
       ...item("garantie", t(`Krijg ik garantie op mijn ${name} reparatie?`, `Do I get a warranty on my ${name} repair?`), [
         t(
           `Ja, ${generalWarranty.durationMonths} maanden garantie op de werking van het vervangen onderdeel. Voor moederbordreparaties geldt 60 dagen; bij waterschade is er geen garantie.`,
-          `Yes, ${generalWarranty.durationMonths} months warranty on the working of the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
+          `Yes, ${generalWarranty.durationMonths} months of warranty on the replaced part. Motherboard repairs have 60 days; water damage comes without a warranty.`,
         ),
       ]),
       topics: ["garantie"],

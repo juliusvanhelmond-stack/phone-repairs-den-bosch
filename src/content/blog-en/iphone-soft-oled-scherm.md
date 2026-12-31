@@ -12,11 +12,17 @@ Fed up with the cracked screen or the spots and stripes in the picture, but unwi
 
 Of course, the Premium Soft OLED screen also supports the 60 Hz or 120 Hz refresh rate, depending on the model.
 
-The Premium Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by technical specialist Martijn and enjoy a brand-new iPhone experience straight away!
+The Premium Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by technical specialist Martijn and enjoy a brand-new iPhone experience straight away.
 
 A Premium Soft OLED screen is an alternative screen and does not come from Apple. That is why [calibration](/iphone-onderdelen-kalibreren) is not possible. In the settings you will see it as an *'unknown' part*. Go to: Settings > General > About > Parts and Service History.
 
-Looking for a reliable address for your phone repair in Den Bosch? With me, transparency and quality come first. You are also welcome to watch during the repair.
+### Choose the screen quality that suits you
+
+Besides Premium Soft OLED I also offer original pulled screens (from a dismantled iPhone) and new original Apple Service Pack screens for suitable iPhone models.
+
+Would you rather have a completely new original Apple screen? Then an Apple Service Pack screen is another option. See the [screen prices per iPhone model](/iphone-reparatie-den-bosch) and [more about the parts](/originele-onderdelen-phone-repairs).
+
+Looking for a reliable place for your phone repair in Den Bosch? With me, transparency and quality come first. You are also welcome to watch during the repair.
 
 ✔ **Ready in 30 minutes:** I carry out most repairs (such as a screen or battery replacement) straight away.
 

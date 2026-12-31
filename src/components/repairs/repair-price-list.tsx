@@ -65,6 +65,7 @@ export async function RepairPriceList({ device, repairs }: { device: DeviceModel
                     <Link href={battery ? "/iphone-batterij-vervanging" : repairPath(r.slug)} className="hover:text-accent">
                       {r.name}
                     </Link>{" "}
+                    {t("", "for ")}
                     {tidy(name)}
                   </h3>
                   <p className="text-sm text-muted">
