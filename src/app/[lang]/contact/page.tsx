@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import portrait from "@/assets/photos/martijn-portrait.jpg";
+import banner from "@/assets/photos/martijn-home.jpg";
 import { MapEmbed } from "@/components/contact/map-embed";
 import { ContactDetails } from "@/components/home/location";
 import { ReviewsLink } from "@/components/contact/reviews-link";
@@ -37,14 +37,14 @@ export default async function ContactPage() {
         )}
         beside
         aside={
-          // Martijn beside the text, in the dark block (Martijn, 2026-12-31).
+          // Martijn in front of the banner beside the text, in the dark block; he picked this photo (2026-12-31).
           <Image
-            src={portrait}
-            alt={t("Martijn, eigenaar en technicus van Phone Repairs", "Martijn, owner and technician of Phone Repairs")}
+            src={banner}
+            alt={t("Martijn van Phone Repairs voor het spandoek van de winkel", "Martijn of Phone Repairs in front of the shop's banner")}
             priority
             placeholder="blur"
             sizes="(min-width: 600px) 42vw, 100vw"
-            className="aspect-[5/4] w-full max-w-md rounded-[var(--radius-panel)] object-cover object-[55%_35%] shadow-[var(--shadow-lift)] ring-1 ring-white/10 tablet:max-w-none"
+            className="aspect-[5/4] w-full max-w-md rounded-[var(--radius-panel)] object-cover object-top shadow-[var(--shadow-lift)] ring-1 ring-white/10 tablet:max-w-none"
           />
         }
       >
