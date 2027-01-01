@@ -691,6 +691,10 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
   useEffect(() => {
     listRef.current?.scrollTo({ top: 0 });
   }, [query]);
+  // The page moves just far enough to show the whole list between the header and the pinned bar (Martijn, 2026-12-31).
+  useEffect(() => {
+    if (results) boxRef.current?.scrollIntoView({ block: "nearest" });
+  }, [results]);
 
   const groups = useMemo(() => {
     const map = new Map<string, FinderDevice[]>();
@@ -777,12 +781,9 @@ useEffect(() => { const out = (e: Event) => { const t = e.target as Element; if 
           label={t("Zoekresultaten", "Search results")}
           hidden={!showList}
           className={cn(
-            "overflow-y-auto overscroll-contain border-[#eee] [scrollbar-width:thin] dark:border-line",
-            compact
-              ? "mt-2 max-h-[min(24rem,55vh)] rounded-2xl border bg-surface shadow-[var(--shadow-lift)]"
-              : hero
-                ? "mt-2 max-h-[min(32rem,60vh)] rounded-2xl border bg-surface shadow-[var(--shadow-lift)]"
-                : "max-h-[32rem] border-t",
+            // No overscroll-contain: with the pointer on a list that fits, the page would not scroll at all.
+            "max-h-[clamp(14rem,100svh-18rem,40rem)] overflow-y-auto border-[#eee] [scrollbar-width:thin] dark:border-line",
+            compact || hero ? "mt-2 rounded-2xl border bg-surface shadow-[var(--shadow-lift)]" : "border-t",
           )}
         >
           {links.length > 0 && (
