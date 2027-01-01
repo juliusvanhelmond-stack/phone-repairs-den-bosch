@@ -35,16 +35,16 @@ export default async function ContactPage() {
           "Je bereikt Phone Repairs het snelst via WhatsApp. Bellen kan natuurlijk ook, en voor minder dringende vragen kun je mailen.",
           "WhatsApp is the fastest way to reach Phone Repairs. You can of course also call, and for less urgent questions you can send an e-mail.",
         )}
-        beside
+        beside="not-on-phones"
         aside={
-          // Martijn in front of the banner beside the text, in the dark block; he picked this photo (2026-12-31).
+          // Martijn in front of the banner, the photo he picked; desktop and tablet only (Martijn, 2026-12-31).
           <Image
             src={banner}
             alt={t("Martijn van Phone Repairs voor het spandoek van de winkel", "Martijn of Phone Repairs in front of the shop's banner")}
-            priority
+            fetchPriority="high"
             placeholder="blur"
-            sizes="(min-width: 600px) 42vw, 100vw"
-            className="aspect-[5/4] w-full max-w-md rounded-[var(--radius-panel)] object-cover object-top shadow-[var(--shadow-lift)] ring-1 ring-white/10 tablet:max-w-none"
+            sizes="42vw"
+            className="aspect-[5/4] w-full rounded-[var(--radius-panel)] object-cover object-top shadow-[var(--shadow-lift)] ring-1 ring-white/10"
           />
         }
       >
