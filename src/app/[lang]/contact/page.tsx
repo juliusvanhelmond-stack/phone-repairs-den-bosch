@@ -10,6 +10,7 @@ import { Skyline } from "@/components/ui/skyline";
 import { getI18n } from "@/lib/i18n-server";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { tidy } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
@@ -31,10 +32,22 @@ export default async function ContactPage() {
       <PageIntro
         crumbs={[{ name: "Contact", href: "/contact" }]}
         title={t("Ik help je graag verder", "I'm happy to help")}
-        intro={t(
-          "Je bereikt Phone Repairs het snelst via WhatsApp. Bellen kan natuurlijk ook, en voor minder dringende vragen kun je mailen.",
-          "WhatsApp is the fastest way to reach Phone Repairs. You can of course also call, and for less urgent questions you can send an e-mail.",
-        )}
+        intro={
+          // Each sentence on its own line, with Martijn's name (Martijn, 2027-01-01); xl:w-max: on desktop it fits without wrapping.
+          <>
+            <span className="block">
+              {t("Je bereikt Martijn van Phone Repairs het snelst via WhatsApp.", "WhatsApp is the fastest way to reach Martijn of Phone Repairs.")}
+            </span>{" "}
+            <span className="block xl:w-max">
+              {tidy(
+                t(
+                  "Bellen kan natuurlijk ook, en voor minder dringende vragen kun je Martijn mailen.",
+                  "You can of course also call, and for less urgent questions you can e-mail Martijn.",
+                ),
+              )}
+            </span>
+          </>
+        }
         beside="not-on-phones"
         aside={
           // Martijn in front of the banner, the photo he picked; desktop and tablet only (Martijn, 2026-12-31).
