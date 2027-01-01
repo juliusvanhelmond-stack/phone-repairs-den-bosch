@@ -17,18 +17,19 @@ export async function PopularBrands() {
         </p>
         <div className="flex items-end justify-between gap-x-6 gap-y-1 max-sm:flex-col max-sm:items-start">
           <p className="max-w-md text-base leading-relaxed text-ink-soft">
-            {t(
-              "Reparaties voor alle gangbare merken. Kies je merk voor een overzicht van modellen.",
-              "Repairs for all common brands. Choose your brand for an overview of models.",
-            )}
+            {/* Each sentence on its own line (Martijn, 2026-12-31). */}
+            <span className="block">{t("Reparaties voor alle gangbare merken.", "Repairs for all common brands.")}</span>{" "}
+            <span className="block">
+              {t("Kies je merk voor een overzicht van alle modellen.", "Choose your brand for an overview of all models.")}
+            </span>
           </p>
           {/* Brands without own pages: the page about rare and lesser-known brands (client request 2026-10-16), same link as in the menu. */}
           <Link
             href="/bijzondere-merken-reparatie"
-            className="group -my-2 flex items-center gap-1.5 py-2 text-base font-medium whitespace-nowrap text-ink underline-offset-4 hover:underline"
+            className="group -my-2.5 flex items-center gap-1 py-2.5 text-sm leading-relaxed font-medium whitespace-nowrap text-ink underline-offset-4 hover:underline"
           >
             {t("Overige merken", "Other brands")}
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>
         {/* Phones: three smaller buttons per row, less room (client request 2026-12-09); desktop unchanged. */}
