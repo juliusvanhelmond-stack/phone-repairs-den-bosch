@@ -3,7 +3,7 @@
     "smartphone": {
       "name": "Smartphone",
       "plural": "Smartphones",
-      "description": "iPhone, Samsung Galaxy and more"
+      "description": "iPhone, Samsung Galaxy, Google\u00a0Pixel, OPPO and many\u00a0more"
     },
     "tablet": {
       "name": "Tablet",
@@ -561,7 +561,7 @@
   "claims": {
     "dertig-minuten": {
       "title": "Usually ready within 30 minutes",
-      "body": "Most repairs are done within half an hour, so you rarely have to leave your device behind."
+      "body": "Most repairs are done within half an hour. So you rarely have to leave your device behind."
     },
     "meekijken": {
       "title": "Feel free to watch",
@@ -1840,13 +1840,14 @@
         {
           "heading": "Give your iPhone a Premium Soft OLED screen (non-original) – without the Apple price tag",
           "intro": [
-            "With the Premium Soft OLED screen you get a high-quality, non-original alternative iPhone screen.",
-            "A Premium Soft OLED screen is an alternative screen and does not come from Apple. That is why calibration is not possible. In Settings it shows as an 'unknown' part. Go to: Settings > General > About > Parts and Service History.",
+            "With the Premium Soft OLED screen you get a high-quality, non-original alternative iPhone screen."
+          ],
+          "body": [
+            "Message \"Unknown part\"\nA Premium Soft OLED screen is an alternative screen and does not come from Apple. That is why calibration is not possible and your iPhone shows a message about an unknown part. Your device does not work any differently because of it. You will find the message under Settings > General > About > Parts and Service History.",
             "The Premium Soft OLED screen from Phone Repairs of course also supports the 60 Hz or 120 Hz refresh rate, depending on the model.",
             "The Premium Soft OLED screen is just as thin and flexible as the original, so it fits your iPhone perfectly. Have your screen professionally replaced today by Mobile Device Engineer Martijn and enjoy a brand-new iPhone experience straight away.",
             "Looking for a reliable place for your phone repair in Den Bosch? Transparency and quality come first with me. Because I resolutely choose very high-quality or original parts, the quality of your screen, camera and battery is guaranteed. You can also watch while your device is repaired."
           ],
-          "body": [],
           "bullets": [],
           "steps": [],
           "image": {
@@ -2532,7 +2533,7 @@
             "With the latest iOS version, on the iPhone 12 and newer, it is possible after the battery replacement to calibrate the part (pair the new battery) with your iPhone. \n\nOnce the battery has been replaced, 'Parts and Service History' appears under 'Settings' > 'General' > 'About'. If the battery replacement was done with original Apple service pack parts and processes, you see 'Genuine' next to the part.",
             "Original Apple service pack: \"Genuine\"\nThis battery is supplied directly from Apple and has a battery capacity of 100%.",
             "Original Apple pulled: \"Used\"\nThis battery comes from another iPhone, which is why it says \"used\". The battery capacity is 95% to 100%.",
-            "Premium battery: \"Unknown part\"\nThis is the best alternative (non-original) battery: reasonably good performance, good battery life and almost original quality at a great price. It is not made by Apple, so calibration is not possible. Battery health is still shown and is between 98% and 100%."
+            "Premium battery: \"Unknown part\"\nThis is the best alternative (non-original) battery: reasonably good performance, good battery life and almost original quality at a great price. It is not made by Apple. That is why calibration is not possible and your iPhone shows a message about an unknown part. Your device does not work any differently because of it. Battery health is still shown and is between 98% and 100%."
           ],
           "bullets": [],
           "steps": [],

@@ -38,20 +38,31 @@ const list = [
 ];
 const ids = (q: string) => searchDevices(list, q).map((d) => d.id);
 
-expect("base model first, then cheapest to most expensive", ids("iPhone 13"), ["13", "13m", "13p", "13pm"]);
+// Martijn, 2027-01-01: a number starts with the Pro Max, then the Pro and the rest in menu order.
+expect("a number: most expensive model first", ids("13"), ["13pm", "13p", "13", "13m"]);
+expect("model typed in full first, then the menu order", ids("iPhone 13"), ["13", "13pm", "13p", "13m"]);
+expect("'13 pro' without the brand is the Pro, not the Pro Max", [ids("13 pro"), ids("13pro")], [["13p", "13pm"], ["13p", "13pm"]]);
 expect("complaint behind the model number", ids("iphone 11 software"), ["11"]);
 expect("unknown word before the number stays a miss", ids("iphone lumia 11"), []);
 expect("unknown brand stays a miss", ids("fairphone 5"), []);
 expect("joy-con means the Switch", fixSpelling("joy-con drift"), "nintendo switch");
 expect("joycon behind the Switch", fixSpelling("switch lite joycon"), "switch lite");
 expect("words in order: '13 m' is the mini, not the Pro Max", ids("iphone 13 m"), ["13m"]);
-expect("'13 p' finds Pro and Pro Max", ids("iphone 13 p"), ["13p", "13pm"]);
+expect("'13 p' finds Pro and Pro Max", ids("iphone 13 p"), ["13pm", "13p"]);
 expect("model typed in full comes first", ids("iphone 13 pro max")[0], "13pm");
-expect("brand word in front", ids("samsung s25"), ["s25", "s25fe", "s25p", "s25u"]);
+expect("brand word in front", ids("samsung s25"), ["s25u", "s25p", "s25", "s25fe"]);
 expect("'s25 u' is the Ultra", ids("s25 u"), ["s25u"]);
 expect("terms start a word (no A2161 for iPhone 16)", ids("iphone 16"), []);
 expect("plus sign", ids("s25+"), ["s25p"]);
 // Client request 2026-12-20: a vague query starts with the newest model, whatever the menu order.
+const seventeen = [
+  dev("17pm", "iPhone 17 Pro Max", "iPhone 17", apple),
+  dev("17p", "iPhone 17 Pro", "iPhone 17", apple),
+  dev("air", "iPhone Air", "iPhone 17", apple, ["iPhone 17 Air"]),
+  dev("17", "iPhone 17", "iPhone 17", apple),
+  dev("17e", "iPhone 17e", "iPhone 17", apple),
+];
+expect("'17' ends with the 17e and then the Air", searchDevices(seventeen, "17").map((d) => d.id), ["17pm", "17p", "17", "17e", "air"]);
 const air = (id: string, name: string, releaseYear: number) => ({ ...dev(id, name, "MacBook Air", ["MacBook"]), releaseYear });
 const macs = [air("m2", "MacBook Air 13″ 2022 M2", 2022), air("m4", "MacBook Air 13″ 2025 M4", 2025), air("m3", "MacBook Air 13″ 2024 M3", 2024)];
 expect("newest model first", searchDevices(macs, "macbook").map((d) => d.id), ["m4", "m3", "m2"]);
@@ -61,7 +72,7 @@ expect("'eifon' and 'ajfoon'", [ids("eifon 13")[0], ids("ajfoon 13")[0]], ["13",
 expect("capitals and hyphen", ids("IPhOnE-13")[0], "13");
 expect("brand glued to the model", ids("iPhone13mini"), ["13m"]);
 expect("typo in a short word", ids("samsung s25 ultr"), ["s25u"]);
-expect("'samsum' and 'galxy'", [ids("SAMSUM s25")[0], ids("galxy s25")[0]], ["s25", "s25"]);
+expect("'samsum' and 'galxy'", [ids("SAMSUM s25")[0], ids("galxy s25")[0]], ["s25u", "s25u"]);
 
 const letters = [
   dev("se", "iPhone SE 2022", "iPhone SE", apple),
@@ -105,14 +116,14 @@ expect("'ipad' is not an iPhone", ids("ipad"), []);
 // Typos and spaces (client request 2026-12-16).
 const typos = [
   ...list,
-  dev("f8", "Samsung Galaxy Z Fold 8", "Galaxy Z Fold", samsung),
   dev("f8u", "Samsung Galaxy Z Fold 8 Ultra", "Galaxy Z Fold", samsung),
+  dev("f8", "Samsung Galaxy Z Fold 8", "Galaxy Z Fold", samsung),
   dev("fl7", "Samsung Galaxy Z Flip 7", "Galaxy Z Flip", samsung),
   dev("op", "OnePlus 13", "OnePlus", ["OnePlus"]),
   dev("x15", "Xiaomi 15", "Xiaomi", ["Xiaomi"]),
 ];
 const t = (q: string) => searchDevices(typos, q).map((d) => d.id);
-for (const q of ["fold8", "fold 8", "Fold8", "flod 8", "fodl8", "z fold8", "zfold 8", "samsung fold8", "galaxy zfold8", "samsng fold 8"]) expect(`'${q}'`, t(q), ["f8", "f8u"]);
+for (const q of ["fold8", "fold 8", "Fold8", "flod 8", "fodl8", "z fold8", "zfold 8", "samsung fold8", "galaxy zfold8", "samsng fold 8"]) expect(`'${q}'`, t(q), ["f8u", "f8"]);
 expect("'fold8ultra'", t("fold8ultra"), ["f8u"]);
 expect("'fold 8 ulta'", t("fold 8 ulta"), ["f8u"]);
 expect("'flip7'", t("flip7"), ["fl7"]);

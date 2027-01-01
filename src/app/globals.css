@@ -583,6 +583,27 @@
   }
 }
 
+/* Big headings with the line below them (`TextIn`), timed like apple.com/iphone (measured 2027-01-01): 30px up in 0.7s,
+   fading in over 0.95s, the next line 0.15s later. Only what is still below the screen waits. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .text-in > * {
+    transition:
+      opacity 0.95s ease-in-out,
+      transform 0.7s ease-in-out;
+  }
+  .text-in > :nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .text-in > :nth-child(3) {
+    transition-delay: 0.3s;
+  }
+  .text-in[data-wait] > * {
+    opacity: 0;
+    transform: translateY(clamp(1rem, 3vw, 1.875rem));
+    transition: none;
+  }
+}
+
 /* The device at the top of brand and device pages (`DeviceStage`): its photo rises from lying flat and its parts slide
    into place, once (Martijn, 2026-12-30). Not on phones, also not lying on their side; the height keeps the closed
    iPhone Duo out and the opened one in. The still photo fades in at the end and floats on, without a panel and with a

@@ -223,8 +223,8 @@ const popularity = (d: SearchableDevice) => [
 /**
  * Orders search results (client request 2026-12-07). `devices` come in menu order (newest generation first, most
  * expensive model first). Phones come before tablets, laptops and consoles, then by popularity (above);
- * generations of the same brand and series keep the menu order; within a generation the base model comes first ("iPhone 13"
- * before "iPhone 13 mini"), then the others from cheapest to most expensive: the menu order reversed. A model whose
+ * generations of the same brand and series keep the menu order, and so do the models within a generation: "17" gives
+ * the 17 Pro Max, 17 Pro, 17, 17e and then the Air (Martijn, 2027-01-01, replaces the base model first). A model whose
  * name the visitor typed in full goes to the top; models found only through another name (alias) go last.
  */
 export function rankDevices<T extends SearchableDevice>(devices: T[], query: string): T[] {
@@ -255,7 +255,8 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const n = words(d.name).join(" ");
     return q.length > 0 && d.brandNames.some((b) => [n, `${words(b).join(" ")} ${n}`].includes(q));
   };
-  const isBase = (d: T) => words(d.name).join(" ") === generationOf(d.name) && !/\de$/.test(generationOf(d.name));
+  // "17 pro" without the brand is the 17 Pro, so that one comes before the 17 Pro Max; a number alone names no model.
+  const typed = (d: T) => !/\d$/.test(q) && words(d.name).some((_, i, w) => w.slice(i).join("") === q.replaceAll(" ", ""));
   // Client request 2026-12-13: "s" or "a5" means the Galaxy series, ahead of "SE", "Air", "Apple" and model numbers.
   const terms = words(query);
   const galaxy = (d: T) => {
@@ -305,10 +306,10 @@ export function rankDevices<T extends SearchableDevice>(devices: T[], query: str
     const ga = generationRank.get(gen(a))!;
     const gb = generationRank.get(gen(b))!;
     if (ga !== gb) return ga - gb;
-    const ba = isBase(a) ? 0 : 1;
-    const bb = isBase(b) ? 0 : 1;
-    if (ba !== bb) return ba - bb;
-    return position.get(b.id)! - position.get(a.id)!;
+    const fa = typed(a) ? 0 : 1;
+    const fb = typed(b) ? 0 : 1;
+    if (fa !== fb) return fa - fb;
+    return position.get(a.id)! - position.get(b.id)!;
   });
 }
 

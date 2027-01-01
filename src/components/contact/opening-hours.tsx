@@ -49,7 +49,7 @@ const NOTES_EN: Record<string, string> = {
 type Day = { closed: boolean; opens: string; closes: string };
 const range = (d: Day, closed: string) => (d.closed ? closed : `${d.opens} – ${d.closes}`);
 
-/** "Vandaag 09:00 – 20:00 · op afspraak"; before hydration a general line. */
+/** "Vandaag 09:00 – 20:00 · altijd op afspraak"; before hydration a general line. */
 export function OpeningToday({ className }: { className?: string }) {
   const { t } = useI18n();
   const today = useToday();
@@ -64,7 +64,7 @@ export function OpeningToday({ className }: { className?: string }) {
         t("7 dagen per week geopend", "Open 7 days a week")
       )}
       {" · "}
-      {t("op afspraak", "by appointment")}
+      {t("altijd op afspraak", "always by appointment")}
     </span>
   );
 }
