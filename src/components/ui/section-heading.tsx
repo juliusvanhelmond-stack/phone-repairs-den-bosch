@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TextIn } from "@/components/motion/text-in";
 import { cn, tidy } from "@/lib/utils";
 
 export function SectionHeading({
@@ -19,7 +20,7 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+    <TextIn className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && <p className={cn("eyebrow mb-4", tone === "dark" && "text-white")}>{eyebrow}</p>}
       <Heading
         className={cn(
@@ -40,6 +41,6 @@ export function SectionHeading({
           {tidy(intro)}
         </p>
       )}
-    </div>
+    </TextIn>
   );
 }

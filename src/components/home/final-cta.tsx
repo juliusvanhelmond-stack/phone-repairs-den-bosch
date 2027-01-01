@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ctaPhoto from "@/assets/photos/martijn-diagnostics.jpg";
 import { ContactActions } from "@/components/contact/contact-actions";
+import { TextIn } from "@/components/motion/text-in";
 import { getI18n } from "@/lib/i18n-server";
 import { tidy } from "@/lib/utils";
 
@@ -37,8 +38,10 @@ export async function FinalCta({
             className="-z-20 object-cover"
           />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(34_34_34/0.7),rgb(34_34_34/0.88))]" aria-hidden />
-          <h2 className="mx-auto max-w-2xl text-headline font-semibold text-balance text-white">{tidy(title)}</h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-neutral-300">{tidy(body)}</p>
+          <TextIn>
+            <h2 className="mx-auto max-w-2xl text-headline font-semibold text-balance text-white">{tidy(title)}</h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-neutral-300">{tidy(body)}</p>
+          </TextIn>
           <ContactActions tone="dark" message={message} className="mt-10 flex flex-col items-center [&>div]:justify-center" />
         </div>
     </section>
