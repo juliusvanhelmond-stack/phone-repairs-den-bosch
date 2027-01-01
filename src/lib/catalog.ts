@@ -54,7 +54,7 @@ export const brands = z
   .filter((b) => devices.some((d) => d.brandId === b.id))
   .map((b) => ({ ...b, categories: [...new Set([...b.categories, ...devices.filter((d) => d.brandId === b.id).map((d) => d.categoryId)])] }))
   .sort(byOrder);
-export const repairs = z.array(repairServiceSchema).parse(repairsJson).sort(byOrder);
+export const repairs = z.array(repairServiceSchema).parse(withPrices(repairsJson)).sort(byOrder);
 export const priceLists = z.array(priceListSchema).parse(priceListsJson);
 export const warranties = z.array(warrantyInfoSchema).parse(warrantyJson);
 export const faqs = z.array(faqItemSchema).parse(withPrices(faqsJson));

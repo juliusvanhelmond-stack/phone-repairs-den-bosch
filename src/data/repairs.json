@@ -65,7 +65,7 @@
     "shortName": "Oplaadpoort",
     "summary": "De kabel zit los, laden gaat alleen in een bepaalde hoek of helemaal niet meer.",
     "description": [
-      "Laadproblemen worden vaak veroorzaakt door vuil in de poort of een beschadigde connector. Na een controle weet je of reinigen volstaat of dat de laadconnector vervangen moet worden."
+      "Laadproblemen worden vaak veroorzaakt door vuil in de poort of een beschadigde connector. Schoonmaken lost het vaak op en kost {prijs:oplaadpoort-schoonmaken|€15}. Na een controle weet je of reinigen volstaat of dat de laadconnector vervangen moet worden."
     ],
     "icon": "plug-zap",
     "categories": [
@@ -91,7 +91,7 @@
     "shortName": "Camera",
     "summary": "Wazige foto's, een gebarsten cameralens of een camera die niet opstart.",
     "description": [
-      "Een gebarsten cameraglas of een defecte cameramodule maakt scherpe foto's onmogelijk. Afhankelijk van de oorzaak wordt het lensglas of de complete module vervangen."
+      "Een gebarsten cameraglas of een defecte cameramodule maakt scherpe foto's onmogelijk. Afhankelijk van de oorzaak wordt het lensglas of de complete cameramodule vervangen."
     ],
     "icon": "camera",
     "categories": [
@@ -184,7 +184,7 @@
     "shortName": "Achterkant",
     "summary": "Gebarsten achterglas of een beschadigde behuizing.",
     "description": [
-      "Een gebarsten achterkant is meer dan een cosmetisch probleem: scherpe randen en binnendringend vocht kunnen verdere schade veroorzaken."
+      "Een gebarsten achterkant is meer dan een cosmetisch probleem: scherpe randen en binnendringend vocht kunnen verdere schade veroorzaken. Ook de batterij kan beschadigd raken en dat kan gevaarlijke situaties opleveren. Laat de achterkant daarom tijdig repareren, voordat er meer problemen ontstaan."
     ],
     "icon": "layers",
     "categories": [

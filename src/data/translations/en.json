@@ -50,7 +50,7 @@
       "shortName": "Charging port",
       "summary": "The cable is loose, charging only works at a certain angle or not at all.",
       "description": [
-        "Charging problems are often caused by dirt in the port or a damaged connector. After a check you will know whether cleaning is enough or the charging connector needs replacing."
+        "Charging problems are often caused by dirt in the port or a damaged connector. Cleaning often solves it and costs {prijs:oplaadpoort-schoonmaken|€15}. After a check you will know whether cleaning is enough or the charging connector needs replacing."
       ],
       "advice": []
     },
@@ -59,7 +59,7 @@
       "shortName": "Camera",
       "summary": "Blurry photos, a cracked camera lens or a camera that won't start.",
       "description": [
-        "Cracked camera glass or a faulty camera module makes sharp photos impossible. Depending on the cause, the lens glass or the complete module is replaced."
+        "Cracked camera glass or a faulty camera module makes sharp photos impossible. Depending on the cause, the lens glass or the complete camera module is replaced."
       ],
       "advice": []
     },
@@ -117,7 +117,7 @@
       "shortName": "Back cover",
       "summary": "Cracked back cover or a damaged housing.",
       "description": [
-        "A cracked back cover is more than a cosmetic problem: sharp edges and moisture getting in can cause further damage."
+        "A cracked back cover is more than a cosmetic problem: sharp edges and moisture getting in can cause further damage. The battery can be damaged too, which can lead to dangerous situations. So have the back cover repaired in good time, before more problems arise."
       ],
       "advice": []
     },
