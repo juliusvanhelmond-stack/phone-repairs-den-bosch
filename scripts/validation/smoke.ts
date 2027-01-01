@@ -688,6 +688,20 @@ async function main() {
     });
   }
 
+  await check("big headings wait below the screen and come in on scroll", async () => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForSelector(".text-in[data-wait]", { state: "attached" });
+    const waiting = page.locator(".text-in[data-wait]");
+    const shownAtLoad = await waiting.evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().top < window.innerHeight).length);
+    assert(shownAtLoad === 0, `${shownAtLoad} headings hidden inside the first screen`);
+    for (let left = await waiting.count(); left > 0; left = await waiting.count()) {
+      await waiting.first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.waitForFunction((n) => document.querySelectorAll(".text-in[data-wait]").length < n, left, { timeout: 3000 });
+    }
+    await page.waitForFunction(() => [...document.querySelectorAll(".text-in > *")].every((e) => getComputedStyle(e).opacity === "1"), undefined, { timeout: 3000 });
+  });
+
   await check("no console errors during run", async () => {
     // `next start` answers 404 to a guessed prefetch of English (rewritten) addresses; clicks work and Vercel does not do it.
     const relevant = consoleErrors.filter((e) => !e.includes("Download the React DevTools") && !/ERR_TUNNEL_CONNECTION_FAILED|\/en\/\S+\?_rsc=/.test(e));
