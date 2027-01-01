@@ -2,7 +2,7 @@ import { Link } from "@/components/i18n/link";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import portraitPhoto from "@/assets/photos/martijn-portrait.jpg";
-import workplacePhoto from "@/assets/photos/martijn-workplace.jpg";
+import workplacePhoto from "@/assets/photos/martijn-workplace.webp";
 import bannerPhoto from "@/assets/photos/martijn-home.jpg";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -44,7 +44,6 @@ export async function About({ withLink = true, newPhoto = true }: { withLink?: b
                 "Martijn, owner and technician of Phone Repairs",
               )}
               fill
-              placeholder="blur"
               sizes="(min-width: 1024px) 40vw, 100vw"
               className={newPhoto ? "object-cover object-[50%_18%]" : "object-cover object-[55%_35%]"}
             />

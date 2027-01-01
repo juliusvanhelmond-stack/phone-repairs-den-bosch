@@ -1,6 +1,7 @@
 import { Eye, MapPin, Timer } from "lucide-react";
 import Image from "next/image";
-import heroPhoto from "@/assets/photos/martijn-workplace.jpg";
+import heroPhoto from "@/assets/photos/martijn-workplace.webp";
+import heroDesktop from "@/assets/photos/hero-workplace.webp";
 import { getI18n } from "@/lib/i18n-server";
 import { site } from "@/lib/site";
 import { HERO_ICONS } from "@/components/home/hero-icons";
@@ -116,20 +117,28 @@ export async function Hero() {
         </div>
 
         {/* Desktop only: the framed photo with two cards. Phones and upright tablets get the photo below. */}
+        {/* No blurred placeholder: Martijn saw it as a photo that loads blurry and too light (2026-12-31). The photo is
+            pre-sized and asked for in the head, only where it shows, so it is there with the rest of the page. */}
+        <link rel="preload" as="image" href={heroDesktop.src} media="(min-width: 64rem)" fetchPriority="high" />
         <div className="relative pl-6 max-lg:hidden">
           <div className="relative aspect-[6/5] overflow-hidden rounded-[var(--radius-panel)] bg-mist shadow-[var(--shadow-lift)] ring-1 ring-line">
-            <Image
-              src={heroPhoto}
-              alt={t(
-                "Martijn van Phone Repairs aan zijn werkplek met reparatiegereedschap",
-                "Martijn of Phone Repairs at his workbench with repair tools",
-              )}
-              fill
-              fetchPriority="high"
-              placeholder="blur"
-              sizes="45vw"
-              className="object-cover object-[42%_40%]"
-            />
+            {/* Not lazy, or Safari fetches the preloaded photo again. Phones and tablets, where this is hidden, get the small
+                photo they load anyway instead of an extra download. */}
+            <picture>
+              <source media="(min-width: 64rem)" srcSet={heroDesktop.src} />
+              <Image
+                src={heroRepair}
+                unoptimized
+                alt={t(
+                  "Martijn van Phone Repairs aan zijn werkplek met reparatiegereedschap",
+                  "Martijn of Phone Repairs at his workbench with repair tools",
+                )}
+                fill
+                loading="eager"
+                fetchPriority="high"
+                className="object-cover object-[42%_40%]"
+              />
+            </picture>
             <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(34_34_34/0.35),transparent_45%)]" aria-hidden />
           </div>
           {text.card1Title && (
@@ -170,7 +179,6 @@ export async function Hero() {
             )}
             fill
             fetchPriority="high"
-            placeholder="blur"
             sizes="100vw"
             className="object-cover object-[32%_0%]"
           />
