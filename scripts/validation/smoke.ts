@@ -393,6 +393,23 @@ async function main() {
     await page.getByText(/Geen model gevonden/).waitFor();
   });
 
+  await check("model search: the whole result list is in view and the page scrolls on from it", async () => {
+    const at = await context.newPage();
+    await at.setViewportSize({ width: 1440, height: 760 });
+    await at.goto(BASE + "/", { waitUntil: "networkidle" });
+    await at.locator(".hero-search input").fill("sw");
+    const list = at.locator(".hero-search [cmdk-list]");
+    await list.getByRole("option", { name: /Switch 2/ }).waitFor();
+    await at.waitForFunction(() => document.querySelector(".hero-search [cmdk-list]")!.getBoundingClientRect().bottom <= innerHeight);
+    assert(await list.evaluate((l) => l.scrollHeight <= l.clientHeight + 1), "four results do not fit in the list");
+    await list.hover();
+    await at.waitForTimeout(600); // the page's own smooth scroll
+    const before = await at.evaluate(() => scrollY);
+    await at.mouse.wheel(0, 200);
+    await at.waitForFunction((y) => scrollY > y, before);
+    await at.close();
+  });
+
   await check("homepage: no 3D iPhone section (removed at the client's request, 2026-11-02)", async () => {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     assert((await page.locator('section[aria-labelledby="iphone-explode-title"]').count()) === 0, "3D iPhone section still on the homepage");

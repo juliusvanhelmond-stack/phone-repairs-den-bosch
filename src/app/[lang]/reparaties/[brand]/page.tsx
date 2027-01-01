@@ -153,11 +153,14 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/reparatie
         {sections.map((s, i) => (
           <section key={s.category.id} id={s.category.id} data-model-group className={i % 2 ? "bg-mist py-10 lg:py-14" : "py-10 lg:py-14"}>
             <div className="container-page">
-              {/* "Kies je iPhone" at every brand, with the brand's own logo in place of its name; telefoon or tablet only where the brand alone
-                  is not clear. Google: the G with "Google Pixel" written out instead of the Pixel wordmark (Martijn, 2026-12-30). */}
+              {/* "Kies je iPhone" at every brand, with the brand's own logo in place of its name. A brand alone is followed by "toestel"
+                  (Martijn, 2026-12-31), Samsung and Lenovo by telefoon or tablet, a device name (Google Pixel, Microsoft Surface) by nothing.
+                  Google: the G with "Google Pixel" written out instead of the Pixel wordmark (Martijn, 2026-12-30). */}
               <h2 className="flex flex-wrap items-center gap-x-[0.35em] text-title font-semibold text-ink">
                 {t("Kies je", "Choose your")} <BrandLabel brandId={brand.id === "google" ? "google-pixel" : brand.id} name={brand.id === "microsoft" ? "Microsoft Surface" : device} mark={BRAND_MARKS[brand.id]} />
-                {(sections.length > 1 || brand.id === "lenovo") && ` ${s.category.name.toLowerCase()}`}
+                {sections.length > 1 || brand.id === "lenovo"
+                  ? ` ${s.category.name.toLowerCase()}`
+                  : !["google", "microsoft"].includes(brand.id) && ` ${t("toestel", "device")}`}
               </h2>
               <ModelTiles devices={s.devices} />
             </div>

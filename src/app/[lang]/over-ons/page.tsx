@@ -16,7 +16,7 @@ import Image from "next/image";
 import martijnBanner from "@/assets/photos/martijn-banner.jpg";
 import laser from "@/assets/photos/werkplaats-laser.jpg";
 import soldering from "@/assets/photos/martijn-soldering.jpg";
-import workplace from "@/assets/photos/martijn-workplace.jpg";
+import workplace from "@/assets/photos/martijn-workplace.webp";
 import yuki from "@/assets/photos/yuki.jpg";
 import { storyParts } from "@/lib/about-story";
 import { cn } from "@/lib/utils";
