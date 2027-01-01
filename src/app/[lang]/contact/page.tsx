@@ -55,13 +55,13 @@ export default async function ContactPage() {
             <h2 className="text-title font-semibold text-ink">{site.name}</h2>
             <ContactDetails className="mt-4" />
             <ReviewsLink className="mt-4 flex w-fit" />
-            {/* Company details (client request 2026-11-03). */}
-            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 border-t border-line pt-5 text-sm">
-              <dt className="text-muted">{t("KvK", "Chamber of Commerce")}</dt>
+            {/* Company details (client request 2026-11-03); labels bold with a colon (Martijn, 2027-01-01). */}
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 border-t border-line pt-5 text-sm sm:gap-x-6">
+              <dt className="font-bold text-muted">{t("KvK:", "Chamber of Commerce:")}</dt>
               <dd className="text-ink tabular-nums">{site.company.kvk}</dd>
-              <dt className="text-muted">{t("Btw-id", "VAT ID")}</dt>
+              <dt className="font-bold text-muted">{t("Btw-id:", "VAT ID:")}</dt>
               <dd className="text-ink tabular-nums">{site.company.vat}</dd>
-              <dt className="text-muted">IBAN</dt>
+              <dt className="font-bold text-muted">IBAN:</dt>
               <dd className="text-ink tabular-nums">{site.company.iban}</dd>
             </dl>
           </div>
