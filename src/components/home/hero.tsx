@@ -49,7 +49,7 @@ export async function Hero() {
             <h1 className="text-base font-semibold whitespace-nowrap text-ink max-md:text-headline max-md:font-bold max-md:tracking-tight max-md:whitespace-normal max-md:text-balance">
               {t(`Telefoon Reparatie ${site.address.cityShort}`, `Phone Repair ${site.address.cityShort}`)}
             </h1>
-            <span className="hidden text-sm text-muted md:inline">· {t("op afspraak", "by appointment")}</span>
+            <span className="hidden text-sm text-muted md:inline">· {t("altijd op afspraak", "always by appointment")}</span>
           </div>
           {/* Smaller on phones so "Bekijk jouw reparatieprijs" shows without scrolling (client request 2026-10-29). */}
           {/* The CMS heading: the big line from md. Phones show their own subline under the H1 (text colour, mail 2026-12-11). */}
