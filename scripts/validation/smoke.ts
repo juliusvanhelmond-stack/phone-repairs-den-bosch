@@ -205,7 +205,7 @@ async function main() {
 
   await check("layout: opening hours, review badges, disclaimer, no model counts", async () => {
     await page.goto(BASE + "/");
-    await page.getByText(/op afspraak/).first().waitFor();
+    await page.getByText(/altijd op afspraak/).first().waitFor();
     const footer = page.locator("footer");
     // Pages since 2026-12-30; the PDFs keep their old addresses as the download.
     for (const name of ["algemene voorwaarden", "privacyverklaring"]) {
