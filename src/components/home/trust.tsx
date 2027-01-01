@@ -23,7 +23,12 @@ export async function Trust({ quick = true }: { quick?: boolean }) {
             <li key={c.id} className="grid grid-cols-[1.5rem_1fr] content-start gap-x-5 border-b border-white/15 py-5">
               <ContentIcon name={c.icon} className="mt-0.5 size-6 text-accent-light" />
               <h3 className="text-base font-semibold tracking-tight">{c.title}</h3>
-              <p className="col-start-2 mt-1 leading-relaxed text-neutral-300">{c.body}</p>
+              {/* Each sentence on its own line (Martijn, 2027-01-01). */}
+              <p className="col-start-2 mt-1 leading-relaxed text-neutral-300">
+                {c.body.split(/(?<=[.!?]) /).map((sentence) => (
+                  <span key={sentence} className="block">{sentence} </span>
+                ))}
+              </p>
             </li>
           ))}
         </ul>
