@@ -42,7 +42,6 @@ export default async function ContactPage() {
             src={banner}
             alt={t("Martijn van Phone Repairs voor het spandoek van de winkel", "Martijn of Phone Repairs in front of the shop's banner")}
             fetchPriority="high"
-            placeholder="blur"
             sizes="42vw"
             className="aspect-[5/4] w-full rounded-[var(--radius-panel)] object-cover object-top shadow-[var(--shadow-lift)] ring-1 ring-white/10"
           />
