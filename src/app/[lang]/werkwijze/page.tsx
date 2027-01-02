@@ -36,7 +36,7 @@ export default async function ProcessPage() {
       <HowItWorks withHeading={false} withPhoto={false} />
       {/* The device finder right below the steps (client request 2026-10-29), then the photo. */}
       <FinderSection />
-      <div className="container-page pt-10 lg:pt-14">
+      <div className="container-page py-10 lg:py-14">
         <ProcessPhoto />
       </div>
       <Trust />
