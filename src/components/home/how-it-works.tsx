@@ -42,7 +42,7 @@ export async function HowItWorks({ withHeading = true, withPhoto = true, light =
     <section className={cn(!light && "tone-grey", "relative isolate overflow-hidden py-10 lg:py-14")}>
       <div className="container-page">
         {withHeading && (
-          <SectionHeading title={t("Zo werkt het: plannen, langskomen en meekijken", "How it works: book, drop by and watch")} align="center" />
+          <SectionHeading title={t("Zo werkt het: maak een afspraak, kom langs en kijk gerust mee", "How it works: make an appointment, drop by and feel free to watch")} align="center" className="max-w-5xl" />
         )}
         <ol className={cn("relative grid gap-10 md:grid-cols-3 md:gap-8", withHeading && "mt-14")}>
           <span
