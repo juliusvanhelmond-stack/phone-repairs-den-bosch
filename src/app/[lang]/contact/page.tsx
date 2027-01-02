@@ -78,7 +78,7 @@ export default async function ContactPage() {
               <dd className="text-ink tabular-nums">{site.company.iban}</dd>
             </dl>
           </div>
-          <MapEmbed className="min-h-80" />
+          <MapEmbed className="min-h-80" appleMaps />
         </div>
         {/* Closes the page (Martijn, 2026-12-30). */}
         <div className="container-page mt-10 lg:mt-14">
