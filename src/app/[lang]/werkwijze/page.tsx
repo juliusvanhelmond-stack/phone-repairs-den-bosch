@@ -27,10 +27,10 @@ export default async function ProcessPage() {
       {/* No illustration next to the intro, so the steps come into view sooner (client request 2026-11-03). */}
       <PageIntro
         crumbs={[{ name: t("Werkwijze", "How it works"), href: "/werkwijze" }]}
-        title={t("Helder, persoonlijk en snel", "Clear, personal and fast")}
+        title={t("Zo gaat een reparatie bij mij", "How a repair with me works")}
         intro={t(
-          "Van het kiezen van je toestel tot het moment dat je weer naar buiten loopt: zo verloopt een reparatie bij Phone Repairs.",
-          "From choosing your device to the moment you walk back out: this is how a repair at Phone Repairs goes.",
+          "Je weet vooraf wat het kost, je komt langs op afspraak en je kijkt gewoon mee terwijl ik je toestel repareer. Meestal sta je binnen een half uurtje weer buiten.",
+          "You know the price upfront, you come by at the time we agreed and you simply watch while I repair your device. Most of the time you are back outside within half an hour.",
         )}
       />
       <HowItWorks withHeading={false} withPhoto={false} />
