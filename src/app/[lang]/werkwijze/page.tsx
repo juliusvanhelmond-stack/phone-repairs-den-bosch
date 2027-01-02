@@ -29,8 +29,8 @@ export default async function ProcessPage() {
         crumbs={[{ name: t("Werkwijze", "How it works"), href: "/werkwijze" }]}
         title={t("Zo gaat een reparatie bij mij", "How a repair with me works")}
         intro={t(
-          "Je weet vooraf wat het kost, je komt langs op afspraak en je kijkt gewoon mee terwijl ik je toestel repareer. Meestal sta je binnen een half uurtje weer buiten.",
-          "You know the price upfront, you come by at the time we agreed and you simply watch while I repair your device. Most of the time you are back outside within half an hour.",
+          "Je komt langs op afspraak en je kijkt gewoon mee terwijl ik je toestel repareer. Meestal sta je binnen een half uurtje weer buiten.",
+          "You come by at the time we agreed and you simply watch while I repair your device. Most of the time you are back outside within half an hour.",
         )}
       />
       <HowItWorks withHeading={false} withPhoto={false} />
