@@ -12,8 +12,9 @@ export async function Trust({ quick = true }: { quick?: boolean }) {
       <div className="container-page">
         <div className="max-w-5xl py-8 text-headline font-semibold text-balance max-md:pb-14 lg:py-16">
           <p className="eyebrow mb-4 tracking-normal text-white">{t("Waarom Phone Repairs", "Why Phone Repairs")}</p>
-          <h2>{t("Je kijkt gewoon mee hoe ik je toestel repareer", "You can simply watch me repair your device")}</h2>
-          <p className="mt-3">
+          {/* The one heading with a full stop: it is a sentence, with another one below it (Martijn, 2027-01-01). */}
+          <h2>{t("Je kijkt gewoon mee hoe ik je toestel repareer.", "You can simply watch me repair your device.")}</h2>
+          <p className="mt-3 text-title">
             {t("Persoonlijke service, technisch vakmanschap en een transparante werkwijze, die je zelden nog ziet.", "Personal service, technical craftsmanship and a transparent way of working that you rarely see anymore.")}
           </p>
         </div>
