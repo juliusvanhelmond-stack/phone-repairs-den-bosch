@@ -80,7 +80,8 @@ export async function ProcessPhoto({ className }: { className?: string }) {
           className="object-cover object-[50%_50%]"
         />
         <figcaption className="tone-light absolute bottom-4 left-4 rounded-full liquid-glass [--lg-tint:70%] px-4 py-2 text-sm font-medium text-ink sm:bottom-6 sm:left-6">
-          {t("Vakwerk, onderdeel voor onderdeel", "Craftsmanship, part by part")}
+          {t("Vakkundig gerepareerd,", "Expertly repaired,")} <br className="min-[27rem]:hidden" />
+          {t("met aandacht voor details", "with attention to detail")}
         </figcaption>
       </figure>
     </Reveal>
