@@ -1,3 +1,4 @@
+import { RouteButtons } from "@/components/contact/route-buttons";
 import { Link } from "@/components/i18n/link";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -11,9 +12,8 @@ import { LinkedText } from "@/components/ui/linked-text";
 import { ArrowRight } from "lucide-react";
 
 /** Extra links under some answers (client request, 2026-10-16). */
-function moreLink(f: FaqItem, t: Translate): { href: string; label: string; external?: boolean } | null {
+function moreLink(f: FaqItem, t: Translate): { href: string; label: string } | null {
   if (f.id === "openingstijden") return { href: "/contact#openingstijden", label: t("Bekijk de openingstijden", "See the opening hours") };
-  if (f.id === "parkeren") return { href: site.routeUrl, label: t("Plan je route", "Plan your route"), external: true };
   if (f.topics.includes("garantie")) return { href: "/garantie", label: t("Bekijk alle garantievoorwaarden", "See all warranty terms") };
   return null;
 }
@@ -36,19 +36,13 @@ export async function FaqAccordion({ items }: { items: FaqItem[] }) {
                 ))}
                 {more && (
                   <p>
-                    {more.external ? (
-                      <a href={more.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-accent-strong hover:text-accent">
-                        {more.label}
-                        <ArrowRight className="size-4" aria-hidden />
-                      </a>
-                    ) : (
-                      <Link href={more.href} className="inline-flex items-center gap-1 font-medium text-accent-strong hover:text-accent">
-                        {more.label}
-                        <ArrowRight className="size-4" aria-hidden />
-                      </Link>
-                    )}
+                    <Link href={more.href} className="inline-flex items-center gap-1 font-medium text-accent-strong hover:text-accent">
+                      {more.label}
+                      <ArrowRight className="size-4" aria-hidden />
+                    </Link>
                   </p>
                 )}
+                {f.id === "parkeren" && <RouteButtons />}
               </AccordionContent>
             </AccordionItem>
           );
