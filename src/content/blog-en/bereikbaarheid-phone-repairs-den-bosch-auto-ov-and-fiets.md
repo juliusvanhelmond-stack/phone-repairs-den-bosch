@@ -27,7 +27,7 @@ Ploossche Hof 13\
 Before you leave, check the current traffic, any roadworks and the fastest route.
 
 - [Navigate directly with Google Maps](https://www.google.com/maps/dir/?api=1&destination=Ploossche+Hof+13+5233+HA+Den+Bosch)
-- [Navigate directly with Apple Maps](https://maps.apple.com/?daddr=5233+HA+13,+Nederland&dirflg=d)
+- [Navigate directly with Apple Maps](https://maps.apple.com/directions?destination=Ploossche%20Hof%2013%2C%205233%20HA%20%27s-Hertogenbosch&destination-place-id=I1E13D2C8C1A20F5F&mode=driving&start=3)
 - [ANWB route planner](https://www.anwb.nl/verkeer/routeplanner) (in Dutch)
 
 #### By bus to Phone Repairs

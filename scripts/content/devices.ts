@@ -146,7 +146,7 @@ function photoFields(slug: string, cmsPhoto: string, root: string) {
 export function plainLabel(label: string) {
   return label
     .trim()
-    .replace(/[.\s]*Direct vanuit [^.]+ geleverd, nieuw uit de fabrieksverpakking\.?$/i, "")
+    .replace(/[.\s]*Direct vanuit [^.]+ geleverd, nieuw (?:uit|in) de fabrieksverpakking\.?$/i, "")
     .replace(/origineel Apple(?: service pack)?\.?\s+(?=origineel Apple service pack$)/i, "")
     .replace(/origineel Apple pulled\. (originee?le?) Apple ([a-z']+ afkomstig [^.()]+)\.?$/i, "origineel pulled ($1 $2)");
 }

@@ -170,10 +170,10 @@ export function fromPrice(deviceId: string, repairId: string): number | undefine
   return amounts.length ? Math.min(...amounts) : undefined;
 }
 
-/** Neighbours in the same series, closest in the menu first. */
+/** Neighbours in the same series, closest in the menu first. The iPhone Air is shown with the iPhone 17 models too (Martijn, 2027-01-02). */
 export function relatedDevices(device: DeviceModel, limit = 4): DeviceModel[] {
   return devices
-    .filter((d) => d.id !== device.id && d.brandId === device.brandId && d.series === device.series)
+    .filter((d) => d.id !== device.id && d.brandId === device.brandId && (d.series === device.series || (device.series === "iPhone 17" && d.series === "iPhone Air")))
     .sort((a, b) => Math.abs(a.order - device.order) - Math.abs(b.order - device.order))
     .slice(0, limit);
 }

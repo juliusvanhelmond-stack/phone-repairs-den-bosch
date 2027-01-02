@@ -15,6 +15,7 @@ import type { Locale } from "@/lib/i18n";
 import Image from "next/image";
 import martijnBanner from "@/assets/photos/martijn-banner.jpg";
 import laser from "@/assets/photos/werkplaats-laser.jpg";
+import microscope from "@/assets/photos/martijn-microscope.jpg";
 import soldering from "@/assets/photos/martijn-soldering.jpg";
 import workplace from "@/assets/photos/martijn-workplace.webp";
 import yuki from "@/assets/photos/yuki.jpg";
@@ -155,7 +156,7 @@ export default async function AboutPage() {
         </div>
       </section>
       <About withLink={false} newPhoto={false} />
-      <Trust />
+      <Trust photo={microscope} />
       <Location />
       <FinalCta />
     </>
