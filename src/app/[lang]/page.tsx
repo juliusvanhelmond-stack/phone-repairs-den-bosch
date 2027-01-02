@@ -46,6 +46,7 @@ export default async function HomePage() {
       <FinderSection />
       {/* The 3D iPhone section was removed at the client's request (mail 2026-11-02): it made scrolling feel slow. */}
       <Trust />
+      <Trust variant="b" />
       <Clients />
       <HowItWorks light />
       <ScreenProtector />
